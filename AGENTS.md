@@ -48,7 +48,9 @@ repository.
 - **Scaffold**: `pyproject.toml`, `gucm/__init__.py`, `gucm/config.py`
 - **Exposure**: `gucm/exposure.py` (tabular exposure validation + IO)
 - **Hazard (TC)**: `gucm/hazard/centroids.py`, `gucm/hazard/tc.py`
-- **Scripts**: `scripts/00_verify_env.py`, `scripts/01_build_exposure.py`, `scripts/02_build_hazard_tc.py`
+- **Impact**: `gucm/impact/functions.py`, `gucm/impact/engine.py`
+- **Outputs**: `gucm/outputs/persist.py`
+- **Scripts**: `scripts/00_verify_env.py`, `scripts/01_build_exposure.py`, `scripts/02_build_hazard_tc.py`, `scripts/03_run_impact.py`
 
 ## Security / safety notes
 

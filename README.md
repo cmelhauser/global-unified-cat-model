@@ -69,6 +69,10 @@ This section is kept current so you can resume work quickly.
   - `scripts/00_verify_env.py`: environment verification (writes `data/outputs/env_check.json`)
   - `scripts/01_build_exposure.py`: load + validate exposure and write `data/processed/exposure_validated.parquet`
   - `scripts/02_build_hazard_tc.py`: IBTrACS tracks → `TropCyclone` hazard HDF5 (requires `.[climada]`)
+  - `scripts/03_run_impact.py`: exposure + hazard → ELT + OEP/AEP parquet + run metadata under `data/outputs/<run_id>/` (requires `.[climada]`)
+- **Libraries**
+  - `gucm/impact/` — TC impact functions + `compute_impact` engine
+  - `gucm/outputs/persist.py` — versioned run directory + Parquet/JSON outputs
 
 ## Citation
 

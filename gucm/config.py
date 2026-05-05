@@ -11,3 +11,7 @@ PROCESSED_DIR = DATA_DIR / "processed"
 CACHE_DIR = DATA_DIR / "cache"
 OUTPUT_DIR = DATA_DIR / "outputs"
 
+ELT_FILENAME = "event_loss_table.parquet"
+EP_FILENAME = "ep_curves.parquet"
+METADATA_FILENAME = "run_metadata.json"
+
