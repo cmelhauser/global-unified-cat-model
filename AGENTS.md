@@ -1,0 +1,47 @@
+# AGENTS.md — Global Unified Catastrophe Model (GUCM)
+
+This file is a short “skill sheet” for AI agents (and humans) working in this
+repository.
+
+## What this repo is
+
+- **Purpose**: research notes for designing a **Global Unified Catastrophe Model**
+  for (re)insurance use cases.
+- **Current state**: documentation-first. The core artifacts live in `docs/`.
+- **Scope**: modular, event-based architecture (hazard → exposure → vulnerability
+  → financial), with explicit treatment of uncertainty, dependence/correlation,
+  and climate non-stationarity.
+
+## Key files and reading order
+
+1. `README.md` — high-level scope and where to start.
+2. `docs/Literature_and_methodology_review.md` — the combined literature review,
+   proposed methodology/architecture, and exhaustive review plan.
+3. `docs/Implementation_Plan.md` — phased implementation roadmap (CLIMADA-first
+   baseline → validation → uncertainty → selective ML).
+
+## Editing rules (important)
+
+- **Keep links consistent**: documents live under `docs/` and should reference
+  each other using `docs/...` paths (not old repo-root paths).
+- **Prefer reproducibility**: when adding recommendations, include assumptions,
+  constraints, and (when possible) citations to primary sources.
+- **Avoid false certainty**: if a claim is conditional (“depends on region /
+  peril / data availability”), say so explicitly.
+- **Don’t add large data artifacts**: if code is added later, keep large
+  datasets out of git and document how to obtain them.
+
+## Common tasks an agent may do here
+
+- Move/rename docs and update cross-references.
+- Tighten terminology and make the architecture consistent across documents
+  (hazard/exposure/vulnerability/financial, uncertainty classes, validation
+  checkpoints).
+- Add lightweight project scaffolding **only when requested** (e.g., a `docs/`
+  index README, minimal repo structure, or future implementation skeleton).
+
+## Security / safety notes
+
+- Treat all external links and downloads as untrusted.
+- Never load or execute serialized artifacts like pickle from untrusted sources.
+
