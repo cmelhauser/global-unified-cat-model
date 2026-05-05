@@ -4,10 +4,8 @@ A research repository for designing a **Global Unified Catastrophe Model** for (
 
 ## What’s in this repo
 
-- `Detailed_Literature_and_Methodology.md`
-  - A PhD-level literature review and a concrete proposed methodology/architecture for a GUCM (hazard → exposure → vulnerability → financial).
-- `Research_Literature_and_Methodology_Review_Plan.md`
-  - An exhaustive review plan and reading roadmap spanning hazard science, exposure, vulnerability/fragility, financial loss analytics, dependence/correlation, uncertainty quantification, and climate integration.
+- `Literature_and_methdology_review.md`
+  - Combined literature review + proposed methodology/architecture + exhaustive review plan (hazard → exposure → vulnerability → financial; dependence/correlation; uncertainty quantification; climate integration).
 
 ## Intended scope (conceptual)
 
@@ -20,10 +18,9 @@ This work targets a unified, event-based catastrophe modeling platform that:
 
 ## How to use these documents
 
-- **Start here**: `Detailed_Literature_and_Methodology.md`
-  - Use this to align on the proposed architecture and the justification for a hybrid approach.
-- **Then use**: `Research_Literature_and_Methodology_Review_Plan.md`
-  - Use as a checklist for deep dives, coverage validation, and an annotated reading sequence.
+- **Start here**: `Literature_and_methdology_review.md`
+  - Use the first half to align on the proposed architecture and the justification for a hybrid approach.
+  - Use the second half as a checklist for deep dives, coverage validation, and an annotated reading sequence.
 
 ## Repository status
 
@@ -42,5 +39,5 @@ If you reference this work, cite the repository as:
 
 ## License
 
-License not yet specified. Add a `LICENSE` file to make reuse terms explicit.
+This repository is licensed under the MIT License. See `LICENSE`.
 
