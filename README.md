@@ -52,6 +52,17 @@ The intended v0 baseline outputs include:
 - `AGENTS.md`: quick guide for AI-assisted work in this repo.
 - `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`: project policies and contribution guidance.
 
+## Implementation progress
+
+This section is kept current so you can resume work quickly.
+
+- **Scaffolding added**
+  - `pyproject.toml` (minimal Python package scaffold)
+  - `gucm/` package with `__version__` and `gucm/config.py`
+  - `.gitignore` updated; `data/{raw,processed,cache,outputs}/.gitkeep` added
+- **Scripts**
+  - `scripts/00_verify_env.py`: environment verification (writes `data/outputs/env_check.json`)
+
 ## Citation
 
 If you reference this work, cite the repository as:

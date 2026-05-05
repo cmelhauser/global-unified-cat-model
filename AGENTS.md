@@ -19,6 +19,7 @@ repository.
    proposed methodology/architecture, and exhaustive review plan.
 3. `docs/Implementation_Plan.md` — phased implementation roadmap (CLIMADA-first
    baseline → validation → uncertainty → selective ML).
+4. `docs/Scripts_Plan.md` — executable-oriented implementation plan (package layout, scripts, tests, CI).
 
 ## Editing rules (important)
 
@@ -39,6 +40,13 @@ repository.
   checkpoints).
 - Add lightweight project scaffolding **only when requested** (e.g., a `docs/`
   index README, minimal repo structure, or future implementation skeleton).
+- Implement the repository incrementally following `docs/Scripts_Plan.md`,
+  keeping `README.md` and this file updated with progress.
+
+## Implementation progress (keep updated)
+
+- **Scaffold**: `pyproject.toml`, `gucm/__init__.py`, `gucm/config.py`
+- **Scripts**: `scripts/00_verify_env.py`
 
 ## Security / safety notes
 

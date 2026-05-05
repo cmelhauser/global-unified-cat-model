@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Data / outputs (keep structure via .gitkeep)
+# Ignore all data, but allow committing directory skeleton via .gitkeep.
+data/*
+!data/**/
+!data/**/.gitkeep
+
+# Notebooks (if added later)
+notebooks/
+
