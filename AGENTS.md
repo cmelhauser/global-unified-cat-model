@@ -46,7 +46,8 @@ repository.
 ## Implementation progress (keep updated)
 
 - **Scaffold**: `pyproject.toml`, `gucm/__init__.py`, `gucm/config.py`
-- **Scripts**: `scripts/00_verify_env.py`
+- **Exposure**: `gucm/exposure.py` (tabular exposure validation + IO)
+- **Scripts**: `scripts/00_verify_env.py`, `scripts/01_build_exposure.py`
 
 ## Security / safety notes
 

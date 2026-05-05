@@ -62,6 +62,7 @@ This section is kept current so you can resume work quickly.
   - `.gitignore` updated; `data/{raw,processed,cache,outputs}/.gitkeep` added
 - **Scripts**
   - `scripts/00_verify_env.py`: environment verification (writes `data/outputs/env_check.json`)
+  - `scripts/01_build_exposure.py`: load + validate exposure and write `data/processed/exposure_validated.parquet`
 
 ## Citation
 
