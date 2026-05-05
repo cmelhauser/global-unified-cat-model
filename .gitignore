@@ -14,6 +14,7 @@ build/
 data/*
 !data/**/
 !data/**/.gitkeep
+data/outputs/env_check.json
 
 # Notebooks (if added later)
 notebooks/
