@@ -8,16 +8,16 @@ version = "0.1.0"
 description = "Global Unified Catastrophe Model (GUCM) scaffolding"
 readme = "README.md"
 requires-python = ">=3.10"
-
-[project.urls]
-Homepage = "https://github.com/cmelhauser/global-unified-cat-model"
-Changelog = "https://github.com/cmelhauser/global-unified-cat-model/blob/main/CHANGELOG.md"
 dependencies = [
   "numpy>=1.26",
   "pandas>=2.2",
   "matplotlib>=3.9",
   "pyarrow>=16.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/cmelhauser/global-unified-cat-model"
+Changelog = "https://github.com/cmelhauser/global-unified-cat-model/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [
