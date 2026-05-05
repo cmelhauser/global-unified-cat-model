@@ -11,16 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - GitHub Actions workflow (`.github/workflows/ci.yml`): Ruff + pytest on Python 3.10 and 3.12.
 - Unit tests under `tests/unit/` for `gucm.config` and `gucm.exposure` (no CLIMADA required).
+- `gucm/outputs/validate.py` and `scripts/04_validate_baseline.py`: directional checks on persisted run outputs; unit tests in `tests/unit/test_validate.py`.
 
 ### Implementation checkpoint (resume here)
 
-**Last completed:** `scripts/03_run_impact.py` with `gucm/impact/*` and `gucm/outputs/persist.py`.
+**Last completed:** `scripts/04_validate_baseline.py` with `gucm/outputs/validate.py` (Phase 7).
 
 **Suggested next steps** (see `docs/Scripts_Plan.md`):
 
-1. `gucm/outputs/validate.py` and `scripts/04_validate_baseline.py` (Phase 7).
-2. `scripts/05_uncertainty.py` (Phase 8 / UNSEQUA), when the baseline path is stable.
-3. Optional: expand tests (impact engine with mocks, integration gated on `CLIMADA_DATA`).
+1. `scripts/05_uncertainty.py` (Phase 8 / UNSEQUA), when the baseline path is stable.
+2. Optional: expand tests (impact engine with mocks, integration gated on `CLIMADA_DATA`).
 
 ### Notes
 
