@@ -4,8 +4,10 @@ A research repository for designing a **Global Unified Catastrophe Model** for (
 
 ## What’s in this repo
 
-- `Literature_and_methdology_review.md`
+- `docs/Literature_and_methodology_review.md`
   - Combined literature review + proposed methodology/architecture + exhaustive review plan (hazard → exposure → vulnerability → financial; dependence/correlation; uncertainty quantification; climate integration).
+- `docs/Implementation_Plan.md`
+  - A phased implementation plan for building a CLIMADA-first baseline and iterating toward a hybrid modular architecture.
 
 ## Intended scope (conceptual)
 
@@ -18,7 +20,7 @@ This work targets a unified, event-based catastrophe modeling platform that:
 
 ## How to use these documents
 
-- **Start here**: `Literature_and_methdology_review.md`
+- **Start here**: `docs/Literature_and_methodology_review.md`
   - Use the first half to align on the proposed architecture and the justification for a hybrid approach.
   - Use the second half as a checklist for deep dives, coverage validation, and an annotated reading sequence.
 

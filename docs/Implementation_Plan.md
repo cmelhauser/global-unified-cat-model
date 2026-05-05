@@ -1,7 +1,7 @@
 # Global Unified Catastrophe Model (GUCM)
 ## Implementation Plan (Hybrid, Modular, CLIMADA-first)
 
-This implementation plan is based on `Implementation_plan.md` from the source research folder and aligns with the GUCM methodology: a modular hazard–exposure–vulnerability–financial architecture, with **selective** (constrained) ML components added only after a validated baseline exists.
+This implementation plan is based on the original source research folder implementation plan and aligns with the GUCM methodology: a modular hazard–exposure–vulnerability–financial architecture, with **selective** (constrained) ML components added only after a validated baseline exists.
 
 ### Goals
 
