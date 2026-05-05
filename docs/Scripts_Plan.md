@@ -1,5 +1,10 @@
 # GUCM Scripts Implementation Plan
 
+> **Repo sync (implementation):** on `main`, scripts **`00`–`03`** exist under `scripts/` with matching
+> `gucm/` modules; GitHub Actions runs **Ruff** + **pytest** (`.github/workflows/ci.yml`). Next scripted
+> milestone: **`04_validate_baseline.py`** / `gucm/outputs/validate.py`. For the agreed pause point and
+> next steps, see **`CHANGELOG.md`** (Unreleased) and **`README.md`** (“Resume work here”).
+
 ## Overview
 
 This document is the authoritative engineering plan for translating the
@@ -132,7 +137,7 @@ where = ["."]
 include = ["gucm*"]
 
 [tool.ruff]
-line-length = 99
+line-length = 120
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "ANN"]

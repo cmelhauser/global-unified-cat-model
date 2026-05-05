@@ -40,6 +40,18 @@ maintainer. Keep branches focused; one concern per PR.
 
 ---
 
+## Python code and CI
+
+When changing `gucm/`, `scripts/`, or `tests/`:
+
+1. Install dev tools: `pip install -e ".[dev]"` (requires **Python 3.10+** per `pyproject.toml`).
+2. Lint: `ruff check gucm scripts tests` (this project does **not** use Pylint).
+3. Tests: `pytest` (unit tests live under `tests/`; CLIMADA-heavy paths are not required for CI).
+
+GitHub Actions runs the same Ruff + pytest workflow on push and pull requests (see `.github/workflows/ci.yml`).
+
+---
+
 ## Making Changes
 
 Before editing core methodology documents:

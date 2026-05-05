@@ -7,7 +7,8 @@ repository.
 
 - **Purpose**: research notes for designing a **Global Unified Catastrophe Model**
   for (re)insurance use cases.
-- **Current state**: documentation-first. The core artifacts live in `docs/`.
+- **Current state**: documentation-led, with incremental Python (`gucm/`, scripts
+  `00`–`03`) per `docs/Scripts_Plan.md`. Core methodology still lives in `docs/`.
 - **Scope**: modular, event-based architecture (hazard → exposure → vulnerability
   → financial), with explicit treatment of uncertainty, dependence/correlation,
   and climate non-stationarity.
@@ -15,11 +16,21 @@ repository.
 ## Key files and reading order
 
 1. `README.md` — high-level scope and where to start.
-2. `docs/Literature_and_methodology_review.md` — the combined literature review,
+2. `CHANGELOG.md` — **handoff checkpoint** (what is done; what to do next).
+3. `docs/Literature_and_methodology_review.md` — the combined literature review,
    proposed methodology/architecture, and exhaustive review plan.
-3. `docs/Implementation_Plan.md` — phased implementation roadmap (CLIMADA-first
+4. `docs/Implementation_Plan.md` — phased implementation roadmap (CLIMADA-first
    baseline → validation → uncertainty → selective ML).
-4. `docs/Scripts_Plan.md` — executable-oriented implementation plan (package layout, scripts, tests, CI).
+5. `docs/Scripts_Plan.md` — executable-oriented implementation plan (package layout, scripts, tests, CI).
+
+## Handoff (where to resume)
+
+**Completed through:** `scripts/03_run_impact.py` (see `README.md` → “Resume work here”).
+
+**Next:** `gucm/outputs/validate.py` and `scripts/04_validate_baseline.py` per `docs/Scripts_Plan.md`.
+
+**Quality gates:** CI runs `ruff check gucm scripts tests` and `pytest` (Python 3.10 + 3.12). This
+repository uses **Ruff**, not Pylint.
 
 ## Editing rules (important)
 

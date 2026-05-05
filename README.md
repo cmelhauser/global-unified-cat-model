@@ -44,6 +44,8 @@ pip install -e ".[dev]"
 pip install -e ".[climada]"  # optional; needed for IBTrACS / `TropCyclone` scripts
 ```
 
+Checks (same as CI): `ruff check gucm scripts tests` and `pytest` (Python **3.10+**).
+
 ## Outputs (target)
 
 The intended v0 baseline outputs include:
@@ -55,7 +57,18 @@ The intended v0 baseline outputs include:
 ## Project files
 
 - `AGENTS.md`: quick guide for AI-assisted work in this repo.
+- `CHANGELOG.md`: notable changes and the **implementation handoff** checkpoint.
 - `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`: project policies and contribution guidance.
+
+## Resume work here (handoff)
+
+Implementation is intentionally paused after **`scripts/03_run_impact.py`**
+(impact run + versioned outputs). The next scripted milestone is
+**`scripts/04_validate_baseline.py`** plus **`gucm/outputs/validate.py`**; see
+`CHANGELOG.md` (Unreleased) and `docs/Scripts_Plan.md` for detail.
+
+CI runs **Ruff** and **pytest** on push/PR (see `.github/workflows/ci.yml`).
+This repo does **not** configure Pylint; use Ruff for lint.
 
 ## Implementation progress
 
