@@ -32,12 +32,17 @@ This work targets a unified, event-based catastrophe modeling platform that:
 
 ## Repository status
 
-Currently this repo contains **research and methodology documents** (no implementation code yet). If/when an implementation is added, this README can be extended with:
+This repository is **still primarily documentation**, but an incremental Python
+scaffold + runnable scripts are being added under `docs/Scripts_Plan.md`.
 
-- environment setup instructions
-- a model/data directory layout
-- example workflows (build event set → compute footprints → apply vulnerability → generate event losses and EP curves)
-- reproducibility/versioning conventions
+### Developer setup
+
+Requires **Python 3.10+** for project metadata/tooling consistency.
+
+```bash
+pip install -e ".[dev]"
+pip install -e ".[climada]"  # optional; needed for IBTrACS / `TropCyclone` scripts
+```
 
 ## Outputs (target)
 
@@ -63,6 +68,7 @@ This section is kept current so you can resume work quickly.
 - **Scripts**
   - `scripts/00_verify_env.py`: environment verification (writes `data/outputs/env_check.json`)
   - `scripts/01_build_exposure.py`: load + validate exposure and write `data/processed/exposure_validated.parquet`
+  - `scripts/02_build_hazard_tc.py`: IBTrACS tracks → `TropCyclone` hazard HDF5 (requires `.[climada]`)
 
 ## Citation
 

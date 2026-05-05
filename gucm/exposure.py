@@ -125,3 +125,37 @@ def load_exposure_df(
     )
     return df, summary
 
+
+def climada_exposures_from_validated_df(
+    df: pd.DataFrame,
+    *,
+    peril: str = "TC",
+    value_unit: str = "USD",
+    ref_year: int | None = None,
+):
+    """
+    Build a CLIMADA `Exposures` object from an already-loaded exposure dataframe.
+
+    Requires optional dependencies: install with `pip install -e '.[climada]'`.
+    """
+    validate_exposure_df(df, peril=peril)
+    try:
+        import geopandas as gpd
+        from climada.entity import Exposures
+    except ImportError as e:
+        raise RuntimeError(
+            "CLIMADA extras are not installed. Install with: pip install -e '.[climada]'"
+        ) from e
+
+    from datetime import datetime, timezone
+
+    gdf = gpd.GeoDataFrame(
+        df.copy(),
+        geometry=gpd.points_from_xy(df["longitude"], df["latitude"]),
+        crs="EPSG:4326",
+    )
+    exp = Exposures(gdf)
+    exp.ref_year = ref_year if ref_year is not None else datetime.now(timezone.utc).year
+    exp.value_unit = value_unit
+    return exp
+
