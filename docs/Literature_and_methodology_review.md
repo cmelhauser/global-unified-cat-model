@@ -35,6 +35,19 @@ Several methodological lessons follow from CLIMADA. First, a unified catastrophe
 
 Open standards for exposure are equally important. The Oasis Open Exposure Data (OED) specification organizes catastrophe exposure information into validated location, account, and reinsurance structures so that model runs can be repeated and compared across workflows. For a GUCM, OED or an OED-compatible schema is not merely a software convenience; it is a methodological necessity because standardized exposure representation is required for reproducibility, portfolio portability, and credible downstream financial analysis.[12][5]
 
+In practical terms, “OED-compatible” should mean more than column naming. It
+should mean:
+
+- the **schema version is pinned** for a given run (and stored in run metadata),
+- exposure validation rules are applied consistently, and
+- schema changes are treated like API changes (release notes reviewed; migrations
+  explicit).
+
+This matters because OED has evolved as an actively maintained standard (e.g.,
+recent tooling updates that make specification changes easier to diff and
+version-control), so reproducibility requires recording which OED release a run
+targets.[44][5]
+
 These open-framework lessons suggest that the GUCM should be architected as a standards-based, modular research platform rather than as a monolithic hazard model. This is particularly important for PhD-level work because it improves falsifiability, benchmarking, and future extensibility across perils, sectors, and climate scenarios.[2][5][1]
 
 ## Numerical weather prediction as the physical backbone
@@ -145,6 +158,12 @@ A PhD-quality catastrophe methodology must treat uncertainty as a central object
 
 The proposed methodology should distinguish at least five uncertainty classes: aleatory event variability, hazard-model structural uncertainty, exposure uncertainty, vulnerability uncertainty, and surrogate-model uncertainty. Where climate conditioning is included, scenario uncertainty and climate-response uncertainty should also be separated conceptually from present-climate calibration error.[2][16][3]
 
+Operationally, this implies building uncertainty analysis into the workflow
+itself (not just producing a post-hoc “±X%” range). In CLIMADA, the UNSEQUA
+module is an example of this approach: it supports global uncertainty and
+sensitivity analysis (e.g., quasi-Monte Carlo sampling and sensitivity indices
+via established tooling) in a way that encourages repeatable, comparable runs.[45][2]
+
 Validation should be multi-layered:
 
 - hindcast reconstruction of major events against observed hazard and loss patterns,[3][1]
@@ -161,6 +180,19 @@ Because hybrid architectures depend partly on ML substitution, a dedicated gover
 Accordingly, the GUCM should establish formal substitution criteria. A surrogate model should only replace a physical or empirical module if: the reference truth dataset is well defined; the benchmark error tolerance is established in advance; the surrogate shows stable performance under cross-validation and edge-case testing; and its failure modes are documented.[16][4]
 
 The governance framework should also define fallback logic. If the surrogate is queried under conditions far from its training support, or if confidence diagnostics deteriorate, the model should revert to the baseline physical or empirical method rather than silently extrapolating.[16][4]
+
+More broadly, a GUCM intended for (re)insurance decision support should treat
+catastrophe modelling as “model risk management”, not just modelling. A useful
+reference point is the general model governance framing in SR 11-7 (development
+and use controls, independent validation, and oversight/governance). While SR
+11-7 is banking guidance, the core pillars map cleanly to catastrophe models:
+conceptual soundness, outcomes analysis/backtesting, ongoing monitoring, and
+clear ownership and change control.[46]
+
+For climate-related use, governance should also anticipate supervisory
+expectations around scenario use in ORSA/stress testing and the interpretability
+of scenario-conditioned outputs (acute physical risk vs chronic; time horizon;
+assumptions about adaptation and exposure evolution).[47]
 
 ## Data governance and interoperability
 A mature catastrophe platform must also be a data-governed platform. This means versioned hazard inputs, documented transformations, source provenance, reproducible stochastic catalogs, standardized exposure schemas, and explicit separation between calibration datasets and production datasets.[5][1]
@@ -239,6 +271,10 @@ This methodology offers the strongest available compromise between realism, tran
 - **[41]** *Creating ML Surrogate for Computationally Expensive…* (Stanford ICME). `https://icme.stanford.edu/sites/g/files/sbiybj17116/files/media/file/icme_louyang_fmeng_1.pdf`
 - **[42]** *Open Data Transformation Framework (ODTF) and the Catastrophe Resiliency Council (CRC)*. `https://oasislmf.org/application/files/6716/8475/1367/6._Ben_Hayes_and_Mark_Cravens_Open_Data_Transformation_Framework_ODTF_and_the_Catastrophe_Resiliency_Council_CRC.pdf`
 - **[43]** *Understanding Cat Model Uncertainty* (Fathom). `https://www.fathom.global/insight/understanding-cat-model-uncertainty/`
+- **[44]** *Oasis Open Data Standards (OED) releases and change history*. `https://github.com/OasisLMF/OpenDataStandards/releases`
+- **[45]** *UNSEQUA uncertainty & sensitivity analysis (CLIMADA docs)*. `https://climada-python.readthedocs.io/en/latest/user-guide/unsequa.html`
+- **[46]** *Supervisory Letter SR 11-7: Guidance on Model Risk Management* (Federal Reserve). `https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm`
+- **[47]** *EIOPA application guidance on climate change materiality assessments and climate change scenarios in ORSA*. `https://www.eiopa.europa.eu/publications/application-guidance-climate-change-materiality-assessments-and-climate-change-scenarios-orsa_sl`
 
 ---
 

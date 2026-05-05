@@ -1,6 +1,10 @@
 # Global Unified Catastrophe Model (GUCM)
 
-A research repository for designing a **Global Unified Catastrophe Model** for (re)insurance use cases, with an emphasis on a **modular, efficient hybrid modeling architecture** (physics + statistical/parametric + selectively constrained ML), explicit uncertainty treatment, and climate non-stationarity.
+A research repository for designing a **Global Unified Catastrophe Model** for
+(re)insurance use cases, with an emphasis on a **modular, efficient hybrid
+modeling architecture** (physics + statistical/parametric + selectively
+constrained ML), explicit uncertainty treatment, dependence/correlation, and
+climate non-stationarity.
 
 ## What’s in this repo
 
@@ -23,6 +27,8 @@ This work targets a unified, event-based catastrophe modeling platform that:
 - **Start here**: `docs/Literature_and_methodology_review.md`
   - Use the first half to align on the proposed architecture and the justification for a hybrid approach.
   - Use the second half as a checklist for deep dives, coverage validation, and an annotated reading sequence.
+- **Then**: `docs/Implementation_Plan.md`
+  - A phased roadmap plus a step-by-step CLIMADA-oriented execution guide (TC baseline → validation → uncertainty → selective ML).
 
 ## Repository status
 
@@ -30,8 +36,21 @@ Currently this repo contains **research and methodology documents** (no implemen
 
 - environment setup instructions
 - a model/data directory layout
-- example workflows (build event set → compute footprints → apply vulnerability → generate loss tables/EP curves)
+- example workflows (build event set → compute footprints → apply vulnerability → generate event losses and EP curves)
 - reproducibility/versioning conventions
+
+## Outputs (target)
+
+The intended v0 baseline outputs include:
+
+- **Event loss table**: loss per event for a chosen exposure portfolio.
+- **EP curves**: OEP/AEP curves derived from the event loss set and event rates.
+- **Run metadata**: inputs, versions, assumptions, and reproducibility details.
+
+## Project files
+
+- `AGENTS.md`: quick guide for AI-assisted work in this repo.
+- `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`: project policies and contribution guidance.
 
 ## Citation
 
