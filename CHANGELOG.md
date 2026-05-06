@@ -12,14 +12,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions workflow (`.github/workflows/ci.yml`): Ruff + pytest on Python 3.10 and 3.12.
 - Unit tests under `tests/unit/` for `gucm.config` and `gucm.exposure` (no CLIMADA required).
 - `gucm/outputs/validate.py` and `scripts/04_validate_baseline.py`: directional checks on persisted run outputs; unit tests in `tests/unit/test_validate.py`.
+- Phase 8 / UNSEQUA: `gucm/uncertainty.py`, `scripts/05_uncertainty.py`, `tests/unit/test_uncertainty.py`; TC impact curves accept optional `v_half` / `scale` overrides (`gucm/impact/functions.py`) plus `tc_sigmoid_params()` and `tests/unit/test_impact_functions.py`.
+- Direct dependency `scipy>=1.13` for UNSEQUA parameter distributions.
 
 ### Implementation checkpoint (resume here)
 
-**Last completed:** `scripts/04_validate_baseline.py` with `gucm/outputs/validate.py` (Phase 7).
+**Last completed:** `scripts/05_uncertainty.py` with `gucm/uncertainty.py` (Phase 8).
 
 **Suggested next steps** (see `docs/Scripts_Plan.md`):
 
-1. `scripts/05_uncertainty.py` (Phase 8 / UNSEQUA), when the baseline path is stable.
+1. `scripts/run_pipeline.py` top-level orchestrator (optional).
 2. Optional: expand tests (impact engine with mocks, integration gated on `CLIMADA_DATA`).
 
 ### Notes

@@ -1,9 +1,9 @@
 # GUCM Scripts Implementation Plan
 
-> **Repo sync (implementation):** on `main`, scripts **`00`–`03`** exist under `scripts/` with matching
-> `gucm/` modules; GitHub Actions runs **Ruff** + **pytest** (`.github/workflows/ci.yml`). Next scripted
-> milestone: **`04_validate_baseline.py`** / `gucm/outputs/validate.py`. For the agreed pause point and
-> next steps, see **`CHANGELOG.md`** (Unreleased) and **`README.md`** (“Resume work here”).
+> **Repo sync (implementation):** on `main`, scripts **`00`–`05`** exist under `scripts/` with matching
+> `gucm/` modules (including **`gucm/uncertainty.py`** for Phase 8); GitHub Actions runs **Ruff** + **pytest**
+> (`.github/workflows/ci.yml`). Next scripted milestone (optional): **`run_pipeline.py`** per layout below.
+> For the pause point and next steps, see **`CHANGELOG.md`** (Unreleased) and **`README.md`** (“Resume work here”).
 
 ## Overview
 
@@ -1023,64 +1023,47 @@ python scripts/05_uncertainty.py \
 
 **Steps**:
 
-The CLIMADA `unsequa` module uses `InputVar`, `UncertaintyQuantification`, and
-calculator classes (e.g., `CalcImpact`) to define uncertain inputs, generate
-samples, run computations, and produce uncertainty/sensitivity outputs. The
-exact call signatures vary by CLIMADA version; treat the CLIMADA UNSEQUA docs as
-the source of truth for the pinned major version.
+The CLIMADA `unsequa` module builds `InputVar` objects (callable + `scipy.stats`
+distributions) and runs **`CalcImpact`** with paired SALib sampling and
+sensitivity methods (`make_sample` → `uncertainty` → `sensitivity`). Exact
+signatures evolve by CLIMADA minor release; treat the
+[UNSEQUA tutorial](https://climada-python.readthedocs.io/en/latest/tutorial/climada_engine_unsequa.html)
+as authoritative.
+
+**Implemented in `gucm/uncertainty.py` / `scripts/05_uncertainty.py`:**
 
 1. Load exposure and hazard via the same loaders as `03_run_impact.py`.
 
-2. Define `InputVar` objects for each uncertain parameter:
-   ```python
-   from climada.engine.unsequa import InputVar, UncertaintyQuantification, CalcImpact
-   from scipy.stats import uniform, norm
+2. Define two `InputVar` instances:
 
-   # Prefer uncertainty variables that map cleanly to model inputs.
-   # Example: a single portfolio value scale factor uniform [0.9, 1.1].
-   portfolio_value_scale = InputVar.param(
-       "portfolio_value_scale",
-       dist=uniform(loc=0.9, scale=0.2),
-   )
+   - **Exposure:** scale `Exposures.gdf["value"]` by `portfolio_value_scale` ∼ Uniform on
+     `[portfolio_scale_min, portfolio_scale_max]` (CLI defaults 0.9–1.1).
+   - **Vulnerability:** rebuild the TC `ImpactFuncSet` while treating regional sigmoid
+     **`v_half`** as Normal(mean = calibrated regional value, std =
+     `v_half_relative_std × mean`) while holding regional **scale** fixed.
 
-   # Vulnerability parameter example (if your impact function builder exposes it):
-   v_half = InputVar.param(
-       "v_half",
-       dist=norm(loc=v_half_nominal, scale=0.1 * v_half_nominal),
-   )
+3. Instantiate `CalcImpact(exp_iv, impf_iv, hazard)` with a **fixed** hazard object.
 
-   # Hazard uncertainty is peril-specific. Prefer explicit, defensible knobs such
-   # as track catalog sampling or intensity perturbations, and document them.
-   ```
+4. Sample with `make_sample(N=n_samples, sampling_method=...)`: **Morris** when
+   `n_samples < 200`, **Saltelli** when `n_samples ≥ 200` (paired with **Morris**
+   vs **Sobol** sensitivity respectively).
 
-3. Instantiate the UNSEQUA calculator (e.g., `CalcImpact`) configured to apply
-   the sampled parameters to the exposure/impact/hazard objects in a repeatable
-   way.
+5. Run `uncertainty(..., rp=<return periods>)` and merge parameter draws with metric
+   columns (`aai_agg`, `rp100`, …) into `uncertainty_samples.parquet`.
 
-4. Run sampling (method naming and defaults depend on CLIMADA version):
-   ```python
-   unc_output = UncertaintyQuantification(
-       unc_vars={"portfolio_value_scale": portfolio_value_scale, "v_half": v_half},
-       calc_func=CalcImpact(...),  # configured in step 3
-   )
-   unc_output.calc_uncertainty(n_samples=n_samples, sampling="lhs", seed=GLOBAL_SEED)
-   ```
+6. Run `sensitivity(...)`; persist `get_largest_si()` (when available) to
+   `sensitivity_indices.json`. Failures are captured as a string field instead of
+   aborting the script.
 
-5. Compute output statistics from `unc_output.unc_output`:
-   mean AAL, std AAL, 5th/95th percentile AAL, mean 100-yr OEP.
+7. Compute headline summaries (mean / std / 5–95% on `aai_agg`, mean `rp*` losses).
 
-6. If `n_samples >= 200`: compute Sobol sensitivity indices via
-   `unc_output.calc_sensitivity(method="sobol")`.
-   If `n_samples < 200`: use Morris screening
-   (`unc_output.calc_sensitivity(method="morris")`).
-
-7. Write outputs:
-   - `output / uncertainty_samples.parquet` — sample inputs + AAL per sample.
-   - `output / sensitivity_indices.json` — ranked sensitivity by input.
+8. Write outputs:
+   - `output / uncertainty_samples.parquet` — sample inputs + `aai_agg` (+ `rp*` columns).
+   - `output / sensitivity_indices.json` — ranked sensitivity by input (`top_drivers_aai_agg`).
    - `output / uncertainty_report.md` — human-readable summary (mean±std AAL,
-     CI bounds, top-3 drivers with Sobol/Morris indices).
+     CI bounds, top drivers).
 
-8. Print top-3 uncertainty drivers to console.
+9. Print top uncertainty drivers to console.
 
 ---
 

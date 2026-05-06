@@ -397,6 +397,10 @@ The CLIMADA unsequa workflow is designed for exactly this purpose: define
 uncertain inputs, generate samples, compute outputs, analyze distributions, and
 then compute sensitivity indices.[19][3]
 
+This repository provides a first-pass TC implementation in `scripts/05_uncertainty.py`
+(backed by `gucm/uncertainty.py`): portfolio value scaling and uncertain TC
+sigmoid `v_half` via `CalcImpact`, with Morris/Sobol-style sampling paired to sample count.
+
 This step is essential because a scientifically defensible catastrophe model
 must report not just point estimates but the range of plausible outcomes and the
 drivers of that range.[20][3]

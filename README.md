@@ -62,7 +62,7 @@ The intended v0 baseline outputs include:
 
 ## Resume work here (handoff)
 
-Implementation has reached **`scripts/04_validate_baseline.py`** (baseline validation on a completed run directory) alongside **`gucm/outputs/validate.py`**. The next scripted milestone is **`scripts/05_uncertainty.py`**; see `CHANGELOG.md` (Unreleased) and `docs/Scripts_Plan.md` for detail.
+Implementation has reached **`scripts/05_uncertainty.py`** (CLIMADA UNSEQUA / `CalcImpact` first pass) alongside **`gucm/uncertainty.py`**, building on **`scripts/04_validate_baseline.py`** and **`gucm/outputs/validate.py`**. Optional next milestone: **`scripts/run_pipeline.py`** (top-level orchestrator); see `CHANGELOG.md` (Unreleased) and `docs/Scripts_Plan.md`.
 
 CI runs **Ruff** and **pytest** on push/PR (see `.github/workflows/ci.yml`).
 This repo does **not** configure Pylint; use Ruff for lint.
@@ -81,9 +81,11 @@ This section is kept current so you can resume work quickly.
   - `scripts/02_build_hazard_tc.py`: IBTrACS tracks → `TropCyclone` hazard HDF5 (requires `.[climada]`)
   - `scripts/03_run_impact.py`: exposure + hazard → ELT + OEP/AEP parquet + run metadata under `data/outputs/<run_id>/` (requires `.[climada]`)
   - `scripts/04_validate_baseline.py`: load a run directory and run directional validation checks (uses Parquet + metadata only)
+  - `scripts/05_uncertainty.py`: TC uncertainty/sensitivity via CLIMADA UNSEQUA (`CalcImpact`; requires `.[climada]`)
 - **Libraries**
   - `gucm/impact/` — TC impact functions + `compute_impact` engine
   - `gucm/outputs/persist.py` — versioned run directory + Parquet/JSON outputs
+  - `gucm/uncertainty.py` — portfolio × `v_half` UNSEQUA helpers + artifact writers
 
 ## Citation
 
