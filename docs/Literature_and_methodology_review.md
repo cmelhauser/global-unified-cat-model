@@ -10,6 +10,22 @@ No information has been removed; the two documents are concatenated with a divid
 
 ---
 
+## Scope Note: Earthquake and Other Geophysical Perils
+
+Earthquake (and the closely related geophysical perils — tsunami and volcanic eruption) is one of the largest single drivers of insured and economic catastrophe loss globally. The GEM Global Earthquake Model, the U.S. National Seismic Hazard Model, and the European Seismic Risk Model demonstrate that the seismic-hazard community already has mature, openly governed scientific infrastructure and that earthquake is unambiguously a peril that any complete portfolio risk view must address.
+
+Notwithstanding its loss-driving importance, **earthquake is excluded from the Global Unified Catastrophe Model (GUCM-H) hazard module by design**. The GUCM-H is an NWP-organic, ERA5-grounded, meteorological-and-hydrological hazard platform: every peril it generates is conditioned on the same atmospheric/land-surface reanalysis backbone that allows physically coherent multi-peril co-occurrence in the stochastic catalog. Earthquake hazard is not driven by atmospheric state and therefore does not share that backbone. Including earthquake inside the same generation engine would either (i) require a parallel seismic source model whose physics is independent of the ERA5 conditioning layer — defeating the architectural rationale for "unified" — or (ii) reduce earthquake to a statistical co-occurrence layer with no physical basis.
+
+The pragmatic and scientifically honest position is therefore:
+
+- The **earthquake (and tsunami / volcanic) literature review is retained in full** in Section 3 of this document. It is the canonical reference set for any future seismic peril work and ensures the review remains comprehensive across the catastrophe-modelling discipline.
+- The **GUCM-H itself does not generate earthquake events**. Users requiring a unified portfolio view that includes earthquake should pair the GUCM-H meteorological/hydrological hazard layer with an external seismic hazard module (e.g., GEM OpenQuake, USGS NSHM, ESRM20) at the exposure/loss aggregation stage.
+- The PNAS manuscript accompanying this review acknowledges earthquake as a major driver of risk and explicitly documents this scope decision so that the absence of earthquake in the GUCM-H is not mistaken for an oversight.
+
+All discussion of earthquake methodology elsewhere in this document — particularly the PSHA, GMPE, secondary-peril, and rupture-simulation material in Section 3.1 — should be read in this scoping context: it is preserved for completeness and future extensibility, not as an indication that an earthquake module exists in the v1.0 GUCM-H.
+
+---
+
 # Efficient Hybrid Modeling Architecture for a Global Unified Catastrophe Model: PhD-Quality Literature Review and Methodology
 
 ## Introduction
@@ -130,7 +146,7 @@ The second layer builds stochastic event catalogs using statistical-dynamical ge
 This layer must produce event sets rich enough to support tail estimation and portfolio stress testing. Pure historical replay is insufficient because the empirical sample is too short for many return-period questions, while unconstrained learned generation is insufficiently transparent for defensible tail modelling.[1][4]
 
 ### Layer 3: Primary hazard footprint construction
-The third layer computes the first-order hazard footprint using the simplest physically credible model available for the relevant peril. Parametric wind models remain appropriate for cyclone wind. Reduced-form hydrologic or surge proxies may define broad flood or coastal hazard envelopes. Earthquake, where included, would use its own hazard machinery but still connect to the same exposure and vulnerability layers.[8][1]
+The third layer computes the first-order hazard footprint using the simplest physically credible model available for the relevant peril. Parametric wind models remain appropriate for cyclone wind. Reduced-form hydrologic or surge proxies may define broad flood or coastal hazard envelopes. Earthquake is a major driver of insured and economic catastrophe loss but is **not part of the GUCM-H** because it is not a meteorological peril and therefore cannot be generated from the shared ERA5 NWP conditioning backbone; if required for a complete portfolio view, earthquake hazard should be supplied by an external seismic module (e.g., GEM OpenQuake, USGS NSHM) and combined at the exposure/loss aggregation stage rather than inside this hazard generation engine.[8][1]
 
 The key methodological principle is proportionality: the modelling complexity should match the decision variable. If a portfolio analysis requires event-level loss ranking rather than street-by-street dynamic flow simulation, then a transparent reduced-form or parametric method may be preferable to an expensive full solver.[19][1]
 
@@ -477,6 +493,8 @@ Hail and severe convective storms (SCS) are the fastest-growing insured loss cat
 ---
 
 ## 3. Geophysical Perils
+
+> **GUCM-H scope note (read first).** The geophysical perils reviewed in this section — earthquake, tsunami, and volcanic eruption — are major drivers of insured and economic catastrophe loss and are essential context for any complete catastrophe-modelling discipline. They are **out of scope for the v1.0 Global Unified Catastrophe Model hazard module (GUCM-H)** because they are not meteorological/hydrological perils and cannot be generated from the shared ERA5 NWP conditioning backbone that defines the GUCM-H architecture. The literature reviewed below is preserved in full for three reasons: (i) to keep the review comprehensive across the catastrophe-modelling discipline; (ii) to document the open seismic infrastructure (GEM OpenQuake, USGS NSHM, ESRM20) that GUCM-H users should pair with the meteorological hazard outputs at the exposure/loss aggregation stage if they need a portfolio view that includes earthquake; and (iii) to preserve a future-extensibility reading list should a separately governed seismic module ever be added alongside the GUCM-H. None of the methods reviewed in Section 3 are implemented inside the GUCM-H pipeline.
 
 ### 3.1 Earthquake
 

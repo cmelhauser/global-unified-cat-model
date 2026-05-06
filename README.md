@@ -1,39 +1,148 @@
 # Global Unified Catastrophe Model — Hazard Module (GUCM-H)
 
-## Summary
+> **Status:** Documentation- and manuscript-led. Pipelines are being scaffolded; treat all numerical claims as **design intent** until tagged, validated releases land. See [`docs/implementation_plan.md`](docs/implementation_plan.md) for the build-out roadmap.
 
-The Global Unified Catastrophe Hazard Module (GUCM-H) designs multi-peril catastrophe hazard on ERA5 reanalysis as a shared physical backbone. It targets transparent, reproducible, long-horizon stochastic catalogs for insurance and climate risk across tropical cyclone, severe convection and hail, flood, wildfire, drought, and coastal inundation—excluding primary seismic hazard. Four layers stack NWP conditioning, constrained event generation, parametric footprints, and governed machine learning. Sparse storage keeps global catalogs tractable; provenance and validation governance are first-class and quantified.
+The Global Unified Catastrophe Model — Hazard Module (GUCM-H) is an open, reproducible, multi-peril hazard generation platform built organically from publicly available Numerical Weather Prediction (NWP) reanalysis data. ERA5 (and ERA5-Land) provides a shared physical backbone across all in-scope perils; statistical-dynamical generators, parametric footprints, and **governed** machine learning compose on top of that backbone to produce long-horizon stochastic event catalogs and analytical return-period hazard surfaces suitable for (re)insurance capital modeling, regulatory stress testing, and climate-risk disclosure.
 
-Exposure, vulnerability, and financial analytics are downstream consumers of hazard outputs.
+---
+
+## Why this exists
+
+The quantitative core of commercial catastrophe modeling — stochastic event catalogs, parametric intensity footprints, frequency–severity distributions, and their uncertainty characterizations — is built from public data but maintained as proprietary by a small number of vendors. Adjacent fields (seismic hazard via the GEM OpenQuake engine, the U.S. National Seismic Hazard Model; flood via LISFLOOD-FP and Fathom Global; multi-peril analytics via ETH Zürich's CLIMADA) have demonstrated that open, peer-reviewable hazard infrastructure is feasible. The (re)insurance catastrophe modeling industry remains the conspicuous exception. The GUCM-H is a direct attempt to change that — not by reverse-engineering commercial systems, but by building an auditable hazard platform from public data, with NWP reanalysis as the common backbone across perils.
+
+The full scientific rationale is in the draft manuscript:
+
+- [`docs/pnas_unified_multipleril_article.md`](docs/pnas_unified_multipleril_article.md) — *NWP-Driven Organic Hazard Generation for a Global Unified Catastrophe Model* (PNAS-style draft).
+
+The methodology context, peril-by-peril literature review, and reading-list plan are in:
+
+- [`docs/Literature_and_methodology_review.md`](docs/Literature_and_methodology_review.md) — combined literature review and exhaustive methodology plan.
+
+---
 
 ## Scientific scope
 
-The design aims at auditable, regulator-ready hazard science for **(re)insurance** and climate-risk disclosure: calibrated historical catalogs, frequency–severity distributions with uncertainty, long-horizon **stochastic event catalogs**, and return-period intensity surfaces—with explicit provenance and reproducibility governance.
+The GUCM-H is the **hazard module** layer of the broader Global Unified Catastrophe Model. It produces, for each in-scope peril:
 
-**Perils covered in the architecture:** tropical cyclone (wind, surge, inland flood), severe convective storm / hail, riverine and pluvial flood, wildfire, drought, and coastal inundation under sea-level rise. **Earthquake / seismic hazard is explicitly out of scope** for this NWP-grounded hazard module (details under `docs/`).
+1. Calibrated historical event catalogs with source provenance manifests.
+2. Regional frequency–severity distributions with quantified credible intervals.
+3. Sparse stochastic event catalogs at return periods relevant for (re)insurance capital modeling (target: 100,000 simulated years).
+4. Analytical return-period hazard intensity surfaces with propagated uncertainty.
+
+These outputs are designed to be consumed by any vulnerability and financial analytics layer — including the broader GUCM, but not exclusively.
+
+### Perils in scope
+
+Six peril classes, all meteorologically or hydrologically driven, all conditionable on the shared ERA5 backbone:
+
+| # | Peril class | Subcomponents | Primary NWP predictors |
+|---|-------------|---------------|------------------------|
+| 1 | Tropical cyclone | wind, storm surge, inland flood | SST, 850 hPa vorticity, 200–850 hPa shear, 600 hPa RH, ENSO 3.4 |
+| 2 | Severe convective storm and hail | hail (and large-scale wind) | mixed-layer CAPE, CIN, 0–6 km bulk shear, freezing-level height |
+| 3 | Riverine and pluvial flood | basin flood, urban pluvial | total/convective precipitation, soil moisture, blocking index |
+| 4 | Wildfire | ignition + spread | ERA5-derived FWI components, NDVI anomaly, PDSI |
+| 5 | Drought | meteorological / agricultural / hydrological + compound drought–heat | SPI-3/6/12, soil-water index, surface-temperature anomaly |
+| 6 | Coastal inundation | sea-level-rise + storm-surge convolution | TC track surge + Kopp et al. (2014) SLR; ERA5 coastal forcing |
+
+### Perils explicitly out of scope
+
+**Earthquake (and the closely related geophysical perils — tsunami and volcanic eruption) is intentionally out of scope.** Earthquake is a major driver of insured and economic catastrophe loss and any complete portfolio risk view must address it. However, earthquake hazard is not driven by atmospheric state and therefore cannot share the ERA5 NWP conditioning backbone that defines this architecture. Embedding it inside the same generation engine would either (i) require a parallel seismic source model whose physics is independent of ERA5 — defeating the architectural rationale for "unified" — or (ii) reduce earthquake to a co-occurrence layer with no physical basis.
+
+The pragmatic position is to leave earthquake to the mature, openly governed seismic-hazard infrastructure already in production use — the **GEM OpenQuake engine** (Pagani et al. 2014; Silva et al. 2020), the **U.S. National Seismic Hazard Model** (Petersen et al. 2020), and the **European Seismic Risk Model** (Crowley et al. 2021) — and to compose with it at the **exposure / loss aggregation stage** rather than inside this hazard generation engine. The earthquake / tsunami / volcanic literature review is preserved in full in `docs/Literature_and_methodology_review.md` Section 3 for completeness and future extensibility.
+
+---
 
 ## Architecture (four layers)
 
-1. **NWP feature extraction and climate conditioning** — ERA5 / ERA5-Land (and CMIP6 where relevant) → interpretable environmental predictors per peril.  
-2. **Physically constrained stochastic event generation** — frequencies conditioned on shared climate state so multi-peril co-variation stays physically coherent.  
-3. **First-order parametric footprints** — simplest credible physics/statistics before heavier machinery (Holland-type TC wind, radar-informed hail templates where available, rainfall-runoff and wildfire spread parametrizations, etc.).  
-4. **Selective ML refinement** — only where there is reference truth, a documented baseline, out-of-sample validation, error tolerance, and fallback/out-of-support rules (e.g. surge emulation vs ADCIRC).
+1. **NWP feature extraction and climate conditioning.** ERA5 / ERA5-Land (and CMIP6 where relevant) → interpretable, peril-specific environmental predictors. Annual climate-state indices (ENSO, AMO, PDO) condition event frequency in Layer 2 so multi-peril co-occurrence in the stochastic catalog reflects shared climate drivers rather than independent draws.
+2. **Physically constrained stochastic event generation.** Statistical-dynamical generators anchored to historical observations and expanded through physically bounded perturbation. Per-peril event frequency is conditioned on the Layer 1 ERA5 climate state — not a static unconditional historical rate.
+3. **First-order parametric hazard footprint construction.** The simplest credible parametric model for each peril (Holland-type TC vortex with Kaplan–DeMaria inland decay; sparse MESH75 templates for hail; rainfall-runoff proxies for flood; Rothermel spread for wildfire; etc.) — modeling complexity matched to the decision variable.
+4. **Selective, governed ML refinement.** ML is deployed only when **all five** governance components are satisfied: (i) documented physical/statistical baseline, (ii) out-of-sample validation design, (iii) pre-specified error tolerance, (iv) out-of-support detector, (v) fallback rule. Canonical applications: residual bias correction; surrogate emulation of computationally expensive local operators (ADCIRC storm surge, LISFLOOD-FP hydraulic flood); ingredient-based hazard classification.
 
-Events use a **sparse `(rows, cols, vals)`** representation end-to-end so global catalogs stay memory-safe.
+All peril events, at every stage of stochastic simulation, are stored in a shared **sparse `(rows, cols, vals)`** schema. Dense `(n_events, n_rows, n_cols)` arrays are never materialized; the sparse-safety constraint is enforced by CI tests, not just convention.
 
-## Primary manuscript
+---
 
-The full scientific rationale, citations, and peril-by-peril design live in:
+## Repository layout
 
-- [`docs/pnas_unified_multipleril_article.md`](docs/pnas_unified_multipleril_article.md) — draft **PNAS-style** article (*NWP-Driven Organic Hazard Generation for a Global Unified Catastrophe Model*).
+The repository is currently documentation-led. Code modules will be added per the implementation plan.
 
-Supporting methodology context:
+```
+global-unified-cat-model/
+├── README.md                          ← this file
+├── AGENTS.md                          ← guidance for humans + AI assistants
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+├── LICENSE
+├── CHANGELOG.md
+├── pyproject.toml
+├── .gitignore
+│
+├── docs/
+│   ├── pnas_unified_multipleril_article.md     ← draft PNAS manuscript
+│   ├── Literature_and_methodology_review.md    ← lit review + methodology plan
+│   └── implementation_plan.md                  ← phase-by-phase build-out roadmap
+│
+└── (planned, see implementation plan)
+    ├── gucm/                          ← shared library (config, schema, ERA5 cache)
+    ├── perils/                        ← per-peril 15-stage pipelines (TC, hail, flood, wildfire, drought, coastal)
+    ├── stochastic/                    ← multi-peril catalog integration
+    ├── uq/                            ← uncertainty-quantification outer loop
+    ├── tests/                         ← unit + integration + governance CI
+    └── figures/                       ← generated diagnostics (gitignored)
+```
 
-- [`docs/Literature_and_methodology_review.md`](docs/Literature_and_methodology_review.md)
+The companion CONUS hail and US hurricane proof-of-concept models — which establish the 15-stage pipeline pattern, the sparse-event architecture, and the AI-assisted development workflow — live in separate repositories:
 
-## Status
+- **CONUS hail (Melhauser 2026a):** [`github.com/cmelhauser/us-hail-cat-model`](https://github.com/cmelhauser/us-hail-cat-model)
+- **US hurricane (Melhauser 2026b):** [`github.com/cmelhauser/us-hurricane-cat-model`](https://github.com/cmelhauser/us-hurricane-cat-model)
 
-Documentation- and manuscript-led; implementation will evolve here as pipelines are built. Treat claims as **design intent** until validated releases are tagged.
+The GUCM-H reuses their pipeline pattern, lifts CONUS-specific outputs (sparse hail event templates; HURDAT2-calibrated TC track perturbation parameters) into the global model, and extends to perils and regions outside their CONUS domain through the shared ERA5 backbone.
+
+---
+
+## Limitations (read before consuming any output)
+
+These limitations are deliberately surfaced at the top level so that consumers do not mistake them for fine print. They are propagated in detail in the manuscript Limitations section and the implementation plan's risk register.
+
+- **Earthquake out of scope.** As described above, the GUCM-H does not generate seismic events. Pair with an external seismic module at the exposure/loss aggregation stage if needed.
+- **ERA5 spatial resolution.** ERA5 is ~31 km — it does not resolve individual convective updrafts, mesoscale TC inner-core structure, or fine-scale topographic effects on wind or flood. Layers 3 and 4 add parametric and ML refinement, but the conditioning uncertainty for sub-synoptic perils is irreducibly larger than for synoptic ones.
+- **Pre-1979 ERA5 quality.** ERA5 covers 1940–present, but quality degrades substantially before the modern satellite era (1979). The era-stratified observational uncertainty framework propagates this explicitly; it does not eliminate it.
+- **Global ML extrapolation.** Convective-occurrence and wildfire ML components are trained on US-dense observations and extrapolated globally. Geographic cross-validation (ESWD, GFED) constrains performance, but credible intervals widen in proportion to feature-space distance from the training support, and out-of-distribution failure modes may not be fully bounded.
+- **TC coupling.** TC wind, surge, and inland flood are forced by the same simulated track but through partially independent physical models; full coupling requires a TC-rainfall model calibrated against observed TC precipitation datasets (a v2.0 priority).
+- **Vulnerability and financial layers are out of scope.** This is a *hazard* module. Loss numbers do not appear in any release until paired with an explicit, peer-reviewed vulnerability and policy-condition layer.
+- **Design intent vs validated implementation.** Until pipelines are built and outputs are tagged with provenance and validation reports, all quantitative claims in the manuscript are design intent.
+
+---
+
+## Reproducibility and governance
+
+Every decision that materially affects hazard outputs is intended to be auditable:
+
+- **Versioned constants registry.** All grid dimensions, physical constants, return-period definitions, and intensity-metric units are defined once in a single registry and imported by every module.
+- **Provenance manifests.** Every pipeline stage emits a manifest recording what data entered, what quality flags were applied, and what assumptions were active.
+- **Sparse-event schema CI enforcement.** A test suite fails any commit that materializes dense global event arrays exceeding a configured memory threshold.
+- **ML governance is mandatory, not aspirational.** Every ML component must pass the five-component governance standard (baseline / OOS validation / pre-specified tolerance / out-of-support detector / fallback) before deployment.
+- **AI-assisted development is disclosed.** All AI assistance is recorded in the manuscript's AI-disclosure section; AI systems are not authors and are not accountable scientific contributors.
+
+The implementation plan ([`docs/implementation_plan.md`](docs/implementation_plan.md)) defines the CI gates and the sequencing of governance checks across the build-out.
+
+---
+
+## Getting oriented
+
+For first-time readers, the recommended order is:
+
+1. This README — scope and limitations.
+2. [`AGENTS.md`](AGENTS.md) — operating principles for humans and AI assistants in this repo.
+3. [`docs/pnas_unified_multipleril_article.md`](docs/pnas_unified_multipleril_article.md) — full hazard-module design.
+4. [`docs/Literature_and_methodology_review.md`](docs/Literature_and_methodology_review.md) — broader literature and methodology context.
+5. [`docs/implementation_plan.md`](docs/implementation_plan.md) — phase-by-phase build-out plan.
+
+For contributors, also read [`CONTRIBUTING.md`](CONTRIBUTING.md) and the methodology change policy described there.
+
+---
 
 ## License
 
