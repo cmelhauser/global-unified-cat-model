@@ -4,7 +4,7 @@ Short guidance for humans and AI assistants working in this repository.
 
 ## What this repo is
 
-- **Purpose:** Scientific design and documentation for a **Global Unified Catastrophe Hazard Module (GUCM-H)** — NWP-reanalysis-driven, multi-peril hazard generation intended to be **open, auditable, and reproducible**, aligned with (re)insurance and climate-risk use cases.
+- **Purpose:** Scientific design and documentation for a **Global Unified Catastrophe Hazard Module (GUCM-H)** — NWP-reanalysis-driven, multi-peril hazard generation intended to be **open, auditable, and reproducible**, aligned with (re)insurance and climate-risk use cases. **Scope excludes earthquake/seismic hazard:** the architecture is ERA5-conditioned meteorological, hydrological, and climate-hazard focused (TC, hail/SCS, flood, wildfire, drought, coastal inundation).
 - **Core idea:** **ERA5** (and **ERA5-Land**) as a **shared physical backbone** across perils so stochastic catalogs preserve **physically coherent inter-peril dependence**, not independent peril-specific draws stitched together.
 - **Architecture:** Four layers — (1) NWP feature extraction / climate conditioning; (2) constrained stochastic event generation; (3) parametric / first-order footprints; (4) **governed ML** only where baseline, validation, tolerance, and fallback are explicit.
 

@@ -36,13 +36,13 @@ Global catastrophe model; multi-peril hazard; NWP reanalysis; ERA5; hybrid physi
 
 ## Significance Statement
 
-Catastrophe models underlie trillions of dollars of insurance pricing, regulatory capital, and climate risk disclosure, yet the physical hazard science at their core remains proprietary and unavailable for independent review. We present the design and scientific rationale for a global unified catastrophe hazard module built organically from publicly available Numerical Weather Prediction (NWP) reanalysis data. The architecture uses ERA5 as a shared physical backbone, learns spatiotemporal hazard patterns from NWP fields through governed machine learning, and generates physically coherent stochastic event catalogs for tropical cyclone, severe convective storm, flood, earthquake, wildfire, drought, and coastal inundation. Drawing on two AI-assisted proof-of-concept models, we demonstrate that open data, governed ML, and frontier AI development agents under human scientific direction can together produce an auditable, regulator-ready global hazard platform built entirely from public data.
+Catastrophe models underlie trillions of dollars of insurance pricing, regulatory capital, and climate risk disclosure, yet the physical hazard science at their core remains proprietary and unavailable for independent review. We present the design and scientific rationale for a global unified catastrophe hazard module built organically from publicly available Numerical Weather Prediction (NWP) reanalysis data. The architecture uses ERA5 as a shared physical backbone, learns spatiotemporal hazard patterns from NWP fields through governed machine learning, and generates physically coherent stochastic event catalogs for tropical cyclone, severe convective storm, flood, wildfire, drought, and coastal inundation. Drawing on two AI-assisted proof-of-concept models, we demonstrate that open data, governed ML, and frontier AI development agents under human scientific direction can together produce an auditable, regulator-ready global hazard platform built entirely from public data.
 
 ---
 
 ## Abstract
 
-The physical hazard science underlying commercial catastrophe models — stochastic event catalogs, parametric intensity footprints, frequency-severity distributions, and their uncertainty characterizations — is built from public data yet maintained as proprietary. We present the design and scientific rationale for a Global Unified Catastrophe Hazard Module (GUCM-H), the core scientific layer of a broader Global Unified Catastrophe Model, built organically on Numerical Weather Prediction (NWP) reanalysis data. The GUCM-H uses ERA5 (Hersbach et al. 2020) as a shared physical backbone across all peril classes, extracts multi-scale environmental predictors from reanalysis fields, learns the statistical mapping from NWP environmental states to hazard occurrence and intensity through governed machine learning, and generates physically coherent stochastic event catalogs through a sparse `(rows, cols, vals)` event architecture proven to be memory-safe at global catalog scale. The architecture organizes hazard generation into four layers: (i) NWP feature extraction and climate conditioning; (ii) physically constrained stochastic event generation; (iii) first-order parametric hazard footprint construction; and (iv) selective ML refinement for constrained surrogate emulation, residual bias correction, and local downscaling. This design covers seven peril classes — tropical cyclone (wind, surge, inland flood), severe convective storm and hail, riverine and pluvial flood, earthquake, wildfire, drought, and coastal inundation under sea-level rise — within a common NWP-grounded framework that preserves inter-peril physical coherence. The scientific design builds on two AI-assisted proof-of-concept models — a CONUS hail hazard model (Melhauser 2026a) and a CONUS tropical cyclone wind hazard model (Melhauser 2026b) — which demonstrated that frontier language-model agents, under rigorous human scientific direction, can materially reduce the fixed cost of building transparent, auditable hazard-model infrastructure. We argue that the convergence of global reanalysis availability, governed ML, AI-assisted development, and reproducibility governance constitutes a new paradigm for scientific hazard infrastructure underlying societal risk decisions.
+The physical hazard science underlying commercial catastrophe models — stochastic event catalogs, parametric intensity footprints, frequency-severity distributions, and their uncertainty characterizations — is built from public data yet maintained as proprietary. We present the design and scientific rationale for a Global Unified Catastrophe Hazard Module (GUCM-H), the core scientific layer of a broader Global Unified Catastrophe Model, built organically on Numerical Weather Prediction (NWP) reanalysis data. The GUCM-H uses ERA5 (Hersbach et al. 2020) as a shared physical backbone across all peril classes, extracts multi-scale environmental predictors from reanalysis fields, learns the statistical mapping from NWP environmental states to hazard occurrence and intensity through governed machine learning, and generates physically coherent stochastic event catalogs through a sparse `(rows, cols, vals)` event architecture proven to be memory-safe at global catalog scale. The architecture organizes hazard generation into four layers: (i) NWP feature extraction and climate conditioning; (ii) physically constrained stochastic event generation; (iii) first-order parametric hazard footprint construction; and (iv) selective ML refinement for constrained surrogate emulation, residual bias correction, and local downscaling. This design covers six peril classes — tropical cyclone (wind, surge, inland flood), severe convective storm and hail, riverine and pluvial flood, wildfire, drought, and coastal inundation under sea-level rise — within a common NWP-grounded framework that preserves inter-peril physical coherence. The scientific design builds on two AI-assisted proof-of-concept models — a CONUS hail hazard model (Melhauser 2026a) and a CONUS tropical cyclone wind hazard model (Melhauser 2026b) — which demonstrated that frontier language-model agents, under rigorous human scientific direction, can materially reduce the fixed cost of building transparent, auditable hazard-model infrastructure. We argue that the convergence of global reanalysis availability, governed ML, AI-assisted development, and reproducibility governance constitutes a new paradigm for scientific hazard infrastructure underlying societal risk decisions.
 
 ---
 
@@ -50,7 +50,7 @@ The physical hazard science underlying commercial catastrophe models — stochas
 
 ### The hazard opacity problem
 
-Catastrophe models determine how physical risk is priced, how insurance capital is held, and increasingly how corporate and sovereign climate exposure is disclosed. The quantitative core of this infrastructure — stochastic event catalogs, parametric wind and ground-motion models, frequency-severity distributions, threshold diagnostics, and extreme value tail estimates — is built from public or semi-public data but maintained as proprietary by the three dominant commercial vendors (Moody's RMS, Verisk AIR Worldwide, and Karen Clark & Company). Peer review of hazard methods is structurally limited. Regulatory scrutiny of model adequacy depends on vendor documentation rather than independent scientific replication (Grossi and Kunreuther 2005; Mitchell-Wallace et al. 2017).
+Catastrophe models determine how physical risk is priced, how insurance capital is held, and increasingly how corporate and sovereign climate exposure is disclosed. The quantitative core of this infrastructure — stochastic event catalogs, parametric intensity footprints, frequency-severity distributions, threshold diagnostics, and extreme value tail estimates — is built from public or semi-public data but maintained as proprietary by the three dominant commercial vendors (Moody's RMS, Verisk AIR Worldwide, and Karen Clark & Company). Peer review of hazard methods is structurally limited. Regulatory scrutiny of model adequacy depends on vendor documentation rather than independent scientific replication (Grossi and Kunreuther 2005; Mitchell-Wallace et al. 2017).
 
 This opacity is not technically inevitable. The U.S. National Seismic Hazard Model underlying building codes is produced using the open `nshmp-haz` codebase (Petersen et al. 2020). Global earthquake hazard is assessed through the GEM OpenQuake engine (Pagani et al. 2014; Silva et al. 2020). European flood risk is quantified using LISFLOOD-FP (Bates and De Roo 2000). The ETH Zürich CLIMADA platform implements an open, event-based, globally consistent catastrophe framework used in published research on tropical cyclones, heatwaves, and compound extremes (Aznar-Siguan and Bresch 2019; Bresch and Aznar-Siguan 2021). Across most domains of quantitative natural hazard science, the methods are published and the science is scrutinizable.
 
@@ -70,7 +70,7 @@ Two companion papers (Melhauser 2026a, 2026b) established the feasibility of the
 
 ### Scope and organization
 
-This paper presents the design and scientific rationale for the GUCM-H — the hazard module layer of the broader Global Unified Catastrophe Model. Exposure, vulnerability, and financial analytics are downstream consumers of the hazard module's event catalogs and are not the focus of this paper. The GUCM-H produces, for each peril: (i) calibrated historical event catalogs with source provenance manifests; (ii) regional frequency-severity distributions with quantified uncertainty; (iii) sparse stochastic event catalogs at return periods relevant for (re)insurance capital modeling; and (iv) analytical return-period hazard intensity maps with propagated credible intervals. These outputs are designed to be consumed by any vulnerability and financial analytics layer, including but not limited to the broader GUCM architecture described in the companion design documentation.
+This paper presents the design and scientific rationale for the GUCM-H — the hazard module layer of the broader Global Unified Catastrophe Model. **Earthquake (primary seismic) hazard is out of scope** for this NWP-organic module: the ERA5-grounded architecture targets meteorological, hydrological, and climate-conditioned hazards below (six peril classes), while acknowledging dedicated open seismic tools (see Introduction) as transparency precedents. Exposure, vulnerability, and financial analytics are downstream consumers of the hazard module's event catalogs and are not the focus of this paper. The GUCM-H produces, for each in-scope peril: (i) calibrated historical event catalogs with source provenance manifests; (ii) regional frequency-severity distributions with quantified uncertainty; (iii) sparse stochastic event catalogs at return periods relevant for (re)insurance capital modeling; and (iv) analytical return-period hazard intensity maps with propagated credible intervals. These outputs are designed to be consumed by any vulnerability and financial analytics layer, including but not limited to the broader GUCM architecture described in the companion design documentation.
 
 ---
 
@@ -114,9 +114,9 @@ The ERA5 record now extends from 1940 to present at 31 km resolution with hourly
 
 **Layer 2 — Physically constrained stochastic event generation.** This layer builds synthetic event catalogs using statistical-dynamical generators anchored to historical observations but expanded through physically constrained perturbation. The key innovation is that event frequency for each peril class is conditioned on the Layer 1 ERA5 climate state — not on a static unconditional historical rate. In each simulated year, the climate state is drawn from the ERA5 joint distribution of ENSO, AMO, and PDO indices; the peril-specific event count for that year is then drawn from a Poisson distribution with a rate that is a function of the drawn climate state. This climate-conditional generation propagates physically coherent inter-peril co-variation into the stochastic catalog: years with warm ENSO states generate fewer Atlantic TCs and more intense central US convective seasons, consistent with physical mechanisms that the shared ERA5 backbone encodes.
 
-For the generation of individual event characteristics — track geometry, intensity profile, spatial footprint scale — this layer uses the simplest validated approach for each peril: perturbed historical track resampling for tropical cyclone (with Gaussian perturbations to track translation speed, heading, and landfall location, as demonstrated in Melhauser 2026b); sparse event template resampling for hail (as demonstrated in Melhauser 2026a); synthetic storm profile generation for flood; and source-model sampling for earthquake. Each generator is anchored to historical observations and constrained by physically derived bounds on perturbation magnitudes.
+For the generation of individual event characteristics — track geometry, intensity profile, spatial footprint scale — this layer uses the simplest validated approach for each peril: perturbed historical track resampling for tropical cyclone (with Gaussian perturbations to track translation speed, heading, and landfall location, as demonstrated in Melhauser 2026b); sparse event template resampling for hail (as demonstrated in Melhauser 2026a); synthetic storm profile generation for flood; and analogous template- or profile-based generators for wildfire, drought, and coastal inundation. Each generator is anchored to historical observations and constrained by physically derived bounds on perturbation magnitudes.
 
-**Layer 3 — First-order parametric hazard footprint construction.** For each simulated event, this layer computes the primary hazard intensity field using the simplest credible parametric model for the relevant peril. For tropical cyclone wind: the Holland (1980) / Holland et al. (2010) parametric vortex with Kaplan and DeMaria (1995) inland decay. For hail: MESH75 sparse event templates from the calibrated radar record. For earthquake: NGA-West2 Ground Motion Prediction Equations (Boore et al. 2014; Campbell and Bozorgnia 2014) with Jayaram and Baker (2009) spatial correlation. For flood: rainfall-runoff proxies conditioned on ERA5 precipitation, routed through a simplified hydraulic approximation. For wildfire: Rothermel (1972) fire spread physics constrained by ERA5-derived fuel moisture and FWI. The design principle is proportionality: modeling complexity is matched to the decision variable.
+**Layer 3 — First-order parametric hazard footprint construction.** For each simulated event, this layer computes the primary hazard intensity field using the simplest credible parametric model for the relevant peril. For tropical cyclone wind: the Holland (1980) / Holland et al. (2010) parametric vortex with Kaplan and DeMaria (1995) inland decay. For hail: MESH75 sparse event templates from the calibrated radar record. For flood: rainfall-runoff proxies conditioned on ERA5 precipitation, routed through a simplified hydraulic approximation. For wildfire: Rothermel (1972) fire spread physics constrained by ERA5-derived fuel moisture and FWI. The design principle is proportionality: modeling complexity is matched to the decision variable.
 
 **Layer 4 — Selective ML refinement.** This layer applies machine learning where three conditions are simultaneously satisfied: there is a well-defined reference truth dataset; the benchmark error tolerance is established before model fitting; and the ML component demonstrates stable out-of-sample performance. The preferred model complexity hierarchy, in order: generalized additive models, linear models with interactions, gradient-boosted trees, random forests, small feed-forward networks, convolutional architectures for gridded tasks. The most defensible ML applications within the GUCM-H are: (i) residual bias correction in hazard footprints relative to a parametric baseline; (ii) surrogate emulation of computationally expensive local hazard operators (notably ADCIRC storm surge and LISFLOOD-FP hydraulic flood modeling) where the reference runs define training truth; and (iii) interpretable ingredient-based hazard classification where physical predictors from Layer 1 are mapped to hazard probability or intensity. The governance requirement for every ML component is formal and mandatory: documented baseline, out-of-sample validation design, error tolerance threshold, and fallback rule for out-of-support queries.
 
@@ -192,18 +192,6 @@ The severe convective storm and hail module is built on the MESH75 radar-first a
 
 **ML surrogate (Layer 4).** For major river basins where LISFLOOD-FP reference runs are available (Bates and De Roo 2000), a constrained ML surrogate maps ERA5 precipitation and antecedent soil moisture to local inundation depth. The surrogate validation design follows the same structure as the TC surge surrogate: RMSE against held-out LISFLOOD-FP runs, stratified by basin and event magnitude, with out-of-support detection and documented fallback rules.
 
-### Earthquake
-
-The earthquake hazard module uses the Cornell-McGuire PSHA framework (Cornell 1968; McGuire 2004), in which ERA5 provides conditioning information only indirectly (for secondary hazards such as landslide and liquefaction, which are conditioned on antecedent soil moisture and precipitation). The primary seismic hazard is governed by tectonic source characterization rather than atmospheric state.
-
-**Source characterization and GMPE selection.** Fault and area source zones are defined from the GEM global active faults database (Styron and Pagani 2020) and national seismic hazard model sources where available. Ground motion prediction equations (GMPEs) follow the NGA-West2 suite (Boore et al. 2014; Campbell and Bozorgnia 2014; Chiou and Youngs 2014) for shallow crustal earthquakes; BC Hydro (Abrahamson et al. 2016) for Cascadia and Pacific subduction zones; and Zhao et al. (2006) for global subduction zone application. The open-source OpenQuake engine (Pagani et al. 2014) provides the PSHA computational core.
-
-**Spatial correlation.** The Jayaram and Baker (2009) spatial correlation model for within-event ground-motion residuals is applied across the 0.05° grid. This is essential for portfolio loss estimation: the variance of aggregate portfolio losses from a single earthquake event is dominated by the spatial extent of correlated ground shaking, not by the intensity at individual locations.
-
-**Secondary hazards.** Earthquake-triggered landslides (Nowicki Jessee et al. 2018) and liquefaction (Zhu et al. 2017) are modeled as satellite hazard modules conditioned on ERA5-Land soil moisture (antecedent soil saturation affects both failure modes). These secondary hazards share the same sparse event architecture as the primary GMPE ground-shaking footprints.
-
-**Integration with shared NWP framework.** While ERA5 does not condition primary seismic hazard, the shared event catalog architecture ensures that earthquake events occupy the same `(peril_id, event_id, year, rows, cols, vals, intensity_metric)` schema. Earthquake event counts in each simulated year are drawn from annual Gutenberg-Richter recurrence, not from climate state; the physical independence of seismic and atmospheric hazard is explicit rather than assumed.
-
 ### Wildfire
 
 **NWP conditioning and event generation.** ERA5-derived FWI components — the Fine Fuel Moisture Code (FFMC), Duff Moisture Code (DMC), Drought Code (DC), Initial Spread Index (ISI), Buildup Index (BUI), and the composite FWI — provide the primary hazard conditioning layer (Van Wagner 1987). MODIS NDVI anomaly provides the vegetation state. Wildfire event frequency per region per season is modeled as a Poisson process whose rate is a function of the ERA5 FWI composite and a soil moisture deficit index from ERA5-Land. The frequency model is a GBT trained on U.S. Monitoring Trends in Burn Severity (MTBS) ignition records (Eidenshink et al. 2007) and the Global Fire Emissions Database (GFED; van der Werf et al. 2017), using the ERA5 feature matrix as predictors. Spatial extrapolation to Australia, southern Europe, and Canada uses the same GBT model with geographic cross-validation as described for hail.
@@ -254,16 +242,16 @@ All peril events in the GUCM-H — across all peril classes, at all stages of st
 
 ```
 peril_id    : int (0=TC_wind, 1=TC_surge, 2=TC_flood, 3=hail, 4=flood,
-                   5=earthquake, 6=wildfire, 7=drought, 8=coastal)
+                   5=wildfire, 6=drought, 7=coastal)
 event_id    : int (unique across all perils)
 year        : int (simulated catalog year)
 rows        : int16[:] (nonzero grid row indices)
 cols        : int16[:] (nonzero grid column indices)
 vals        : float32[:] (hazard intensity at each nonzero cell)
-intensity_metric : str (peril-specific: m/s, mm, g, m, FRP, SPI, mm SLR)
+intensity_metric : str (peril-specific: m/s, mm, m, FRP, SPI, mm SLR)
 ```
 
-This schema was proven memory-safe at 50,000-year and 100,000-year catalog scales in the companion hail and hurricane models (Melhauser 2026a, 2026b). At GUCM-H global scale — seven peril classes, 100,000 simulated years — the sparse representation remains tractable at workstation scale because the fraction of global grid cells active in any single event is small for all perils. TC wind events activate roughly 0.3% of the global grid; convective hail events activate 0.05–0.1%; wildfire events activate 0.01–1.0% depending on fire size. Dense `(n_events, 520, 1180)` array construction — the failure mode that would exhaust RAM at catalog scale — is prevented by CI-enforced tests that fail if any dense array exceeding a specified memory threshold is materialized in the stochastic simulation loop.
+This schema was proven memory-safe at 50,000-year and 100,000-year catalog scales in the companion hail and hurricane models (Melhauser 2026a, 2026b). At GUCM-H global scale — six peril classes, 100,000 simulated years — the sparse representation remains tractable at workstation scale because the fraction of global grid cells active in any single event is small for all perils. TC wind events activate roughly 0.3% of the global grid; convective hail events activate 0.05–0.1%; wildfire events activate 0.01–1.0% depending on fire size. Dense `(n_events, 520, 1180)` array construction — the failure mode that would exhaust RAM at catalog scale — is prevented by CI-enforced tests that fail if any dense array exceeding a specified memory threshold is materialized in the stochastic simulation loop.
 
 ### Catalog generation protocol
 
@@ -279,10 +267,10 @@ Following the framework first fully specified in the companion hurricane model (
 
 | # | Category | Scope | Type | Propagation method |
 |---|----------|-------|------|--------------------|
-| 1 | Hazard-model structural | Per peril: parametric model form, EVT threshold choice, source characterization | Epistemic | Model-form discrete choice + physical parameter bootstrap |
+| 1 | Hazard-model structural | Per peril: parametric model form, EVT threshold choice, basin or template definitions | Epistemic | Model-form discrete choice + physical parameter bootstrap |
 | 2 | Observational record | ERA5 era quality, HURDAT2 era stratification, radar source transition | Epistemic | Per-record era-stratified perturbation (e.g., pre-/post-satellite ERA5 quality classes) |
 | 3 | Frequency-model parameter | Poisson rates, recurrence intervals, climate-conditional rate adjustments | Epistemic | Conjugate posterior sampling |
-| 4 | Severity-model parameter | GPD/GMPE/MDR curve parameters, ML surrogate residuals | Epistemic | NUTS posterior (Bayesian hierarchical) or non-parametric bootstrap |
+| 4 | Severity-model parameter | GPD/MDR curve parameters, ML surrogate residuals | Epistemic | NUTS posterior (Bayesian hierarchical) or non-parametric bootstrap |
 | 5 | Stochastic Monte Carlo | Finite simulation length, catalog sampling noise | Aleatoric | Sub-catalog bootstrap; convergence by RP and cell |
 
 Each category is sampled through an outer loop of $K$ draws at the top of the stochastic simulation. For each draw $k$, the inner simulation generates $N_\mathrm{SIM}$ years of events under the sampled parameters. After $K$ draws, per-cell hazard intensity distributions are described by $(p_{05}, \mathrm{median}, p_{95})$ quantiles.
@@ -322,13 +310,13 @@ The GUCM-H requires three governance extensions beyond the companion model patte
 
 **Cross-peril constants registry.** A global constants registry in `gucm/_config.py` defines all shared spatial grids, physical constants, standard return periods, intensity metric units, and inter-peril interface specifications. AI agents operating on individual peril modules receive the constants registry as invariant context, preventing the class of silent inconsistency errors — misaligned grids, incompatible intensity metrics, divergent return period definitions — that would contaminate multi-peril catalog aggregation.
 
-**Shared ERA5 feature cache.** Because all seven peril modules draw from the same ERA5 fields, a shared feature cache with versioned checksums ensures that each peril module operates on identical NWP inputs for a given model run. This is enforced by a cache-validation step at the start of each peril module's stage 01; any cache mismatch aborts the run with an explicit error rather than silently proceeding with inconsistent conditioning data.
+**Shared ERA5 feature cache.** Because all six peril modules draw from the same ERA5 fields, a shared feature cache with versioned checksums ensures that each peril module operates on identical NWP inputs for a given model run. This is enforced by a cache-validation step at the start of each peril module's stage 01; any cache mismatch aborts the run with an explicit error rather than silently proceeding with inconsistent conditioning data.
 
 **Sparse event schema CI enforcement.** The shared `(peril_id, event_id, year, rows, cols, vals, intensity_metric)` event schema is enforced by a CI test suite that validates schema compliance, checks that no dense arrays exceeding the memory threshold are constructed, and verifies that intensity metrics are in the correct physical units for each peril. This test is run automatically on every commit to any peril module, not only to the integration layer.
 
 ### What AI assistance contributes to the GUCM-H specifically
 
-Beyond the mechanical and audit contributions documented in the companion models, the GUCM-H benefits from AI assistance in three GUCM-specific tasks. First, cross-peril consistency checking: an AI audit that reads all seven peril module codebases and flags unit inconsistencies, interface mismatches, and threshold definitions that differ across modules without documented scientific justification. Second, ERA5 feature extraction validation: automated checking that the same ERA5 field (e.g., 850 hPa wind) is extracted with identical coordinate conventions, unit conversions, and temporal averaging across all peril modules that use it. Third, literature synthesis for multi-peril interaction: identifying published evidence on physical mechanisms that couple peril pairs (TC wind and TC surge, drought and wildfire, ENSO and hail), which informs the shared conditioning design and the physical plausibility checks for co-occurring events in the stochastic catalog.
+Beyond the mechanical and audit contributions documented in the companion models, the GUCM-H benefits from AI assistance in three GUCM-specific tasks. First, cross-peril consistency checking: an AI audit that reads all six peril module codebases and flags unit inconsistencies, interface mismatches, and threshold definitions that differ across modules without documented scientific justification. Second, ERA5 feature extraction validation: automated checking that the same ERA5 field (e.g., 850 hPa wind) is extracted with identical coordinate conventions, unit conversions, and temporal averaging across all peril modules that use it. Third, literature synthesis for multi-peril interaction: identifying published evidence on physical mechanisms that couple peril pairs (TC wind and TC surge, drought and wildfire, ENSO and hail), which informs the shared conditioning design and the physical plausibility checks for co-occurring events in the stochastic catalog.
 
 ### Quantitative development evidence
 
@@ -390,12 +378,6 @@ Flood hazard module:
   LISFLOOD-FP surrogate validation events and RMSE:
   ERA5 SPI calibration period:
 
-Earthquake hazard module:
-  Source characterization regions covered (OpenQuake):
-  GMPE logic tree branches implemented:
-  ShakeMap holdout validation (PGA RMSE by region and magnitude class):
-  Spatial correlation semivariogram fit (Jayaram-Baker range parameter, km):
-
 Wildfire hazard module:
   MTBS training events (count, period):
   GBT cross-validation BSS vs. FWI climatological base rate:
@@ -435,7 +417,6 @@ Per-peril catalog convergence (RP stability from 10k to 100k years):
   TC wind 100-yr RP: change from 10k to 100k catalog (% per cell, p95):
   TC surge 100-yr RP: change from 10k to 100k catalog:
   Hail 100-yr RP: change:
-  Earthquake 100-yr RP: change:
 
 Multi-peril co-occurrence frequencies in stochastic catalog:
   Years with both TC and hail events > 50-yr RP:
@@ -490,7 +471,7 @@ The governance framework described in this paper — ERA5 feature cache with ver
 
 ### Implications for scientific infrastructure in physical risk
 
-The fixed cost of building credible catastrophe hazard infrastructure has historically been the dominant barrier to open alternatives to commercial models. The evidence from the companion models and the GUCM-H design suggests this barrier is structural, not technical: the technical prerequisites — global ERA5 reanalysis, open PSHA engines, validated LISFLOOD-FP and ADCIRC references, published parametric models — have been publicly available for years. What the combination of AI-assisted development and reproducibility governance provides is the capacity to assemble these components into a complete, tested, documented, reproducible hazard pipeline at a fraction of the previously required institutional investment.
+The fixed cost of building credible catastrophe hazard infrastructure has historically been the dominant barrier to open alternatives to commercial models. The evidence from the companion models and the GUCM-H design suggests this barrier is structural, not technical: the technical prerequisites — global ERA5 reanalysis, validated LISFLOOD-FP and ADCIRC references, published parametric models — have been publicly available for years. What the combination of AI-assisted development and reproducibility governance provides is the capacity to assemble these components into a complete, tested, documented, reproducible hazard pipeline at a fraction of the previously required institutional investment.
 
 If credible open global hazard models can be built at this cost, the policy implications extend well beyond the (re)insurance industry. Climate risk disclosure under TCFD and SEC frameworks requires physically grounded multi-peril hazard assessments. Regulatory stress testing under Solvency II requires scenario-conditioned return-period hazard estimates for multiple warming levels. Nature-based adaptation appraisal requires counterfactual hazard estimates at sub-national scales. All of these applications are better served by open, auditable hazard models than by proprietary ones — and the evidence presented here suggests that open global hazard models at the required scientific standard are now feasible to build.
 
@@ -516,8 +497,6 @@ The highest-priority scientific extensions for the next model version are:
 
 **TC coupling.** TC wind, surge, and inland flood are generated from the same track but through partially independent physical models. The coupling is mechanistic for wind-surge (same track event forces both) but approximate for inland flood (simplified ERA5 routing proxy). Full coupling requires a TC-rainfall model calibrated against observed TC precipitation datasets, which is a v2.0 priority.
 
-**Earthquake independence assumption.** Primary seismic hazard does not depend on ERA5 atmospheric fields. Secondary hazards (landslide, liquefaction) are partially ERA5-conditioned through soil moisture, but the main earthquake event catalog is driven by tectonic recurrence independent of the climate state. This is physically correct but means the earthquake module does not benefit from the shared NWP coherence that integrates the atmospheric perils.
-
 **AI-process analysis.** The AI development workflow is documented as a case study rather than a controlled experiment. Individual AI contributions cannot be precisely isolated from human contributions in a multi-session development process. The paper frames AI as an enabling workflow component under human scientific direction and does not claim that AI systems independently made scientific discoveries.
 
 ---
@@ -534,9 +513,8 @@ numpy · pandas · scipy · rasterio · xarray · regionmask · cartopy
 lmoments3 · pyarrow · matplotlib · boto3 · s3fs · cdsapi
 cfgrib · eccodes · netCDF4 · h5py · shapely · geopandas · metpy
 scikit-learn · xgboost · lightgbm · tqdm · requests · tenacity
-pymc · pytensor          (Bayesian hierarchical EVT — TC, earthquake)
+pymc · pytensor          (Bayesian hierarchical EVT — TC)
 torch                    (PINN TC vortex calibration; TC surge surrogate)
-openquake.engine         (earthquake PSHA module)
 ```
 
 ### ERA5 data access
@@ -566,7 +544,7 @@ https://github.com/cmelhauser/us-hail-cat-model       (Melhauser 2026a)
 https://github.com/cmelhauser/us-hurricane-cat-model  (Melhauser 2026b)
 ```
 
-All primary input datasets are publicly available: ERA5 and ERA5-Land (Copernicus CDS), HURDAT2 (NOAA NHC), IBTrACS (NOAA NCEI), GEM Global Active Faults, OpenQuake hazard models, MTBS (USGS), GFED v4 (NASA), Fathom Global 3.0, GloFAS (Copernicus Emergency Management Service), MODIS NDVI (NASA/USGS), NOAA ASOS. Generated stochastic catalogs are reproducible from the pipeline but are not committed to source repositories. The exact code release used for the manuscript will be archived at [Zenodo DOI — to be inserted at submission].
+All primary input datasets are publicly available: ERA5 and ERA5-Land (Copernicus CDS), HURDAT2 (NOAA NHC), IBTrACS (NOAA NCEI), MTBS (USGS), GFED v4 (NASA), Fathom Global 3.0, GloFAS (Copernicus Emergency Management Service), MODIS NDVI (NASA/USGS), NOAA ASOS. Generated stochastic catalogs are reproducible from the pipeline but are not committed to source repositories. The exact code release used for the manuscript will be archived at [Zenodo DOI — to be inserted at submission].
 
 ---
 
@@ -586,8 +564,6 @@ All primary input datasets are publicly available: ERA5 and ERA5-Land (Copernicu
 
 Abatzoglou, J. T. and A. P. Williams, 2016: Impact of anthropogenic climate change on wildfire across western US forests. *Proceedings of the National Academy of Sciences*, **113**(42), 11770–11775.
 
-Abrahamson, N. A., N. Gregor, and K. Addo, 2016: BC Hydro ground motion prediction equations for subduction earthquakes. *Earthquake Spectra*, **32**(1), 23–44.
-
 Alfieri, L., P. Burek, E. Dutra, B. Krzeminski, D. Muraro, J. Thielen, and F. Pappenberger, 2013: GloFAS — global ensemble streamflow forecasting and flood early warning. *Hydrology and Earth System Sciences*, **17**, 1161–1175.
 
 Allen, J. T. and M. K. Tippett, 2015: The characteristics of United States hail reports: 1955–2014. *Electronic Journal of Severe Storms Meteorology*, **10**(3), 1–31.
@@ -600,21 +576,11 @@ Bloemendaal, N., I. D. Haigh, H. de Moel, S. Muis, R. J. Haarsma, and J. C. J. H
 
 Bocquet, M., J. Brajard, A. Carrassi, and L. Bertino, 2019: Data assimilation as a learning tool to infer ordinary differential equation representations of dynamical models. *Nonlinear Processes in Geophysics*, **26**, 143–162.
 
-Boore, D. M., J. P. Stewart, E. Seyhan, and G. M. Atkinson, 2014: NGA-West2 equations for predicting PGA, PGV, and 5% damped PSA for shallow crustal earthquakes. *Earthquake Spectra*, **30**(3), 1057–1085.
-
 Bresch, D. N. and G. Aznar-Siguan, 2021: CLIMADA v1.4.1: An open-source platform for global climate risk assessment. *Geoscientific Model Development*, **14**, 351–363.
 
 Brooks, H. E., C. A. Doswell III, and J. Cooper, 2003: On the environments of tornadic and nontornadic mesocyclones. *Weather and Forecasting*, **8**, 327–337.
 
-Campbell, K. W. and Y. Bozorgnia, 2014: NGA-West2 ground motion model for the average horizontal components of PGA, PGV, and 5% damped linear acceleration response spectra. *Earthquake Spectra*, **30**(3), 1087–1115.
-
-Chiou, B. S.-J. and R. S. Youngs, 2014: Update of the Chiou and Youngs NGA model for the average horizontal component of peak ground motion and response spectra. *Earthquake Spectra*, **30**(3), 1117–1153.
-
 Coles, S., 2001: *An Introduction to Statistical Modeling of Extreme Values.* Springer.
-
-Cornell, C. A., 1968: Engineering seismic risk analysis. *Bulletin of the Seismological Society of America*, **58**(5), 1583–1606.
-
-Davies, G., J. Griffin, F. Løvholt, et al., 2018: A global probabilistic tsunami hazard assessment from earthquake sources. In *Tsunamis: Geology, Hazards and Risks*, Geological Society, London, Special Publications, **456**, 219–244.
 
 Drobinski, P., et al., 2015: Surface wind-speed statistics modelling: Alternatives to the Weibull distribution and performance evaluation. *Boundary-Layer Meteorology*, **157**, 97–123.
 
@@ -642,8 +608,6 @@ Huang, Y., et al., 2020: Global datasets of leaf area index (LAI), fraction of a
 
 IPCC, 2021: *Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report.* Cambridge University Press.
 
-Jayaram, N. and J. W. Baker, 2009: Correlation model for spatially distributed ground-motion intensities. *Earthquake Engineering and Structural Dynamics*, **38**(15), 1687–1708.
-
 Jia, G., A. A. Taflanidis, N. C. Nadal-Caraballo, et al., 2016: Surrogate modeling for peak or time-dependent storm surge prediction over an extended coastal region. *Natural Hazards*, **81**(2), 909–938.
 
 Kaplan, J. and M. DeMaria, 1995: A simple empirical model for predicting the decay of tropical cyclone winds after landfall. *Journal of Applied Meteorology*, **34**, 2499–2512.
@@ -655,8 +619,6 @@ Knapp, K. R., M. C. Kruk, D. H. Levinson, H. J. Diamond, and C. J. Neumann, 2010
 Kopp, R. E., et al., 2014: Probabilistic 21st and 22nd century sea-level projections at a global network of tide-gauge sites. *Earth's Future*, **2**(8), 383–406.
 
 Landsea, C. W. and J. L. Franklin, 2013: Atlantic Hurricane Database uncertainty and presentation of a new database format. *Monthly Weather Review*, **141**, 3576–3592.
-
-McGuire, R. K., 2004: *Seismic Hazard and Risk Analysis.* EERI Monograph MNO-10.
 
 McKee, T. B., N. J. Doesken, and J. Kleist, 1993: The relationship of drought frequency and duration to time scales. *Proceedings of the 8th Conference on Applied Climatology*, American Meteorological Society, 179–183.
 
@@ -675,8 +637,6 @@ Murillo, E. M. and C. R. Homeyer, 2021: Calibrating radar-based severe hail diag
 Murillo, E. M., C. R. Homeyer, and J. T. Allen, 2021: A 23-year severe hail climatology using GridRad MESH observations. *Monthly Weather Review*, **149**, 945–958.
 
 NOAA, 2023: *Review of Machine Learning for Convective Weather.* NOAA Technical Memorandum.
-
-Nowicki Jessee, M. A., et al., 2018: A global empirical model for near-real-time assessment of seismically induced landslides. *Journal of Geophysical Research: Earth Surface*, **123**(8), 1835–1859.
 
 Pagani, M., et al., 2014: OpenQuake engine: An open hazard (and risk) software for the Global Earthquake Model. *Seismological Research Letters*, **85**(3), 692–702.
 
@@ -704,8 +664,6 @@ Silva, V., et al., 2020: The Global Earthquake Model (GEM) Seismic Hazard Map. *
 
 Smith, T. M., et al., 2016: Multi-Radar Multi-Sensor severe weather and aviation products: initial operating capabilities. *Bulletin of the American Meteorological Society*, **97**, 1617–1630.
 
-Styron, R. and M. Pagani, 2020: The GEM Global Active Faults Database. *Earthquake Spectra*, **36**(1_suppl), 160–180.
-
 Swiss Re Institute, 2022: *Natural Catastrophes and Insured Losses in 2021.* Sigma No. 1/2022.
 
 Van Wagner, C. E., 1987: *Development and Structure of the Canadian Forest Fire Weather Index System.* Canadian Forestry Service Technical Report 35.
@@ -723,10 +681,6 @@ Willoughby, H. E. and M. E. Rahn, 2004: Parametric representation of the primary
 Wing, O. E. J., et al., 2017: Validation of a 30 m resolution flood hazard model of the conterminous United States. *Water Resources Research*, **53**, 7968–7986.
 
 Yang, X., et al., 2024: Tropical cyclone wind field reconstruction for hazard estimation via Bayesian hierarchical modeling with neural network. *Earth and Space Science*, **11**, e2024EA003678.
-
-Zhao, J. X., et al., 2006: Attenuation relations of strong ground motion in Japan using site classification based on predominant period. *Bulletin of the Seismological Society of America*, **96**(3), 898–913.
-
-Zhu, J., et al., 2017: A geospatial liquefaction model for rapid response and loss estimation. *Earthquake Spectra*, **33**(4), 1479–1490.
 
 Zscheischler, J. and S. I. Seneviratne, 2017: Dependence of drivers affects risks associated with compound events. *Science Advances*, **3**(6), e1700263.
 
