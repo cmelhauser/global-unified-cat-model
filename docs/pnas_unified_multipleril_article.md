@@ -76,7 +76,7 @@ This paper presents the design and scientific rationale for the GUCM-H — the h
 
 The GUCM-H instead targets six in-scope peril classes — tropical cyclone (wind, surge, inland flood), severe convective storm and hail, riverine and pluvial flood, wildfire, drought (including compound drought–heat), and coastal inundation under sea-level rise — all of which are meteorologically or hydrologically driven and all of which can be conditioned on the shared ERA5 backbone.
 
-Exposure, vulnerability, and financial analytics are downstream consumers of the hazard module's event catalogs and are not the focus of this paper. The GUCM-H produces, for each in-scope peril: (i) calibrated historical event catalogs with source provenance manifests; (ii) regional frequency-severity distributions with quantified uncertainty; (iii) sparse stochastic event catalogs at return periods relevant for (re)insurance capital modeling; and (iv) analytical return-period hazard intensity maps with propagated credible intervals. These outputs are designed to be consumed by any vulnerability and financial analytics layer, including but not limited to the broader GUCM architecture described in the companion design documentation.
+**This paper, and the GUCM-H itself, is purely a hazard module.** Exposure modeling, vulnerability functions (fragility curves, mean damage ratios), and financial loss analytics (deductibles, limits, treaty structures) are **deliberately out of scope** for v1.0 — they are not deferred fine print, they are explicitly not part of the deliverable. The GUCM-H produces, for each in-scope peril: (i) calibrated historical event catalogs with source provenance manifests; (ii) regional frequency–severity distributions with quantified uncertainty; (iii) sparse stochastic event catalogs at return periods relevant for downstream applications; and (iv) analytical return-period hazard intensity maps with propagated credible intervals. These hazard outputs are designed to be consumed by any external vulnerability and financial analytics layer at portfolio time. The composition with exposure / vulnerability / financial layers is documented as future work in the Discussion; no vulnerability surface, no claims-calibrated MDR curve, no policy-condition logic, and no insured-loss number ships with this manuscript or the v1.0 release.
 
 ---
 
@@ -276,7 +276,7 @@ Following the framework first fully specified in the companion hurricane model (
 | 1 | Hazard-model structural | Per peril: parametric model form, EVT threshold choice, basin or template definitions | Epistemic | Model-form discrete choice + physical parameter bootstrap |
 | 2 | Observational record | ERA5 era quality, HURDAT2 era stratification, radar source transition | Epistemic | Per-record era-stratified perturbation (e.g., pre-/post-satellite ERA5 quality classes) |
 | 3 | Frequency-model parameter | Poisson rates, recurrence intervals, climate-conditional rate adjustments | Epistemic | Conjugate posterior sampling |
-| 4 | Severity-model parameter | GPD/MDR curve parameters, ML surrogate residuals | Epistemic | NUTS posterior (Bayesian hierarchical) or non-parametric bootstrap |
+| 4 | Severity-model parameter | GPD shape/scale parameters, ML surrogate residuals | Epistemic | NUTS posterior (Bayesian hierarchical) or non-parametric bootstrap |
 | 5 | Stochastic Monte Carlo | Finite simulation length, catalog sampling noise | Aleatoric | Sub-catalog bootstrap; convergence by RP and cell |
 
 Each category is sampled through an outer loop of $K$ draws at the top of the stochastic simulation. For each draw $k$, the inner simulation generates $N_\mathrm{SIM}$ years of events under the sampled parameters. After $K$ draws, per-cell hazard intensity distributions are described by $(p_{05}, \mathrm{median}, p_{95})$ quantiles.
@@ -380,7 +380,7 @@ Hail global extrapolation (Layer 4 GBT):
   Regions flagged as out-of-support:
 
 Flood hazard module:
-  Fathom Global 3.0 baseline coverage (% of global exposure):
+  Fathom Global 3.0 baseline coverage (% of global flood-prone land area):
   LISFLOOD-FP surrogate validation events and RMSE:
   ERA5 SPI calibration period:
 
@@ -491,6 +491,20 @@ The highest-priority scientific extensions for the next model version are:
 
 **Physics-informed convective downscaling.** The global convective hazard GBT extrapolates from a US radar-calibrated training set; its uncertainty grows substantially outside the US NEXRAD domain. The scientific priority is a physics-informed downscaling approach that translates ERA5 convective ingredients into local hail-size and wind-speed distributions through a process-model intermediate step, reducing dependence on observational label density.
 
+### Future work: exposure, vulnerability, and financial layers
+
+The GUCM-H is a hazard module by design and stops at the production of stochastic event catalogs and return-period hazard intensity surfaces. A complete (re)insurance or climate-risk decision pipeline requires three additional layers — **exposure, vulnerability, and financial loss analytics** — none of which are part of this manuscript or the v1.0 release. We document them here as priority future work because they are the natural composition partners of the hazard module and because their absence is a deliberate scope choice rather than an oversight.
+
+**Exposure layer.** A reproducible, multi-peril exposure layer requires a standards-compliant schema (the Oasis Open Exposure Data / OED specification is the de facto open reference for the (re)insurance market), globally consistent geospatial inventories of buildings, infrastructure, and crops (the GEM Building Inventory, OpenStreetMap derivatives, ESA WorldCover, the Spatial Production Allocation Model for agriculture), and SSP-consistent forward projections of exposure growth. The scientific gap, beyond data assembly, is in characterizing exposure *uncertainty* with the same rigor the GUCM-H applies to hazard — a task that is methodologically distinct from hazard generation and has its own dedicated literature (Mitchell-Wallace et al. 2017).
+
+**Vulnerability layer.** Open vulnerability functions exist in fragmented form across hazard-specific reference sets (HAZUS-MH wind and flood, GEM Vulnerability for seismic, the JRC global flood damage curves, the FCHLPM Florida Public Hurricane Loss Model curves). Composing them into a unified, claims-calibrated vulnerability surface that is interpretable, auditable, and globally applicable is a significant research undertaking in its own right. Multi-hazard vulnerability — whether sequential or simultaneous exposure to multiple perils alters fragility — is largely uncharacterized empirically (De Angeli et al. 2022) and is the most active vulnerability research frontier.
+
+**Financial layer.** Treaty logic, reinsurance structures, occurrence and aggregate covers, retrocession, and CAT-bond pricing are well-understood operationally but require careful separation from the scientific hazard chain so that the same event set can be reused across financial structures without regenerating the hazard side. Open implementations exist (notably the Oasis Loss Modelling Framework) and are the natural integration target.
+
+**Composition pattern.** The intended pattern is that the GUCM-H stochastic catalog and RP surfaces are emitted in a stable, schema-versioned form, and an independent layer — published either as a successor manuscript or as a separately governed open module — composes them with exposure and vulnerability surfaces to produce loss outputs. Keeping the layers separate is itself a methodological commitment: it preserves the auditability of the hazard chain, allows the same hazard outputs to be paired with multiple vulnerability hypotheses (a diagnostic capability commercial platforms generally do not expose), and makes the boundary at which "physical hazard science" ends and "financial / actuarial modeling" begins explicit rather than implicit.
+
+A v2.0 successor effort, scoped to exposure / vulnerability / financial composition with the GUCM-H hazard outputs as fixed input, is the natural next step but is not in scope for this manuscript.
+
 ---
 
 ## Limitations
@@ -506,6 +520,8 @@ The highest-priority scientific extensions for the next model version are:
 **AI-process analysis.** The AI development workflow is documented as a case study rather than a controlled experiment. Individual AI contributions cannot be precisely isolated from human contributions in a multi-session development process. The paper frames AI as an enabling workflow component under human scientific direction and does not claim that AI systems independently made scientific discoveries.
 
 **Earthquake exclusion.** As described in the Scope section, the GUCM-H does not generate earthquake (or tsunami / volcanic) events because they are not driven by atmospheric state and therefore cannot be conditioned on the shared ERA5 backbone that defines the architecture. For users requiring a complete portfolio risk view that includes seismic loss, the GUCM-H meteorological/hydrological hazard outputs must be paired with an external seismic hazard module (e.g., GEM OpenQuake; Pagani et al. 2014; the U.S. National Seismic Hazard Model, Petersen et al. 2020; ESRM20, Crowley et al. 2021) at the exposure/loss aggregation stage. This is a deliberate scope decision rather than a model defect; the paired-module composition pattern is consistent with how mature open seismic infrastructure has historically interfaced with non-seismic hazard platforms, and it preserves the architectural integrity of the NWP-organic generation engine.
+
+**Hazard-only scope: exposure, vulnerability, and financial layers excluded.** The GUCM-H produces stochastic event catalogs and return-period hazard intensity surfaces and stops there. It does not include exposure inventories, vulnerability functions, fragility curves, mean damage ratio surfaces, claims-calibrated impact functions, or any policy-condition / treaty / financial-loss logic. No insured-loss number, ground-up loss number, or damage-ratio number is produced by the v1.0 release. The Future Work subsection in the Discussion describes the composition pattern by which an external exposure / vulnerability / financial layer should consume these hazard outputs at portfolio time. Consumers seeking loss numbers must compose the GUCM-H hazard surfaces with their own — or a separately published — vulnerability and financial layer; this is a deliberate methodological commitment to keep the hazard chain auditable in isolation, not a temporary gap.
 
 ---
 
@@ -531,7 +547,7 @@ ERA5 and ERA5-Land data are accessed through the Copernicus Climate Data Store (
 
 ### Module pipeline organization
 
-Each peril module follows the same 15-stage pipeline architecture demonstrated in the companion models: data ingestion and provenance manifest (stage 01) → ERA5 feature extraction and validation (stage 02) → supplementary observational download (stage 03) → historical event catalog construction (stages 04–08) → EVT fitting and frequency model (stages 09–11) → stochastic catalog generation (stage 13) → ML component training and validation (stage 14) → figures and diagnostics (stage 15). The ERA5 feature cache and the shared sparse event schema are managed by the GUCM-H integration layer at the top of the pipeline orchestration.
+Each peril module follows a 14-stage hazard-only pipeline architecture adapted from the companion models: data ingestion and provenance manifest (stage 01) → ERA5 feature extraction and validation (stage 02) → supplementary observational download for validation only (stage 03) → historical event catalog construction (stages 04–08) → EVT fitting and frequency model (stages 09–11) → CONUS / regional mask application (stage 12) → stochastic catalog generation (stage 13) → ML component training and governance validation (stage 14) → figures and hazard diagnostics (stage 15). The companion models reserved a stage for placeholder vulnerability-curve scaffolding; that stage is **omitted** from the GUCM-H pipeline entirely because vulnerability is out of scope. The ERA5 feature cache and the shared sparse event schema are managed by the GUCM-H integration layer at the top of the pipeline orchestration.
 
 ### AI disclosure
 
@@ -591,6 +607,8 @@ Brooks, H. E., C. A. Doswell III, and J. Cooper, 2003: On the environments of to
 Coles, S., 2001: *An Introduction to Statistical Modeling of Extreme Values.* Springer.
 
 Crowley, H., et al., 2021: The European Seismic Risk Model (ESRM20). *Earthquake Spectra*, **37**(4), 2481–2513.
+
+De Angeli, S., et al., 2022: A multi-hazard framework for spatial-temporal impact analysis. *Scientific Data*, **9**, 435.
 
 Drobinski, P., et al., 2015: Surface wind-speed statistics modelling: Alternatives to the Weibull distribution and performance evaluation. *Boundary-Layer Meteorology*, **157**, 97–123.
 

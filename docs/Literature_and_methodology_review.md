@@ -10,19 +10,22 @@ No information has been removed; the two documents are concatenated with a divid
 
 ---
 
-## Scope Note: Earthquake and Other Geophysical Perils
+## Scope Note: GUCM-H is a Hazard-Only Module
 
-Earthquake (and the closely related geophysical perils — tsunami and volcanic eruption) is one of the largest single drivers of insured and economic catastrophe loss globally. The GEM Global Earthquake Model, the U.S. National Seismic Hazard Model, and the European Seismic Risk Model demonstrate that the seismic-hazard community already has mature, openly governed scientific infrastructure and that earthquake is unambiguously a peril that any complete portfolio risk view must address.
+The Global Unified Catastrophe Model — Hazard Module (GUCM-H) is **purely a hazard module**. It produces stochastic event catalogs and return-period hazard intensity surfaces and stops there. The following are deliberately **out of scope** for the GUCM-H — they are not deferred backlog items, they are explicit methodological exclusions:
 
-Notwithstanding its loss-driving importance, **earthquake is excluded from the Global Unified Catastrophe Model (GUCM-H) hazard module by design**. The GUCM-H is an NWP-organic, ERA5-grounded, meteorological-and-hydrological hazard platform: every peril it generates is conditioned on the same atmospheric/land-surface reanalysis backbone that allows physically coherent multi-peril co-occurrence in the stochastic catalog. Earthquake hazard is not driven by atmospheric state and therefore does not share that backbone. Including earthquake inside the same generation engine would either (i) require a parallel seismic source model whose physics is independent of the ERA5 conditioning layer — defeating the architectural rationale for "unified" — or (ii) reduce earthquake to a statistical co-occurrence layer with no physical basis.
+1. **Earthquake (and tsunami / volcanic eruption).** Major drivers of insured and economic catastrophe loss, with mature open scientific infrastructure (GEM OpenQuake, USGS NSHM, ESRM20). Excluded because they are not driven by atmospheric state and cannot share the ERA5 NWP conditioning backbone that defines the GUCM-H architecture. The earthquake / tsunami / volcanic literature review is preserved in full in **Section 3** for completeness.
+2. **Exposure modelling.** OED-compatible portfolios, GEM Building Inventory composition, OpenStreetMap-derived inventories, agricultural and infrastructure exposure, SSP-driven exposure-growth projections. Excluded because hazard and exposure are scientifically distinct disciplines; keeping them separate preserves auditability of the hazard chain in isolation. The exposure literature review is preserved in **Section 5** as a future-work reference set.
+3. **Vulnerability and fragility curves.** HAZUS-MH wind/flood curves, FCHLPM hurricane curves, GEM Vulnerability, JRC global flood damage curves, multi-hazard fragility, claims-calibrated MDR surfaces. Excluded for the same reason. The vulnerability literature review is preserved in **Section 6** as a future-work reference set.
+4. **Financial loss analytics.** Deductibles, limits, attachment points, occurrence/aggregate covers, treaty logic, retrocession, CAT-bond pricing, EP curves. Excluded for the same reason. The financial-loss literature review is preserved in **Section 7** as a future-work reference set.
 
 The pragmatic and scientifically honest position is therefore:
 
-- The **earthquake (and tsunami / volcanic) literature review is retained in full** in Section 3 of this document. It is the canonical reference set for any future seismic peril work and ensures the review remains comprehensive across the catastrophe-modelling discipline.
-- The **GUCM-H itself does not generate earthquake events**. Users requiring a unified portfolio view that includes earthquake should pair the GUCM-H meteorological/hydrological hazard layer with an external seismic hazard module (e.g., GEM OpenQuake, USGS NSHM, ESRM20) at the exposure/loss aggregation stage.
-- The PNAS manuscript accompanying this review acknowledges earthquake as a major driver of risk and explicitly documents this scope decision so that the absence of earthquake in the GUCM-H is not mistaken for an oversight.
+- The earthquake / tsunami / volcanic, exposure, vulnerability, and financial loss literature reviews are **retained in full** in Sections 3, 5, 6, and 7. They are the canonical reference sets for downstream composition or future-work successor projects and ensure the review remains comprehensive across the catastrophe-modelling discipline.
+- The **GUCM-H itself does not generate earthquake events, does not maintain exposure inventories, does not include vulnerability functions, and does not produce loss numbers**. Users requiring a complete portfolio risk view should compose GUCM-H hazard outputs with the appropriate external modules at the exposure / loss aggregation stage.
+- The PNAS manuscript accompanying this review acknowledges all four scope decisions explicitly (earthquake, exposure, vulnerability, financial) and documents the future-work composition pattern so that the absence of these layers in the GUCM-H is not mistaken for an oversight.
 
-All discussion of earthquake methodology elsewhere in this document — particularly the PSHA, GMPE, secondary-peril, and rupture-simulation material in Section 3.1 — should be read in this scoping context: it is preserved for completeness and future extensibility, not as an indication that an earthquake module exists in the v1.0 GUCM-H.
+All discussion of these methodologies elsewhere in this document — PSHA, GMPE, exposure schemas, fragility curves, treaty logic — should be read in this scoping context: it is preserved for completeness and future extensibility, not as an indication that the corresponding module exists in v1.0 GUCM-H.
 
 ---
 
@@ -131,7 +134,9 @@ This distinction matters because validation against the recent past does not by 
 
 ## Proposed methodology
 ### Modelling philosophy
-The proposed GUCM methodology is a **hybrid statistical-dynamical-impact framework** organized into six layers: climate and weather conditioning, event generation, hazard footprint construction, selective ML refinement, exposure and vulnerability modelling, and financial loss analytics.[1][4]
+The proposed GUCM methodology is a **hybrid statistical-dynamical hazard framework** organized into four layers: climate and weather conditioning, event generation, hazard footprint construction, and selective ML refinement.[1][4]
+
+> **Scope reduction note.** Earlier drafts of this methodology proposed a six-layer design that included Layer 5 (exposure and vulnerability modelling) and Layer 6 (financial loss analytics). The GUCM-H scope has since been **reduced to a pure hazard module**: Layers 5 and 6 are explicitly removed from the methodology and from the implementation plan, and the corresponding peril-by-peril literature (Sections 5, 6, and 7 of this document) is preserved only as a future-work reference set. The composition of GUCM-H hazard outputs with exposure / vulnerability / financial layers is documented as future work in the PNAS manuscript Discussion (`docs/pnas_unified_multipleril_article.md`) and is the responsibility of a separately governed downstream module or a v2.0 successor effort.
 
 This layered design is superior to a monolithic model because it permits each scientific function to be validated with appropriate evidence. Physical realism is concentrated where it matters most for large-scale dependence and causal structure. Parsimonious statistical and parametric models are used where they are already well established in catastrophe science. ML is constrained to narrower tasks where it can be benchmarked directly against higher-fidelity or better-understood references.[6][1][4]
 
@@ -153,21 +158,21 @@ The key methodological principle is proportionality: the modelling complexity sh
 ### Layer 4: Selective ML refinement
 The fourth layer applies ML only where there is a strong justification in terms of efficiency, calibration, or local refinement. The preferred model classes are, in order, generalized additive models, linear models with interactions, gradient-boosted trees, random forests, small feed-forward neural networks, and only then compact convolutional architectures for localized gridded tasks.[4]
 
-The most appropriate tasks for this layer are residual bias correction, local downscaling, surrogate emulation of computationally expensive local hazard operators, and interpretable residual correction to vulnerability or loss ratios. These uses are consistent with the broader climate-ML literature, which shows that constrained correction and surrogate tasks are more stable and auditable than unconstrained full replacement.[17][18][16][6][4]
+The most appropriate tasks for this layer are residual bias correction in hazard footprints, local downscaling of hazard intensities, and surrogate emulation of computationally expensive local hazard operators (e.g. ADCIRC storm surge, LISFLOOD-FP hydraulic flood). These uses are consistent with the broader climate-ML literature, which shows that constrained correction and surrogate tasks are more stable and auditable than unconstrained full replacement.[17][18][16][6][4]
 
 A critical requirement is that every ML component must have a reference baseline and an out-of-sample validation design. Complex models should only be retained if they materially outperform simpler alternatives on metrics relevant to catastrophe modelling rather than generic forecast error alone.[4]
 
-### Layer 5: Exposure and vulnerability modelling
-Exposure should be represented using an OED-compatible schema so that locations, accounts, and reinsurance structures are cleanly separated and validated. This is crucial for multi-peril modelling because a unified hazard engine is of limited value if each peril requires an incompatible portfolio representation.[5][12]
+### Future work — composition with exposure, vulnerability, and financial layers (out of scope for GUCM-H v1.0)
 
-Vulnerability should begin with interpretable impact functions that link hazard intensity to damage ratio or loss ratio. These functions may vary by occupancy, construction type, protection class, geography, and secondary modifiers, but their base form should remain intelligible and auditable.[2][1]
+The hazard chain ends at Layer 4. Earlier drafts of this methodology contemplated additional layers for exposure modelling, vulnerability functions, and financial loss analytics; those layers are **not** part of the GUCM-H. This subsection documents the composition pattern that downstream consumers should follow if they need a full loss pipeline; it is intentionally short because the layers are out of scope here.
 
-Claims data can be used to calibrate residual adjustments, but the methodology should avoid replacing the whole vulnerability surface with an opaque black-box model unless the evidence is overwhelming. In catastrophe science, interpretability is not merely stylistic; it is part of model governance, debugging, and communication with users.[1][4]
+- **Exposure (out of scope).** A complete (re)insurance pipeline requires an OED-compatible exposure schema (Oasis Open Exposure Data) populated with global, multi-peril building, infrastructure, and crop inventories (e.g. GEM Building Inventory; OpenStreetMap-derived inventories; ESA WorldCover; SPAM for agriculture). SSP-consistent exposure-growth projections layer on top. The scientific gap, beyond data assembly, is uncertainty characterisation in exposure.[5][12]
+- **Vulnerability (out of scope).** Open vulnerability functions exist in fragmented form (HAZUS-MH, GEM Vulnerability, JRC global flood damage curves, FCHLPM hurricane curves). Composing them into a unified, claims-calibrated, interpretable surface — and characterising multi-hazard fragility (sequential or simultaneous exposure to multiple perils) — is a research undertaking in its own right.[2][1]
+- **Financial (out of scope).** Treaty logic, deductibles, limits, attachment points, occurrence/aggregate covers, retrocession, and CAT-bond pricing are well-understood operationally and have an open implementation target in the Oasis Loss Modelling Framework.[5][1]
 
-### Layer 6: Financial loss analytics
-The final layer applies deductibles, limits, attachment points, occurrence and aggregate structures, and treaty logic to event-level losses. This layer should remain downstream from hazard and ground-up loss modelling so that the same event set can be reused across multiple financial structures without regenerating the scientific hazard chain.[5][1]
+The intended composition pattern: GUCM-H stochastic event catalogs and RP intensity surfaces are emitted in a stable, schema-versioned form; an externally governed exposure + vulnerability + financial layer (a v2.0 successor effort or a third-party module) consumes them at portfolio time. Keeping the hazard chain auditable in isolation — and refusing to bury vulnerability assumptions inside the hazard module — is itself a methodological commitment, not a logistical convenience.
 
-This separation also improves computational efficiency and auditability. The scientific model can be validated against hazard and damage evidence, while the financial model can be validated against policy terms and aggregation logic.[1]
+Sections 5, 6, and 7 of this document (Exposure Module, Vulnerability and Fragility Module, Financial and Loss Modelling) are preserved as a future-work reading list. None of the methods reviewed there are implemented inside the GUCM-H pipeline.
 
 ## Uncertainty quantification and validation
 A PhD-quality catastrophe methodology must treat uncertainty as a central object of analysis, not as a reporting appendix. CLIMADA’s uncertainty and sensitivity work shows that uncertainty can be propagated through hazard, exposure, and vulnerability inputs and that the relative importance of these sources may vary substantially across contexts.[11][2]
@@ -225,20 +230,25 @@ The hybrid architecture is superior because it allocates each modelling family t
 This is the most balanced choice scientifically because it respects physical process knowledge, observational limitation, and climate non-stationarity simultaneously. It is also the most balanced choice computationally because it avoids unnecessary high-fidelity computation without collapsing into opaque approximation.[4][6][16]
 
 ## Recommended final methodology
-The most balanced and PhD-defensible methodology for the GUCM is therefore the following:
 
-1. Adopt a modular hazard-exposure-vulnerability-financial architecture consistent with open catastrophe principles.[2][1]
+The most balanced and PhD-defensible **hazard-only** methodology for the GUCM-H is therefore the following. Items 1–8 are in scope for v1.0; items 9–11 describe how this hazard module composes with the out-of-scope downstream layers.
+
+**In scope (GUCM-H v1.0 — pure hazard module):**
+
+1. Adopt a modular four-layer hazard architecture (climate conditioning → event generation → parametric footprints → governed ML refinement) with stable, schema-versioned outputs that downstream layers can consume.[2][1]
 2. Use global NWP and reanalysis as the environmental conditioning backbone for weather-sensitive perils.[6][4]
 3. Build stochastic event catalogs with statistical-dynamical generators anchored to historical observations but expanded through physically constrained perturbation.[1]
 4. Compute primary hazard footprints with the simplest physically credible parametric or reduced-form models suited to the decision variable.[19][1]
 5. Apply ML only for constrained residual correction, local downscaling, or surrogate emulation of computationally expensive local operators, after strong baseline comparison.[18][16][4]
-6. Represent exposure and treaty data in OED-compatible structures to ensure interoperability and repeatability.[5]
-7. Use interpretable vulnerability functions as the base loss translation layer, with residual calibration where claims support it.[2][1]
-8. Separate scientific loss generation from downstream financial terms so event loss tables remain reusable and auditable.[1]
-9. Quantify uncertainty across hazard, exposure, vulnerability, surrogate, and climate-scenario layers rather than only at the portfolio-output stage.[11][2][3]
-10. Explicitly incorporate non-stationarity and climate conditioning into the interpretation and perturbation of event sets.[7][3]
-11. Institute formal surrogate-model governance, including fallback rules and out-of-support detection.[16][4]
-12. Maintain full data provenance, versioning, and reproducible model lineage across all modules.[5][1]
+6. Quantify uncertainty across hazard-model structural, observational-record, frequency-parameter, severity-parameter, and stochastic Monte Carlo categories.[11][2][3]
+7. Explicitly incorporate non-stationarity and climate conditioning into the interpretation and perturbation of event sets.[7][3]
+8. Institute formal ML / surrogate-model governance — documented baseline, OOS validation, pre-specified tolerance, out-of-support detector, fallback rule — and maintain full data provenance, versioning, and reproducible model lineage.[16][4][5][1]
+
+**Out of scope for GUCM-H v1.0 (future work for a downstream successor module):**
+
+9. *(Future work — exposure.)* Represent exposure data in OED-compatible structures to ensure interoperability and repeatability when composed with the GUCM-H hazard outputs at portfolio time.[5]
+10. *(Future work — vulnerability.)* Use interpretable vulnerability functions as the loss translation layer, with claims-based residual calibration where data support it; characterise multi-hazard fragility.[2][1]
+11. *(Future work — financial.)* Apply deductibles, limits, attachment points, and treaty logic to ground-up loss outside the hazard chain so the hazard module's event set remains reusable across multiple financial structures without regenerating the science.[5][1]
 
 This methodology offers the strongest available compromise between realism, transparency, tractability, and adaptability. It is grounded in the core catastrophe-modelling literature, aligned with current evidence on changing extremes, and consistent with the best-supported role of ML in weather and climate systems as of 2026.[3][4][1]
 
@@ -659,6 +669,8 @@ A rapidly developing research area of direct relevance to a GUCM — these are e
 
 ## 5. Exposure Module
 
+> **GUCM-H scope note (read first).** Exposure modelling is **out of scope for the GUCM-H hazard module**. The literature reviewed below is preserved as a future-work reference set for any downstream composition project (a v2.0 successor effort or a third-party module that consumes GUCM-H hazard outputs). Nothing in Section 5 is implemented inside the GUCM-H pipeline; the GUCM-H produces hazard intensity surfaces only and does not maintain exposure inventories, OED-compatible portfolios, or building-stock projections.
+
 The quality of exposure data is frequently the binding constraint on cat model accuracy.
 
 ### 5.1 Global Exposure Databases
@@ -688,6 +700,8 @@ The quality of exposure data is frequently the binding constraint on cat model a
 ---
 
 ## 6. Vulnerability and Fragility Module
+
+> **GUCM-H scope note (read first).** Vulnerability modelling — fragility curves, mean damage ratios, claims-calibrated impact functions, multi-hazard fragility — is **out of scope for the GUCM-H hazard module**. The literature reviewed below is preserved as a future-work reference set for downstream composition. Nothing in Section 6 is implemented inside the GUCM-H pipeline; the GUCM-H emits hazard intensity surfaces only, and downstream consumers must supply or compose with their own (or a separately published) vulnerability layer.
 
 ### 6.1 Structural Fragility Curves
 
@@ -736,6 +750,8 @@ An active research frontier: does sequential or simultaneous exposure to multipl
 ---
 
 ## 7. Financial and Loss Modelling
+
+> **GUCM-H scope note (read first).** Financial loss modelling — deductibles, limits, attachment points, occurrence/aggregate covers, treaty logic, retrocession, EP curves, CAT-bond pricing — is **out of scope for the GUCM-H hazard module**. The GUCM-H produces no insured-loss number, no ground-up loss number, and no damage ratio. The literature reviewed below is preserved as a future-work reference set for downstream composition; the natural integration target is the Oasis Loss Modelling Framework or an equivalent open financial-analytics layer that consumes GUCM-H hazard outputs at portfolio time.
 
 ### 7.1 Ground-Up to Gross Loss Modelling
 

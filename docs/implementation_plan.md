@@ -45,7 +45,7 @@ When the plan completes, the repository delivers:
 | # | Artifact | Description |
 |---|----------|-------------|
 | 1 | `gucm/` shared library | Constants registry, logging, I/O, sparse schema, ERA5 cache client, event-validation utilities. |
-| 2 | Six peril modules | TC, hail/SCS, flood, wildfire, drought, coastal — each a 15-stage Python pipeline producing calibrated historical catalogs, EVT models, and stochastic catalogs. |
+| 2 | Six peril hazard modules | TC, hail/SCS, flood, wildfire, drought, coastal — each a 14-stage **hazard-only** Python pipeline producing calibrated historical catalogs, EVT models, and stochastic catalogs. No vulnerability or financial-loss stages. |
 | 3 | Multi-peril stochastic catalog | 100,000-year integrated event set with shared `(peril_id, event_id, year, rows, cols, vals, intensity_metric)` schema; climate-state-conditioned event frequencies preserve physical inter-peril coherence. |
 | 4 | Five-category UQ outer loop | Propagation-traceable credible intervals on every per-peril RP map and on aggregate multi-peril catalog statistics. |
 | 5 | Validation suite | Per-peril hindcast and out-of-sample tests; geographic cross-validation for global ML extrapolation; catalog-convergence diagnostics. |
@@ -197,11 +197,11 @@ A lightweight harness any Layer-4 ML model must use:
 
 ## Phase 2 — Per-peril module skeletons
 
-**Goal.** Stand up the six peril module directory trees as runnable but empty 15-stage pipelines. Each peril produces an end-to-end `--dry-run` that validates orchestration without doing any science.
+**Goal.** Stand up the six peril module directory trees as runnable but empty 14-stage hazard-only pipelines. Each peril produces an end-to-end `--dry-run` that validates orchestration without doing any science.
 
 ### Deliverables
 
-#### 2.1 Per-peril directory pattern
+#### 2.1 Per-peril directory pattern (hazard-only — 14 stages)
 
 For each peril `<P>` ∈ `{tc, hail, flood, wildfire, drought, coastal}`, create:
 
@@ -211,7 +211,7 @@ perils/<P>/
 ├── _peril_config.py           # peril-specific constants imported from gucm/_config
 ├── 01_download_*.py           # primary hazard input download
 ├── 02_download_era5.py        # peril-specific ERA5 feature view (uses gucm/era5_cache)
-├── 03_download_validation.py
+├── 03_download_validation.py  # validation observations only — never used as hazard input
 ├── 04_process_<input>.py
 ├── 05_build_footprints.py
 ├── 06_calibrate_<param>.py
@@ -223,9 +223,11 @@ perils/<P>/
 ├── 11b_prepare_topography.py  # optional ancillary
 ├── 12_apply_mask.py
 ├── 13_generate_stochastic_catalog.py  # sparse-safe; smoke-first
-├── 14_build_vulnerability.py  # placeholder; not loss-calibrated
-└── 15_render_figures.py
+├── 14_train_governed_ml.py    # Layer-4 ML training + governance validation (NOT vulnerability)
+└── 15_render_figures.py       # hazard-intensity diagnostics only
 ```
+
+> **Hazard-only scope.** The companion CONUS hail and US hurricane pipelines reserved a stage 14 slot for placeholder vulnerability-curve scaffolding. **The GUCM-H pipeline does not have that stage.** Stage 14 in the GUCM-H is repurposed for governed Layer-4 ML training and governance validation. Stage 15 produces hazard-intensity diagnostics only — return-period maps, calibration scatter plots, catalog-convergence diagnostics — never damage ratios, loss curves, or financial outputs. There is no `14_build_vulnerability.py` in this repository, and a CI test fails any commit that introduces one.
 
 Each script implements a `main(args)` function and emits a provenance manifest. Stage 01 writes a manifest even when downloading nothing.
 
@@ -516,25 +518,35 @@ Drought and coastal modules ship without Layer-4 ML in v1.0.
 | Compute budget for 100k-year UQ outer loop | High | Medium | Run UQ at 10k inner length; document approximation in manuscript. |
 | Companion-model output drift over time | Low | Medium | Pin a specific companion-model release for ingest; document the version in `gucm/_config.COMPANION_VERSIONS`. |
 | Earthquake scope creep | Medium | High | Scope is documented in three places (README, AGENTS.md, manuscript); PRs that add seismic content are auto-flagged for review. |
-| Vulnerability/loss scope creep | Medium | High | Stage 14 is a placeholder by design; CI test fails if Stage 14 attempts to publish loss numbers. |
+| Vulnerability / loss scope creep | Medium | High | The GUCM-H pipeline has **no** vulnerability stage; CI fails any commit that adds `14_build_vulnerability.py`, introduces an MDR or fragility curve, references a `damage_ratio` or `insured_loss` field in any peril module, or imports a vulnerability-related package (e.g. HAZUS-MH wrappers, Oasis kernel calls). The future-work pattern in the manuscript Discussion describes the external composition pattern; it is not a backlog item for v1.0. |
 
 ---
 
 ## Out-of-scope explicitly
 
-These are excluded from the v1.0 plan and should not appear in Phase 0–7 work:
+These are excluded from the v1.0 plan and should not appear in Phase 0–7 work. The first three items are not deferred; they are **deliberately not part of this project**.
 
+- **Exposure modeling.** Building inventories, OED-compliant portfolios, GEM Building Inventory composition, SSP-driven exposure-growth projections, agricultural and infrastructure exposure surfaces. Composed externally at portfolio time.
+- **Vulnerability and fragility curves.** HAZUS-MH wind/flood curves, FCHLPM hurricane curves, GEM Vulnerability, JRC global flood damage curves, multi-hazard fragility, claims-calibrated MDR surfaces. Composed externally at portfolio time.
+- **Financial loss analytics.** Ground-up loss, insured loss, deductibles, limits, occurrence/aggregate covers, treaty logic, retrocession, CAT-bond pricing, EP curves. Composed externally at portfolio time.
 - Earthquake, tsunami, and volcanic hazard generation. (Composed at portfolio time via external seismic infrastructure.)
-- Vulnerability functions calibrated to claims data.
-- Financial / treaty / reinsurance loss aggregation.
 - Tornado-specific hazard (separate from the SCS module's hail focus).
 - Lightning hazard.
-- Hail-specific structural fragility curves.
-- Building-by-building exposure modeling.
 - Real-time or operational forecasting.
 - Catastrophe bond pricing or treaty optimization.
 
-Each of these is a legitimate scientific or commercial activity but belongs in a downstream module or a separate repository.
+Each of these is a legitimate scientific or commercial activity but belongs in a downstream module or a separate repository. The boundary at which "physical hazard science" ends and "exposure / vulnerability / financial modeling" begins is treated as a **methodological commitment** in this project, not a logistical convenience: keeping the layers separate preserves auditability of the hazard chain in isolation, allows the same hazard outputs to be paired with multiple vulnerability hypotheses, and makes the distinction explicit rather than implicit.
+
+### Future work — composition with exposure / vulnerability / financial layers
+
+The intended downstream pattern (a v2.0 successor effort, not part of this plan):
+
+1. The GUCM-H hazard module emits stochastic event catalogs and RP intensity surfaces in a stable, schema-versioned form.
+2. A separately governed exposure module (OED-schema-compliant, with versioned inventories) ingests the GUCM-H grid spec.
+3. A separately governed vulnerability layer (interpretable impact functions, claims-calibrated where data permits) maps GUCM-H hazard intensity to damage ratios.
+4. A financial / treaty layer (OASIS-LMF compatible) applies policy conditions and reinsurance structures to vulnerability output.
+
+The composition is a **successor project** with its own scientific governance and its own manuscript. This implementation plan does not include phases for it; the manuscript Discussion documents it as future work; and CI in this repository fails any commit that introduces vulnerability or financial-loss artifacts.
 
 ---
 
