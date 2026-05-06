@@ -1,43 +1,13 @@
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
 
-from gucm.config import ELT_FILENAME, EP_FILENAME, METADATA_FILENAME
-from gucm.impact.engine import ImpactResult
+from gucm.outputs.run_dir import impact_result_from_run_dir
 from gucm.outputs.validate import run_validation
-
-
-def _load_run_dir(run_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
-    elt_path = run_dir / ELT_FILENAME
-    ep_path = run_dir / EP_FILENAME
-    meta_path = run_dir / METADATA_FILENAME
-
-    if not elt_path.exists():
-        raise FileNotFoundError(f"Missing ELT: {elt_path}")
-    if not ep_path.exists():
-        raise FileNotFoundError(f"Missing EP curves: {ep_path}")
-    if not meta_path.exists():
-        raise FileNotFoundError(f"Missing metadata: {meta_path}")
-
-    elt = pd.read_parquet(elt_path)
-    ep = pd.read_parquet(ep_path)
-    with meta_path.open("r", encoding="utf-8") as f:
-        meta = json.load(f)
-    return elt, ep, meta
-
-
-def _split_ep(ep: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    if "curve_type" not in ep.columns:
-        raise ValueError("EP curves parquet must contain 'curve_type' column (expected 'OEP' and 'AEP').")
-    oep = ep[ep["curve_type"] == "OEP"].drop(columns=["curve_type"], errors="ignore").reset_index(drop=True)
-    aep = ep[ep["curve_type"] == "AEP"].drop(columns=["curve_type"], errors="ignore").reset_index(drop=True)
-    return oep, aep
 
 
 def _print_report(title: str, report) -> None:
@@ -66,19 +36,16 @@ def main(argv: list[str] | None = None) -> int:
         expected_range = (float(args.expected_aal_min), float(args.expected_aal_max))
 
     try:
-        elt, ep, meta = _load_run_dir(run_dir)
-        oep, aep = _split_ep(ep)
-        aal = float(meta.get("aal", float("nan")))
-        result = ImpactResult(elt=elt, aal=aal, ep_oep=oep, ep_aep=aep, impact_obj=None)
-
+        result = impact_result_from_run_dir(run_dir)
         report = run_validation(result, expected_aal_range=expected_range)
         _print_report("Validation report", report)
 
         ok = bool(report.passed)
 
         if ref_dir is not None:
-            _elt_ref, _ep_ref, meta_ref = _load_run_dir(ref_dir)
-            ref_aal = float(meta_ref.get("aal", float("nan")))
+            ref_result = impact_result_from_run_dir(ref_dir)
+            ref_aal = float(ref_result.aal)
+            aal = float(result.aal)
             ratio = float("nan") if not np.isfinite(ref_aal) or ref_aal == 0 else float(aal / ref_aal)
             ratio_ok = bool(np.isfinite(ratio) and (0.5 <= ratio <= 2.0))
             print("Reference comparison")
@@ -96,4 +63,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":  # pragma: no cover
     raise SystemExit(main())
-

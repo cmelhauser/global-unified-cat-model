@@ -8,7 +8,7 @@ repository.
 - **Purpose**: research notes for designing a **Global Unified Catastrophe Model**
   for (re)insurance use cases.
 - **Current state**: documentation-led, with incremental Python (`gucm/`, scripts
-  `00`–`05`) per `docs/Scripts_Plan.md`. Core methodology still lives in `docs/`.
+  `00`–`05` plus `run_pipeline.py`) per `docs/Scripts_Plan.md`. Core methodology still lives in `docs/`.
 - **Scope**: modular, event-based architecture (hazard → exposure → vulnerability
   → financial), with explicit treatment of uncertainty, dependence/correlation,
   and climate non-stationarity.
@@ -25,12 +25,12 @@ repository.
 
 ## Handoff (where to resume)
 
-**Completed through:** `scripts/05_uncertainty.py` with `gucm/uncertainty.py` (see `README.md` → “Resume work here”).
+**Completed through:** `scripts/run_pipeline.py` + `gucm/pipeline_baseline.py`, hazard **registry** / **`TCHazardBuilder`**, `gucm/outputs/run_dir.py`, expanded **tests** (unit + integration smoke), and **manual** `integration.yml` workflow (see `README.md` → “Resume work here”).
 
-**Next (optional):** `scripts/run_pipeline.py` per `docs/Scripts_Plan.md`.
+**Next (optional):** multi-peril hazard stubs and richer CLIMADA integration tests per `docs/Scripts_Plan.md`.
 
 **Quality gates:** CI runs `ruff check gucm scripts tests` and `pytest` (Python 3.10 + 3.12). This
-repository uses **Ruff**, not Pylint. Local runs need **Python ≥ 3.10** and dependencies installed (`pip install -e ".[dev]"`); otherwise imports such as `pandas` will fail during collection.
+repository uses **Ruff**, not Pylint. Local runs need **Python ≥ 3.10** and dependencies installed (`pip install -e ".[dev]"`); otherwise imports such as `pandas` will fail during collection. A subset of tests **skip** unless `climada` is installed (`pip install -e ".[climada]"`). Optional **manual** integration workflow: `.github/workflows/integration.yml`.
 
 ## Editing rules (important)
 
@@ -58,11 +58,12 @@ repository uses **Ruff**, not Pylint. Local runs need **Python ≥ 3.10** and de
 
 - **Scaffold**: `pyproject.toml`, `gucm/__init__.py`, `gucm/config.py`
 - **Exposure**: `gucm/exposure.py` (tabular exposure validation + IO)
-- **Hazard (TC)**: `gucm/hazard/centroids.py`, `gucm/hazard/tc.py`
+- **Hazard (TC)**: `gucm/hazard/base.py`, `gucm/hazard/registry.py`, `gucm/hazard/centroids.py`, `gucm/hazard/tc.py` (`TCHazardBuilder` registered as `"TC"`)
 - **Impact**: `gucm/impact/functions.py`, `gucm/impact/engine.py`
-- **Outputs**: `gucm/outputs/persist.py`, `gucm/outputs/validate.py`
+- **Outputs**: `gucm/outputs/persist.py`, `gucm/outputs/validate.py`, `gucm/outputs/run_dir.py`
 - **Uncertainty**: `gucm/uncertainty.py`
-- **Scripts**: `scripts/00_verify_env.py`, `scripts/01_build_exposure.py`, `scripts/02_build_hazard_tc.py`, `scripts/03_run_impact.py`, `scripts/04_validate_baseline.py`, `scripts/05_uncertainty.py`
+- **Pipeline**: `gucm/pipeline_baseline.py`
+- **Scripts**: `scripts/00_verify_env.py`, `scripts/01_build_exposure.py`, `scripts/02_build_hazard_tc.py`, `scripts/03_run_impact.py`, `scripts/04_validate_baseline.py`, `scripts/05_uncertainty.py`, `scripts/run_pipeline.py`
 
 ## Security / safety notes
 

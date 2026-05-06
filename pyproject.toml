@@ -51,4 +51,7 @@ select = ["E", "F", "W", "I", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-v --tb=short"
+markers = [
+  "integration: gated on CLIMADA_DATA or other heavy environment setup",
+]
 

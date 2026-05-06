@@ -46,9 +46,9 @@ When changing `gucm/`, `scripts/`, or `tests/`:
 
 1. Install dev tools: `pip install -e ".[dev]"` (requires **Python 3.10+** per `pyproject.toml`).
 2. Lint: `ruff check gucm scripts tests` (this project does **not** use Pylint).
-3. Tests: `pytest` (unit tests live under `tests/`; CLIMADA-heavy paths are not required for CI).
+3. Tests: `pytest` — unit tests under `tests/unit/`; integration under `tests/integration/`. Several tests **skip** if the optional **`climada`** extra is missing (`pip install -e ".[climada]"` to run them). The **`integration`** pytest marker is reserved for workflows gated on `CLIMADA_DATA` or similar (see `.github/workflows/integration.yml`, manual dispatch).
 
-GitHub Actions runs the same Ruff + pytest workflow on push and pull requests (see `.github/workflows/ci.yml`).
+GitHub Actions runs the same Ruff + pytest workflow on push and pull requests (see `.github/workflows/ci.yml`). A separate **manual** integration workflow is defined in `.github/workflows/integration.yml`.
 
 ---
 

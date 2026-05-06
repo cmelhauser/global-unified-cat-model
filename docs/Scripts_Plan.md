@@ -1,8 +1,9 @@
 # GUCM Scripts Implementation Plan
 
-> **Repo sync (implementation):** on `main`, scripts **`00`–`05`** exist under `scripts/` with matching
-> `gucm/` modules (including **`gucm/uncertainty.py`** for Phase 8); GitHub Actions runs **Ruff** + **pytest**
-> (`.github/workflows/ci.yml`). Next scripted milestone (optional): **`run_pipeline.py`** per layout below.
+> **Repo sync (implementation):** on `main`, scripts **`00`–`05`** plus **`run_pipeline.py`** exist under `scripts/`;
+> `gucm/` includes **`gucm/hazard/base.py`**, **`gucm/hazard/registry.py`**, registered **`TCHazardBuilder`**,
+> **`gucm/pipeline_baseline.py`**, **`gucm/outputs/run_dir.py`**, and **`gucm/uncertainty.py`**. CI: **Ruff** + **pytest**
+> on every push/PR (`.github/workflows/ci.yml`); optional **manual** integration workflow (`.github/workflows/integration.yml`).
 > For the pause point and next steps, see **`CHANGELOG.md`** (Unreleased) and **`README.md`** (“Resume work here”).
 
 ## Overview
@@ -1075,6 +1076,11 @@ directly (not subprocess). Resolves the hazard builder and impact function
 builder via the peril registry, so adding a new peril requires no changes
 to this script.
 
+**Implemented:** `scripts/run_pipeline.py` calls **`gucm.pipeline_baseline.run_tc_baseline_pipeline`**
+(`TcBaselinePipelineConfig`). TC impact functions remain explicit (`tc_impact_funcset`) until a separate
+impact-function registry exists. Ensure **`import gucm.hazard.tc`** (or **`import gucm.hazard`**) has run so
+``registry.list_perils()`` includes ``"TC"``.
+
 **CLI**:
 ```
 python scripts/run_pipeline.py \
@@ -1109,10 +1115,14 @@ available perils.
 
 ### `tests/integration/test_pipeline_smoke.py`
 
-Uses entirely synthetic data: 20 fake exposure points, a 10-event synthetic
-`TropCyclone` built from patched CLIMADA internals. No IBTrACS download needed.
+**Current repo:** lightweight checks without IBTrACS — registry presence, Parquet round-trip validation
+via **`gucm.outputs.run_dir`**, and pipeline **configuration errors** (unknown / unregistered perils) that
+fail before any CLIMADA download.
 
-**Fixtures** (in `tests/conftest.py`, auto-discovered by all unit and integration tests):
+The **target** design below still applies for a richer smoke test (synthetic `TropCyclone` + exposures)
+once CLIMADA is available in CI or local dev with ``.[climada]``.
+
+**Fixtures** (in `tests/conftest.py`, auto-discovered by all unit and integration tests — optional expansion):
 
 ```python
 @pytest.fixture

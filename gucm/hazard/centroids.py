@@ -14,14 +14,14 @@ def centroids_from_exposures(
 
     Grid expansion (`res_deg`, `buffer_deg`) is deferred — raise if requested.
     """
-    from climada.hazard import Centroids
-
     if exposures.gdf is None or len(exposures.gdf) == 0:
         raise ValueError("Exposure has zero rows.")
     if buffer_deg != 0.0:
         raise NotImplementedError("buffer_deg != 0 is not implemented yet.")
     if res_deg is not None:
         raise NotImplementedError("res_deg grid mode is not implemented yet.")
+
+    from climada.hazard import Centroids
 
     lat = exposures.gdf["latitude"].to_numpy(dtype=float)
     lon = exposures.gdf["longitude"].to_numpy(dtype=float)

@@ -400,6 +400,8 @@ then compute sensitivity indices.[19][3]
 This repository provides a first-pass TC implementation in `scripts/05_uncertainty.py`
 (backed by `gucm/uncertainty.py`): portfolio value scaling and uncertain TC
 sigmoid `v_half` via `CalcImpact`, with Morris/Sobol-style sampling paired to sample count.
+End-to-end exposure→hazard→impact→validation for TC is additionally wired as `scripts/run_pipeline.py`
+via `gucm/pipeline_baseline.py` and the `gucm.hazard.registry` indirection for hazard construction.
 
 This step is essential because a scientifically defensible catastrophe model
 must report not just point estimates but the range of plausible outcomes and the

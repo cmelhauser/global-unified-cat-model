@@ -1,0 +1,26 @@
+name: Integration
+
+on:
+  workflow_dispatch:
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    env:
+      CLIMADA_DATA: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package with CLIMADA
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,climada]"
+
+      - name: Pytest (integration marker)
+        run: pytest tests/integration/ -m integration -v --tb=short

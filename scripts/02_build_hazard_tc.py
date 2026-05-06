@@ -6,10 +6,12 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
+import gucm.hazard.tc  # noqa: F401 — register TC builder
 from gucm.config import CACHE_DIR
 from gucm.exposure import ExposureValidationError, climada_exposures_from_validated_df, load_exposure_df
 from gucm.hazard.centroids import centroids_from_exposures
-from gucm.hazard.tc import HazardSanityError, build_tc_hazard, load_tracks, sanity_check_hazard
+from gucm.hazard.registry import get_builder
+from gucm.hazard.tc import HazardSanityError
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -64,17 +66,19 @@ def main(argv: list[str] | None = None) -> int:
 
         basin_filter = None if args.basin.upper() == "NONE" else args.basin
 
-        tracks = load_tracks(
-            args.track_source,
+        builder_cls = get_builder("TC")
+        builder = builder_cls()
+        hazard = builder.build(
+            centroids,
+            track_source=args.track_source,
             basin=basin_filter,
             years=years,
             cache_dir=CACHE_DIR,
             force_reload=args.force_reload,
         )
-        print(f"Tracks loaded: {len(tracks.data)}")
+        print(f"Hazard footprint: {len(hazard.event_id)} events, {len(centroids.lat)} centroids")
 
-        hazard = build_tc_hazard(tracks, centroids, intensity_thres=0)
-        diag = sanity_check_hazard(hazard, min_nonzero_pct=args.min_nonzero_pct)
+        diag = builder.sanity_check(hazard, min_nonzero_pct=args.min_nonzero_pct)
         print(f"Sanity: max_wind_ms={diag['max_wind_ms']:.2f}, events_nonzero_pct={diag['events_nonzero_pct']:.3f}")
 
         hazard.write_hdf5(str(out_path))

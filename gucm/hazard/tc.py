@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from gucm.config import CACHE_DIR, GLOBAL_SEED
+from gucm.hazard.registry import register
 
 
 class HazardSanityError(RuntimeError):
@@ -88,3 +89,43 @@ def sanity_check_hazard(hazard, *, max_wind_cap: float = 110.0, min_nonzero_pct:
         )
 
     return {"max_wind_ms": max_wind, "events_nonzero_pct": nonzero_pct}
+
+
+@register("TC")
+class TCHazardBuilder:
+    """Registered TC hazard builder (IBTrACS tracks → ``TropCyclone``)."""
+
+    peril_id = "TC"
+
+    def build(
+        self,
+        centroids,
+        *,
+        track_source: str | None = None,
+        basin: str | None = None,
+        years: tuple[int, int] | None = None,
+        cache_dir: Path = CACHE_DIR,
+        force_reload: bool = False,
+        intensity_thres: float = 0,
+        **kwargs: object,
+    ):
+        _ = kwargs
+        tracks = load_tracks(
+            track_source,
+            basin=basin,
+            years=years,
+            cache_dir=cache_dir,
+            force_reload=force_reload,
+        )
+        return build_tc_hazard(tracks, centroids, intensity_thres=intensity_thres)
+
+    def sanity_check(
+        self,
+        hazard,
+        *,
+        max_wind_cap: float = 110.0,
+        min_nonzero_pct: float = 0.01,
+        **kwargs: object,
+    ) -> dict[str, float]:
+        _ = kwargs
+        return sanity_check_hazard(hazard, max_wind_cap=max_wind_cap, min_nonzero_pct=min_nonzero_pct)

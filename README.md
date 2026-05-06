@@ -44,7 +44,9 @@ pip install -e ".[dev]"
 pip install -e ".[climada]"  # optional; needed for IBTrACS / `TropCyclone` scripts
 ```
 
-Checks (same as CI): `ruff check gucm scripts tests` and `pytest` (Python **3.10+**).
+Checks (same as CI): `ruff check gucm scripts tests` and `pytest` (Python **3.10+**). Some unit tests skip
+when the optional **`climada`** extra is not installed; install **`.[climada]`** locally to run them.
+Optional integration workflow: `.github/workflows/integration.yml` (manual; sets `CLIMADA_DATA=1`).
 
 ## Outputs (target)
 
@@ -62,7 +64,7 @@ The intended v0 baseline outputs include:
 
 ## Resume work here (handoff)
 
-Implementation has reached **`scripts/05_uncertainty.py`** (CLIMADA UNSEQUA / `CalcImpact` first pass) alongside **`gucm/uncertainty.py`**, building on **`scripts/04_validate_baseline.py`** and **`gucm/outputs/validate.py`**. Optional next milestone: **`scripts/run_pipeline.py`** (top-level orchestrator); see `CHANGELOG.md` (Unreleased) and `docs/Scripts_Plan.md`.
+Baseline scripts **`00`–`05`**, **`scripts/run_pipeline.py`** (orchestrates 01→04 via **`gucm/pipeline_baseline.py`**), and **Phase 8** **`scripts/05_uncertainty.py`** / **`gucm/uncertainty.py`** are in place. Shared validation I/O lives in **`gucm/outputs/run_dir.py`**. See `CHANGELOG.md` (Unreleased) and `docs/Scripts_Plan.md` for the next optional milestones (multi-peril hazard stubs, richer integration smoke with CLIMADA fixtures).
 
 CI runs **Ruff** and **pytest** on push/PR (see `.github/workflows/ci.yml`).
 This repo does **not** configure Pylint; use Ruff for lint.
@@ -82,10 +84,17 @@ This section is kept current so you can resume work quickly.
   - `scripts/03_run_impact.py`: exposure + hazard → ELT + OEP/AEP parquet + run metadata under `data/outputs/<run_id>/` (requires `.[climada]`)
   - `scripts/04_validate_baseline.py`: load a run directory and run directional validation checks (uses Parquet + metadata only)
   - `scripts/05_uncertainty.py`: TC uncertainty/sensitivity via CLIMADA UNSEQUA (`CalcImpact`; requires `.[climada]`)
+  - `scripts/run_pipeline.py`: one-process TC baseline (exposure → hazard → impact → validation; requires `.[climada]`)
 - **Libraries**
+  - `gucm/hazard/` — centroids, TC tracks/hazard, **`HazardBuilder`** protocol + **`registry`** + **`TCHazardBuilder`**
   - `gucm/impact/` — TC impact functions + `compute_impact` engine
   - `gucm/outputs/persist.py` — versioned run directory + Parquet/JSON outputs
+  - `gucm/outputs/run_dir.py` — load persisted runs + **`validate_baseline_run_directory`**
+  - `gucm/pipeline_baseline.py` — programmatic TC baseline chain used by `run_pipeline.py`
   - `gucm/uncertainty.py` — portfolio × `v_half` UNSEQUA helpers + artifact writers
+- **Tests**
+  - `tests/unit/` — config, exposure, hazard (registry, TC mocks, centroids), impact engine (mocked when climada absent), persist, validate, uncertainty, run_dir
+  - `tests/integration/` — smoke + optional **`@pytest.mark.integration`** e2e placeholder (`CLIMADA_DATA`)
 
 ## Citation
 
