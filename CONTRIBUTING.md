@@ -40,15 +40,9 @@ maintainer. Keep branches focused; one concern per PR.
 
 ---
 
-## Python code and CI
+## Python tooling
 
-When changing `gucm/`, `scripts/`, or `tests/`:
-
-1. Install dev tools: `pip install -e ".[dev]"` (requires **Python 3.10+** per `pyproject.toml`).
-2. Lint: `ruff check gucm scripts tests` (this project does **not** use Pylint).
-3. Tests: `pytest` — unit tests under `tests/unit/`; integration under `tests/integration/`. Several tests **skip** if the optional **`climada`** extra is missing (`pip install -e ".[climada]"` to run them). The **`integration`** pytest marker is reserved for workflows gated on `CLIMADA_DATA` or similar (see `.github/workflows/integration.yml`, manual dispatch).
-
-GitHub Actions runs the same Ruff + pytest workflow on push and pull requests (see `.github/workflows/ci.yml`). A separate **manual** integration workflow is defined in `.github/workflows/integration.yml`.
+If you add Python code later, align with `pyproject.toml` (**Python 3.10+**). There is no CI configured in this repository yet.
 
 ---
 
@@ -59,7 +53,6 @@ Before editing core methodology documents:
 1. Read `README.md` for intended scope.
 2. Start from `docs/Literature_and_methodology_review.md` to understand the
    architecture and review plan.
-3. If changing the implementation roadmap, also read `docs/Implementation_Plan.md`.
 
 ---
 
@@ -95,5 +88,4 @@ taxonomy, dependence approach, climate conditioning) should include:
 
 1. A citation or derivation supporting the change.
 2. An update to the relevant section(s) in `docs/Literature_and_methodology_review.md`.
-3. Any corresponding adjustments to `docs/Implementation_Plan.md`.
 
