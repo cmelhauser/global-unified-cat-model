@@ -16,4 +16,3 @@ def main(args: StageArgs) -> None:
         stage_dir=args.stage_dir,
         assumptions={"climate_dependencies": {"frequency_fields": ["ENSO34"], "severity_fields": []}},
     )
-

@@ -28,19 +28,13 @@ def require_stage13_climate_state(args: StageArgs) -> None:
     sid = args.climate_state_stream_id
     if sid is None or not str(sid).strip():
         raise ValueError(
-            "Stage 13 requires a non-empty climate_state_stream_id from the runner "
-            "(shared ClimateState contract)."
+            "Stage 13 requires a non-empty climate_state_stream_id from the runner (shared ClimateState contract)."
         )
     entries = args.climate_state_year_entries
     if entries is None:
-        raise ValueError(
-            "Stage 13 requires climate_state_year_entries from the runner "
-            "(shared ClimateState contract)."
-        )
+        raise ValueError("Stage 13 requires climate_state_year_entries from the runner (shared ClimateState contract).")
     if len(entries) != args.n_years:
-        raise ValueError(
-            f"climate_state_year_entries has length {len(entries)} but n_years={args.n_years}."
-        )
+        raise ValueError(f"climate_state_year_entries has length {len(entries)} but n_years={args.n_years}.")
 
 
 def write_stage_manifest(
@@ -79,4 +73,3 @@ def write_stage_manifest(
         schema_versions=schema_versions or {},
     )
     write_manifest(out_dir / "manifest.json", manifest)
-

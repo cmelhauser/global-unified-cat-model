@@ -19,4 +19,3 @@ def main(args: StageArgs) -> None:
         )
         return
     write_stage_manifest(stage="14", peril_key=args.peril_key, run_id=args.run_id, stage_dir=args.stage_dir)
-

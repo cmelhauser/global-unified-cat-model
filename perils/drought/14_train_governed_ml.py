@@ -20,4 +20,3 @@ def main(args: StageArgs) -> None:
         stage_dir=args.stage_dir,
         quality_flags={"noop": True, "reason": "No Layer-4 ML for drought in v1.0"},
     )
-

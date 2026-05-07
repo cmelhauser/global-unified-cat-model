@@ -17,4 +17,3 @@ def main(args: StageArgs) -> None:
         stage_dir=args.stage_dir,
         schema_versions={"sparse_event": SPARSE_EVENT_SCHEMA_VERSION},
     )
-

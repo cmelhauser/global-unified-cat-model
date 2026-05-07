@@ -22,4 +22,3 @@ def main(args: StageArgs) -> None:
             "climate_state_years": args.climate_state_year_entries,
         },
     )
-

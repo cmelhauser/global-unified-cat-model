@@ -16,4 +16,3 @@ def main(args: StageArgs) -> None:
         stage_dir=args.stage_dir,
         quality_flags={"validation_only": True},
     )
-

@@ -10,4 +10,3 @@ STAGE_NAME = "prepare_topography"
 
 def main(args: StageArgs) -> None:
     write_stage_manifest(stage="11b", peril_key=args.peril_key, run_id=args.run_id, stage_dir=args.stage_dir)
-
