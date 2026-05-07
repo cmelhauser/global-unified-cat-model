@@ -37,6 +37,11 @@ Operating guide for **humans and AI coding assistants** working in this reposito
 
 These are governance rules, not style preferences. Violating them requires explicit owner sign-off and a CHANGELOG entry.
 
+### Quality bar (mandatory)
+
+- **Production-quality engineering.** Code and tests must be deterministic (seeded), readable, documented with meaningful docstrings, and gated by CI (lint/format/type/tests). Unit and contract tests must run offline; integration tests that touch real data are opt-in and must not pull datasets into git.
+- **PhD-quality scientific standards.** Any scientific method change must be explicit about assumptions, provide citations for hazard-science claims, include a pre-specified validation design, and describe uncertainty treatment. Manifests are not optional; they are the audit trail.
+
 ### Science governance
 
 - **Physics before statistics before ML.** For every peril and every hazard component, the modeling hierarchy is: simplest physically credible parametric/reduced-form model → statistical EVT methods where observations support them → ML only where a specific, narrow task has been validated against a physical or statistical baseline.
@@ -48,8 +53,11 @@ These are governance rules, not style preferences. Violating them requires expli
 
 - **Sparse event representation `(rows, cols, vals)` end-to-end.** Avoid any dense-global materialization at catalog scale. CI tests fail if any dense array exceeding a configured memory threshold is constructed in the stochastic loop.
 - **A single constants registry — `gucm/_config.py`.** All grid dimensions, physical constants, intensity-metric units, RP-year tuples, EVT thresholds, and inter-peril interface specs are defined once and imported. Never hard-code grid dimensions or thresholds in stage scripts.
+- **Registry-driven pipeline orchestration.** The set of perils and their stable IDs/metrics are defined in `gucm/perils/registry.py`. The pipeline runner iterates this registry; it never hard-codes peril lists.
+- **Shared `ClimateState` stream is mandatory.** Every stochastic-catalog stage consumes a per-year `ClimateState` draw produced from the shared ERA5/ERA5-Land backbone, recorded in manifests. This is the mechanism that preserves inter-peril dependence.
 - **Shared ERA5 feature cache with versioned checksums.** Every peril module operates on identical NWP inputs for a given run. A cache mismatch aborts the run; it does not silently downgrade.
 - **Provenance manifests at every pipeline stage.** What data entered, what quality flags were applied, what assumptions were active. The manifest is the audit trail and is not optional.
+- **Output contracts are enforced.** Sparse event outputs (`event_peaks.npz`), Stage 11/13 manifests, and Stage 15 RP GeoTIFF metadata have explicit contracts in `docs/implementation_plan.md`; CI tests fail format drift.
 - **Reproducibility is enforced in CI, not documented aspirationally.** Constants-registry import, sparse-schema compliance, ERA5 cache validation, and ML-governance metadata presence are checked on every commit.
 
 ### Documentation governance

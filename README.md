@@ -61,6 +61,13 @@ The pragmatic position is to leave earthquake to the mature, openly governed sei
 
 All peril events, at every stage of stochastic simulation, are stored in a shared **sparse `(rows, cols, vals)`** schema. Dense `(n_events, n_rows, n_cols)` arrays are never materialized; the sparse-safety constraint is enforced by CI tests, not just convention.
 
+The implementation is governed by an explicit pipeline contract:
+
+- **15-stage peril pipelines** (uniform stage numbering across perils; stage 14 reserved for governed ML; stage 15 hazard diagnostics only).
+- **Registry-driven orchestration**: perils, stable IDs, and intensity metrics live in a single registry (`gucm/perils/registry.py`).
+- **Shared `ClimateState` stream**: every simulated year uses a single per-year climate-state draw derived from the shared ERA5/ERA5-Land backbone; each peril’s stochastic catalog consumes the same stream and records it in manifests.
+- **Output/manifest contracts enforced by CI**: sparse event catalogs (`event_peaks.npz`), Stage 11/13 manifests, and Stage 15 RP GeoTIFF metadata have explicit, versioned contracts (see `docs/implementation_plan.md`).
+
 ---
 
 ## Repository layout
@@ -86,6 +93,7 @@ global-unified-cat-model/
 │
 └── (planned, see implementation plan)
     ├── gucm/                          ← shared library (config, schema, ERA5 cache)
+    ├── runs/                          ← run artifacts + manifests (gitignored)
     ├── perils/                        ← per-peril 15-stage pipelines (TC, hail, flood, wildfire, drought, coastal)
     ├── stochastic/                    ← multi-peril catalog integration
     ├── uq/                            ← uncertainty-quantification outer loop
@@ -123,8 +131,16 @@ Every decision that materially affects hazard outputs is intended to be auditabl
 - **Versioned constants registry.** All grid dimensions, physical constants, return-period definitions, and intensity-metric units are defined once in a single registry and imported by every module.
 - **Provenance manifests.** Every pipeline stage emits a manifest recording what data entered, what quality flags were applied, and what assumptions were active.
 - **Sparse-event schema CI enforcement.** A test suite fails any commit that materializes dense global event arrays exceeding a configured memory threshold.
+- **Offline contract tests by default.** Unit and contract tests run without downloading data; integration tests that touch real datasets are opt-in and run only when explicitly requested (see `docs/implementation_plan.md`).
 - **ML governance is mandatory, not aspirational.** Every ML component must pass the five-component governance standard (baseline / OOS validation / pre-specified tolerance / out-of-support detector / fallback) before deployment.
 - **AI-assisted development is disclosed.** All AI assistance is recorded in the manuscript's AI-disclosure section; AI systems are not authors and are not accountable scientific contributors.
+
+### Quality bar
+
+This repository enforces a dual quality bar:
+
+- **Production-quality engineering**: deterministic runs for fixed seeds, well-documented code (docstrings), typed interfaces where practical, offline-by-default unit/contract tests, and CI-gated lint/format/type/test checks.
+- **PhD-quality scientific standards**: explicit assumptions, citations for hazard-science claims, pre-specified validation designs for new model components, uncertainty treatment appropriate to the component, and audit-ready provenance manifests.
 
 The implementation plan ([`docs/implementation_plan.md`](docs/implementation_plan.md)) defines the CI gates and the sequencing of governance checks across the build-out.
 
