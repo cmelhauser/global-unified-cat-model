@@ -1,6 +1,6 @@
 # GUCM-H Implementation Plan
 
-> **Status.** Living document. Every phase below has acceptance criteria; do not advance to the next phase until those criteria are met. The plan is owned by the maintainer; AI-assisted contributions follow the rules in [`AGENTS.md`](../AGENTS.md). Scope decisions documented in the [`README.md`](../README.md) and the manuscript are inputs to this plan, not negotiable inside it.
+> **Status.** Living document. Every phase below has acceptance criteria; do not advance to the next phase until those criteria are met. The plan is owned by the maintainer; contributions attributed to **theonlymuffinbot** follow the rules in [`AGENTS.md`](../AGENTS.md). Active development is on branch **`v0.0.1`**. Scope decisions documented in the [`README.md`](../README.md) and the manuscript are inputs to this plan, not negotiable inside it.
 
 This document translates the four-layer hazard architecture and six-peril scope of the GUCM-H from the manuscript into a phase-by-phase, dependency-aware build-out plan. It is structured so that each phase produces a tagged, testable artifact before the next phase begins.
 
@@ -303,7 +303,7 @@ Phases 3a–3f are parallelizable once Phases 0–2 complete and the ML governan
 - `.pre-commit-config.yaml` enabling `ruff`, `ruff-format`, `mypy --strict` (where typed), and a custom hook that fails any commit that contains forbidden tokens (e.g. inline `NROWS = 520`).
 - `.github/workflows/tests.yml` running lint, type-check, unit tests, and a "no dense array" CI test against a synthetic-events fixture.
 - `.github/PULL_REQUEST_TEMPLATE.md` and `.github/ISSUE_TEMPLATE/` lifted from the companion repos and adapted to GUCM-H scope.
-- `CHANGELOG.md` initialized with `0.1.0 — scaffolding` entry.
+- `CHANGELOG.md` initialized (see current `[0.0.1]` entry on branch `v0.0.1`).
 - `docs/README.md` documentation index listing every document under `docs/` with one-line descriptions.
 
 #### Test/fixture policy (must be true from the first code PR)
@@ -888,7 +888,7 @@ Add CI tests that validate the required manifest keys above:
 - Results section populated for every peril (validation RMSE, RP medians, credible-interval widths, era-stratified contributions, ML governance tables).
 - All ten suggested main figures rendered from `15_render_figures.py` outputs.
 - All seven suggested tables populated.
-- AI-assisted development quantitative evidence section filled in (commit count, defects resolved, tests added, methodological contributions, wall-clock time, API cost).
+- theonlymuffinbot development quantitative evidence section filled in (commit count, defects resolved, tests added, methodological contributions, wall-clock time, API cost).
 - Tagged release `v1.0.0` with archived Zenodo DOI.
 - `CHANGELOG.md` entry summarizing the release.
 
@@ -972,9 +972,14 @@ The composition is a **successor project** with its own scientific governance an
 ## Sequencing summary
 
 ```
-v0.1.0  Phase 0 complete — repository scaffolding green in CI.
+v0.0.1  Active development branch — Phases 0–2 scaffold present (shared gucm/,
+        six peril skeletons, run_pipeline.py, offline CI). Package version 0.0.1.
+v0.1.0  Phase 0 complete — repository scaffolding green in CI. (historical plan tag;
+        folded into the v0.0.1 baseline.)
 v0.2.0  Phase 1 complete — shared infrastructure usable; ERA5 cache populated.
+        (historical plan tag; folded into the v0.0.1 baseline.)
 v0.3.0  Phase 2 complete — six peril skeletons orchestratable in --dry-run.
+        (historical plan tag; folded into the v0.0.1 baseline.)
 v0.4.x  Phase 3 in progress — one minor version per peril completed at smoke length.
 v0.5.0  Phase 4 complete — multi-peril stochastic catalog smoke run.
 v0.6.0  Phase 5 complete — UQ outer loop integrated.

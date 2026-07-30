@@ -1,9 +1,12 @@
 ## Contributing to the Global Unified Catastrophe Model (GUCM)
 
 Thank you for your interest in contributing. This document explains how to
-submit changes and what standards the project holds contributors to. This
-repository is currently **research-documentation-first** (with implementation
-code added over time), so most contributions are edits to `docs/`.
+submit changes and what standards the project holds contributors to.
+
+Active development happens on branch **`v0.0.1`**. The repository includes
+methodology docs under `docs/` plus Phase 0–2 scaffolding (`gucm/`, `perils/`,
+`tests/`, `run_pipeline.py`). All AI collaboration on this project is attributed
+to the collaborator pseudonym **theonlymuffinbot** (see `AGENTS.md`).
 
 ---
 
@@ -12,9 +15,10 @@ code added over time), so most contributions are edits to `docs/`.
 1. [Code of Conduct](#code-of-conduct)
 2. [Branch Workflow](#branch-workflow)
 3. [Making Changes](#making-changes)
-4. [Documentation standards](#documentation-standards)
-5. [Submitting a Pull Request](#submitting-a-pull-request)
-6. [Methodology Change Policy](#methodology-change-policy)
+4. [Python tooling and CI](#python-tooling-and-ci)
+5. [Documentation standards](#documentation-standards)
+6. [Submitting a Pull Request](#submitting-a-pull-request)
+7. [Methodology Change Policy](#methodology-change-policy)
 
 ---
 
@@ -29,30 +33,42 @@ respectful, constructive, and assume good faith.
 
 | Branch | Purpose |
 |--------|---------|
-| `main` | Stable |
-| `codex/<name>` | AI-assisted or local work branches |
+| `v0.0.1` | **Active development** — default base for new work |
+| `main` | Stable; updated when the maintainer merges from `v0.0.1` |
 | `feature/<name>` | New features or methodology changes |
 | `fix/<name>` | Bug fixes |
 | `docs/<name>` | Documentation-only changes |
 
-Base all new branches off `main` unless explicitly coordinating with the
-maintainer. Keep branches focused; one concern per PR.
-
----
-
-## Python tooling
-
-If you add Python code later, align with `pyproject.toml` (**Python 3.10+**). There is no CI configured in this repository yet.
+Base all new branches off `v0.0.1` unless the maintainer directs otherwise.
+Keep branches focused; one concern per PR.
 
 ---
 
 ## Making Changes
 
-Before editing core methodology documents:
+Before editing core methodology or pipeline code:
 
-1. Read `README.md` for intended scope.
-2. Start from `docs/Literature_and_methodology_review.md` to understand the
-   architecture and review plan.
+1. Read `README.md` for scope and limitations.
+2. Read `AGENTS.md` (non-negotiable engineering and science rules).
+3. Use `docs/implementation_plan.md` for phase contracts and acceptance criteria.
+4. Start from `docs/Literature_and_methodology_review.md` when changing methods.
+
+---
+
+## Python tooling and CI
+
+Align with `pyproject.toml` (**Python ≥ 3.9**; conda env uses **3.11** via
+`environment.yml`). Offline CI on every push/PR:
+
+```bash
+python -m pip install -e ".[dev]"
+ruff check .
+ruff format --check .
+GUCM_TEST_OFFLINE=1 pytest -q
+```
+
+Pre-commit hooks (optional locally) are configured in `.pre-commit-config.yaml`
+and include the forbidden-token check in `hooks/forbidden_tokens.py`.
 
 ---
 
@@ -65,15 +81,17 @@ Before editing core methodology documents:
   is not the only source of meaning.
 - Keep filenames and cross-references consistent. Documents live under `docs/`
   and should link using `docs/...` paths.
+- Attribute AI collaboration to **theonlymuffinbot**; do not name vendor model
+  strings as authors or accountable contributors.
 
 ---
 
 ## Submitting a Pull Request
 
-1. Fork the repository and create your branch.
-2. Make your changes and update any linked docs in the same PR.
-3. If you add code, include a minimal test plan in the PR description.
-4. Open a PR against `main`. Describe *what* changed and *why*.
+1. Create your branch from `v0.0.1`.
+2. Make your changes and update linked docs/tests in the same PR.
+3. Include a minimal test plan in the PR description (what you ran offline).
+4. Open a PR targeting **`v0.0.1`**. Describe *what* changed and *why*.
 
 PRs are merged by the maintainer after review. Expect comments on scientific
 defensibility as well as clarity and reproducibility.
@@ -88,4 +106,4 @@ taxonomy, dependence approach, climate conditioning) should include:
 
 1. A citation or derivation supporting the change.
 2. An update to the relevant section(s) in `docs/Literature_and_methodology_review.md`.
-
+3. A `CHANGELOG.md` entry under `[Unreleased]` or the active version.

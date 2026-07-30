@@ -1,6 +1,8 @@
 # AGENTS.md — Global Unified Catastrophe Model
 
-Operating guide for **humans and AI coding assistants** working in this repository. Read this in full before editing science docs or adding code.
+Operating guide for **humans and the AI collaborator theonlymuffinbot** working in this repository. Read this in full before editing science docs or adding code.
+
+**Development branch:** do all new work on **`v0.0.1`** (package version `0.0.1`). See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
@@ -9,7 +11,8 @@ Operating guide for **humans and AI coding assistants** working in this reposito
 - **Purpose.** Scientific design and (incrementally) implementation of the **Global Unified Catastrophe Hazard Module (GUCM-H)** — an open, auditable, reproducible NWP-reanalysis-driven multi-peril hazard generator aligned with (re)insurance and climate-risk use cases.
 - **Core design idea.** **ERA5** (and **ERA5-Land**) as a **shared physical backbone** across perils, so multi-peril stochastic catalogs preserve **physically coherent inter-peril dependence** rather than independent peril-specific draws stitched together at portfolio time.
 - **Architecture.** Four layers — (1) NWP feature extraction / climate conditioning; (2) constrained stochastic event generation; (3) parametric / first-order footprints; (4) **governed ML** only where baseline, out-of-sample validation, pre-specified tolerance, out-of-support detection, and fallback are all explicit.
-- **Companion proof-of-concept models.** The CONUS hail model and US hurricane model in `github.com/cmelhauser/us-hail-cat-model` and `github.com/cmelhauser/us-hurricane-cat-model` establish the 15-stage pipeline pattern, sparse-event architecture, and AI-assisted development workflow that the GUCM-H extends to global scope. **Their patterns are the template** — do not reinvent them in this repo.
+- **Current code baseline.** Phase 0–2 scaffolding is present: shared `gucm/` library, six peril skeletons under `perils/`, registry-driven `run_pipeline.py`, and offline CI. Phase 3+ science pipelines are the next build-out.
+- **Companion proof-of-concept models.** The CONUS hail model and US hurricane model in `github.com/cmelhauser/us-hail-cat-model` and `github.com/cmelhauser/us-hurricane-cat-model` establish the 15-stage pipeline pattern, sparse-event architecture, and theonlymuffinbot collaboration workflow that the GUCM-H extends to global scope. **Their patterns are the template** — do not reinvent them in this repo.
 
 ---
 
@@ -75,9 +78,9 @@ These are governance rules, not style preferences. Violating them requires expli
 
 ---
 
-## How AI assistants should work in this repo
+## How theonlymuffinbot should work in this repo
 
-The GUCM-H is being built in the same human-AI collaboration pattern documented in the companion models. The AI assistant's job is **mechanical implementation, literature synthesis, documentation editing, code review, test authoring, and cross-peril consistency checking** under explicit human scientific direction. The human owns all methodological decisions.
+The GUCM-H is being built in a human–AI collaboration pattern: human scientific direction for all methodological decisions; **theonlymuffinbot** as the AI collaborator pseudonym for all AI work on this project. theonlymuffinbot's job is **mechanical implementation, literature synthesis, documentation editing, code review, test authoring, and cross-peril consistency checking** under explicit human scientific direction. The human owns all methodological decisions.
 
 ### Default workflow
 
@@ -99,7 +102,7 @@ The GUCM-H is being built in the same human-AI collaboration pattern documented 
 
 - **Silent scope expansion.** Adding earthquake, exposure, vulnerability, or loss modeling because it "seems related" is out of scope; stop and confirm.
 - **Inventing citations.** If a claim needs a reference and one isn't readily available, flag it for the owner — do not fabricate.
-- **Mock-driven tests for hazard-science claims.** Integration tests for hazard outputs run on real (small) data slices, not on mocks. The companion hurricane model's CLAUDE.md captures the prior reasoning here.
+- **Mock-driven tests for hazard-science claims.** Integration tests for hazard outputs run on real (small) data slices, not on mocks. The companion hurricane model's agent operating notes capture the prior reasoning here.
 - **Removing limitations language.** The README, manuscript, and methodology review explicitly surface limitations (earthquake exclusion, ERA5 resolution, pre-satellite era, ML extrapolation). These stay visible.
 
 ---
@@ -113,5 +116,6 @@ The GUCM-H is being built in the same human-AI collaboration pattern documented 
 | Earthquake review (out of scope, kept for completeness) | `docs/Literature_and_methodology_review.md` Section 3 |
 | Phase-by-phase build sequence | `docs/implementation_plan.md` |
 | Companion CONUS hail / hurricane patterns | `github.com/cmelhauser/us-hail-cat-model`, `github.com/cmelhauser/us-hurricane-cat-model` |
-| Branching and PR workflow | `CONTRIBUTING.md` |
+| Branching and PR workflow (`v0.0.1`) | `CONTRIBUTING.md` |
 | Limitations to surface to consumers | `README.md` (Limitations section) |
+| AI collaborator pseudonym | **theonlymuffinbot** (all AI work on this project) |

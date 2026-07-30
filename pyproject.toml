@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gucm"
-version = "0.1.0"
-description = "Global Unified Catastrophe Hazard Module (GUCM-H) scaffolding"
+version = "0.0.1"
+description = "Global Unified Catastrophe Hazard Module (GUCM-H) — development baseline on branch v0.0.1"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [

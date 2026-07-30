@@ -1,6 +1,6 @@
 # Global Unified Catastrophe Model — Hazard Module (GUCM-H)
 
-> **Status:** Documentation- and manuscript-led. Pipelines are being scaffolded; treat all numerical claims as **design intent** until tagged, validated releases land. See [`docs/implementation_plan.md`](docs/implementation_plan.md) for the build-out roadmap.
+> **Status:** Active development on branch [`v0.0.1`](https://github.com/cmelhauser/global-unified-cat-model/tree/v0.0.1) (package `0.0.1`). Phases 0–2 scaffolding is in place (`gucm/`, six peril skeletons, offline CI). Treat all numerical hazard claims as **design intent** until tagged, validated science releases land. See [`docs/implementation_plan.md`](docs/implementation_plan.md) for the build-out roadmap.
 
 The Global Unified Catastrophe Model — Hazard Module (GUCM-H) is an open, reproducible, multi-peril hazard generation platform built organically from publicly available Numerical Weather Prediction (NWP) reanalysis data. ERA5 (and ERA5-Land) provides a shared physical backbone across all in-scope perils; statistical-dynamical generators, parametric footprints, and **governed** machine learning compose on top of that backbone to produce long-horizon stochastic event catalogs and analytical return-period hazard surfaces suitable for (re)insurance capital modeling, regulatory stress testing, and climate-risk disclosure.
 
@@ -70,38 +70,51 @@ The implementation is governed by an explicit pipeline contract:
 
 ---
 
-## Repository layout
+## Development branch
 
-The repository is currently documentation-led. Code modules will be added per the implementation plan.
+| Branch | Role |
+|--------|------|
+| `v0.0.1` | **Active development** — base all new work here |
+| `main` | Stable mirror; lagging until merges from `v0.0.1` |
+
+CI (`.github/workflows/tests.yml`) runs lint, format, and offline pytest on every push and pull request.
+
+## Repository layout
 
 ```
 global-unified-cat-model/
 ├── README.md                          ← this file
-├── AGENTS.md                          ← guidance for humans + AI assistants
+├── AGENTS.md                          ← guidance for humans + theonlymuffinbot
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 ├── SECURITY.md
 ├── LICENSE
 ├── CHANGELOG.md
-├── pyproject.toml
-├── .gitignore
+├── pyproject.toml                     ← package metadata; ruff/pytest/mypy config
+├── environment.yml                    ← conda/micromamba env (Python 3.11)
+├── Dockerfile
+├── run_pipeline.py                    ← registry-driven Phase 2 orchestrator
+├── .github/workflows/tests.yml        ← offline CI
+├── hooks/                             ← pre-commit local hooks (forbidden tokens)
 │
 ├── docs/
-│   ├── pnas_unified_multipleril_article.md     ← draft PNAS manuscript
-│   ├── Literature_and_methodology_review.md    ← lit review + methodology plan
-│   └── implementation_plan.md                  ← phase-by-phase build-out roadmap
+│   ├── README.md                      ← docs index
+│   ├── pnas_unified_multipleril_article.md
+│   ├── Literature_and_methodology_review.md
+│   └── implementation_plan.md
 │
-└── (planned, see implementation plan)
-    ├── gucm/                          ← shared library (config, schema, ERA5 cache)
+├── gucm/                              ← shared library (config, schema, ClimateState, ERA5 cache, ML governance)
+├── perils/                            ← 15-stage skeletons: tc, hail, flood, wildfire, drought, coastal
+├── tests/                             ← offline unit/contract tests (+ fixtures)
+│
+└── (planned — later phases)
     ├── runs/                          ← run artifacts + manifests (gitignored)
-    ├── perils/                        ← per-peril 15-stage pipelines (TC, hail, flood, wildfire, drought, coastal)
     ├── stochastic/                    ← multi-peril catalog integration
     ├── uq/                            ← uncertainty-quantification outer loop
-    ├── tests/                         ← unit + integration + governance CI
     └── figures/                       ← generated diagnostics (gitignored)
 ```
 
-The companion CONUS hail and US hurricane proof-of-concept models — which establish the 15-stage pipeline pattern, the sparse-event architecture, and the AI-assisted development workflow — live in separate repositories:
+The companion CONUS hail and US hurricane proof-of-concept models — which establish the 15-stage pipeline pattern, the sparse-event architecture, and theonlymuffinbot collaboration workflow — live in separate repositories:
 
 - **CONUS hail (Melhauser 2026a):** [`github.com/cmelhauser/us-hail-cat-model`](https://github.com/cmelhauser/us-hail-cat-model)
 - **US hurricane (Melhauser 2026b):** [`github.com/cmelhauser/us-hurricane-cat-model`](https://github.com/cmelhauser/us-hurricane-cat-model)
@@ -133,7 +146,7 @@ Every decision that materially affects hazard outputs is intended to be auditabl
 - **Sparse-event schema CI enforcement.** A test suite fails any commit that materializes dense global event arrays exceeding a configured memory threshold.
 - **Offline contract tests by default.** Unit and contract tests run without downloading data; integration tests that touch real datasets are opt-in and run only when explicitly requested (see `docs/implementation_plan.md`).
 - **ML governance is mandatory, not aspirational.** Every ML component must pass the five-component governance standard (baseline / OOS validation / pre-specified tolerance / out-of-support detector / fallback) before deployment.
-- **AI-assisted development is disclosed.** All AI assistance is recorded in the manuscript's AI-disclosure section; AI systems are not authors and are not accountable scientific contributors.
+- **AI-assisted development is disclosed.** All AI assistance is attributed to the collaborator pseudonym **theonlymuffinbot** and recorded in the manuscript's AI-disclosure section; theonlymuffinbot is not an author and is not an accountable scientific contributor.
 
 ### Quality bar
 
@@ -151,7 +164,7 @@ The implementation plan ([`docs/implementation_plan.md`](docs/implementation_pla
 For first-time readers, the recommended order is:
 
 1. This README — scope and limitations.
-2. [`AGENTS.md`](AGENTS.md) — operating principles for humans and AI assistants in this repo.
+2. [`AGENTS.md`](AGENTS.md) — operating principles for humans and theonlymuffinbot in this repo.
 3. [`docs/pnas_unified_multipleril_article.md`](docs/pnas_unified_multipleril_article.md) — full hazard-module design.
 4. [`docs/Literature_and_methodology_review.md`](docs/Literature_and_methodology_review.md) — broader literature and methodology context.
 5. [`docs/implementation_plan.md`](docs/implementation_plan.md) — phase-by-phase build-out plan.
