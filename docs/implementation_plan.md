@@ -382,13 +382,13 @@ Define the canonical schema as a `dataclass`:
 ```python
 @dataclass(frozen=True)
 class SparseEvent:
-    peril_id: int                 # 0=TC_wind, 1=TC_surge, ...
+    peril_id: int  # 0=TC_wind, 1=TC_surge, ...
     event_id: int
     year: int
-    rows: np.ndarray              # int16
-    cols: np.ndarray              # int16
-    vals: np.ndarray              # float32
-    intensity_metric: str         # "m/s", "mm", "m", "FRP", "SPI", "mm_SLR"
+    rows: np.ndarray  # int16
+    cols: np.ndarray  # int16
+    vals: np.ndarray  # float32
+    intensity_metric: str  # "m/s", "mm", "m", "FRP", "SPI", "mm_SLR"
 ```
 
 A `validate(event)` function checks: dtype compliance, shape parity, intensity-metric ↔ peril-id consistency, no NaN, value bounds, and that no row/col exceeds grid bounds. The validator is invoked at write time and at the boundary of every Phase 3 stage.
