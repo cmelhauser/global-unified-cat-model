@@ -112,6 +112,7 @@ exclude_lines = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "aws/tests"]
+pythonpath = ["."]
 addopts = "-q --strict-markers"
 markers = [
     "slow: marks tests as slow",
