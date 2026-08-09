@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: >
+  If you use this software or its outputs in published research, please cite it
+  using the metadata below.
+type: software
+title: "Global Unified Catastrophe Hazard Model (GUCM-H)"
+version: 0.0.1
+date-released: "2026-08-09"
+abstract: >
+  An open, AI-first global multi-peril catastrophe hazard module built from free
+  public NWP/reanalysis and observational data. Hazard-only; research-corpus-led.
+authors:
+  - family-names: Melhauser
+    given-names: Christopher
+    orcid: "https://orcid.org/0009-0000-4234-5419"
+    email: christopher.melhauser@gmail.com
+  - name: "theonlymuffinbot"
+license: MIT
+repository-code: "https://github.com/cmelhauser/global-unified-cat-model"
+keywords:
+  - catastrophe model
+  - hazard
+  - multi-peril
+  - ERA5
+  - open science
+  - extreme value theory

@@ -1,0 +1,40 @@
+"""AWS adapter tests."""
+
+from __future__ import annotations
+
+import run_pipeline_aws
+from gucm_aws import __version__
+from gucm_aws.config import AwsConfig, load_default_config
+
+
+def test_version():
+    assert __version__ == "0.0.1"
+
+
+def test_default_config():
+    cfg = load_default_config()
+    cfg.validate()
+    assert cfg.region == "us-east-1"
+
+
+def test_config_validation_errors():
+    try:
+        AwsConfig(region="").validate()
+        raise AssertionError("expected ValueError")
+    except ValueError:
+        pass
+    try:
+        AwsConfig(cluster="").validate()
+        raise AssertionError("expected ValueError")
+    except ValueError:
+        pass
+
+
+def test_cli_dry_run(capsys):
+    assert run_pipeline_aws.main(["--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert "aws dry-run ok" in out
+
+
+def test_cli_default():
+    assert run_pipeline_aws.main([]) == 0

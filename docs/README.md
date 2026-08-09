@@ -1,20 +1,16 @@
-# Documentation index (GUCM-H)
+# Documentation index (GUCM-H v0.0.1)
 
-Active development is on branch **`v0.0.1`** (package `0.0.1`). The repo is
-**manuscript-led with Phase 0–2 code scaffolding** (`gucm/`, `perils/`, `tests/`).
-The reading order below matches the canonical order in `AGENTS.md`.
+Active branch: **`v0.0.1`**. AI collaborator: **theonlymuffinbot**.
 
-## Core documents
-
-- `README.md`: Project scope, limitations, repository layout, branch workflow, and governance summary.
-- `AGENTS.md`: Operating guide for humans and the AI collaborator **theonlymuffinbot** (non-negotiable rules).
-- `CONTRIBUTING.md`: Branch workflow (`v0.0.1` base), CI commands, PR targets.
-- `docs/pnas_unified_multipleril_article.md`: Draft PNAS-style manuscript describing the GUCM-H architecture and scientific rationale.
-- `docs/Literature_and_methodology_review.md`: Literature review + methodology plan and reading list (hazard-only scope note included).
-- `docs/implementation_plan.md`: Phase-by-phase implementation plan with explicit pipeline contracts, CI gates, and acceptance criteria.
-
-## Notes
-
-- The GUCM-H is a **hazard-only** module. Exposure, vulnerability, and financial loss analytics are intentionally out of scope for this repository.
-- Earthquake/tsunami/volcanic perils are out of scope for the GUCM-H and should not appear in implementation phases.
-- All AI collaboration is attributed to **theonlymuffinbot**.
+| Doc | Role |
+|-----|------|
+| [PLAN.md](PLAN.md) | Master build plan (start here for strategy) |
+| [ai_instructions.md](ai_instructions.md) | Always / never for agents |
+| [GIT_REMOTES.md](GIT_REMOTES.md) | Origin-only remotes |
+| [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) | Public data inventory |
+| [literature_review.md](literature_review.md) | Living corpus index |
+| [methodology.md](methodology.md) | Methods (stub) |
+| [reproduce.md](reproduce.md) | Reproducibility notes |
+| [HANDOFF.md](HANDOFF.md) | Session handoff |
+| [RUN_NOTES.md](RUN_NOTES.md) | Operator run state |
+| [research_corpus/](research_corpus/) | Bibliographic records + notes |

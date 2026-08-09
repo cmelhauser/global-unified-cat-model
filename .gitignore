@@ -1,21 +1,69 @@
+# ── Data directory (generated pipeline outputs) ─
+data/
+
+# ── Local scratch (ad-hoc scripts, plots, draft PDFs) ─────────────────────────
+tmp/
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+logs/
+
+# ── Rendered figures / generated reports ──────────────────────────────────────
+docs/figures/
+
+# ── Scripts archive (v1.0 legacy scripts) ─────────────────────────────────────
+scripts/archive/
+
+# ── Python artifacts ──────────────────────────────────────────────────────────
 __pycache__/
-*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.cache/
+.venv/
+venv/
+env/
+.env
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
-.venv/
-venv/
-dist/
-build/
-*.egg-info/
 
-# Data / outputs (keep structure via .gitkeep)
-# Ignore all data, but allow committing directory skeleton via .gitkeep.
-data/*
-!data/**/
-!data/**/.gitkeep
-data/outputs/env_check.json
+# ── Raster / gridded data / model outputs ─────────────────────────────────────
+*.tif
+*.tiff
+*.nc
+*.npy
+*.npz
+*.grib2
+*.grib
+*.gz
 
-# Notebooks (if added later)
-notebooks/
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
 
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ── Editor / IDE ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Claude Code ───────────────────────────────────────────────────────────────
+CLAUDE.md

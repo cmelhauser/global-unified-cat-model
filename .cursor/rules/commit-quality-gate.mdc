@@ -1,0 +1,19 @@
+---
+description: Mandatory 100% coverage, green CI, and docs sync before every commit
+alwaysApply: true
+---
+
+# Commit quality gate (non-negotiable)
+
+Before every `git commit` in this repository:
+
+1. Sync documentation and agent files with the change (`AGENTS.md`,
+   `docs/ai_instructions.md`, `CONTRIBUTING.md`, `README.md`, `docs/PLAN.md`).
+2. Run:
+
+```bash
+./scripts/quality_gate.sh
+```
+
+3. Do not use `--no-verify` unless the user explicitly orders it.
+4. Push only to `origin`. CI on `main` / `v*` must stay green.

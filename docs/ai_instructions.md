@@ -1,0 +1,25 @@
+# AI Instructions — GUCM-H v0.0.1
+
+**AI collaborator identity:** Credit all AI work as **theonlymuffinbot**.
+Scientific accountability: Christopher Melhauser. Sole remote: `origin`
+(`cmelhauser/global-unified-cat-model`). See `docs/GIT_REMOTES.md`.
+
+## Always do
+
+1. Read `AGENTS.md` and `docs/PLAN.md` before implementing.
+2. Prefer research-corpus-backed methods; cite sources.
+3. Keep sparse event representation; import constants from `scripts/_config.py`.
+4. Add tests + docs with every behavior change.
+5. Run `./scripts/quality_gate.sh` before every commit.
+6. Keep 100% coverage on `scripts`+`run_pipeline` and `gucm_aws`+`run_pipeline_aws`.
+7. Push only to `origin`; open PRs against `cmelhauser/global-unified-cat-model`.
+
+## Never do
+
+1. Add paywalled primary datasets.
+2. Add exposure / vulnerability / insured-loss modules.
+3. Add earthquake / tsunami / volcanic generation.
+4. Materialize dense global event cubes.
+5. Invent citations.
+6. Use a second git remote or `--no-verify` without explicit user order.
+7. Lower coverage `fail_under` without user sign-off and a versioned policy change.
