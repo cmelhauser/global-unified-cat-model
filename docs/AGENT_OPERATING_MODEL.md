@@ -1,0 +1,63 @@
+# Agent operating model
+
+AI contributors are credited as **theonlymuffinbot**. Christopher Melhauser
+retains scientific authority for scope, methods, citations, release, and
+credentials. This model is designed for parallel investigation with controlled
+integration, not parallel editing of the same scientific decision.
+
+## Work lanes
+
+| Lane | Parallel work | Shared write boundary | Completion evidence |
+|---|---|---|---|
+| Corpus | One agent per peril plus shared/governance | Its own `research_corpus/<lane>/` directory | Complete source records and synthesis |
+| Data | One agent per data family (reanalysis, tracks, radar, hydro, fire, coastal) | A claimed table section in `DATA_AVAILABILITY.md` | Product IDs, terms, access test, citation |
+| Validation | One agent per peril | Its proposed decision record | Independent holdout design and metrics |
+| Engineering | One agent per bounded contract or stage | Claimed package/file set | Tests, manifest, docs, quality gate |
+| Review | Independent agent after implementation | No direct implementation files | Evidence-backed review findings |
+
+## Parallelism rules
+
+1. Assign a bounded deliverable, file ownership, acceptance criteria, and a
+   stop condition to every agent.
+2. Use a **single-writer** rule for shared indexes, `scripts/_config.py`,
+   schemas, `docs/methodology.md`, `docs/PLAN.md`, dependency files, and CI.
+   Other agents submit findings or focused patches to the integrator.
+3. Parallel research agents may not decide a method. They produce comparable
+   evidence cards; the integrator prepares an options record for human approval.
+4. Run implementation agents only after the relevant decision record is
+   accepted. Keep agents on disjoint packages and tests to avoid merge churn.
+5. A reviewer agent verifies citations, public-data status, sparse safety, and
+   test evidence before the integrator runs the mandatory quality gate.
+
+## Recommended execution waves
+
+**Wave 1 — evidence (6–8 agents):** six peril corpus lanes, one shared
+multi-peril/dependence lane, and one data-access lane. The single writer merges
+their summaries into the review and inventory.
+
+**Wave 2 — design (up to 4 agents):** a shared-contract author, a validation/UQ
+author, an engineering feasibility reviewer, and an independent research
+reviewer. Human approval is the wave exit.
+
+**Wave 3 — vertical slice (3 agents):** one Stage-01 implementation owner, one
+contract/test owner, and one documentation/validation owner. A fourth agent may
+review, but only the integrator changes shared files.
+
+**Wave 4 — scale-out:** repeat a three-agent vertical slice for each approved
+peril. Do not run two changes that edit the same shared schema, grid registry,
+or orchestrator concurrently.
+
+## Agent task template
+
+```text
+Objective: <one verifiable result>
+Scope: <allowed directories/files; explicit exclusions>
+Inputs: <corpus records, decision IDs, data-source rules>
+Deliverables: <files, tests, evidence>
+Acceptance: <observable checks and required citations>
+Stop condition: <what requires human/integrator decision>
+```
+
+Use a short handoff containing changed files, commands run, evidence links, and
+unresolved assumptions. Never use agents to bypass secrets, licence terms, or
+the corpus-first approval gate.

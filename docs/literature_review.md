@@ -1,6 +1,9 @@
 # Literature review (living index)
 
-Phase B populates this file and `docs/research_corpus/`.
+Phase 1 populates this index and `docs/research_corpus/`. It must summarize and
+link evidence cards; it is not a substitute for them. No proposed method becomes
+part of `docs/methodology.md` until its citation record and decision status are
+clear.
 
 Seed themes (to expand with citations):
 

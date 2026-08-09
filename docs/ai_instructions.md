@@ -13,6 +13,10 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
 5. Run `./scripts/quality_gate.sh` before every commit.
 6. Keep 100% coverage on `scripts`+`run_pipeline` and `gucm_aws`+`run_pipeline_aws`.
 7. Push only to `origin`; open PRs against `cmelhauser/global-unified-cat-model`.
+8. Use `docs/AGENT_OPERATING_MODEL.md` for parallel work; preserve single-writer
+   ownership for shared contracts, constants, indexes, CI, and dependency files.
+9. Create an accepted decision record before adding a science stage, primary
+   input, grid choice, schema, or methodology claim.
 
 ## Never do
 
@@ -23,3 +27,5 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
 5. Invent citations.
 6. Use a second git remote or `--no-verify` without explicit user order.
 7. Lower coverage `fail_under` without user sign-off and a versioned policy change.
+8. Treat a corpus note, a candidate dataset, or a parallel agent's finding as
+   authorization to implement science without an accepted decision.

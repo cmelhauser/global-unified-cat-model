@@ -6,6 +6,17 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Changed
+
+- Added a contract-oriented target architecture, decision-record directory,
+  organized research-corpus lanes, versioned schema location, and project-wide
+  research-first delivery plan.
+- Added the parallel-agent operating model with single-writer integration rules.
+- Added a tool-neutral cross-agent handoff guide for ChatGPT, Cursor, Claude,
+  and human collaborators.
+- Made pipeline stage selection reject unregistered requests instead of silently
+  accepting them; expanded policy consistency coverage for planning artifacts.
+
 ## [0.0.1] - 2026-08-09
 
 ### Added

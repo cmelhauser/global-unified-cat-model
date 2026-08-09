@@ -1,96 +1,133 @@
-# GUCM-H Master Plan (v0.0.1)
+# GUCM-H project plan (v0.0.1)
 
-> Living plan. Owned by the maintainer; executed primarily by **theonlymuffinbot**
-> under human scientific direction. Branch: `v0.0.1`.
+This is the single delivery plan for the Global Unified Catastrophe Hazard Model.
+It controls sequencing; `docs/ARCHITECTURE.md` controls code and data contracts;
+`docs/AGENT_OPERATING_MODEL.md` controls parallel execution. The project is
+hazard-only, public-data-only, sparse end-to-end, and credits AI work as
+**theonlymuffinbot**.
 
-## Goal
+## Delivery rules
 
-Produce an auditable, reproducible **global multi-peril catastrophe hazard
-module** using only free public data, grounded in a research corpus and
-state-of-the-art methods, with AI-first construction and operation of the
-pipeline (code, literature synthesis, algorithm design, testing, monitoring).
+- **Research gate:** no peril method, primary input, or science stage is
+  implemented until its corpus evidence, public licence/access, validation
+  design, uncertainty treatment, and fallback behavior are documented.
+- **Decision gate:** grid, ClimateState, schemas, shared data, and every method
+  choice require an accepted record in `docs/decisions/`.
+- **Engineering gate:** each change includes tests and documentation, preserves
+  100% coverage, and passes `./scripts/quality_gate.sh` before commit.
+- **Release gate:** no release is made without independent observational
+  validation, reproducible manifests, and a stated uncertainty scope.
 
-## Design principles
+## Work breakdown and exit criteria
 
-1. **Research corpus first** — methods are chosen from cited literature, not invented ad hoc.
-2. **Public data only** — NOAA, ECMWF/CDS (ERA5), open radar/satellite, METAR/ASOS, IBTrACS/HURDAT2, GFED/MTBS, GloFAS/open flood, etc.
-3. **AI-first execution** — theonlymuffinbot drives implementation, research synthesis, and pipeline ops; human accepts scientific decisions.
-4. **Physics → statistics → governed ML** — ML only with baseline, OOS design, tolerance, OOD detector, fallback.
-5. **Sparse end-to-end** — `(rows, cols, vals)` event schema; no dense global cubes.
-6. **Hazard-only** — no exposure / vulnerability / financial loss in this repo.
-7. **Hail-repo engineering mirror** — quality gate, 100% coverage, origin-only remotes, numbered stages, manifests.
+### 0. Foundation — complete
 
-## Phased roadmap
+The repository has governance, a dry-run orchestrator, local/AWS test gates,
+and a sparse-first rule. The remaining foundation work is contract-led and is
+scheduled in Phase 2, rather than pre-creating unapproved science modules.
 
-### Phase A — Repository substrate (this commit)
+**Exit evidence:** CI and quality gate green; sole `origin` remote; branch
+protection/review workflow in use; no loss or excluded-peril code.
 
-- [x] Wipe prior scaffold; mirror hail engineering structure
-- [x] Governance: AGENTS, ai_instructions, GIT_REMOTES, quality gate, CI
-- [x] Minimal `scripts/_config|_logging|_io`, `run_pipeline.py --dry-run`
-- [x] AWS adapter skeleton (`gucm_aws`) with 100% coverage gate
-- [x] Plan + empty research corpus directory
+### 1. Evidence and data inventory
 
-### Phase B — Research corpus
+Run the parallel evidence wave described in the agent operating model.
 
-- [ ] Systematic literature harvest per peril (TC, SCS/hail, flood, wildfire, drought, coastal/SLR)
-- [ ] Populate `docs/research_corpus/` with bibliographic records + method notes
-- [ ] Fill `docs/literature_review.md` and draft `docs/methodology.md`
-- [ ] Data inventory in `docs/DATA_AVAILABILITY.md` with license/access notes
-- [ ] Pre-specify validation designs and uncertainty taxonomy
+1. Create corpus records for shared multi-peril topics, each in-scope peril,
+   and scientific/ML governance.
+2. Build the data inventory with product identifiers, publisher, access route,
+   licence/terms, native coverage, update behavior, intended role, and citation.
+3. Separate inputs, calibration data, and independent validation data. No
+   observational data may silently serve two roles without a documented split.
+4. Draft each peril's method options, validation design, and uncertainty
+   taxonomy; record rejected sources/options as well as preferred ones.
 
-### Phase C — Shared physical backbone
+**Exit evidence:** all corpus folders contain reviewable records; every proposed
+primary input passes the public-access check; methodology contains citations
+rather than unsupported assertions; decision-ready options exist for each
+shared contract and first pilot peril.
 
-- [ ] ERA5 / ERA5-Land feature cache (versioned checksums)
-- [ ] Shared `ClimateState` stream for inter-peril dependence
-- [ ] Global grid registry in `scripts/_config.py` (resolution versioned)
-- [ ] Sparse event schema + CI dense-allocation guard
+### 2. Shared contracts and physical backbone
 
-### Phase D — Per-peril pipelines (hail-style numbered stages)
+After approval, add versioned schemas for sparse events, artifacts, runs,
+features, and validation results. Define grid identity, coordinate convention,
+missing-data policy, units/time standard, deterministic randomness, checksum
+policy, and data-retention layout. Implement the shared ERA5/ERA5-Land feature
+cache only after the relevant data decision is accepted.
 
-For each in-scope peril, implement stages roughly:
+Define a testable `ClimateState` interface for inter-peril dependence without
+inventing a dependence model. The implementation must retain enough metadata to
+audit conditioning and reproduce a catalog.
 
-`01 ingest → 02 NWP features → 03 validation obs → 04–08 historical events → 09–11 EVT/freq → 12 mask → 13 stochastic → 14 figures/ML-gov`
+**Exit evidence:** accepted decisions; schemas with contract tests; no dense
+global allocation in tests or implementation; deterministic manifest and cache
+smoke run using approved public sample data.
 
-- [ ] Tropical cyclone (wind; later surge/inland flood coupling)
-- [ ] Severe convective storm / hail (global extension from CONUS patterns)
-- [ ] Riverine / pluvial flood
-- [ ] Wildfire
-- [ ] Drought
-- [ ] Coastal inundation / SLR convolution
+### 3. First vertical slice — one approved peril
 
-### Phase E — Multi-peril integration + UQ
+Choose a pilot only after Phase 1 review; do not assume priority from this plan.
+Implement the smallest complete path:
 
-- [ ] Shared catalog integration preserving climate-conditioned co-occurrence
-- [ ] Outer-loop uncertainty quantification
-- [ ] Cross-peril consistency audits (theonlymuffinbot + CI)
+`01 ingest → 02 feature cache → 03 independent validation ingest → historical event representation → baseline frequency/intensity → sparse catalog → validation report`
 
-### Phase F — Validation + release
+Implement the physics/statistics baseline first. Any ML addition requires an
+explicit baseline comparison, out-of-sample design, tolerance, OOD detector,
+and fallback.
 
-- [ ] Independent observational validation (stations, gauges, reports — validation only)
-- [ ] Manuscript + Zenodo archive
-- [ ] Tagged `v1.0.0` hazard release
+**Exit evidence:** reproducible local dry run, versioned manifests, contract
+tests, independent validation output, uncertainty statement, and scientific
+acceptance review.
 
-## AI operating loop
+### 4. Peril scale-out
 
-```text
-scientific intent → corpus synthesis → algorithm proposal → human accept/reject
-  → theonlymuffinbot implements → quality_gate + CI → dry-run/smoke → human review
-  → harden → manifest + docs → next slice
-```
+Apply the vertical-slice template to tropical cyclone wind, severe convection/
+hail, riverine/pluvial flood, wildfire, drought, and coastal inundation. Each
+peril receives isolated code, tests, data manifests, validation, and a decision
+record before integration. Coupled hazards are modeled only when their shared
+data/method decision is accepted.
 
-Human intervention is reserved for: scope, method acceptance, citation
-integrity, release tagging, and secrets/credentials.
+**Exit evidence per peril:** all Phase 3 evidence plus documented interface
+compatibility with the shared grid, ClimateState, sparse catalog, and UQ APIs.
 
-## Out of scope
+### 5. Multi-peril integration and uncertainty quantification
 
-- Earthquake / tsunami / volcanic eruption
-- Exposure inventories, vulnerability/MDR, financial/treaty loss
-- Paywalled datasets as primary inputs
-- Dense global event cubes
+Integrate approved catalogs through shared contracts, retaining climate-state
+conditioning and provenance. Implement outer-loop uncertainty sampling and
+cross-peril consistency audits. Demonstrate that aggregation does not turn
+sparse events into dense global cubes.
 
-## Immediate next actions
+**Exit evidence:** reproducible integrated catalog; co-occurrence diagnostics;
+uncertainty decomposition; performance/memory benchmark; independent review.
 
-1. Expand `docs/DATA_AVAILABILITY.md` with concrete product IDs and access APIs.
-2. Seed `docs/research_corpus/` with priority papers per peril.
-3. Propose global grid + ClimateState contracts in `docs/methodology.md`.
-4. Add Stage-01 ERA5 download skeleton once corpus + data licenses are listed.
+### 6. Operational hardening and release
+
+Add resumable orchestration, artifact registry/retention, public-data access
+monitoring, cloud parity, and a reproducible release bundle. Prepare manuscript,
+Zenodo archive, model card, and tagged `v1.0.0` only after validation scope is
+accepted.
+
+**Exit evidence:** clean-room reproduction, security review, full validation
+report, release provenance, and maintainer sign-off.
+
+## Decision sequence
+
+1. Corpus/data acceptance and pilot-peril selection.
+2. Grid, coordinate, sparse-event, manifest, and ClimateState contracts.
+3. First-stage data and validation decision.
+4. Baseline method acceptance.
+5. Peril expansion decisions.
+6. Multi-peril dependence/UQ decision.
+7. Release scope decision.
+
+## What can run in parallel
+
+Corpus and data work may run in parallel by peril/data family, as may later
+peril-local vertical slices. Contracts, shared constants, shared indexes,
+dependency files, CI, and release artifacts have one owner at a time. See
+`docs/AGENT_OPERATING_MODEL.md` for the concrete lane and handoff model.
+
+## Immediate next action
+
+Start Phase 1 with corpus records and a data-source inventory. Do not add an
+ERA5 download stage, grid selection, or peril implementation until that evidence
+wave has been reviewed and the corresponding decisions are accepted.

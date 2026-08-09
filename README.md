@@ -15,7 +15,9 @@ no exposure, vulnerability, or financial loss.
 > mirrors the engineering structure and governance of
 > [`us-hail-cat-model`](https://github.com/cmelhauser/us-hail-cat-model) and
 > starts from a research corpus + plan before pipeline science lands.
-> See [`docs/PLAN.md`](docs/PLAN.md).
+> See [`docs/PLAN.md`](docs/PLAN.md),
+> [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and
+> [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md).
 
 ---
 
@@ -80,12 +82,14 @@ python run_pipeline.py --dry-run
 | Doc | Purpose |
 |-----|---------|
 | [`docs/PLAN.md`](docs/PLAN.md) | Master plan — research corpus → algorithms → pipeline → validation |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
+| [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
 | [`AGENTS.md`](AGENTS.md) | Rules for humans + theonlymuffinbot |
 | [`docs/ai_instructions.md`](docs/ai_instructions.md) | Always / never for agents |
 | [`docs/GIT_REMOTES.md`](docs/GIT_REMOTES.md) | Origin-only git policy |
 | [`docs/DATA_AVAILABILITY.md`](docs/DATA_AVAILABILITY.md) | Candidate public data sources |
 | [`docs/literature_review.md`](docs/literature_review.md) | Living research corpus index |
-| [`docs/methodology.md`](docs/methodology.md) | Methods (stub — to be filled from corpus) |
+| [`docs/methodology.md`](docs/methodology.md) | Corpus- and decision-backed methods (currently intentionally unselected) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Branch / PR / quality-gate workflow |
 
 ## License

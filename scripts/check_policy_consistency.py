@@ -14,8 +14,17 @@ REQUIRED_FILES = (
     "README.md",
     "CONTRIBUTING.md",
     "docs/PLAN.md",
+    "docs/ARCHITECTURE.md",
+    "docs/AGENT_OPERATING_MODEL.md",
+    "docs/AGENT_HANDOFF.md",
     "docs/ai_instructions.md",
+    "docs/DATA_AVAILABILITY.md",
     "docs/GIT_REMOTES.md",
+    "docs/literature_review.md",
+    "docs/methodology.md",
+    "docs/research_corpus/README.md",
+    "docs/decisions/README.md",
+    "schemas/README.md",
     "scripts/_config.py",
     "run_pipeline.py",
 )
@@ -25,6 +34,10 @@ REQUIRED_PHRASES = (
     ("AGENTS.md", "origin"),
     ("docs/GIT_REMOTES.md", "cmelhauser/global-unified-cat-model"),
     ("README.md", "v0.0.1"),
+    ("docs/PLAN.md", "Research gate"),
+    ("docs/ARCHITECTURE.md", "Sparse event contract"),
+    ("docs/AGENT_OPERATING_MODEL.md", "single-writer"),
+    ("docs/AGENT_HANDOFF.md", "Definition of ready"),
     ("scripts/_config.py", 'MODEL_VERSION = "0.0.1"'),
 )
 

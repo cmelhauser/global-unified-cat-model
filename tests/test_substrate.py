@@ -40,6 +40,29 @@ def test_run_pipeline_validate(tmp_path: Path, monkeypatch):
     assert run_pipeline.main(["--validate"]) == 0
 
 
+def test_stage_selection():
+    assert run_pipeline.select_stages(0, None) == _config.PIPELINE_STAGES
+    assert run_pipeline.select_stages(0, 0) == _config.PIPELINE_STAGES
+    try:
+        run_pipeline.select_stages(1, None)
+        raise AssertionError("expected ValueError")
+    except ValueError:
+        pass
+
+
+def test_run_pipeline_rejects_unregistered_stage():
+    try:
+        run_pipeline.main(["--only", "99"])
+        raise AssertionError("expected SystemExit")
+    except SystemExit as exc:
+        assert exc.code == 2
+    try:
+        run_pipeline.select_stages(0, 99)
+        raise AssertionError("expected ValueError")
+    except ValueError:
+        pass
+
+
 def test_validate_substrate_ok():
     run_pipeline.validate_substrate()
 

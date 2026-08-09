@@ -21,8 +21,9 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=f"{MODEL_NAME} orchestrator ({MODEL_VERSION})")
     p.add_argument("--dry-run", action="store_true", help="Write bootstrap manifest only")
     p.add_argument("--validate", action="store_true", help="Validate substrate configuration")
-    p.add_argument("--from", dest="from_stage", type=int, default=0)
-    p.add_argument("--only", dest="only_stage", type=int, default=None)
+    stage_selection = p.add_mutually_exclusive_group()
+    stage_selection.add_argument("--from", dest="from_stage", type=int, default=0)
+    stage_selection.add_argument("--only", dest="only_stage", type=int, default=None)
     return p
 
 
@@ -33,7 +34,18 @@ def validate_substrate() -> None:
         raise RuntimeError("AI collaborator identity drift")
 
 
-def run_bootstrap(dry_run: bool) -> dict:
+def select_stages(from_stage: int, only_stage: int | None) -> tuple[tuple[int, str, str], ...]:
+    """Select registered stages and reject requests the substrate cannot satisfy."""
+    if only_stage is not None:
+        selected = tuple(stage for stage in PIPELINE_STAGES if stage[0] == only_stage)
+    else:
+        selected = tuple(stage for stage in PIPELINE_STAGES if stage[0] >= from_stage)
+    if not selected:
+        raise ValueError("No registered pipeline stages match the requested selection")
+    return selected
+
+
+def run_bootstrap(dry_run: bool, stages: tuple[tuple[int, str, str], ...]) -> dict:
     ensure_dir("logs")
     ensure_dir("data")
     payload = {
@@ -41,7 +53,7 @@ def run_bootstrap(dry_run: bool) -> dict:
         "version": MODEL_VERSION,
         "ai_collaborator": AI_COLLABORATOR,
         "dry_run": dry_run,
-        "stages": [{"id": s[0], "key": s[1], "desc": s[2]} for s in PIPELINE_STAGES],
+        "stages": [{"id": s[0], "key": s[1], "desc": s[2]} for s in stages],
         "status": "bootstrap_ok",
     }
     write_json("logs/bootstrap_manifest.json", payload)
@@ -52,8 +64,12 @@ def run_bootstrap(dry_run: bool) -> dict:
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(list(argv) if argv is not None else None)
     validate_substrate()
+    try:
+        stages = select_stages(args.from_stage, args.only_stage)
+    except ValueError as exc:
+        build_parser().error(str(exc))
     # v0.0.1: emit bootstrap manifest for dry-run and validate until real stages exist.
-    run_bootstrap(dry_run=bool(args.dry_run) or not args.validate)
+    run_bootstrap(dry_run=bool(args.dry_run) or not args.validate, stages=stages)
     return 0
 
 

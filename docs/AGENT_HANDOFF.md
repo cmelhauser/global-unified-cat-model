@@ -1,0 +1,154 @@
+# Cross-agent handoff guide — GUCM-H v0.0.1
+
+This guide is intentionally tool-neutral. A new ChatGPT, Cursor, Claude, or
+human collaborator can use it as the operational starting point for the Global
+Unified Catastrophe Hazard Model (GUCM-H).
+
+## Read this first
+
+1. Read `README.md`, `AGENTS.md`, this guide, and `docs/PLAN.md` in that order.
+2. Read task-specific docs: `docs/ARCHITECTURE.md` for contracts,
+   `docs/AGENT_OPERATING_MODEL.md` for parallel work,
+   `docs/DATA_AVAILABILITY.md` for data, and `docs/research_corpus/README.md`
+   for research work.
+3. Inspect `git status --short --branch` before editing. Treat existing changes
+   as belonging to the current collaborator unless ownership is explicit.
+4. State the task boundary, files you will own, evidence required, and the
+   condition requiring an owner decision before making changes.
+
+## Project snapshot
+
+| Item | Current state |
+|---|---|
+| Version / branch | `0.0.1` / `v0.0.1` |
+| Current project phase | Phase 1 — evidence and data inventory |
+| Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
+| Immediate objective | Decision-ready corpus and public-data evidence, then pilot-peril selection |
+| AI credit | `theonlymuffinbot` |
+| Scientific authority | Christopher Melhauser |
+| Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
+
+The infrastructure and test suite are green. That is not authorization to
+choose a grid, download production data, or start a peril stage: those actions
+remain behind the research and decision gates.
+
+## Non-negotiable scope
+
+- Use public/open data only. Record source, licence/terms, access method, and
+  citation before proposing it as a primary input.
+- Deliver hazard only. Do not add exposure, vulnerability, MDR, financial loss,
+  policy, or treaty code.
+- Exclude earthquake, tsunami, and volcanic eruption.
+- Store events sparsely as `(rows, cols, vals)`; never materialize a dense
+  global event cube.
+- Keep grid and physical constants in `scripts/_config.py` only.
+- Do not invent citations or present a candidate source as an accepted method.
+- Build physics/statistics baselines before ML. ML needs a baseline, OOS split,
+  tolerance, OOD detector, and fallback.
+- Do not commit secrets, credentials, downloaded source data, or generated
+  artifacts. Use environment variables for credentials.
+
+## Repository map and ownership
+
+| Location | Purpose | Ownership rule |
+|---|---|---|
+| `docs/research_corpus/<lane>/` | Evidence cards and source notes | One researcher per lane |
+| `docs/DATA_AVAILABILITY.md` | Controlled public-data inventory | Single writer; others submit findings |
+| `docs/decisions/` | Proposed/accepted decisions | Integrator drafts; owner accepts |
+| `docs/methodology.md` | Approved methods only | Single writer after decision acceptance |
+| `schemas/vN/` | Versioned machine-readable contracts | Single writer plus contract review |
+| `scripts/_config.py`, `run_pipeline.py` | Shared constants and orchestration | Single writer |
+| `scripts/stages/`, `scripts/perils/` | Approved implementation only | Peril owner after approval |
+| `tests/contracts/`, `tests/integration/` | Contract and opt-in smoke tests | Offline by default |
+| `aws/` | Execution adapter only | No scientific logic |
+
+## Phase 1 work packages
+
+These tasks may proceed in parallel when each agent stays in its own corpus
+lane. They produce evidence, not production code.
+
+| ID | Task | Allowed write scope | Required result |
+|---|---|---|---|
+| R1 | Tropical cyclone evidence | `docs/research_corpus/tc/` | Open sources, data roles, method options, validation implications |
+| R2 | Severe convection/hail evidence | `docs/research_corpus/hail/` | Same evidence card set |
+| R3 | Flood evidence | `docs/research_corpus/flood/` | Riverine/pluvial separation where justified |
+| R4 | Wildfire evidence | `docs/research_corpus/wildfire/` | Method/data/validation cards |
+| R5 | Drought evidence | `docs/research_corpus/drought/` | Method/data/validation cards |
+| R6 | Coastal evidence | `docs/research_corpus/coastal/` | Inundation/SLR context and validation cards |
+| R7 | Shared dependence/UQ/ML governance | `shared/`, `governance/` corpus lanes | Evidence for contracts and governance choices |
+| R8 | Data-access audit | Findings only; no shared-index edit | Complete candidate rows for the integrator |
+
+Each evidence card follows `docs/research_corpus/README.md`. The integrator
+updates the literature review and data inventory, prepares options in
+`docs/decisions/`, and requests the owner's decision. Stop there; do not begin
+implementation on an assumed approval.
+
+## Implementation protocol after approval
+
+1. Reference the accepted decision record in the task and commit message.
+2. Add the smallest end-to-end slice, including manifest/provenance and sparse
+   behavior; do not pre-build future stages.
+3. Add or update offline unit/contract tests and user/operator documentation.
+4. Run focused tests while iterating, then the full gate:
+
+   ```bash
+   ./scripts/quality_gate.sh
+   python run_pipeline.py --dry-run
+   PYTHONPATH=aws python aws/run_pipeline_aws.py --dry-run
+   ```
+
+5. Confirm `git diff --check` and `git status --short` before staging.
+6. Never use `--no-verify` unless Christopher Melhauser explicitly directs it.
+
+## Parallel-agent coordination
+
+- Give every agent one observable deliverable, exclusive file ownership,
+  required evidence, and a stop condition.
+- Do not run concurrent edits to shared indexes, contracts, configuration, CI,
+  dependency files, or plans. The integrator is their single writer.
+- Keep research, implementation, and review separate. Research gathers evidence;
+  implementation works only from an accepted decision; review reports findings.
+- Review citations, public-data status, sparse safety, tests, and documentation
+  before integration.
+- Use `docs/AGENT_OPERATING_MODEL.md` for recommended waves and task templates.
+
+## Handoff format
+
+Leave the next collaborator a concise handoff with:
+
+```text
+Objective completed / remaining:
+Files changed and ownership:
+Decision or corpus evidence used:
+Commands run and results:
+Open risks, assumptions, or owner decisions required:
+Recommended next bounded task:
+```
+
+If blocked by a method, source licence, validation design, grid, shared schema,
+or credentials decision, stop and request direction rather than guessing.
+
+## Commit and push protocol
+
+Use the active branch unless the owner requests a new `codex/<topic>` branch.
+Commit only a coherent, tested change. Before committing, run the quality gate;
+after committing, verify the branch and push only to `origin`:
+
+```bash
+git status --short --branch
+./scripts/quality_gate.sh
+git add <explicit paths>
+git commit -m "docs: describe change"
+git push origin HEAD
+```
+
+Open pull requests against `main` only when stabilizing a release; otherwise
+follow the active-branch workflow in `CONTRIBUTING.md`. Do not add remotes or
+change remote URLs.
+
+## Definition of ready
+
+This handoff is ready when a new agent can identify the current phase, avoid
+scope violations, select an isolated Phase 1 task, know what evidence to
+produce, and know exactly when to stop for a decision. The next meaningful
+action is to launch the Phase 1 evidence/data work packages above.

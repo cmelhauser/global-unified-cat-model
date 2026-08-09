@@ -1,5 +1,36 @@
 # Research corpus
 
-Store bibliographic records, PDF notes, and method cards here during Phase B.
-Prefer open-access sources. Each entry should include: citation, licence/access,
-peril relevance, and proposed GUCM-H use (hazard input vs validation vs method).
+Store bibliographic records, open-access links, and method cards here during
+Phase 1. This directory is evidence, not a source-code staging area: a peril
+method may be proposed only after its supporting record is present.
+
+## Layout
+
+```text
+research_corpus/
+|-- shared/       # multi-peril architecture, dependence, uncertainty
+|-- tc/           # tropical cyclone
+|-- hail/         # severe convection and hail
+|-- flood/        # riverine and pluvial flood
+|-- wildfire/
+|-- drought/
+|-- coastal/      # coastal inundation and sea-level context
+`-- governance/   # ML governance, reproducibility, validation practice
+```
+
+Use one Markdown file per source or decision-relevant synthesis. File names use
+`YYYY_first-author_short-title.md`; do not commit copyrighted PDFs unless their
+licence explicitly permits redistribution.
+
+## Required record fields
+
+Every record must state:
+
+- Full citation, stable URL/DOI, and open-access/licence status.
+- Peril(s), spatial/temporal domain, data inputs, and whether each input is public.
+- Proposed use: method, hazard input, calibration, or independent validation.
+- Assumptions, known limitations, uncertainty treatment, and validation evidence.
+- The GUCM-H decision it supports, or why it was not adopted.
+
+Update `docs/literature_review.md` with the source's one-line synthesis and
+`docs/DATA_AVAILABILITY.md` whenever it introduces a candidate primary dataset.

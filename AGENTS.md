@@ -50,6 +50,11 @@ stages are implemented.
 |-- docs/literature_review.md
 |-- docs/methodology.md
 |-- docs/research_corpus/
+|-- docs/decisions/
+|-- docs/ARCHITECTURE.md
+|-- docs/AGENT_OPERATING_MODEL.md
+|-- docs/AGENT_HANDOFF.md
+|-- schemas/
 |-- scripts/_config.py
 |-- scripts/_logging.py
 |-- scripts/_io.py
@@ -63,11 +68,19 @@ stages are implemented.
 
 ## Default workflow for theonlymuffinbot
 
-1. Read `README.md` → this file → `docs/PLAN.md` → relevant docs.
+1. Read `README.md` → this file → `docs/AGENT_HANDOFF.md` → `docs/PLAN.md` → relevant docs.
 2. Prefer corpus-backed method choices; flag missing citations.
 3. Implement smallest vertical slice with tests + docs.
 4. Run `./scripts/quality_gate.sh` before committing.
 5. Push only to `origin`; open PRs with `--base main` when merging to stable.
+
+## Parallel AI work
+
+Use `docs/AGENT_OPERATING_MODEL.md` when dividing work. Give each agent a
+bounded deliverable and exclusive file ownership. Keep a single writer for
+shared contracts, constants, plans, methodology, data indexes, CI, and package
+configuration. Research agents collect comparable evidence; only an accepted
+decision record authorizes a science implementation.
 
 ## Companion pattern sources
 
