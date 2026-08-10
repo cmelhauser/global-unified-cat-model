@@ -34,7 +34,7 @@ implementation is selected.
 | [UNCERTAINTY_TAXONOMY.md](UNCERTAINTY_TAXONOMY.md) | Required uncertainty categories for later decisions and reports |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Target repository and contract architecture |
 | [AGENT_OPERATING_MODEL.md](AGENT_OPERATING_MODEL.md) | Parallel-agent work model and integration rules |
-| [AGENT_HANDOFF.md](AGENT_HANDOFF.md) | Tool-neutral pickup guide for AI and human collaborators |
+| [AGENT_HANDOFF.md](AGENT_HANDOFF.md) | Canonical pickup guide for Cursor, Claude, ChatGPT, and human collaborators |
 | [ai_instructions.md](ai_instructions.md) | Always / never for agents |
 | [GIT_REMOTES.md](GIT_REMOTES.md) | Origin-only remotes |
 | [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) | Public data-lead inventory and admission state machine |
@@ -42,7 +42,6 @@ implementation is selected.
 | [literature_review.md](literature_review.md) | Living corpus index |
 | [methodology.md](methodology.md) | Method status, cited options, and decision framework |
 | [reproduce.md](reproduce.md) | Reproducibility notes |
-| [HANDOFF.md](HANDOFF.md) | Dated session snapshot (canonical handoff above) |
 | [RUN_NOTES.md](RUN_NOTES.md) | Operator run state |
 | [research_corpus/](research_corpus/) | Bibliographic records + notes |
 | [decisions/](decisions/) | Proposed, accepted, rejected, and superseded technical/scientific decisions |

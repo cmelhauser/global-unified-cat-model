@@ -52,3 +52,11 @@ through D-04, or Coastal C-01 through C-04 as evidence-card shorthand. They
 are not decision records and do not grant authority. Their canonical
 all-peril dependency path is defined in
 [PERIL_DEPENDENCY_MAP.md](../PERIL_DEPENDENCY_MAP.md).
+
+## Current routing
+
+Decision 0004 governs the current all-peril GF1--GF3 sequence and supersedes
+the earlier **sequencing implication** of Decisions 0001 and 0002 without
+rewriting their accepted historical evidence. Decision 0002 remains the
+TC-only D1 intent; Decision 0003 remains a paused TC D2--D7 proposal. Use the
+[decision register](../DECISION_REGISTER.md) for the current order.

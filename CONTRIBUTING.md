@@ -21,6 +21,10 @@ That script mirrors GitHub Actions CI: policy/docs consistency, syntax check,
 ruff lint/format, 100% coverage on the substrate + AWS stub, and dry-runs.
 Do not use `--no-verify` unless the maintainer explicitly orders it.
 
+For an additional local guard after installing the development dependencies, run
+`pre-commit install`. This is optional and does not replace manually running
+the full quality gate before a commit.
+
 ### PR checklist
 
 - Target `v0.0.1` for ongoing work (or `main` when stabilizing a release)

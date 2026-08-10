@@ -1,7 +1,6 @@
 # Optional AWS / Fargate adapter (skeleton)
 
-This package mirrors the engineering home for cloud execution from
-`us-hail-cat-model/aws`, adapted as `gucm_aws`.
+This package contains the optional cloud-execution adapter, `gucm_aws`.
 
 **Status (v0.0.1):** configuration + CLI dry-run stub only. No reanalysis
 product, grid, cache, or peril stage is selected. Full ECS/CDK orchestration is

@@ -108,8 +108,9 @@ authorization.
 
 **Hard stop:** do not accept credentials, retrieve primary data, create a
 cache, write a schema producer, select a numeric grid, or implement a science
-stage until the compatible D2--D7 package is accepted. Official landing-page,
-terms, and metadata checks remain permissible research activity before D4.
+stage until the all-peril GF5 handoff and compatible D2--D7 package are
+accepted. Official landing-page, terms, and metadata checks remain permissible
+research activity before D4.
 
 **Required package artifacts:** a source-lineage map, validation
 pre-registration, operational-versus-retrospective/as-of policy, contract test

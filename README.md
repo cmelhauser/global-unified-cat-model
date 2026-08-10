@@ -11,10 +11,8 @@ no exposure, vulnerability, or financial loss.
 
 **Active development branch:** `v0.0.1` · **AI collaborator:** `theonlymuffinbot`
 
-> Greenfield reset (2026-08-09). Prior scaffold removed. This repository now
-> mirrors the engineering structure and governance of
-> [`us-hail-cat-model`](https://github.com/cmelhauser/us-hail-cat-model) and
-> starts from a research corpus + plan before pipeline science lands.
+> The v0.0.1 baseline is research-first: it starts from a curated corpus and
+> decision plan before pipeline science lands.
 > See [`docs/PLAN.md`](docs/PLAN.md),
 > [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and
 > [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md).
@@ -76,13 +74,7 @@ global-unified-cat-model/
 |-- data/                     <- generated outputs (gitignored)
 |-- logs/                     <- run logs (gitignored)
 |-- .github/                  <- CI + issue/PR templates
-|-- .cursor/                  <- commit quality-gate hook
 ```
-
-Companion pattern references (not upstream remotes):
-
-- [`us-hail-cat-model`](https://github.com/cmelhauser/us-hail-cat-model)
-- [`us-hurricane-cat-model`](https://github.com/cmelhauser/us-hurricane-cat-model)
 
 ## Quick start
 
@@ -107,7 +99,7 @@ python3 run_pipeline.py --dry-run
 | [`docs/PERIL_DEPENDENCY_MAP.md`](docs/PERIL_DEPENDENCY_MAP.md) | Shared-context, regionalization, validation, and cross-peril boundaries for every in-scope peril |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
 | [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
-| [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Tool-neutral, current-state onboarding and handoff guide |
+| [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Canonical current-state handoff for Cursor, Claude, ChatGPT, and human collaborators |
 | [`AGENTS.md`](AGENTS.md) | Rules for humans + theonlymuffinbot |
 | [`docs/ai_instructions.md`](docs/ai_instructions.md) | Always / never for agents |
 | [`docs/GIT_REMOTES.md`](docs/GIT_REMOTES.md) | Origin-only git policy |

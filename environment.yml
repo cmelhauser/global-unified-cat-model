@@ -23,5 +23,3 @@ dependencies:
   - ruff>=0.4
   - mypy>=1.0
   - pre-commit>=3.0
-  - pip:
-      - -e .[dev]

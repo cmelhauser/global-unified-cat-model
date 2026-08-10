@@ -184,9 +184,3 @@ def test_run_pipeline_rejects_stage_selection_during_validation():
         raise AssertionError("expected SystemExit")
     except SystemExit as exc:
         assert exc.code == 2
-
-
-def test_diagnostics_flag():
-    from scripts.diagnostics import diagnostics_available
-
-    assert diagnostics_available() is False

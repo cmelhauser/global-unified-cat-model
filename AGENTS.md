@@ -21,7 +21,7 @@ stages are implemented.
 - Version: **0.0.1**
 - Active branch: **`v0.0.1`**
 - Output: gridded multi-peril hazard (eventual); not financial loss
-- Pipeline: structure mirrored from companion hail model; stages TBD from PLAN
+- Pipeline: research-first bootstrap; stages TBD from PLAN
 - Python: 3.10+
 
 ## Non-negotiable rules
@@ -71,13 +71,16 @@ stages are implemented.
 
 ## Default workflow for theonlymuffinbot
 
-1. Read `README.md` → this file → `docs/AGENT_HANDOFF.md` →
-   `docs/DECISION_REGISTER.md` → the active decision record → `docs/PLAN.md`
-   → relevant docs. Before proposing any regional/peril work, also read
+1. Read `README.md` → this file → `docs/AGENT_HANDOFF.md` → accepted
+   `docs/decisions/0004-global-foundation-resequencing.md` →
+   `docs/DECISION_REGISTER.md` → `docs/PLAN.md` → relevant docs. Decision
+   0004 governs current GF1--GF3 work; Decision 0003 is a paused TC-only
+   branch. Before proposing any regional/peril work, also read
    `docs/GLOBAL_FOUNDATION_PLAN.md`, `docs/PERIL_DEPENDENCY_MAP.md`, and,
    after it is accepted, the applicable `docs/GLOBAL_CONTEXT_CONTRACT.md`.
 2. Prefer corpus-backed method choices; flag missing citations.
-3. Implement smallest vertical slice with tests + docs.
+3. Only after the applicable decisions are accepted, implement the smallest
+   vertical slice with tests + docs.
 4. Run `./scripts/quality_gate.sh` before committing.
 5. Push only to `origin`; open PRs with `--base main` when merging to stable.
 
@@ -92,9 +95,3 @@ research-only. An accepted GF4 package authorizes only its exact controlled
 analysis. Every later regional or peril package must declare its applicable
 Global Context Contract and dependency-map boundaries. Only GF5 plus a
 compatible accepted D2--D7 package authorizes a peril science implementation.
-
-## Companion pattern sources
-
-Engineering patterns (15-stage pipeline, sparse schema, quality gate, origin-only
-remotes) come from `us-hail-cat-model` / `us-hurricane-cat-model`. Adapt; do not
-copy peril-specific science into this global module without corpus justification.

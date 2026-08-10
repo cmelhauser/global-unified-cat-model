@@ -122,8 +122,8 @@ non-authorizing stage charter:
 |---|---|---|---|---|---|
 | `<assigned after D6>` | `<required>` | `<contract references>` | `<GF5 + D2--D7>` | `<required>` | `<required>` |
 
-Stage IDs are not inherited from a companion model and are not created merely
-to fill a pipeline diagram.
+Stage IDs are assigned only after an approved package defines a concrete
+implementation need; they are not created merely to fill a pipeline diagram.
 
 ## Acceptance checklist
 

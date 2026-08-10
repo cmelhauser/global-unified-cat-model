@@ -1,2 +1,0 @@
-# Runtime deps are declared in pyproject.toml.
-# Install: pip install -e ".[dev]"

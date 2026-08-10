@@ -30,13 +30,16 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - Tightened the pre-decision path: data-admission states, decision lifecycle,
   pilot package templates, evidence-pass provenance, static Markdown-link
   checks, non-mutating pipeline/AWS dry runs, and recursive format/syntax gates.
+- Removed unused placeholder directories, an unexercised Docker delivery
+  surface, a redundant dependency pointer, and a stale duplicate handoff;
+  made project descriptions self-contained.
 
 ## [0.0.1] - 2026-08-09
 
 ### Added
 
 - Greenfield reset: removed prior GUCM scaffold.
-- Hail-mirrored engineering substrate (scripts helpers, quality gate, CI,
+- Research-first engineering substrate (scripts helpers, quality gate, CI,
   origin-only remotes, AWS adapter skeleton, agent docs).
 - Master plan (`docs/PLAN.md`) for research-corpus-first, AI-first global
   multi-peril hazard development with **theonlymuffinbot**.
