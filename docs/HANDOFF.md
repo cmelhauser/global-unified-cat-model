@@ -15,8 +15,13 @@ file is a dated state snapshot and must not introduce a competing workflow.
   selecting a method; see [recent evidence synthesis](RECENT_EVIDENCE_SYNTHESIS.md)
 - Pre-decision audit complete; see [readiness](PRE_DECISION_READINESS.md) and
   [pilot package](PILOT_DECISION_PACKAGE.md)
-- Decisions 0001 and 0002 accepted 2026-08-10; global retrospective TC local-wind design intent selected
-- Decision 0003 is proposed but intentionally blocked pending D2 support, source terms/lineage, independent wind validation, and a complete non-ML footprint baseline
+- Decisions 0001 and 0002 accepted 2026-08-10; global retrospective TC local-wind design intent retained
+- Decision 0004 proposes a Global Foundation-first sequence: shared variables,
+  comparative reanalysis roles, descriptive dependence research, and
+  regionalization before the next regional/peril choice
+- Decision 0003 remains proposed and intentionally blocked/paused pending the
+  Global Foundation handoff, D2 support, source terms/lineage, independent
+  wind validation, and a complete non-ML footprint baseline
 
 ## Do not
 

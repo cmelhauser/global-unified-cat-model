@@ -5,13 +5,21 @@ Active branch: **`v0.0.1`**. AI collaborator: **theonlymuffinbot**.
 | Doc | Role |
 |-----|------|
 | [PLAN.md](PLAN.md) | Master build plan (start here for strategy) |
+| [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md) | Proposed global-first sequencing, gates, and agent waves before regional/peril decisions |
+| [GLOBAL_VARIABLE_ONTOLOGY.md](GLOBAL_VARIABLE_ONTOLOGY.md) | Proposed physical-variable role matrix and admission controls |
+| [REANALYSIS_SELECTION_PROTOCOL.md](REANALYSIS_SELECTION_PROTOCOL.md) | Proposed layered reanalysis/specialist/observation role-selection protocol |
+| [GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) | Proposed association, tail, blocking, and nonstationarity safeguards |
+| [REGIONALIZATION_FRAMEWORK.md](REGIONALIZATION_FRAMEWORK.md) | Proposed versioned global-to-regional crosswalk and transfer framework |
+| [GLOBAL_CONTEXT_CONTRACT.md](GLOBAL_CONTEXT_CONTRACT.md) | Documentation-only future handoff contract for shared context |
+| [GLOBAL_FOUNDATION_EVIDENCE_SYNTHESIS.md](GLOBAL_FOUNDATION_EVIDENCE_SYNTHESIS.md) | Evidence summary and remaining Global Foundation gates |
 | [PHASE_1_SYNTHESIS.md](PHASE_1_SYNTHESIS.md) | Initial evidence findings and owner decision queue |
 | [RECENT_EVIDENCE_SYNTHESIS.md](RECENT_EVIDENCE_SYNTHESIS.md) | 2023--2026 recency pass and state-of-the-art decision gates |
 | [DECISION_REGISTER.md](DECISION_REGISTER.md) | Ordered owner decisions and approval dependencies |
-| [PRE_DECISION_READINESS.md](PRE_DECISION_READINESS.md) | Final audit: D0/D1 accepted, D2--D7 intentionally blocked |
+| [PRE_DECISION_READINESS.md](PRE_DECISION_READINESS.md) | Audit snapshot: D0/D1 accepted; update pending proposed Global Foundation re-sequencing |
 | [PILOT_DECISION_PACKAGE.md](PILOT_DECISION_PACKAGE.md) | Generic controlled D2--D7 proposal and acceptance template |
 | [decisions/0002-global-retrospective-tc-wind-pilot-intent.md](decisions/0002-global-retrospective-tc-wind-pilot-intent.md) | Accepted global retrospective TC wind-pilot intent |
-| [decisions/0003-tc-wind-pilot-package-readiness.md](decisions/0003-tc-wind-pilot-package-readiness.md) | Proposed TC D2--D7 package and explicit readiness gates |
+| [decisions/0003-tc-wind-pilot-package-readiness.md](decisions/0003-tc-wind-pilot-package-readiness.md) | Proposed, paused TC D2--D7 package and explicit readiness gates |
+| [decisions/0004-global-foundation-resequencing.md](decisions/0004-global-foundation-resequencing.md) | Proposed GF0 decision to move global research ahead of regional/peril pilots |
 | [EVIDENCE_SEARCH_MANIFEST.md](EVIDENCE_SEARCH_MANIFEST.md) | Search cutoff, screening rules, completed lanes, and known gaps |
 | [PILOT_PERIL_COMPARISON.md](PILOT_PERIL_COMPARISON.md) | Evidence-readiness comparison; TC selected for design only |
 | [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md) | Repeatable corpus discovery, screening, and quality protocol |

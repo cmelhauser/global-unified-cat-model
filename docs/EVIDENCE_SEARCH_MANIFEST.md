@@ -1,6 +1,7 @@
 # Evidence-pass provenance manifest
 
-Status: record of completed initial, recency, and TC-pilot evidence passes
+Status: record of completed initial, recency, TC-pilot, and Global Foundation
+evidence passes
 Coverage cutoff: 2026-08-10
 AI contributor: theonlymuffinbot
 
@@ -27,7 +28,7 @@ does not certify product licensing or replace a D4 re-check of live terms.
 
 | Lane | Corpus location | Evidence outcome |
 |---|---|---|
-| Shared / governance | `docs/research_corpus/shared/`, `docs/research_corpus/governance/` | Common conditioning, architecture, and ML-evaluation boundaries |
+| Shared / governance | `docs/research_corpus/shared/`, `docs/research_corpus/governance/` | Common conditioning, architecture, ML-evaluation, layered reanalysis, correlation/causation, spatial-tail, and statistical-significance boundaries |
 | Tropical cyclone | `docs/research_corpus/tc/` | Physics comparator, global parametric-footprint evidence, later ML benchmark, and conditional NBS/CYGNSS/ASCAT ocean-only validation leads; no global validation claim is cleared |
 | Hail | `docs/research_corpus/hail/` | Regional observation roles and global-retrieval limits retained |
 | Flood | `docs/research_corpus/flood/` | Driver/endpoint separation; extent/depth/terms gaps retained |
@@ -51,6 +52,12 @@ are synthesized in [PHASE_1_SYNTHESIS.md](PHASE_1_SYNTHESIS.md) and
   validation route are identified.
 - Wildfire, drought, and coastal sources require exact product/source-lineage
   and independent-endpoint decisions.
+- No universal reanalysis, global variable list, regional partition, raw
+  correlation interpretation, causal graph, or generative dependence model is
+  accepted. The proposed GF0--GF5 path retains those as decision-gated work.
+- ERA5-Land inherits ERA5 forcing; IMERG Final has documented ERA5/MERRA-2/GPCC
+  dependencies; JRA-3Q and ESA CCI soil-moisture terms require intended-use
+  review. Cross-product agreement is not independent validation by default.
 
 Future updates must add a dated source card and refresh this manifest only when
 they change an evidence boundary, data-access conclusion, or decision gate.

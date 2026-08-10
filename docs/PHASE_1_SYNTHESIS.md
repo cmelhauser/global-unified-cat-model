@@ -1,6 +1,7 @@
 # Phase 1 initial evidence synthesis
 
-Status: evidence gate and TC pilot intent accepted; D2--D7 proposal gated
+Status: evidence gate and TC pilot intent accepted; proposed Global Foundation
+re-sequencing pauses D2--D7
 Date: 2026-08-09
 AI contributor: theonlymuffinbot
 
@@ -53,13 +54,17 @@ data register links each research lead or screen-out finding to its evidence.
 1. [Decision 0001](decisions/0001-phase-1-evidence-gate.md) was accepted on
    2026-08-10.
 2. [Decision 0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md)
-   accepted a global retrospective TC local-wind design intent; select its D2
-   support boundary in the [proposed package](decisions/0003-tc-wind-pilot-package-readiness.md).
-3. Approve a minimum provenance/support contract before product-specific data
-   decisions, then resolve product-level terms/access and source roles.
-4. Draft validation/UQ and baseline plans together, then approve the compatible
-   grid, schema, manifest, and method package before any fitting or download.
-5. Use [the decision register](DECISION_REGISTER.md) and
+   accepted a global retrospective TC local-wind design intent; it remains
+   retained, but its D2 support choice is paused.
+3. Review the proposed
+   [Global Foundation re-sequencing](decisions/0004-global-foundation-resequencing.md):
+   shared variables, source roles, dependence research, and regionalization
+   precede regional/peril pilot design.
+4. After the Global Context handoff, resolve product-level terms/access and
+   source roles, validation/UQ/baseline, then compatible grid/schema/manifest
+   decisions before any fitting or download.
+5. Use [the decision register](DECISION_REGISTER.md),
+   [Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md), and
    [pilot package](PILOT_DECISION_PACKAGE.md) as the authoritative sequence.
 
 ## Recommended next bounded work

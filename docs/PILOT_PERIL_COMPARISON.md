@@ -2,7 +2,7 @@
 
 Status: decision support complete — TC selected for D1 design only; no implementation approved
 Evidence date: 2026-08-09; D1 outcome recorded: 2026-08-10
-Owner decision required: D2 support choice for the selected TC pilot
+Owner decision required: GF0 large-scale-first sequencing; TC D2 is paused
 AI contributor: theonlymuffinbot
 
 ## Purpose and scoring rule
@@ -41,10 +41,12 @@ On 2026-08-10 the owner selected tropical cyclone for D1 design only; this
 does not alter its conditional status or accept data, a method, validation, or
 implementation.
 
-## Owner decision requested
+## Owner decision record
 
 The owner selected path 1 for tropical cyclone on 2026-08-10. The active
-proposal is [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md).
+TC proposal is [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md),
+but it is paused by the proposed
+[Global Foundation re-sequencing](decisions/0004-global-foundation-resequencing.md).
 The historical options remain as a record of what the comparison supported:
 
 1. Name a pilot peril from the conditional set and authorize a pilot-specific
@@ -52,6 +54,8 @@ The historical options remain as a record of what the comparison supported:
 2. Direct a second evidence pass for one or more gaps before pilot selection.
 3. Revise the project scope or the selection criteria.
 
-After path 1, the next artifact is a **proposed** pilot data/method/validation
-decision. It must still be accepted before any data retrieval automation,
-shared-grid choice, schema, or Stage-01 implementation begins.
+Before returning to the proposed pilot data/method/validation decision, GF0--GF5
+will establish shared global variables, source roles, dependence controls, and
+regionalization. This does not select data or implement a model. After that
+handoff, the D2--D7 package must still be accepted before any data retrieval
+automation, shared-grid choice, schema, or Stage-01 implementation begins.

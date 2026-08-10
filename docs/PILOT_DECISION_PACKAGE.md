@@ -1,12 +1,15 @@
 # Pilot decision package
 
-Status: generic template; D1 accepted for TC; active proposal is blocked and conveys no approval
+Status: generic template; D1 accepted for TC; active proposal is blocked/paused
+pending proposed Global Foundation sequencing and conveys no approval
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 
 ## Purpose
 
-This template turns a bounded pilot intent into one compatible D2--D7 proposal.
+This template turns a bounded pilot intent into one compatible D2--D7 proposal
+after any accepted shared Global Context Contract has handed off its permitted
+semantics and evidence limits.
 It prevents a data source, grid, validation score, or baseline from being
 selected in isolation. Complete it only for the D1 pilot; do not use it to
 silently expand scope to the other perils.
@@ -16,8 +19,10 @@ writer, or science-stage code is permitted while this package is proposed.
 Those activities need owner acceptance of the compatible D2--D7 package.
 
 The active TC-specific proposal is [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md).
-It is deliberately not acceptance-ready until its independent-validation,
-terms, support, and complete-baseline gates close.
+It is deliberately not acceptance-ready and is paused by the proposed
+[Global Foundation re-sequencing](decisions/0004-global-foundation-resequencing.md).
+Its independent-validation, terms, support, and complete-baseline gates remain
+open.
 
 ## 1. D1/D2 — pilot intent and endpoint
 
@@ -94,8 +99,10 @@ the pilot:
   rule; parent-manifest lineage.
 - Checksum algorithm, code revision, environment-lock hash, parameters, RNG
   algorithm/seed scope, product terms/attribution, and as-of state.
-- ClimateState boundary: absent unless the pilot needs it; no multi-peril
-  dependence model is implied.
+- Global Context Contract boundary: name the exact accepted GF5 contract
+  version and permitted variables/roles if the pilot uses shared context;
+  otherwise explicitly record it as absent. No multi-peril dependence model is
+  implied.
 - Offline contract tests using synthetic fixtures, including an assertion that
   no dense global allocation occurs and a declared sparse fallback for
   widespread/persistent events.
@@ -117,6 +124,8 @@ to fill a pipeline diagram.
 
 - [x] D0 is accepted and linked.
 - [x] D1 is accepted and linked: [Decision 0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md).
+- [ ] Where the Global Foundation path is accepted, GF5 is linked and the
+  pilot states whether it consumes or excludes the shared context contract.
 - [ ] The endpoint and scope do not include exposure, vulnerability, loss, or
   out-of-scope perils.
 - [ ] Every proposed source has a role and lineage verdict; terms and access

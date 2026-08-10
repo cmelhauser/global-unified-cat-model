@@ -15,8 +15,8 @@ state.
 |---|---|---|
 | Research lead | A source/product has been identified and cited | Read public landing pages, terms, and metadata only |
 | Audited lead / terms pending | Product-level coverage, access, lineage, and known gaps are recorded, but terms or role remain unresolved | Update the audit; no credentials acceptance, retrieval, cache, or artifact |
-| Proposed data candidate | A D4 pilot decision names an exact version and intended role, pending owner acceptance | Review the proposal and provenance only |
-| Accepted source / retrieval authorized | A compatible D2--D7 package is accepted and permits the named role | Perform only the approved, manifested retrieval and use |
+| Proposed data candidate | A D4 pilot or GF4 research decision names an exact version and intended role, pending owner acceptance | Review the proposal and provenance only |
+| Accepted source / retrieval authorized | A compatible D2--D7 package or explicitly scoped GF4 research package is accepted and permits the named role | Perform only the approved, manifested retrieval and use |
 | Screened out / deprecated | Terms, lineage, quality, or supersession makes a source ineligible for the named role | Do not retrieve or use; retain the rationale |
 
 All entries below are `research lead` or `audited lead / terms pending` unless
@@ -32,7 +32,7 @@ explicitly marked screened out. None is a proposed or accepted data candidate.
 | Coverage | Native spatial/temporal coverage, cadence, latency, and record period |
 | Role | Primary hazard input, calibration, independent validation, or context only |
 | Controls | Checksums/version pinning, known gaps, and data-retention expectation |
-| Decision | Linked D4 proposal and compatible accepted D2--D7 package; state transitions recorded |
+| Decision | Linked D4 pilot or GF4 research proposal and compatible accepted package; state transitions recorded |
 
 ## Explicitly excluded
 
@@ -60,6 +60,12 @@ machine.
 | NOAA NBS v2 blended sea winds | TC conditional open-ocean field-validation lead | Exact terms, source/algorithm lineage, and 10-m-neutral support policy required | [NBS v2 TC winds](research_corpus/tc/2022_saha_nbs-v2-tc-winds.md) | [TC/hail audit](data_inventory/tc_hail.md) |
 | MetOp-A ASCAT coastal CDR v1.0 | TC direct-sensor sensitivity lead | Earthdata Login, EUMETSAT credit, quality, and NBS-lineage policy required | [ASCAT coastal winds](research_corpus/tc/2018_eumetsat_ascat-coastal-winds.md) | [TC/hail audit](data_inventory/tc_hail.md) |
 | ERA5 hourly single levels | Shared/TC/flood/wildfire physical context | CC BY displayed; CDS account/terms and finalization policy required | [ERA5 shared](research_corpus/shared/2020_hersbach_era5_global_reanalysis.md) | [ERA5 audit](data_inventory/era5_hourly_single_levels.md) |
+| ERA5-Land | Global land-state refinement/diagnostic lead | CC BY displayed; CDS account/terms; structurally ERA5-forced and not independent | [ERA5-Land](research_corpus/shared/2021_munoz_sabater_era5_land.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
+| MERRA-2 | Cross-reanalysis structural-sensitivity lead | NASA collection-specific access/terms and lineage audit required | [MERRA-2](research_corpus/shared/2017_gelaro_merra2.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
+| JRA-3Q | Long-record cross-reanalysis sensitivity lead | Public distribution exists, but intended-use / non-commercial terms need resolution | [JRA-3Q](research_corpus/shared/2025_jma_jra3q.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
+| NOAA OISST v2.1 | SST observational-anchor lead | Exact product/version, update, access, and lineage audit required | [Global Foundation synthesis](GLOBAL_FOUNDATION_EVIDENCE_SYNTHESIS.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
+| ESA CCI Soil Moisture | Long-record soil-moisture diagnostic lead | Scientific-use-only terms reported; production compatibility unresolved | [Global Foundation synthesis](GLOBAL_FOUNDATION_EVIDENCE_SYNTHESIS.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
+| NASA SMAP soil moisture | Recent soil-moisture diagnostic lead | Earthdata collection/terms, flags, and limited record period need audit | [Global Foundation synthesis](GLOBAL_FOUNDATION_EVIDENCE_SYNTHESIS.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
 | GPM IMERG V07 | Flood precipitation lead | NASA endpoint/terms and run/release policy required | [Flood options](research_corpus/flood/2026_theonlymuffinbot_flood-options.md) | [Flood/coastal audit](data_inventory/flood_coastal.md) |
 | CEMS GloFAS | Flood discharge/hydrology lead | Product-specific CDS terms and role separation required | [Flood options](research_corpus/flood/2026_theonlymuffinbot_flood-options.md) | [Flood/coastal audit](data_inventory/flood_coastal.md) |
 | CEMS Global Flood Monitoring v4 | Flood extent-validation lead | Open-service claim; exact API/assets/terms and Sentinel-1 lineage required | [GFM v4](research_corpus/flood/2024_copernicus_global-flood-monitoring.md) | [Recency product audit](data_inventory/recency_products.md) |

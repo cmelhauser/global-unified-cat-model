@@ -1,7 +1,7 @@
-# 0003 — Proposed TC wind-pilot D2--D7 package and readiness gates
+# 0003 — Proposed TC wind-pilot D2--D7 package and readiness gates (paused)
 
-Status: proposed
-Readiness: not acceptance-ready; D4/D5/D7 evidence and terms gates remain open
+Status: proposed; paused pending Global Foundation gate
+Readiness: not acceptance-ready; GF0--GF5 and D4/D5/D7 evidence/terms gates remain open
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -16,6 +16,11 @@ This is the proposed D2--D7 package for the accepted D1 intent in
 transparent **no-go** assessment, not an implementation authorization. It
 identifies the smallest defensible retrospective TC wind pilot and the evidence
 that must close before the owner can accept it.
+
+The proposed Global Foundation sequence in
+[Decision 0004](0004-global-foundation-resequencing.md) now precedes D2. This
+record retains the TC evidence and options, but it is not the active next owner
+choice until GF5 has supplied any accepted shared-context semantics.
 
 The package is informed by the [TC options](../research_corpus/tc/2026_theonlymuffinbot_tropical-cyclone-options.md),
 [global parametric reconstruction evidence](../research_corpus/tc/2018_tan_global-parametric-wind-hazard.md),
@@ -36,10 +41,10 @@ The package is informed by the [TC options](../research_corpus/tc/2026_theonlymu
 | D7 complete baseline | A global parametric footprint family is evidenced, but a reproducible radius/size, averaging, asymmetry, land, and missingness strategy is not selected | Compare and select one complete non-ML track-to-footprint formulation with uncertainty and fallback |
 | D5 tolerance/fallback | A support-aligned final set and baseline are not fixed, so a numerical pass/fail threshold would be arbitrary | Pre-register final storms, metrics, tolerance, no-release action, and fallback without looking at that final set |
 
-## D2 — endpoint decision to make next
+## D2 — retained endpoint proposal; decision paused
 
-D1 accepts the endpoint **family**, not its physical definition. The owner must
-choose one of these paths before D3--D7 can become compatible:
+D1 accepts the endpoint **family**, not its physical definition. After GF5, the
+owner must choose one of these paths before D3--D7 can become compatible:
 
 | Path | Candidate endpoint | Evidence consequence | Recommendation |
 |---|---|---|---|
@@ -140,9 +145,11 @@ high-occupancy chunking/abstention behavior and add offline tests that prove no
 dense global allocation, including dateline-crossing storms and sparse fallback.
 
 Versioned event, source-manifest, run-manifest, and validation-result schemas
-belong under `schemas/v1/` only after acceptance. `ClimateState` is absent and
-RNG is not used for the proposed deterministic historical replay; the substrate
-seed is not a scientific RNG policy.
+belong under `schemas/v1/` only after acceptance. The TC package does not
+define a global ClimateState or dependence model; if GF5 later accepts a Global
+Context Contract, D6 must name the exact compatible contract version and
+permitted role. RNG is not used for the proposed deterministic historical
+replay; the substrate seed is not a scientific RNG policy.
 
 ## D7 — proposed baseline family and stage boundary
 
@@ -166,11 +173,14 @@ rainfall/surge, ClimateState/dependence, AWS, and operational output.
 
 ## Owner choices needed before acceptance
 
-1. Choose D2 path A (validation-first open ocean) or B (all-surface, pending
-   land-validation evidence).
-2. Authorize only a targeted public terms/lineage and baseline/radius evidence
-   audit, or direct a different scope. This permits no credentials or downloads.
-3. After that audit, review the complete D2--D7 package, including exact source
+1. First accept or decline the Global Foundation-first re-sequencing in
+   Decision 0004. This remains research-only and does not retrieve data.
+2. After GF5, choose D2 path A (validation-first open ocean) or B
+   (all-surface, pending land-validation evidence).
+3. Then authorize only a targeted public terms/lineage and baseline/radius
+   evidence audit, or direct a different scope. This permits no credentials or
+   downloads.
+4. After that audit, review the complete D2--D7 package, including exact source
    roles, validation support, numerical tolerance, grid, schema, and baseline.
 
 Until those choices are made and the owner accepts a superseding compatible

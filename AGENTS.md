@@ -9,7 +9,7 @@ with Christopher Melhauser. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
 Last updated: 2026-08-10 (D1 global retrospective TC wind intent accepted;
-D2--D7 gated; hail-structure mirror).
+proposed Global Foundation re-sequencing before paused D2--D7).
 
 ## What this project is
 
@@ -38,7 +38,7 @@ stages are implemented.
 | 8 | Before every commit: `./scripts/quality_gate.sh`. No `--no-verify` unless user orders it. |
 | 9 | Keep **100%** statement coverage on `scripts/` + `run_pipeline.py` and on `gucm_aws` + `run_pipeline_aws.py`. |
 | 10 | Update tests + docs in the same change. Sync `AGENTS.md` / `docs/ai_instructions.md`. |
-| 11 | Research corpus first: do not invent peril science without citing corpus entries in `docs/literature_review.md` / `docs/research_corpus/`. |
+| 11 | Research corpus first: do not invent shared/global or peril science without citing corpus entries in `docs/literature_review.md` / `docs/research_corpus/`. |
 | 12 | Physics → statistics → ML. ML requires baseline, OOS validation, tolerance, OOD detector, fallback. |
 
 ## Repository layout
@@ -72,7 +72,8 @@ stages are implemented.
 
 1. Read `README.md` → this file → `docs/AGENT_HANDOFF.md` →
    `docs/DECISION_REGISTER.md` → the active decision record → `docs/PLAN.md`
-   → relevant docs.
+   → relevant docs. While GF0 is proposed, also read
+   `docs/GLOBAL_FOUNDATION_PLAN.md` before proposing regional/peril work.
 2. Prefer corpus-backed method choices; flag missing citations.
 3. Implement smallest vertical slice with tests + docs.
 4. Run `./scripts/quality_gate.sh` before committing.
@@ -83,8 +84,10 @@ stages are implemented.
 Use `docs/AGENT_OPERATING_MODEL.md` when dividing work. Give each agent a
 bounded deliverable and exclusive file ownership. Keep a single writer for
 shared contracts, constants, plans, methodology, data indexes, CI, and package
-configuration. Research agents collect comparable evidence; only a compatible
-accepted pilot decision package authorizes a science implementation.
+configuration. Research agents collect comparable evidence. Proposed GF0--GF5
+work is research-only; only an accepted GF4 package may authorize its exact
+controlled research analysis, and only a compatible accepted D2--D7 package
+authorizes a peril science implementation.
 
 ## Companion pattern sources
 

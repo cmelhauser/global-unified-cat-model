@@ -22,9 +22,9 @@ Unified Catastrophe Hazard Model (GUCM-H).
 | Item | Current state |
 |---|---|
 | Version / branch | `0.0.1` / `v0.0.1` |
-| Current project phase | Phase 1 evidence complete; D1 accepted; targeted TC package-design gate |
+| Current project phase | Phase 1 evidence complete; D1 retained; proposed Global Foundation research/design gate |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
-| Immediate objective | Resolve the TC D2 support choice and targeted terms/lineage/baseline evidence gates; do not implement |
+| Immediate objective | Resolve GF0 and prepare the shared variable, reanalysis, dependence, and regionalization foundation; TC D2 is paused; do not implement |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -63,7 +63,7 @@ remain behind the research and decision gates.
 | `tests/contracts/`, `tests/integration/` | Contract and opt-in smoke tests | Offline by default |
 | `aws/` | Execution adapter only | No scientific logic |
 
-## Phase 1 work packages (completed; reuse only for authorized maintenance)
+## Phase 1 and Global Foundation work packages
 
 The initial and recency work packages below are complete. Reopen a lane only
 for a bounded, authorized evidence correction or update; it produces evidence,
@@ -85,10 +85,28 @@ updates the literature review and data inventory, prepares options in
 `docs/decisions/`, and requests the owner's decision. Stop there; do not begin
 implementation on an assumed approval.
 
+### Proposed Global Foundation packages
+
+The owner has requested a large-scale-first sequence. Until
+[Decision 0004](decisions/0004-global-foundation-resequencing.md) is accepted,
+these are documentation/evidence tasks only:
+
+| ID | Task | Allowed write scope | Required result |
+|---|---|---|---|
+| GF1-E | Global variable/driver evidence | Exclusive shared corpus cards or memo | Physical hypothesis, role, support, lags, confounders, and leakage boundary |
+| GF2-E | Reanalysis/specialist source audit | Isolated audit memo or exclusive card | Terms, vintage, lineage, source role, uncertainty, and validation limits |
+| GF3-E | Dependence methods/regionalization evidence | Exclusive shared corpus cards or memo | Anomaly/trend, blocking, tail, multiplicity, nonstationarity, and regional transfer controls |
+| GF-review | Independent foundation review | Findings only | No universal truth/correlation/cause claim; no hidden grid/data authorization |
+
+The integrator alone updates the Global Foundation plans, data indexes,
+methodology, decision register, and owner prompt. GF4 is the only possible
+future authorization for a limited, manifested global research study; it is not
+a production cache or hazard implementation.
+
 ## Implementation protocol after approval
 
-1. Reference the compatible accepted D2--D7 pilot package in the task and
-   commit message.
+1. Reference the accepted GF5 context-contract version, if applicable, and
+   the compatible accepted D2--D7 pilot package in the task and commit message.
 2. Add the smallest end-to-end slice, including manifest/provenance and sparse
    behavior; do not pre-build future stages.
 3. Add or update offline unit/contract tests and user/operator documentation.
@@ -157,6 +175,7 @@ scope violations, select an isolated evidence-maintenance task when authorized,
 and know exactly when to stop for a decision. The evidence and recency passes
 are complete, and [Decisions 0001](decisions/0001-phase-1-evidence-gate.md)
 and [0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md) are
-accepted. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
-is the active non-authorizing TC package; its explicit gates, rather than a
-science implementation, are the next meaningful work.
+accepted. [Decision 0004](decisions/0004-global-foundation-resequencing.md) is
+the active proposed re-sequencing choice. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
+remains a non-authorizing TC package, paused until the Global Foundation
+handoff; neither record authorizes science implementation.

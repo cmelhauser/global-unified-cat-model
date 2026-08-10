@@ -7,7 +7,8 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
 ## Always do
 
 1. Read `AGENTS.md`, `docs/DECISION_REGISTER.md`, the active decision record,
-   and `docs/PLAN.md` before implementing.
+   and `docs/PLAN.md` before implementing. When Global Foundation work is
+   active, also read `docs/GLOBAL_FOUNDATION_PLAN.md`.
 2. Prefer research-corpus-backed methods; cite sources.
 3. Keep sparse event representation; import constants from `scripts/_config.py`.
 4. Add tests + docs with every behavior change.
@@ -17,8 +18,10 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    when stabilizing a release, as specified in `CONTRIBUTING.md`.
 8. Use `docs/AGENT_OPERATING_MODEL.md` for parallel work; preserve single-writer
    ownership for shared contracts, constants, indexes, CI, and dependency files.
-9. Create a compatible accepted D2--D7 pilot package before adding a science
-   stage, primary input, grid choice, schema, or methodology claim.
+9. Keep GF0--GF3 research-only. A controlled global numerical study requires
+   an accepted GF4 package; a peril science stage, primary input, grid choice,
+   schema, or methodology claim still requires a compatible accepted D2--D7
+   pilot package.
 
 ## Never do
 

@@ -37,6 +37,15 @@ accepted.
 
 ## Recommended execution waves
 
+**Wave GF — shared global foundation (before regional/peril pilots):** four
+independent evidence lanes: global variable/physical-driver ontology,
+reanalysis/specialist-source comparison, dependence-statistics methods, and
+regionalization/teleconnections. A second review wave audits terms/lineage,
+validation/leakage, and scientific overclaiming. Only the integrator updates
+the Global Foundation plan, methodology, indexes, data inventory, and proposed
+GF decision records. This wave produces no source selection, data retrieval,
+grid, cache, code, or generative dependence model.
+
 **Wave 1 — evidence (6–8 agents):** six peril corpus lanes, one shared
 multi-peril/dependence lane, and one data-access lane. The single writer merges
 their summaries into the review and inventory.
@@ -52,6 +61,13 @@ review, but only the integrator changes shared files.
 **Wave 4 — scale-out:** repeat a three-agent vertical slice for each approved
 peril. Do not run two changes that edit the same shared schema, grid registry,
 or orchestrator concurrently.
+
+**Wave GF4 — controlled global study (only after owner acceptance):** an
+analysis-feasibility owner, statistical-protocol owner, and independent
+reproducibility reviewer work from an accepted manifest/source package. They
+use chunked/tiled reductions and return descriptive diagnostics only. The
+integrator alone may change shared contracts/configuration, and no peril model
+is authorized by this wave.
 
 ## Agent task template
 

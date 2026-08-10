@@ -27,9 +27,13 @@ science, production data retrieval, grid, or schema has been approved or
 implemented. [Decision 0001](docs/decisions/0001-phase-1-evidence-gate.md) and
 [Decision 0002](docs/decisions/0002-global-retrospective-tc-wind-pilot-intent.md)
 are accepted: the pilot intent is global retrospective tropical-cyclone local
-wind hazard. Its D2--D7 proposal is deliberately blocked pending endpoint
-support, public-data terms, independent wind validation, and a complete
-non-ML baseline; see the [decision register](docs/DECISION_REGISTER.md).
+wind hazard. Before resuming its deliberately blocked D2--D7 proposal, the
+project has a proposed **Global Foundation** workstream: common variables,
+comparative reanalysis roles, descriptive dependence research, and
+regionalization. This prevents a peril model from being designed around
+unexamined global assumptions; see the
+[Global Foundation plan](docs/GLOBAL_FOUNDATION_PLAN.md) and
+[decision register](docs/DECISION_REGISTER.md).
 
 ---
 
@@ -94,6 +98,11 @@ python3 run_pipeline.py --dry-run
 | Doc | Purpose |
 |-----|---------|
 | [`docs/PLAN.md`](docs/PLAN.md) | Master plan — research corpus → algorithms → pipeline → validation |
+| [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | Proposed large-scale-first sequencing, gates, and parallel agent waves |
+| [`docs/GLOBAL_VARIABLE_ONTOLOGY.md`](docs/GLOBAL_VARIABLE_ONTOLOGY.md) | Proposed source-agnostic common-variable roles and admission rules |
+| [`docs/REANALYSIS_SELECTION_PROTOCOL.md`](docs/REANALYSIS_SELECTION_PROTOCOL.md) | Proposed layered reanalysis/source-role comparison protocol |
+| [`docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md`](docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) | Proposed global association/dependence research safeguards |
+| [`docs/REGIONALIZATION_FRAMEWORK.md`](docs/REGIONALIZATION_FRAMEWORK.md) | Proposed global-to-regional crosswalk and transfer framework |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
 | [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
 | [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Tool-neutral, current-state onboarding and handoff guide |

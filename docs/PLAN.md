@@ -33,9 +33,10 @@ repository alone.
 
 ### 1. Evidence and data inventory
 
-**Status:** complete for the initial, recency, and targeted TC-pilot evidence
-passes; D0/D1 are accepted. The TC D2--D7 proposal is intentionally blocked on
-support, terms, independent-validation, and complete-baseline decisions.
+**Status:** complete for the initial, recency, targeted TC-pilot, and Global
+Foundation evidence passes; D0/D1 are accepted. The proposed Global Foundation
+sequence precedes the paused TC D2--D7 package, whose support, terms,
+independent-validation, and complete-baseline decisions remain open.
 
 Run the parallel evidence wave described in the agent operating model.
 
@@ -57,11 +58,43 @@ contract and first pilot peril. Only the exact products selected for a pilot
 must pass the full access, licence, provenance, and manifest review before
 they can become accepted sources/retrieval authorizations.
 
-### 1A. Pilot decision package — required before implementation
+### 1A. Global Foundation — required before regional/peril pilot design
+
+**Status:** proposed, research-only re-sequencing. The accepted global
+retrospective TC intent remains valid but is paused before its D2 endpoint
+choice. The owner requested that common global variables, reanalysis roles,
+dependence research, and regionalization come first.
+
+Complete the Global Foundation sequence in
+[GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md):
+
+1. Define the shared variable ontology and physical-hypothesis/role matrix
+   (GF1), without choosing a source or a production feature list.
+2. Compare global reanalysis, specialist, and observation source roles (GF2),
+   including final-vintage, terms, source-lineage, and validation boundaries.
+3. Pre-register a descriptive dependence and regionalization protocol (GF3).
+   It must distinguish shared drivers, event footprints, cross-peril mechanisms,
+   serial clustering, and cross-region concurrence; it must not create a
+   universal correlation matrix or a generative dependence model.
+4. If the owner later accepts it, prepare a controlled GF4
+   research-data/manifest package for chunked/tiled analysis. This is separate
+   from a production cache or peril implementation.
+5. Review a versioned Global Context Contract (GF5) that later pilot packages
+   may reference.
+
+**Exit evidence:** owner-approved GF0 charter; source-agnostic variable
+ontology; comparative reanalysis/source-role audit; dependence/regionalization
+protocol with blocked-validation and uncertainty controls; and a documented
+boundary between descriptive global research and later generative
+multi-peril/UQ work. No primary data, grid, cache, schema, or science-stage
+work is authorized until the appropriate GF decision accepts it.
+
+### 1B. Pilot decision package — required before implementation
 
 The evidence scan is complete; it is not a data or method authorization. After
-D0 and a bounded D1 intent, prepare one proposed package in the canonical
-order in [the decision register](DECISION_REGISTER.md): endpoint (D2), minimum
+D0, a bounded D1 intent, and an accepted GF5 handoff where the Global
+Foundation path is used, prepare one proposed package in the canonical order in
+[the decision register](DECISION_REGISTER.md): endpoint (D2), minimum
 provenance/support contract (D3), source-role/access decision (D4),
 validation/UQ plan (D5), technical contracts (D6), and a physics/statistics
 baseline (D7). D5 and D7 are drafted together because tolerances and fallback
@@ -83,17 +116,19 @@ checklist, and stage charter. Templates and exact acceptance fields are in
 
 ### 2. Shared contracts and physical backbone
 
-After the D2--D7 pilot package is accepted, add versioned schemas for sparse
-events, artifacts, runs, features, and validation results. Define grid identity,
-coordinate convention, missing-data policy, units/time standard, deterministic
-randomness, checksum policy, and data-retention layout. Implement the shared
-ERA5/ERA5-Land feature cache only after D4 is part of a compatible accepted
-D2--D7 package.
+After GF5 and the D2--D7 pilot package are accepted, add versioned schemas for
+sparse events, artifacts, runs, features, and validation results. Define grid
+identity, coordinate convention, missing-data policy, units/time standard,
+deterministic randomness, checksum policy, and data-retention layout.
+Implement a shared context cache only after an accepted GF4/GF5 contract and
+the compatible pilot D4 scope authorize it; never assume ERA5 or ERA5-Land is
+automatically that cache.
 
-Define a pilot-local, testable `ClimateState` metadata interface only if D6
-needs it. It must not invent an inter-peril dependence model; that decision is
-deferred to D10. Any accepted interface must retain enough metadata to audit
-conditioning and reproduce a catalog.
+Use the accepted Global Context Contract, if one exists, as the semantic input
+to any pilot-local, testable `ClimateState` metadata interface. It must not
+invent an inter-peril dependence model; that decision remains deferred to D10.
+Any accepted interface must retain enough metadata to audit conditioning and
+reproduce a catalog.
 
 **Exit evidence:** accepted decisions; schemas with contract tests; no dense
 global allocation in tests or implementation; deterministic manifest and cache
@@ -156,26 +191,32 @@ report, release provenance, and maintainer sign-off.
 The canonical dependency order is maintained in
 [DECISION_REGISTER.md](DECISION_REGISTER.md):
 
-1. Evidence gate and bounded pilot intent (D0--D1).
-2. Pilot endpoint and minimum provenance/support contract (D2--D3).
-3. Source-role/access decision (D4).
-4. Validation/UQ plan and baseline evaluation plan, drafted together (D5, D7).
-5. Pilot technical contracts, including grid/schema/manifest (D6).
-6. Accept one compatible D2--D7 package, then implement the vertical slice.
-7. Optional ML only after validated baseline results (D8), then scale-out,
+1. Evidence gate and bounded pilot intent (D0--D1), both accepted.
+2. Global Foundation charter, variables, source roles, and
+   dependence/regionalization protocol (GF0--GF3).
+3. Optional controlled global research-data package (GF4), then the Global
+   Context Contract/evidence handoff (GF5).
+4. Pilot endpoint and minimum provenance/support contract (D2--D3).
+5. Source-role/access decision (D4).
+6. Validation/UQ plan and baseline evaluation plan, drafted together (D5, D7).
+7. Pilot technical contracts, including grid/schema/manifest (D6).
+8. Accept one compatible D2--D7 package, then implement the vertical slice.
+9. Optional ML only after validated baseline results (D8), then scale-out,
    multi-peril UQ, and release decisions (D9--D11).
 
 ## What can run in parallel
 
-Corpus and data work may run in parallel by peril/data family, as may later
-peril-local vertical slices. Contracts, shared constants, shared indexes,
-dependency files, CI, and release artifacts have one owner at a time. See
-`docs/AGENT_OPERATING_MODEL.md` for the concrete lane and handoff model.
+Global Foundation evidence may run in parallel by variable/physical-driver,
+reanalysis/source family, dependence methods, and regionalization lanes. Later
+peril-local vertical slices can also run in parallel. Contracts, shared
+constants, shared indexes, dependency files, CI, and release artifacts have
+one owner at a time. See `docs/AGENT_OPERATING_MODEL.md` for the concrete lane
+and handoff model.
 
 ## Immediate next action
 
-D0/D1 are accepted. Resolve D2 for the TC pilot: select an open-ocean
-validation-first footprint support or retain all-surface scope pending a
-separate land-wind validation route. Do not add an ERA5 download stage, grid
-selection, or peril implementation until a compatible D2--D7 package is
-accepted.
+D0/D1 are accepted. The next owner decision is GF0: accept the research-only
+Global Foundation sequence before the paused TC D2 choice. Do not add a
+reanalysis download stage, grid selection, production cache, or peril
+implementation until the relevant GF package and later compatible D2--D7
+package are accepted.

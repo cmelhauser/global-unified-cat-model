@@ -25,11 +25,49 @@ event definition, dependence distribution, or ML model.
 | Topic | Cited evidence | Implication for a future decision |
 |---|---|---|
 | Common physical context | [Hersbach et al. (2020)](research_corpus/shared/2020_hersbach_era5_global_reanalysis.md) | Specify reanalysis collection, variables, final/preliminary policy, and independent-validation boundary before use |
+| Land-state context | [Muñoz-Sabater et al. (2021)](research_corpus/shared/2021_munoz_sabater_era5_land.md) | Treat ERA5-Land as an ERA5-forced land refinement/diagnostic candidate, never an independent ERA5 validation source |
+| Cross-reanalysis sensitivity | [Gelaro et al. (2017)](research_corpus/shared/2017_gelaro_merra2.md), [JMA (2025)](research_corpus/shared/2025_jma_jra3q.md) | Compare role-specific source families and terms; agreement is robustness evidence, not universal truth |
 | Cross-peril conditioning | [Zscheischler et al. (2020)](research_corpus/shared/2020_zscheischler_compound_event_typology.md) | Define a neutral ClimateState contract before selecting a dependence model |
+| Correlation versus causation | [Runge et al. (2019)](research_corpus/shared/2019_runge_causal-discovery-earth-system.md) | Pre-register physical hypotheses, lags, confounders, and blocked validation; correlation is descriptive unless stronger assumptions/evidence are met |
+| Spatial/tail dependence | [Huser & Wadsworth (2022)](research_corpus/shared/2022_huser_wadsworth_spatial-extremes.md) | Treat event-footprint/tail behavior separately from ordinary correlation; defer model selection to supported regional questions |
+| Significance and preprocessing | [Furtado et al. (2026)](research_corpus/shared/2026_furtado_compound-event-statistical-significance.md) | Control trend/seasonal preprocessing, autocorrelation, multiplicity, nonstationarity, and effective sample size before interpreting associations |
 | Modular event architecture | [Aznar-Siguan & Bresch (2019)](research_corpus/shared/2019_aznar_siguan_climada_architecture.md) | Use event/provenance modularity while excluding the cited platform's exposure/loss components |
 | ML evaluation governance | [Rasp et al. (2020)](research_corpus/governance/2020_rasp_weatherbench_evaluation.md) | Pre-specify baselines and evaluation; do not borrow weather-benchmark metrics as universal peril validation |
 | Reproducible contemporary ML comparison | [Rasp et al. (2024)](research_corpus/governance/2024_rasp_weatherbench2_evaluation.md) | Freeze data/configuration/baseline/score definitions; retain peril-specific lineage controls |
 | Climate-consistent catalog provenance | [Stalhandske et al. (2024)](research_corpus/shared/2024_stalhandske_multihazard_climate_consistency.md) | Track shared conditioning and diagnose co-occurrence without selecting a dependence distribution or importing exposure/loss work |
+
+## Global Foundation before regional/peril models
+
+The proposed project sequence is:
+
+    shared physical-context and variable semantics
+      -> comparative reanalysis/source-role evidence
+      -> descriptive conditional dependence research
+      -> regionalization and regional response baselines
+      -> regional/peril-specific hazard models
+      -> later generative multi-peril dependence/UQ
+
+The early global layer is a research-only foundation, not a universal
+correlation matrix or a multi-peril generator. It must distinguish:
+
+- shared climate drivers from direct cross-peril coupling;
+- within-peril spatial/event dependence from cross-region concurrence;
+- serial/event clustering from IID frequency assumptions; and
+- changing marginal extremes from changing dependence.
+
+The default is conditional independence after documented shared context. A
+residual cross-peril edge requires a named physical mechanism, support
+alignment, source-lineage review, blocked stability/tail evidence, and
+uncertainty treatment. Global context is then regionalized through a versioned
+crosswalk and partial pooling, rather than a forced worldwide response
+coefficient.
+
+See the proposed [Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md),
+[variable ontology](GLOBAL_VARIABLE_ONTOLOGY.md),
+[reanalysis selection protocol](REANALYSIS_SELECTION_PROTOCOL.md),
+[dependence protocol](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md), and
+[regionalization framework](REGIONALIZATION_FRAMEWORK.md). None selects a
+source, grid, cache, or peril model.
 
 ## Peril decision paths — none selected
 
@@ -44,16 +82,17 @@ event definition, dependence distribution, or ML model.
 
 ## Decision sequence for an approved pilot
 
-1. Accept or revise the Phase 1 evidence gate and identify a bounded pilot
-   intent, not merely a peril name.
-2. Record the one-sentence hazard output, spatial/temporal support, exclusions,
-   historical period, and conditioning/stationarity boundary.
-3. Approve the minimum provenance/support contract before product-specific
-   access decisions.
-4. Propose exact data roles and source lineage, then pre-specify validation,
-   UQ, baseline comparison, failure conditions, and fallback together.
-5. Approve grid/schema/manifest decisions and the physics/statistics baseline
-   as one compatible pilot package before Stage-01 code or download automation.
+1. Accept or revise the Global Foundation charter after the Phase 1 evidence
+   gate and bounded pilot intent.
+2. Establish a source-agnostic variable ontology, comparative source roles, and
+   dependence/regionalization protocol before resuming the pilot endpoint.
+3. If separately approved, conduct a controlled, manifested, chunked global
+   research study and review the Global Context Contract.
+4. Record the later one-sentence peril hazard output, spatial/temporal support,
+   exclusions, historical period, and conditioning/stationarity boundary.
+5. Approve the minimum provenance/support contract, exact source roles,
+   validation/UQ/baseline design, then grid/schema/manifest decisions as one
+   compatible pilot package before Stage-01 code or download automation.
 
 See [Decision 0001](decisions/0001-phase-1-evidence-gate.md), the
 [Phase 1 synthesis](PHASE_1_SYNTHESIS.md), and the

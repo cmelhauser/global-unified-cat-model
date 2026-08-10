@@ -51,6 +51,8 @@ observation design.
 - [Shared evidence card](../research_corpus/shared/2020_hersbach_era5_global_reanalysis.md)
 - [TC evidence card](../research_corpus/tc/2020_hersbach_era5-global-reanalysis.md)
 
-Before use, a shared reanalysis decision must select the requested collection,
+Before use, proposed GF2/GF4 work must select the requested collection,
 variables, vertical/temporal aggregation, interpolation policy, provenance
 controls, and the boundary between conditioning, calibration, and validation.
+A later D4 pilot decision must additionally name the permitted hazard-model
+role; neither decision is accepted today.

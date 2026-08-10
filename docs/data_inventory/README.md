@@ -18,9 +18,11 @@ Each record must include:
 - Linked corpus evidence, validation/leakage considerations, and the decision
   required before use.
 
-Use `proposed data candidate` only in a D4 decision draft. Use `accepted source
-/ retrieval authorized` only after the compatible D2--D7 package is accepted.
+Use `proposed data candidate` only in a D4 pilot or GF4 research decision
+draft. Use `accepted source / retrieval authorized` only after the compatible
+D2--D7 pilot package or explicitly scoped GF4 research package is accepted.
 `screened out` must state the incompatibility and a possible remedy, if any.
 
 Current records include the cross-peril [recency-pass product audit](recency_products.md);
-all of its roles remain unassigned.
+the [Global Foundation reanalysis comparison](reanalysis_comparison.md); all of
+their roles remain unassigned.
