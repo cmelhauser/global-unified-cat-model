@@ -55,9 +55,9 @@ of products derived from the same observations or reanalysis components.
 In particular, NASA documents that IMERG Final uses MERRA-2 vertically
 integrated water vapour in its production. Do not call IMERG Final independent
 validation of a MERRA-2-driven precipitation or moisture result without a
-documented dependency-safe design. Future GF2 work must retain source,
-collection/version, final-vintage policy, variable semantics, masks,
-time/forecast conventions, request, and checksums.
+documented dependency-safe design. A future source-role proposal applying GF2
+governance must retain source, collection/version, final-vintage policy,
+variable semantics, masks, time/forecast conventions, request, and checksums.
 
 ## Limitations and uncertainty
 
@@ -71,7 +71,9 @@ than interpreting one MERRA-2 field as a complete uncertainty estimate.
 
 ## GUCM-H decision supported
 
-Supports **proposed GF2**, the shared global-substrate source-role, provenance,
-and validation-boundary decision. GF2 is not accepted. This card supports a
-future decision on MERRA-2's conditional sensitivity role only; it does not
+Supports accepted [GF2 governance](../../decisions/0008-gf2-global-source-role-governance.md)
+for shared global-substrate source roles, provenance, and validation boundaries.
+That governance does not select MERRA-2 or accept its terms, access route,
+source role, or retrieval. This card supports only a later eligibility and
+lineage decision for MERRA-2's conditional sensitivity role; it does not
 authorize data access, a cache, a grid, a schema, or any peril method.

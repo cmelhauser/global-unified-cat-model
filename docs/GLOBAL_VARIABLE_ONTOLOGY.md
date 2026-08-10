@@ -1,15 +1,17 @@
-# Proposed global variable ontology
+# Global variable ontology
 
-Status: proposed; source-agnostic and non-authorizing
+Status: accepted governance — [Decision 0007](decisions/0007-gf1-global-variable-governance.md); source-agnostic and non-authorizing
 Date: 2026-08-10
-Decision supported: GF1
+Governance authority: GF1, accepted by Decision 0007
 
 ## Purpose
 
 This is the common vocabulary for evaluating global variables before a source,
 grid, feature cache, or peril model is selected. A variable belongs here only
 with a physical rationale, declared support, and explicit role. Statistical
-association alone is not a sufficient admission criterion.
+association alone is not a sufficient admission criterion. Decision 0007
+accepts these governance controls only: it does not select a variable family,
+feature list, source, grid, method, endpoint, or validation route.
 
 The [all-peril dependency map](PERIL_DEPENDENCY_MAP.md) supplies the
 peril-specific physical question, regionalization layers, endpoint exclusions,
@@ -97,15 +99,20 @@ Every proposed variable/source pair must record:
 A variable may progress only as follows:
 
     research hypothesis
-      -> ontology complete
-      -> GF2 source-role/lineage audit
+      -> ontology complete under accepted GF1 governance
+      -> source-role/lineage audit under accepted GF2 governance
       -> accepted GF3 protocol and pre-registered blocked-validation design
-      -> synthetic GF4-A rehearsal only, or a later exact data-bearing GF4-DP study/disposition
+      -> synthetic GF4-A rehearsal only, or review-package preparation for a
+         proposed GF4-DP study (GF4-DP-01 H01 is proposed/unaccepted)
+      -> separately accepted data-bearing GF4-DP study/disposition
       -> GF5 context-contract inclusion
       -> named later peril decision
 
 No ontology entry alone authorizes download, regridding, derived fields,
-storage, model fitting, or a causal/correlation claim. Execution of a
-blocked-validation design requires an accepted data-bearing GF4-DP study or a
-later accepted peril-local package. Decision 0006's synthetic GF4-A rehearsal
-does not execute a scientific blocked-validation design.
+storage, model fitting, or a causal/correlation claim. Decision 0009 permits
+preparation only of the [proposed GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md);
+it does not accept its study, a variable, a source role, terms, or retrieval.
+Execution of a blocked-validation design requires a separately accepted
+data-bearing GF4-DP study or a later accepted peril-local package. Decision
+0006's synthetic GF4-A rehearsal does not execute a scientific
+blocked-validation design.

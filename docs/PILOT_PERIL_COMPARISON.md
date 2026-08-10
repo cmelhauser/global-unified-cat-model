@@ -1,10 +1,10 @@
 # Pilot-peril evidence-readiness comparison
 
-Status: decision support complete — TC selected for one D1 branch only; GF0
-accepted for all perils; no implementation approved
+Status: decision support complete — TC selected for one D1 branch only;
+GF0/GF1/GF2/GF3 governance accepted for all perils; no implementation approved
 Evidence date: 2026-08-09; D1 outcome recorded: 2026-08-10
-Owner decision required: GF1/GF2, then any exact data-bearing GF4-DP-01 package;
-every regional/peril D2 is paused
+Owner decision required: explicit disposition of the proposed GF4-DP-01 H01
+package, then GF5; every regional/peril D2 is paused
 AI contributor: theonlymuffinbot
 
 ## Purpose and scoring rule
@@ -56,11 +56,13 @@ The historical options remain as a record of what the comparison supported:
 2. Direct a second evidence pass for one or more gaps before pilot selection.
 3. Revise the project scope or the selection criteria.
 
-Before returning to any proposed pilot data/method/validation decision,
-GF1/GF2, the data-bearing GF4-DP-01 disposition (if pursued), and GF5 will
-establish shared global variables, source roles, dependence controls, and
-regionalization for all perils. GF3 governance and synthetic GF4-A are already
-accepted but do not select data or implement a model.
+Before returning to any proposed pilot data/method/validation decision, the
+accepted GF1/GF2/GF3 governance, the explicit disposition of the proposed
+[GF4-DP-01 H01 package](GF4_DP_01_REVIEW_PACKAGE.md), and GF5 will establish
+shared global variables, source-role controls, dependence controls, and
+regionalization for all perils. GF1/GF2/GF3 governance and synthetic GF4-A do
+not select data or implement a model; Decision 0009 authorizes H01 documents
+only.
 After that handoff, each D2--D7 package must still be accepted before any data
 retrieval automation, shared-grid choice, schema, or Stage-01 implementation
 begins.

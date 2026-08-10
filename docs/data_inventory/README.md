@@ -6,6 +6,12 @@ authorizing retrieval or assigning final modelling roles. Use the authoritative
 [data-admission state machine](../DATA_AVAILABILITY.md#data-admission-state-machine)
 for any later promotion.
 
+[Decision 0007](../decisions/0007-gf1-global-variable-governance.md) and
+[Decision 0008](../decisions/0008-gf2-global-source-role-governance.md) accept
+governance only. They do not select a product or source role, accept terms, or
+authorize credentials or retrieval. [Decision 0009](../decisions/0009-gf4dp01-package-preparation-authorization.md)
+permits documentation preparation only for the [proposed/unaccepted GF4-DP-01 H01 review package](../GF4_DP_01_REVIEW_PACKAGE.md).
+
 Each record must include:
 
 - Stable product ID, version/collection, publisher, official landing page, and
@@ -18,9 +24,10 @@ Each record must include:
 - Linked corpus evidence, validation/leakage considerations, and the decision
   required before use.
 
-Use `proposed data candidate` only in a D4 peril package or data-bearing GF4-DP
-research decision draft. An accepted **GF4-DP** package can authorize only its exact,
-manifested, chunked/tiled global research retrieval and analysis; it cannot
+Use `proposed data candidate` only in a D4 peril package or a future
+data-bearing GF4-DP research decision draft. An accepted **GF4-DP** package can
+authorize only its exact, manifested, chunked/tiled global research retrieval
+and analysis; it cannot
 authorize a peril cache, grid, schema, validation claim, or science stage. An
 accepted **GF5 plus compatible D2--D7** package is required before a source can
 be used in a regional/peril implementation. `screened out` must state the

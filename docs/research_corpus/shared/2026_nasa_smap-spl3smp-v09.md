@@ -49,10 +49,10 @@ this card.
 
 Version 9 applies improved processing to input Level-2 radiometer brightness
 temperatures; the product record also identifies ancillary data and retrieval/
-surface-quality flags. A future GF2 record must retain the exact Level-3 and
-parent Level-2/ancillary versions, processor and algorithm documentation,
-quality and surface masks, temporal convention, EASE-Grid transform, requested
-subset, and checksum.
+surface-quality flags. A future source-role record applying GF2 governance must
+retain the exact Level-3 and parent Level-2/ancillary versions, processor and
+algorithm documentation, quality and surface masks, temporal convention,
+EASE-Grid transform, requested subset, and checksum.
 
 Its distinct provider and sensor do not establish independence. A future
 pairwise verdict must check shared ancillary data, resampling, model
@@ -73,8 +73,9 @@ converting nominal 36-km resolution into a local-hazard claim.
 
 ## GUCM-H decision supported
 
-Supports **proposed GF2**, the shared global-substrate source-role, provenance,
-terms, and validation-boundary decision. GF2 is not accepted. This card
-supports only a later eligibility and lineage decision for SPL3SMP Version 9;
-it does not authorize data access, a cache, a grid, a schema, or any peril
-method.
+Supports accepted [GF2 governance](../../decisions/0008-gf2-global-source-role-governance.md)
+for shared global-substrate source roles, provenance, terms, and validation
+boundaries. That governance does not select SPL3SMP Version 9 or accept its
+terms, access route, source role, or retrieval. This card supports only a later
+eligibility and lineage decision; it does not authorize data access, a cache, a
+grid, a schema, or any peril method.

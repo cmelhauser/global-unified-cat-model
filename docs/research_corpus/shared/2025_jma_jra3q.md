@@ -55,9 +55,10 @@ lineage manifest.
 JRA-3Q shares the general reanalysis limitation of assimilating observations
 and prescribed boundary data; it is not automatically independent from a
 candidate validation product simply because it is produced by JMA. A future
-GF2 package must map shared observations and parent products before claiming
-validation independence. The official distributor documentation also includes
-a JRA-3Q local sea-ice quality-issue record, which must remain in the
+source-role proposal applying GF2 governance must map shared observations and
+parent products before claiming validation independence. The official
+distributor documentation also includes a JRA-3Q local sea-ice quality-issue
+record, which must remain in the
 source-specific screening evidence.
 
 ## Limitations and uncertainty
@@ -73,7 +74,9 @@ native nominal resolution.
 
 ## GUCM-H decision supported
 
-Supports **proposed GF2**, the shared global-substrate source-role, provenance,
-and validation-boundary decision. GF2 is not accepted. This card supports only
-a future eligibility and lineage decision for JRA-3Q; it does not authorize
-data access, a cache, a grid, a schema, or any peril method.
+Supports accepted [GF2 governance](../../decisions/0008-gf2-global-source-role-governance.md)
+for shared global-substrate source roles, provenance, and validation boundaries.
+That governance does not select JRA-3Q or accept its terms, access route,
+source role, or retrieval. This card supports only a later eligibility and
+lineage decision for JRA-3Q; it does not authorize data access, a cache, a
+grid, a schema, or any peril method.

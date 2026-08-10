@@ -6,9 +6,10 @@ can safely happen next, and where an agent must stop. It is intentionally
 tool-neutral; repository instructions take precedence over a client's default
 behavior.
 
-Review baseline: GF3 governance and the narrowly synthetic GF4-A rehearsal are
-accepted on `v0.0.1`. GF1/GF2 remain proposed, data-bearing GF4-DP-01 is
-blocked, and GF5 is deferred.
+Review baseline: GF1/GF2/GF3 governance and the narrowly synthetic GF4-A
+rehearsal are accepted on `v0.0.1`. Decision 0009 authorizes preparation of a
+review package for proposed GF4-DP-01-H01 only; the data-bearing study remains
+unaccepted and GF5 is deferred.
 Always trust `git status --short --branch` and the current decision register
 over a static snapshot when beginning a new task.
 
@@ -18,12 +19,17 @@ over a static snapshot when beginning a new task.
    [Decision 0004](decisions/0004-global-foundation-resequencing.md),
    [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md),
    [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md),
+   [Decision 0007](decisions/0007-gf1-global-variable-governance.md),
+   [Decision 0008](decisions/0008-gf2-global-source-role-governance.md),
+   [Decision 0009](decisions/0009-gf4dp01-package-preparation-authorization.md),
+   [the proposed H01 review package](GF4_DP_01_REVIEW_PACKAGE.md),
    `docs/DECISION_REGISTER.md`, and `docs/PLAN.md` in that order.
    Decision 0004 governs all-peril Global Foundation sequencing; 0005 accepts
-   GF3 governance and 0006 is limited to synthetic/no-primary-data GF4-A. Read
-   [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md) only
-   when working on the retained TC branch; it is paused and not the current
-   work authorization.
+   GF3 governance and 0006 is limited to synthetic/no-primary-data GF4-A.
+   Decisions 0007 and 0008 accept governance only; 0009 permits preparation of
+   H01 review documents only. Read [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
+   only when working on the retained TC branch; it is paused and not the
+   current work authorization.
 2. Read task-specific docs: `docs/ARCHITECTURE.md` for contracts,
    `docs/AGENT_OPERATING_MODEL.md` for parallel work,
    `docs/DATA_AVAILABILITY.md` for data, and `docs/research_corpus/README.md`
@@ -39,9 +45,9 @@ over a static snapshot when beginning a new task.
 | Item | Current state |
 |---|---|
 | Version / branch | `0.0.1` / `v0.0.1` |
-| Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF3 accepted; GF4-A accepted only as a synthetic, no-data rehearsal |
+| Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance accepted; GF4-A accepted only as a synthetic, no-data rehearsal |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
-| Immediate objective | Resolve GF1 variables and GF2 source-role/terms governance, then prepare an exact GF4-DP-01 package; every D2 is paused; do not implement |
+| Immediate objective | Refine or obtain owner disposition for the proposed H01 GF4-DP-01 review package; do not execute it; every D2 remains paused |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -60,16 +66,18 @@ remain behind the research and decision gates.
 | Decision 0002 / D1-TC | Accepted, TC-only | Retained TC local-wind design intent; it is not a prerequisite for other perils or Global Foundation work. |
 | Decision 0003 / TC D2--D7 | Proposed and paused | Preserve its evidence/no-go findings; do not resume it before GF5. |
 | Decision 0004 / GF0 | Accepted for all six perils | Governs current work: global variables, source roles, dependence research, and regionalization come first. |
-| GF1 | Proposed | Owner must accept, revise, or defer the source-agnostic variable/physical-hypothesis matrix. |
-| GF2 | Proposed | Owner must accept, revise, or defer the source-role, terms, vintage, and lineage policy. |
+| GF1 | Accepted governance | [Decision 0007](decisions/0007-gf1-global-variable-governance.md) accepts source-agnostic physical-variable and leakage guardrails only; it selects nothing. |
+| GF2 | Accepted governance | [Decision 0008](decisions/0008-gf2-global-source-role-governance.md) accepts source-role, terms, vintage, and lineage guardrails only; it selects and accepts nothing. |
 | GF3 | Accepted governance | [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md) permits no source, data, code, numerical result, or method selection. |
 | GF4-A | Accepted, scope-limited | [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) permits synthetic/no-primary-data process checks only. |
-| GF4-DP-01 | Requested and blocked | Requires GF1/GF2 resolution plus an exact source/terms/lineage/`GF3-H-ID`/manifest/holdout package before owner review. |
+| GF4-DP-01 | Proposed H01; review-package preparation authorized | [Decision 0009](decisions/0009-gf4dp01-package-preparation-authorization.md) permits documents for [H01](GF4_DP_01_REVIEW_PACKAGE.md) only. A separate explicit owner acceptance is required before a data-bearing study; every candidate source, terms outcome, lineage verdict, and design field remains unaccepted. |
 | GF5 + peril-local D2--D7 | Deferred | Required together before any peril data retrieval, cache, grid, schema, or science implementation. |
 
-No record currently selects a reanalysis, data source, feature list, grid,
-hazard endpoint, validation route, regional model, or cross-peril generative
-dependence model. GF4-A may not change that state.
+No record currently selects a reanalysis, data source or product, feature list,
+grid, hazard endpoint, validation route, regional model, or cross-peril
+generative dependence model. No terms or credentials are accepted, and no
+retrieval, cache, schema, method, or peril work is authorized. GF4-A and H01
+review-package preparation may not change that state.
 
 ## Non-negotiable scope
 
@@ -87,37 +95,41 @@ dependence model. GF4-A may not change that state.
 - Do not commit secrets, credentials, downloaded source data, or generated
   artifacts. Use environment variables for credentials.
 
-## Do next — resolve GF1/GF2, then prepare GF4-DP-01
+## Do next — refine H01 documents or obtain owner disposition
 
-The next scientific action is **not** a model or a data download. Present the
-remaining GF1/GF2 choices in the
-[all-peril owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md) and record
-only an explicit owner response. The package was integrated from the existing
-corpus, protocols, data audits, and
-[peril dependency map](PERIL_DEPENDENCY_MAP.md):
+The next scientific action is **not** a model or a data download. GF1/GF2
+governance is already accepted. Decision 0009 permits only document preparation
+or correction of the proposed [GF4-DP-01-H01 review package](GF4_DP_01_REVIEW_PACKAGE.md),
+using the existing corpus, public metadata, protocols, data audits, and
+[peril dependency map](PERIL_DEPENDENCY_MAP.md). It does not make any H01
+candidate source, terms conclusion, lineage verdict, design field, or study
+accepted.
 
 | Workstream | Required deliverable | Must not do |
 |---|---|---|
-| GF1 | Source-agnostic variable/physical-hypothesis matrix for all six perils: role, support, lag/window, confounders, leakage boundary, and prohibited role | Select a product, feature list, predictor, grid, or peril method |
-| GF2 | Comparative role/terms/vintage/lineage audit for candidate reanalysis, specialist, and observation families | Promote a source, accept terms/credentials, retrieve data, or claim independence by provider name alone |
+| GF1 | Apply accepted source-agnostic physical-hypothesis, support, leakage, and prohibited-role guardrails to future proposals | Select a variable/product, feature list, predictor, grid, or peril method |
+| GF2 | Apply accepted source-role, terms, vintage, lineage, and independence guardrails to future proposals | Promote a source, accept terms/credentials, retrieve data, or claim independence by provider name alone |
 | GF3 | Accepted governance: apply its named mechanisms, anomaly/trend controls, blocked tests, tail diagnostics, uncertainty, and regional crosswalk rules only in a later authorized study | Produce a raw global correlation matrix, causal claim, copula, joint generator, or peril model |
 | GF4-A | Synthetic process rehearsal: test only demonstrably synthetic, no-primary-data fixtures/inputs, manifests, chunk/tile budget logic, split/purge handling, multiplicity workflow, and no-dense safeguards | Retrieve or analyze primary data; select/promote sources; create a cache/grid/schema/pipeline; claim a scientific result; advance GF5 or a peril package |
-| Integrator | Record GF1/GF2 owner responses, then prepare the exact GF4-DP-01 package or an evidence correction | Let parallel researchers edit shared plans, indexes, decision records, or methodology |
+| GF4-DP-01 | Prepare or correct the review-only H01 package: proposed question, candidate sources, unresolved terms/access register, lineage, design, manifest, and stop criteria | Retrieve/analyze primary data; accept a source or terms; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
+| Integrator | Maintain the decision record and H01 package, then request an explicit owner `accept`, `revise`, or `decline` response | Let parallel researchers edit shared plans, indexes, decision records, or methodology |
 
 ### Traffic light
 
 | Allowed now | Stop and request an owner/integrator decision |
 |---|---|
-| Read public papers, provider landing pages, terms, and metadata; add a scoped corpus card or isolated audit memo; perform only the synthetic GF4-A checks stated in Decision 0006 | Credentials/terms acceptance; primary-data retrieval; cache or artifact creation; numerical grid; schema writer; peril code; source/method/validation selection; data-bearing GF4-DP work; decision acceptance; publication or push without authority |
+| Read public papers, provider landing pages, terms, and metadata; prepare/correct review-only H01 documents; add a scoped corpus card or isolated audit memo; perform only the synthetic GF4-A checks stated in Decision 0006 | Credentials/terms acceptance; primary-data retrieval or analysis; cache or artifact creation; numerical grid; schema writer; peril code; source/method/validation selection; data-bearing GF4-DP execution; decision acceptance; publication or push without authority |
 
-GF4-A is the narrow exception for synthetic controls only. A data-bearing GF4
-study requires a separately accepted GF4-DP-01 package after GF1/GF2 resolve.
-Peril work still requires an accepted GF5 Global Context Contract **and** a
-compatible, accepted peril-local D2--D7 package.
+GF4-A is the narrow exception for synthetic controls only. Decision 0009 is a
+separate, narrow document-preparation exception for H01. A data-bearing GF4
+study still requires a separately accepted exact package. Peril work still
+requires an accepted GF5 Global Context Contract **and** a compatible, accepted
+peril-local D2--D7 package.
 
-The [GF4 controlled-study package](GF4_CONTROLLED_STUDY_PACKAGE.md) distinguishes
-the accepted GF4-A rehearsal from the blocked data-bearing GF4-DP-01 study;
-agents must not infer data access from either the request or the rehearsal.
+The [GF4 controlled-study package](GF4_CONTROLLED_STUDY_PACKAGE.md) and
+[proposed H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) distinguish the
+accepted GF4-A rehearsal and authorized documentation from an unaccepted,
+data-bearing GF4-DP-01 study; agents must not infer data access from either.
 
 ## Repository map and ownership
 
@@ -155,14 +167,15 @@ updates the literature review and data inventory, prepares options in
 `docs/decisions/`, and requests the owner's decision. Stop there; do not begin
 implementation on an assumed approval.
 
-### Global Foundation evidence packages — GF3/GF4-A accepted; GF1/GF2 pending
+### Global Foundation evidence packages — governance accepted; H01 preparation only
 
 The owner accepted a large-scale-first sequence for every in-scope peril in
-[Decision 0004](decisions/0004-global-foundation-resequencing.md). Decision
-0005 accepts GF3 governance and Decision 0006 accepts only a synthetic,
-no-primary-data GF4-A rehearsal. These remain documentation/evidence tasks;
-a later data-bearing GF4-DP authorization is needed to begin a controlled
-global numerical study:
+[Decision 0004](decisions/0004-global-foundation-resequencing.md). Decisions
+0005, 0007, and 0008 accept GF3/GF1/GF2 governance, and Decision 0006 accepts
+only a synthetic, no-primary-data GF4-A rehearsal. Decision 0009 permits only
+preparation of the proposed [H01 review package](GF4_DP_01_REVIEW_PACKAGE.md).
+These remain documentation/evidence tasks; a separate owner acceptance is
+needed before any controlled, data-bearing global numerical study:
 
 | ID | Task | Allowed write scope | Required result |
 |---|---|---|---|
@@ -170,17 +183,17 @@ global numerical study:
 | GF2-E | Reanalysis/specialist source audit | Complete; correction-only audit memo or exclusive card | Terms, vintage, lineage, source role, uncertainty, and validation limits |
 | GF3-E | Dependence methods/regionalization evidence | Complete; governed by Decision 0005 | Anomaly/trend, blocking, tail, multiplicity, nonstationarity, and regional transfer controls |
 | GF4-A | Synthetic rehearsal | Authorized by Decision 0006 | Control/reproducibility memo; no scientific result or data access |
-| GF4-DP-01 | Data-bearing study | Blocked | Exact package after GF1/GF2 resolution |
+| GF4-DP-01 | Proposed H01 data-bearing study | Review-package documents only, authorized by Decision 0009 | Complete/revise proposed package and obtain a separate owner disposition before execution |
 | GF-peril | All-peril dependency integration | Complete; corrections need integrator assignment | Shared context, regionalization, validation, and conditional cross-peril boundaries for all six perils |
 | GF-review | Independent foundation review | Findings only | Verify no universal truth/correlation/cause claim or hidden grid/data authorization before an owner response |
 
 The integrator alone updates the Global Foundation plans, data indexes,
-methodology, decision register, and owner prompt. The review package is now
-[GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md).
-Corrections remain documentation/evidence tasks only. GF4-A is not a
-data-bearing study; a future GF4-DP authorization is required for a limited,
-manifested global research study. Neither is a production cache or hazard
-implementation.
+methodology, decision register, and owner prompt. The current proposed package
+is [GF4_DP_01_REVIEW_PACKAGE.md](GF4_DP_01_REVIEW_PACKAGE.md); the
+[owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md) remains supporting
+evidence. Corrections remain documentation/evidence tasks only. GF4-A is not a
+data-bearing study, and H01 preparation is not H01 acceptance. Neither permits
+a production cache or hazard implementation.
 
 ## Client-specific operating notes
 
@@ -314,14 +327,19 @@ change remote URLs.
 ## Definition of ready
 
 This handoff is ready when a new agent can identify the current phase, avoid
-scope violations, select an isolated evidence-maintenance or synthetic GF4-A
-task when authorized, and know exactly when to stop for a decision. The
-evidence and recency passes are complete, and [Decisions 0001](decisions/0001-phase-1-evidence-gate.md),
+scope violations, select an isolated evidence-maintenance, synthetic GF4-A, or
+Decision-0009-authorized review-document task, and know exactly when to stop
+for a decision. The evidence and recency passes are complete, and
+[Decisions 0001](decisions/0001-phase-1-evidence-gate.md),
 [0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md) (TC-local),
 [0004](decisions/0004-global-foundation-resequencing.md),
-[0005](decisions/0005-gf3-descriptive-dependence-governance.md), and
-[0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) are accepted.
-[Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md) remains
-paused/non-authorizing. The immediate safe goal is an explicit owner response
-on GF1 and GF2, then disposition of the exact data-bearing GF4-DP-01 package
-if requested, then GF5 before any peril D2--D7 resume.
+[0005](decisions/0005-gf3-descriptive-dependence-governance.md),
+[0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md),
+[0007](decisions/0007-gf1-global-variable-governance.md),
+[0008](decisions/0008-gf2-global-source-role-governance.md), and
+[0009](decisions/0009-gf4dp01-package-preparation-authorization.md) are
+accepted within their stated limits. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
+remains paused/non-authorizing. The immediate safe goal is a bounded document
+correction/refinement or an explicit owner `accept`, `revise`, or `decline`
+disposition of [the proposed H01 package](GF4_DP_01_REVIEW_PACKAGE.md), then
+GF5 before any peril D2--D7 resume.

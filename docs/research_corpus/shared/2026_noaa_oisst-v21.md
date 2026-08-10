@@ -50,9 +50,10 @@ NCEI describes OISST as an optimum-interpolation analysis of satellite SST,
 ship and buoy observations, Argo-float observations, and gridded sea-ice
 concentration. Satellite and ship observations are bias-adjusted against buoys;
 the analysis fills gaps, and marginal-ice-zone proxy SSTs are derived from sea
-ice. A future GF2 lineage record must therefore identify the exact OISST
-production state, AVHRR/other satellite inputs, in-situ and sea-ice parents,
-quality/error fields, anomaly baseline, and any chosen subset or transform.
+ice. A future source-lineage record applying GF2 governance must therefore
+identify the exact OISST production state, AVHRR/other satellite inputs, in-situ
+and sea-ice parents, quality/error fields, anomaly baseline, and any chosen
+subset or transform.
 
 OISST cannot be called independent validation of a result that uses OISST, its
 parents, a shared SST analysis, or transformations/calibration built from them.
@@ -72,7 +73,9 @@ from the nominal 0.25-degree delivery.
 
 ## GUCM-H decision supported
 
-Supports **proposed GF2**, the shared global-substrate source-role, provenance,
-and validation-boundary decision. GF2 is not accepted. This card supports only
-a later decision about OISST's conditional diagnostic/anchor role; it does not
+Supports accepted [GF2 governance](../../decisions/0008-gf2-global-source-role-governance.md)
+for shared global-substrate source roles, provenance, and validation boundaries.
+That governance does not select OISST or accept its terms, access route, source
+role, or retrieval. This card supports only a later eligibility and lineage
+decision about OISST's conditional diagnostic/anchor role; it does not
 authorize data access, a cache, a grid, a schema, or any peril method.

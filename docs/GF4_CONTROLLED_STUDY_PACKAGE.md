@@ -1,11 +1,13 @@
 # GF4 controlled-study package request and review
 
-Status: GF4-A accepted by Decision 0006; GF4-DP-01 requested and not acceptance-ready
+Status: GF4-A accepted by Decision 0006; GF4-DP-01 review-package preparation
+authorized by Decision 0009; proposed H01 study remains unaccepted
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Authority: [Decision 0004](decisions/0004-global-foundation-resequencing.md)
-Prerequisites: GF1--GF3 must be accepted or otherwise resolved before any
+Prerequisites: Decisions 0004, 0005, 0007, and 0008 accepted before review-
+package preparation; a separate owner acceptance is required before any
 data-bearing GF4 authorization
 
 ## Decision boundary
@@ -20,21 +22,21 @@ This document records two deliberately separate lanes:
 | Lane | Status | What it can authorize | What it cannot authorize |
 |---|---|---|---|
 | GF4-A — synthetic protocol/reproducibility rehearsal | **Accepted by Decision 0006** | Synthetic/no-primary-data checks of manifest completeness, chunk/tile resource logic, blocked/purged split handling, multiplicity workflow, and no-dense-allocation safeguards | A scientific result, source promotion, terms or credential acceptance, data retrieval, cache, grid, schema, peril method, or GF5 evidence |
-| GF4-DP-01 — data-bearing descriptive pilot | Requested; **not acceptance-ready** | Nothing until its complete package is accepted | Any primary-data retrieval or numerical analysis |
+| GF4-DP-01 — data-bearing descriptive pilot | [H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) proposed; **not accepted or executable** | Decision 0009 authorizes documents-only preparation; nothing data-bearing until the owner accepts the exact package | Any primary-data retrieval, numerical analysis, source/terms conclusion, or scientific result |
 
 An acceptance of GF4-A does not resolve the data-bearing GF4-DP-01 gate.
 
 ## Review verdict
 
-The GF1--GF3 materials are coherent as research governance, but a data-bearing
-GF4 package is not yet ready because:
+GF1--GF3 are accepted as research governance, and Decision 0009 authorizes
+preparation of the proposed [H01 review package](GF4_DP_01_REVIEW_PACKAGE.md).
+The data-bearing study remains not acceptance-ready or executable because:
 
-1. GF1 and GF2 remain proposed/unaccepted in the decision register.
-2. No exact source collection/run has a recorded permitted-use conclusion,
+1. No exact source collection/run has a recorded permitted-use conclusion,
    immutable version, full lineage DAG, or pairwise-independence verdict.
-3. No `GF3-H-ID` has been pre-registered with an estimand, null, support,
+2. The proposed `GF3-H-ID` in H01 lacks accepted estimand, null, support,
    regional crosswalk, holdouts, purge, and result boundary.
-4. No manifest, retention location, resource envelope, reproducibility lock,
+3. No accepted manifest, retention location, resource envelope, reproducibility lock,
    or independent-review plan exists for a data-bearing study.
 
 Those are intentional gates, not omissions to bypass.
@@ -137,11 +139,13 @@ validation, or a production input.
 
 ## Required owner decisions
 
-1. Resolve GF1 and GF2 in dated decision records before a data-bearing GF4
-   authorization. GF3 is accepted by Decision 0005.
-2. GF4-A is accepted by Decision 0006, but it does not authorize data.
-3. After GF4-A, request a fully specified GF4-DP-01 package; do not infer that
-   its future source choices, data access, or outputs are approved.
+1. GF1 and GF2 governance are accepted in Decisions 0007 and 0008; neither
+   record selects a variable, source, role, terms conclusion, or data access.
+2. GF4-A is accepted by Decision 0006, and Decision 0009 authorizes review-
+   package preparation only; neither authorizes data.
+3. Complete and obtain an explicit accept, revise, or decline decision for the
+   proposed [GF4-DP-01 H01 package](GF4_DP_01_REVIEW_PACKAGE.md); do not infer
+   that its candidate source choices, data access, or outputs are approved.
 
 GF5 remains deferred until the data-bearing GF4-DP-01 disposition and any
 accepted data-bearing study's results and independent reproducibility review

@@ -1,8 +1,8 @@
 # Global reanalysis and specialist-source comparison
 
-Status: audited research leads / terms and role decisions pending
+Status: audited research leads; GF2 governance accepted by [Decision 0008](../decisions/0008-gf2-global-source-role-governance.md); terms and source-role decisions pending
 Audit date: 2026-08-10
-Decision supported: proposed GF2; no retrieval authorized
+Governance authority: GF2, accepted by Decision 0008; no source or retrieval authorized
 
 ## Role and lineage matrix
 
@@ -32,14 +32,16 @@ Decision supported: proposed GF2; no retrieval authorized
 
 ## Required controls before any authorized use
 
-No row above is an accepted source. A data-bearing GF4-DP proposal must identify these fields
-for its exact controlled study; a GF5-linked D4 package must do the same for
-its named peril role: exact product/collection/run/version, role, official
+No row above is an accepted source. A future data-bearing GF4-DP proposal must
+identify these fields for its exact controlled study; a GF5-linked D4 package
+must do the same for its named peril role: exact product/collection/run/version, role, official
 citation/link, access and reuse conclusion, native support,
 final/preliminary/as-of policy, variable/quality selection, versioned
 source-dependency graph, pairwise-independence verdict, request payload,
 checksum, retrieval timestamp, transformation, retention location, and
-validation boundary.
+validation boundary. Decision 0009 permits only preparation of the
+[proposed/unaccepted GF4-DP-01 H01 review package](../GF4_DP_01_REVIEW_PACKAGE.md);
+it does not select any row, settle terms, or permit retrieval or analysis.
 
 Known dependencies requiring explicit treatment include:
 

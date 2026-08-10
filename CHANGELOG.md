@@ -8,6 +8,13 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Accepted GF1 physical-variable/leakage governance (Decision 0007) and GF2
+  source-role, terms, vintage, and lineage governance (Decision 0008) only.
+  Authorized preparation of the proposed GF4-DP-01-H01 review package
+  (Decision 0009); the data-bearing study remains unaccepted. No source or
+  product was selected, no terms or credentials accepted, and no retrieval,
+  cache, grid, schema, method, peril work, or scientific result authorized.
+  GF5 and all peril-local D2--D7 packages remain deferred or paused.
 - Completed a final repository-readiness audit: reconciled GF4-A versus
   data-bearing GF4-DP wording, indexed current OISST/ESA CCI/SMAP GF2 research
   leads with official-source/terms caveats, and refreshed the pre-commit hook

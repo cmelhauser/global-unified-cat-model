@@ -4,10 +4,10 @@
 
 **Peril:** flood, with riverine and coastal process-boundary relevance
 
-**GUCM-H decision supported:** proposed GF1 all-peril variable and
-physical-hypothesis matrix. This card reinforces process, support, and
-uncertainty boundaries; it does not select a flood source, endpoint, baseline,
-or validation route.
+**GUCM-H decision supported:** accepted [GF1](../../decisions/0007-gf1-global-variable-governance.md)
+all-peril variable and physical-hypothesis governance. This card reinforces
+process, support, and uncertainty boundaries; it does not select a flood
+source, endpoint, baseline, or validation route.
 
 ## Citation and access
 
@@ -34,14 +34,15 @@ inundation data source.
   processes, soil saturation, snow processes, topography, river morphology,
   land use, human activities, and data-assimilation/modeling information.
   The paper does not establish public status or permitted reuse for any
-  underlying dataset; each would require its own GF2/D4 audit.
+  underlying dataset; each would require its own source-role audit under GF2
+  governance and a later D4 package.
 - **Physical evidence:** riverine flooding entails distinct hydrological and
   hydrodynamic steps between meteorological forcing, river flow, flood depth,
   and inundation area. The review identifies interactions among soil, snow,
   terrain, morphology, land use, and human-system context as material to flood
   generation and uncertainty.
 
-## GF1-safe proposed use
+## GF1-governed proposed use
 
 This evidence supports documenting separate **riverine forcing-to-response**
 and **coastal-process interface** hypothesis families. For a riverine question,
@@ -88,7 +89,9 @@ physics baseline, statistical model, or ML method transfers across catchments
 or coastlines.
 
 No source, variable list, product role, grid, cache, event catalogue, model,
-correlation claim, or data retrieval is adopted by this card. GF1 remains
-documentation and evidence work; GF2/GF3, any separately accepted data-bearing GF4-DP study,
-GF5, and a compatible flood-local decision package remain required before
-implementation.
+correlation claim, or data retrieval is adopted by this card. GF1 governance is
+accepted, but it remains source-agnostic and non-authorizing; GF2 governance is
+also accepted, but no product, source role, terms conclusion, or retrieval is
+accepted. GF3, a separately accepted data-bearing GF4-DP study (the H01 review
+package is proposed/unaccepted), GF5, and a compatible flood-local decision
+package remain required before implementation.
