@@ -1,15 +1,16 @@
 # Pre-decision readiness review
 
-Status: D0 accepted; D1-ready; not implementation-ready
+Status: D0/D1 accepted; TC D2--D7 proposal gated; not implementation-ready
 Audit date: 2026-08-09
 AI contributor: theonlymuffinbot
 
 ## Outcome
 
-No additional broad evidence pass is required before D1. The corpus contains
-39 indexed cards across all in-scope perils, shared methodology, and governance;
-the current research/data state remains unselected. The audit found no silent
-method adoption, no accepted primary data source, and no authorized science
+No additional broad evidence pass was required before D1. The corpus now
+contains 43 indexed cards across all in-scope perils, shared methodology, and
+governance; targeted TC work added conditional open-ocean validation leads
+without selecting a method or data product. The audit found no silent method
+adoption, no accepted primary data source, and no authorized science
 implementation.
 
 The repository is **not** ready to retrieve primary data or implement a pilot.
@@ -29,7 +30,7 @@ correct boundary, not a defect to bypass.
 
 ## Remaining, deliberately conditional work
 
-1. Choose a bounded pilot intent rather than a broad peril name.
+1. The owner selected a bounded TC pilot intent in [Decision 0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md); D2 must now select its physical/support boundary.
 2. Re-check live product terms and access at the time D4 names an exact
    version; public display today is not a continuing licence.
 3. Define the independent validation route at the native support of the pilot
@@ -42,8 +43,9 @@ correct boundary, not a defect to bypass.
 
 ## Go/no-go rule
 
-**Go for D1:** evidence, audit, decision, and ownership documents are complete
-and internally sequenced.
+**Go for D2 design:** evidence, audit, D1, and ownership documents are complete
+and internally sequenced. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
+records the remaining targeted gates.
 
 **No-go for implementation:** any missing D2--D7 field, unresolved licence,
 non-independent claimed validation, missing sparse/contract test, or absent

@@ -22,9 +22,9 @@ Unified Catastrophe Hazard Model (GUCM-H).
 | Item | Current state |
 |---|---|
 | Version / branch | `0.0.1` / `v0.0.1` |
-| Current project phase | Phase 1 evidence complete — owner decision gate |
+| Current project phase | Phase 1 evidence complete; D1 accepted; targeted TC package-design gate |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
-| Immediate objective | Review the completed evidence corpus, then take the owner-gated pilot-peril decision path |
+| Immediate objective | Resolve the TC D2 support choice and targeted terms/lineage/baseline evidence gates; do not implement |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -155,6 +155,8 @@ change remote URLs.
 This handoff is ready when a new agent can identify the current phase, avoid
 scope violations, select an isolated evidence-maintenance task when authorized,
 and know exactly when to stop for a decision. The evidence and recency passes
-are complete, and [Decision 0001](decisions/0001-phase-1-evidence-gate.md) is
-accepted; the next meaningful action is the owner’s bounded D1 pilot intent,
-followed by one pilot decision draft.
+are complete, and [Decisions 0001](decisions/0001-phase-1-evidence-gate.md)
+and [0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md) are
+accepted. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
+is the active non-authorizing TC package; its explicit gates, rather than a
+science implementation, are the next meaningful work.

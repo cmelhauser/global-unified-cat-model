@@ -1,6 +1,6 @@
 # Phase 1 initial evidence synthesis
 
-Status: evidence gate accepted; bounded pilot intent required
+Status: evidence gate and TC pilot intent accepted; D2--D7 proposal gated
 Date: 2026-08-09
 AI contributor: theonlymuffinbot
 
@@ -52,8 +52,9 @@ data register links each research lead or screen-out finding to its evidence.
 
 1. [Decision 0001](decisions/0001-phase-1-evidence-gate.md) was accepted on
    2026-08-10.
-2. Choose a bounded pilot intent: peril, endpoint family, domain,
-   retrospective/operational mode, and design-only status.
+2. [Decision 0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md)
+   accepted a global retrospective TC local-wind design intent; select its D2
+   support boundary in the [proposed package](decisions/0003-tc-wind-pilot-package-readiness.md).
 3. Approve a minimum provenance/support contract before product-specific data
    decisions, then resolve product-level terms/access and source roles.
 4. Draft validation/UQ and baseline plans together, then approve the compatible

@@ -28,6 +28,10 @@ is accepted. This label never grants a product data role; see the
 | Tropical cyclone | [ERA5 for TC](research_corpus/tc/2020_hersbach_era5-global-reanalysis.md) | Candidate conditioning input and limitations | Candidate; decision required |
 | Tropical cyclone | [Physics-based downscaling](research_corpus/tc/2023_lin_physics-based-downscaling.md) | Physics/statistics comparator option | Candidate; baseline decision required |
 | Tropical cyclone | [TC-GEN ML downscaling](research_corpus/tc/2024_jing_tc-gen.md) | State-of-the-art ML comparator architecture | Candidate; ML eligibility gate required |
+| Tropical cyclone | [Global parametric wind reconstruction](research_corpus/tc/2018_tan_global-parametric-wind-hazard.md) | Global historical footprint baseline family and land/uncertainty limits | Candidate; baseline and validation decision required |
+| Tropical cyclone | [NASA CYGNSS Level 2 ocean winds](research_corpus/tc/2024_nasa_cygnss-l2-ocean-winds.md) | Open-ocean independent footprint-validation candidate | Audited lead; terms/lineage decision required |
+| Tropical cyclone | [NOAA NBS v2 blended sea winds](research_corpus/tc/2022_saha_nbs-v2-tc-winds.md) | Conditional global open-ocean field-validation candidate | Audited lead; terms/lineage decision required |
+| Tropical cyclone | [MetOp-A ASCAT coastal winds](research_corpus/tc/2018_eumetsat_ascat-coastal-winds.md) | Direct-sensor open-ocean sensitivity reference | Audited lead; lineage/terms decision required |
 | Severe convection/hail | [Hail earth-system review](research_corpus/hail/2020_allen_understanding-hail-earth-system.md) | Hazard-definition and observation-role options | Candidate; decision required |
 | Severe convection/hail | [NOAA MRMS MESH](research_corpus/hail/2023_noaa_mrms-mesh.md) | U.S. regional calibration/evaluation candidate | Candidate; access review required |
 | Severe convection/hail | [NOAA Storm Events](research_corpus/hail/2026_noaa_storm-events-hail.md) | U.S. report-based diagnostic candidate | Candidate; role split required |

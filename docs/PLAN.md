@@ -33,8 +33,9 @@ repository alone.
 
 ### 1. Evidence and data inventory
 
-**Status:** complete for the initial and recency evidence passes; D0 accepted,
-awaiting a bounded D1 pilot intent.
+**Status:** complete for the initial, recency, and targeted TC-pilot evidence
+passes; D0/D1 are accepted. The TC D2--D7 proposal is intentionally blocked on
+support, terms, independent-validation, and complete-baseline decisions.
 
 Run the parallel evidence wave described in the agent operating model.
 
@@ -65,6 +66,10 @@ provenance/support contract (D3), source-role/access decision (D4),
 validation/UQ plan (D5), technical contracts (D6), and a physics/statistics
 baseline (D7). D5 and D7 are drafted together because tolerances and fallback
 depend on the baseline being evaluated.
+
+**Current TC package:** [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
+contains the targeted proposal and its no-go gates. It is not an implementation
+authorization.
 
 **Hard stop:** do not accept credentials, retrieve primary data, create a
 cache, write a schema producer, select a numeric grid, or implement a science
@@ -169,7 +174,8 @@ dependency files, CI, and release artifacts have one owner at a time. See
 
 ## Immediate next action
 
-D0 is accepted. Identify one bounded D1 pilot intent: peril, endpoint family,
-domain, retrospective/operational mode, and design-only status. Do not add an
-ERA5 download stage, grid selection, or peril implementation until the
-corresponding D2--D7 package is accepted.
+D0/D1 are accepted. Resolve D2 for the TC pilot: select an open-ocean
+validation-first footprint support or retain all-surface scope pending a
+separate land-wind validation route. Do not add an ERA5 download stage, grid
+selection, or peril implementation until a compatible D2--D7 package is
+accepted.

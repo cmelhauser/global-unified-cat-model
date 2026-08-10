@@ -24,9 +24,12 @@ no exposure, vulnerability, or financial loss.
 The initial evidence and research-lead discovery inventory, including a
 2023--2026 recency review, is complete and remains **unselected**. No peril
 science, production data retrieval, grid, or schema has been approved or
-implemented. [Decision 0001](docs/decisions/0001-phase-1-evidence-gate.md) is
-accepted; the project is ready for a bounded D1 pilot intent through the staged
-[decision register](docs/DECISION_REGISTER.md).
+implemented. [Decision 0001](docs/decisions/0001-phase-1-evidence-gate.md) and
+[Decision 0002](docs/decisions/0002-global-retrospective-tc-wind-pilot-intent.md)
+are accepted: the pilot intent is global retrospective tropical-cyclone local
+wind hazard. Its D2--D7 proposal is deliberately blocked pending endpoint
+support, public-data terms, independent wind validation, and a complete
+non-ML baseline; see the [decision register](docs/DECISION_REGISTER.md).
 
 ---
 

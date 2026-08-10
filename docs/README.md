@@ -8,10 +8,12 @@ Active branch: **`v0.0.1`**. AI collaborator: **theonlymuffinbot**.
 | [PHASE_1_SYNTHESIS.md](PHASE_1_SYNTHESIS.md) | Initial evidence findings and owner decision queue |
 | [RECENT_EVIDENCE_SYNTHESIS.md](RECENT_EVIDENCE_SYNTHESIS.md) | 2023--2026 recency pass and state-of-the-art decision gates |
 | [DECISION_REGISTER.md](DECISION_REGISTER.md) | Ordered owner decisions and approval dependencies |
-| [PRE_DECISION_READINESS.md](PRE_DECISION_READINESS.md) | Final audit: D0/D1-ready, implementation intentionally blocked |
-| [PILOT_DECISION_PACKAGE.md](PILOT_DECISION_PACKAGE.md) | Controlled D2--D7 pilot proposal and acceptance template |
+| [PRE_DECISION_READINESS.md](PRE_DECISION_READINESS.md) | Final audit: D0/D1 accepted, D2--D7 intentionally blocked |
+| [PILOT_DECISION_PACKAGE.md](PILOT_DECISION_PACKAGE.md) | Generic controlled D2--D7 proposal and acceptance template |
+| [decisions/0002-global-retrospective-tc-wind-pilot-intent.md](decisions/0002-global-retrospective-tc-wind-pilot-intent.md) | Accepted global retrospective TC wind-pilot intent |
+| [decisions/0003-tc-wind-pilot-package-readiness.md](decisions/0003-tc-wind-pilot-package-readiness.md) | Proposed TC D2--D7 package and explicit readiness gates |
 | [EVIDENCE_SEARCH_MANIFEST.md](EVIDENCE_SEARCH_MANIFEST.md) | Search cutoff, screening rules, completed lanes, and known gaps |
-| [PILOT_PERIL_COMPARISON.md](PILOT_PERIL_COMPARISON.md) | Evidence-readiness comparison; no pilot selected |
+| [PILOT_PERIL_COMPARISON.md](PILOT_PERIL_COMPARISON.md) | Evidence-readiness comparison; TC selected for design only |
 | [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md) | Repeatable corpus discovery, screening, and quality protocol |
 | [VALIDATION_PRE_SPECIFICATION.md](VALIDATION_PRE_SPECIFICATION.md) | Cross-peril validation roles, splits, and leakage controls |
 | [UNCERTAINTY_TAXONOMY.md](UNCERTAINTY_TAXONOMY.md) | Required uncertainty categories for later decisions and reports |

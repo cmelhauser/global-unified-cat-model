@@ -1,7 +1,7 @@
 # Recent evidence and state-of-the-art synthesis
 
-Status: complete second evidence pass; no method or data product selected
-As of: 2026-08-09
+Status: complete second evidence pass plus targeted TC-pilot addition; no method or data product selected
+As of: 2026-08-10
 AI contributor: theonlymuffinbot
 
 ## Purpose and boundary
@@ -23,7 +23,7 @@ The documented search cutoff and retained gaps are in
 | Area | New evidence | State-of-the-art implication for GUCM-H | Still required before any use |
 |---|---|---|---|
 | Shared governance | [Climate-consistent construction](research_corpus/shared/2024_stalhandske_multihazard_climate_consistency.md); [WeatherBench 2](research_corpus/governance/2024_rasp_weatherbench2_evaluation.md) | Keep common conditioning and ML-comparison configuration fully versioned; diagnose shared-driver co-occurrence rather than aggregate independently generated catalogs without provenance | A ClimateState/dependence decision; a peril-specific baseline, OOS tolerance, OOD rule, and fallback |
-| Tropical cyclone | [Physics-based downscaling](research_corpus/tc/2023_lin_physics-based-downscaling.md); [TC-GEN](research_corpus/tc/2024_jing_tc-gen.md) | A current physics-based global comparator exists, while ML weather-model downscaling is a later benchmark—not a first implementation | Output/footprint decision, independent wind validation, complete storm/basin holdouts, and ML gate |
+| Tropical cyclone | [Physics-based downscaling](research_corpus/tc/2023_lin_physics-based-downscaling.md); [TC-GEN](research_corpus/tc/2024_jing_tc-gen.md); [parametric global reconstruction](research_corpus/tc/2018_tan_global-parametric-wind-hazard.md); [NBS v2](research_corpus/tc/2022_saha_nbs-v2-tc-winds.md); [CYGNSS](research_corpus/tc/2024_nasa_cygnss-l2-ocean-winds.md); [ASCAT](research_corpus/tc/2018_eumetsat_ascat-coastal-winds.md) | A current physics-based global comparator and a parametric historical-footprint family exist; NBS/CYGNSS/ASCAT create conditional open-ocean validation paths, not all-surface proof, while ML remains later | Support/footprint decision, exact baseline/radius strategy, terms/lineage audit, complete storm/basin holdouts, and ML gate |
 | Hail | [Global very-large-hail reconstruction](research_corpus/hail/2026_battaglioli_global-very-large-hail.md); [NASA passive-microwave climatology](research_corpus/hail/2026_nasa_passive-microwave-hail-climatology.md) | Global evidence improves comparison coverage, but very-large-hail probability, radar MESH, satellite retrievals, reports, and footprints remain different targets | Target/threshold and region-specific observation-role decision; transfer and mission-aware validation |
 | Flood | [CEMS GFM v4](research_corpus/flood/2024_copernicus_global-flood-monitoring.md); [terrain-constrained depth inference](research_corpus/flood/2024_betterle_satellite-flood-depth.md) | Current SAR extent products and transparent terrain-constrained depth methods are valuable comparators, but neither establishes flood cause or turns extent into independent depth truth | Product terms/lineage audit, riverine/pluvial/compound boundary, vertical datum, and independent depth/extent split |
 | Wildfire | [GEFF seasonal ensemble](research_corpus/wildfire/2024_di-giuseppe_global-seasonal-fire-danger.md); [VIIRS burned area](research_corpus/wildfire/2024_giglio_viirs-vnp64a1-v002-burned-area.md) | Ensemble fire danger and a newer burned-area sensor enable uncertainty and continuity comparisons; weather danger is not burned area and cross-sensor agreement is not automatically independent | Target/segmentation and source-lineage decision; hindcast-to-operations split and frozen collection policy |
@@ -51,9 +51,9 @@ The documented search cutoff and retained gaps are in
 
 ## Owner review outcome requested
 
-[Decision 0001](decisions/0001-phase-1-evidence-gate.md) was accepted on
-2026-08-10. The next action is D1: select a bounded pilot intent. For that
-pilot, turn only the relevant row above into a proposed method/data/validation
-decision with a source-role map and frozen manifests. No new evidence changes
-the current status: **no peril is implementation-ready until the owner accepts
-the compatible D2--D7 package.**
+[Decision 0001](decisions/0001-phase-1-evidence-gate.md) and
+[Decision 0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md)
+are accepted. The active TC D2--D7 proposal is
+[Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md). No new
+evidence changes the current status: **no peril is implementation-ready until
+the owner accepts a compatible D2--D7 package.**

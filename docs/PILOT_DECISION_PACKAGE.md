@@ -1,6 +1,6 @@
 # Pilot decision package
 
-Status: required template after D0/D1; no approval conveyed
+Status: generic template; D1 accepted for TC; active proposal is blocked and conveys no approval
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 
@@ -14,6 +14,10 @@ silently expand scope to the other perils.
 No primary-data retrieval, credential/terms acceptance, cache creation, schema
 writer, or science-stage code is permitted while this package is proposed.
 Those activities need owner acceptance of the compatible D2--D7 package.
+
+The active TC-specific proposal is [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md).
+It is deliberately not acceptance-ready until its independent-validation,
+terms, support, and complete-baseline gates close.
 
 ## 1. D1/D2 — pilot intent and endpoint
 
@@ -112,7 +116,7 @@ to fill a pipeline diagram.
 ## Acceptance checklist
 
 - [x] D0 is accepted and linked.
-- [ ] D1 is accepted and linked.
+- [x] D1 is accepted and linked: [Decision 0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md).
 - [ ] The endpoint and scope do not include exposure, vulnerability, loss, or
   out-of-scope perils.
 - [ ] Every proposed source has a role and lineage verdict; terms and access

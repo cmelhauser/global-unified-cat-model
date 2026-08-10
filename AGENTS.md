@@ -8,7 +8,8 @@ pseudonym **theonlymuffinbot**. Scientific direction and accountability remain
 with Christopher Melhauser. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
-Last updated: 2026-08-10 (evidence-complete, decision-gated; hail-structure mirror).
+Last updated: 2026-08-10 (D1 global retrospective TC wind intent accepted;
+D2--D7 gated; hail-structure mirror).
 
 ## What this project is
 

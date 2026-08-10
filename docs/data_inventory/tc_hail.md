@@ -6,7 +6,7 @@ retrieval, assign a modelling role, or choose a hazard method. The prospective
 roles below are deliberately **UNASSIGNED** until a compatible accepted pilot
 package says otherwise.
 
-**Audit date:** 2026-08-09
+**Audit dates:** 2026-08-09 initial; 2026-08-10 targeted TC update
 **Auditor:** theonlymuffinbot
 **Evidence standard:** provider landing pages, provider technical pages, and
 provider data-access/terms pages linked below. Where the provider material does
@@ -41,6 +41,51 @@ not establish an item, this record says so rather than inferring it.
 | Provenance controls required before any retrieval | Pin dataset DOI, requested variables, levels, geographic/time bounds, target grid, data format, CDS request JSON, accepted-terms/retrieval UTC, product/update state (ERA5 versus ERA5T), checksums, and retention URI. |
 | Corpus / validation / leakage | [TC-specific ERA5 evidence](../research_corpus/tc/2020_hersbach_era5-global-reanalysis.md) (with the shared ERA5 card it cites). Choose covariates before the full holdout; isolate whole time/basin blocks and compare with an unconditioned statistics baseline. |
 | Decision needed | As part of `TC-01`, accept or reject environmental conditioning; if accepted, select variables, period, finalization rule, baseline comparison, tolerance, OOD boundary, and fallback. |
+
+## NASA CYGNSS Level 2 Science Data Record V3.2 — TC open-ocean wind lead
+
+| Field | Audit finding |
+|---|---|
+| Stable product ID / version | NASA PO.DAAC **CYGNSS Level 2 Science Data Record Version 3.2**, short name `CYGNSS_L2_V3.2`, collection concept ID `C2832196001-POCLOUD`, DOI [10.5067/CYGNS-L2X32](https://doi.org/10.5067/CYGNS-L2X32). The [official product record](https://podaac.jpl.nasa.gov/dataset/CYGNSS_L2_V3.2) lists a 2024-03-05 release. Its displayed citation prose calls the collection Version 3.1 despite its V3.2 product ID/DOI; preserve and resolve this provider metadata discrepancy at promotion. |
+| Publisher / official record / citation | NASA Physical Oceanography Distributed Active Archive Center (PO.DAAC), Jet Propulsion Laboratory; cite the exact collection/version, DOI, access date, and any then-current PO.DAAC citation/acknowledgement guidance. The official record links the Level-2 wind-speed retrieval algorithm document and data dictionary. |
+| Access / authentication / terms | The collection is active and public through PO.DAAC, but its data objects are protected by **Earthdata Login**. The reviewed record says protected access requires login; it does not establish a collection-specific reuse licence in this audit. Account/terms acceptance, credential-free request specification, attribution, and applicable NASA/PO.DAAC use terms must be rechecked before promotion. |
+| Native coverage / cadence / record | Time-tagged, geolocated average ocean wind speed and mean-square slope at 25 km by 25 km nominal resolution, satellite-native samples, 2018-08-01 to present. Product coverage is approximately 40°S--40°N and global in longitude; sampling is hourly to subdaily, not a continuous event wind field. |
+| Update behavior | V3.2 is listed active. The product record has a present-ended temporal range and cloud delivery; freeze collection concept/version, producer metadata, granule list, checksums, search/retrieval UTC, and any reprocessing state instead of relying on the active label. |
+| Known gaps / fitness limits | Open ocean only; no land, gust, continuous-field, high-latitude, or full-storm coverage claim. Its average-wind retrieval and 25-km/pass-time support cannot directly validate a finer, 1-minute, land-surface, or unsampled inner-core output. Quality flags, rain/land/ice screening, temporal collocation, and wind-convention alignment are required rather than assumed. |
+| Prospective GUCM-H role | **UNASSIGNED.** Potential final independent validation lead for the open-ocean portion of a retrospective TC wind-footprint pilot. It cannot calibrate a profile/radius model and validate the same claim. It cannot independently validate the land or global-complete portion of the selected endpoint. |
+| Provenance controls required before any retrieval | Preserve product/collection ID, DOI, provider citation text, release/ATBD/data-dictionary revisions, selected variables and quality flags, native sample geometry, search/request parameters, temporal and geographic bounds, Earthdata/terms access date (not credentials), granule identifiers, checksums, retrieval UTC, and manifest retention path. |
+| Corpus / validation / leakage | [CYGNSS evidence](../research_corpus/tc/2024_nasa_cygnss-l2-ocean-winds.md). Before calling it independent, audit the Level-2 retrieval/ancillary lineage for overlap with the selected IBTrACS fields or parametric model. Keep CYGNSS final-test storms wholly out of all profile/size fitting, model selection, and calibration. Compare only support-aligned, quality-controlled collocations and report coverage/abstention by basin, latitude, intensity, and sampling density. |
+| Decision needed | `TC-01`: accept or reject its eligibility after live terms and lineage review; choose exact collection/ATBD metadata, quality/collocation rule, held-out storm/time/basin block, support-aligned metrics/tolerance, and the explicit no-claim boundary outside sampled open ocean. |
+
+## NOAA/NCEI Blended Global Sea Surface Winds v2 — TC open-ocean field lead
+
+| Field | Audit finding |
+|---|---|
+| Stable product ID / version | NOAA/NCEI **Blended Global Sea Surface Winds, Version 2** (NBS v2.0), DOI [10.25921/mxt4-b075](https://doi.org/10.25921/mxt4-b075), NCEI DSI `2084_01` / metadata ID `gov.noaa.ncdc:C01702`. The [official product page](https://www.ncei.noaa.gov/products/blended-sea-winds) identifies version 2 and links direct/THREDDS access. |
+| Publisher / official record / citation | NOAA National Centers for Environmental Information. Cite the dataset DOI/version/access date plus Saha and Zhang (2022), *Hurricane and Typhoon Storm Wind Resolving NOAA NCEI Blended Sea Surface Wind (NBS) Product*, doi:[10.3389/fmars.2022.935549](https://doi.org/10.3389/fmars.2022.935549), where relevant. The article is open access; article availability is separate from product eligibility. |
+| Access / authentication / terms | NCEI exposes direct and THREDDS download and says its registration form is optional. The reviewed product page calls NBS a peer-reviewed research product but does not state a complete product-specific reuse/redistribution licence. Confirm governing NCEI terms, attribution/disclaimer, source-code/version access, and retention terms at D4; no download is authorized now. |
+| Native coverage / cadence / record | Global sea-surface **10-m neutral** wind, 0.25-degree grid and six-hourly cadence. NCEI says it blends up to seven satellite observations since June 2002; the method paper describes a long record from 1987 and changing high-storm-wind capability with satellite inputs. It is a gridded multi-sensor analysis, not a direct complete field observation or a land-wind product. |
+| Update behavior | The product is a current research product with direct/THREDDS service access. Freeze exact release/version, source-code/algorithm revision, input-family state, final/NRT status, archive asset IDs, query UTC, and checksums instead of relying on a mutable service label. |
+| Known gaps / fitness limits | No land, gust, continuous-time peak, or finer-than-0.25-degree/six-hourly validation claim. Its provider metadata identifies multi-satellite inputs and GFS-derived direction; satellite constellation, high-wind capability, interpolation, and source dependence can change by era. NBS cannot be treated as independent until overlap with IBTrACS, selected parametric method, and calibration data is explicitly audited. |
+| Prospective GUCM-H role | **UNASSIGNED.** Potential primary external validation lead for an open-ocean, 10-m-neutral, support-aligned retrospective TC footprint only. It must not calibrate the baseline it is used to assess. It cannot establish all-surface/global-complete footprint skill. |
+| Provenance controls required before any retrieval | Preserve DOI/DSI, provider/product and source-code/algorithm revision, input-source family list, final/NRT state, official terms/attribution URL and access date, exact endpoint/query/subset, native grid/time support, file/granule/object IDs, SHA-256, retrieval UTC, model-support aggregation rule, and retention URI. |
+| Corpus / validation / leakage | [NBS evidence](../research_corpus/tc/2022_saha_nbs-v2-tc-winds.md). Audit whether it consumes IBTrACS, best-track, parametric winds, or overlapping calibration sources before calling it independent. Its listed ASCAT family means ASCAT agreement is diagnostic unless a product/version/time-specific audit proves non-overlap. Keep final storms out of all profile/radius fitting and selection. |
+| Decision needed | `TC-01`: accept/reject NBS eligibility; select release/algorithm state, terms conclusion, lineage verdict, 10-m-neutral support transform, final holdout, metrics/tolerance, UQ, and no-claim boundary. |
+
+## MetOp-A ASCAT Level 2 coastal CDR v1.0 — TC direct-sensor sensitivity lead
+
+| Field | Audit finding |
+|---|---|
+| Stable product ID / version | EUMETSAT/OSI SAF **MetOp-A ASCAT Level 2 12.5-km Ocean Surface Wind Vector Climate Data Record Optimized for Coastal Ocean, Version 1.0**, short name `ASCATA_L2_COASTAL_CDR`, collection concept ID `C2036877686-POCLOUD`, DOI [10.15770/EUM_SAF_OSI_0007](https://doi.org/10.15770/EUM_SAF_OSI_0007). |
+| Publisher / official record / citation | EUMETSAT/OSI SAF / KNMI, distributed by NASA PO.DAAC at the [official product record](https://podaac.jpl.nasa.gov/dataset/ASCATA_L2_coastal_CDR). Provider citation: EUMETSAT/OSI SAF (2018), Version 1.0, DOI above; preserve the then-current PO.DAAC acknowledgement guidance. |
+| Access / authentication / terms | PO.DAAC data objects require Earthdata Login. The product record says use is granted free of charge and requires the displayed EUMETSAT copyright credit, but exact account/terms acceptance, product revision, and attribution must be captured before promotion. No credentials acceptance or data retrieval is authorized now. |
+| Native coverage / cadence / record | Global-ocean, satellite-native 12.5-km wind-vector swaths from 2007-01-01 through 2014-04-01; each file is one MetOp-A orbit. Non-sea retrievals are discarded, and the coastal processing retrieves winds to roughly 15 km from coast. Winds are 10-m product values, but storm sampling remains irregular. |
+| Update behavior | This is a completed historical CDR, not a present-ended stream. Pin collection concept ID, product/user-guide/validation-report revisions, granule list, quality policy, exact attribution, retrieval UTC, and checksums. |
+| Known gaps / fitness limits | Ocean only; no land, gust, continuous field, or full-event coverage. Rain/ice/land screening, quality flags, vector-to-speed policy, pass-time collocation, and high-wind retrieval behaviour must be explicit. NBS v2 lists ASCAT among its satellite input families, so ASCAT is not automatically independent of an NBS-based validation result. |
+| Prospective GUCM-H role | **UNASSIGNED.** Potential direct-sensor diagnostic/sensitivity reference for an open-ocean TC pilot; not a stand-alone global footprint validation route and not a primary independent comparator until lineage is demonstrated. |
+| Provenance controls required before any retrieval | Preserve product/version/collection ID/DOI, provider credit and terms-access date, quality/rain/ice/land filters, selected fields/units, native swath geometry, exact time/area query, Earthdata access date (not credentials), granule IDs, SHA-256, collocation rule, and retention URI. |
+| Corpus / validation / leakage | [ASCAT evidence](../research_corpus/tc/2018_eumetsat_ascat-coastal-winds.md). It must be declared diagnostic when the NBS validation product/subset shares ASCAT inputs. Do not fit a parametric model on selected ASCAT samples and call the same samples independent evaluation. |
+| Decision needed | `TC-01`: select or decline its diagnostic role after terms/lineage review; choose quality/collocation rules, explicit source-overlap verdict, split, UQ strata, and whether it can contribute to any independent claim. |
 
 ## NOAA MRMS Maximum Estimated Size of Hail (MESH)
 
@@ -93,6 +138,6 @@ None of these products is accepted. Their roles remain **UNASSIGNED**.
 
 | Peril / decision | Evidence that must be resolved before any product may be promoted |
 |---|---|
-| `TC-01` | IBTrACS reuse/subset/provider selection and immutable snapshot; output boundary; ERA5 conditioning variables/finalization policy; non-leaking calibration/holdout design; independent footprint validation and tolerances. |
+| `TC-01` | IBTrACS reuse/subset/provider selection and immutable snapshot; open-ocean versus all-surface output boundary; NBS/CYGNSS/ASCAT terms and source-lineage verdicts; non-leaking calibration/holdout design; independent footprint validation and tolerances. |
 | Hail data eligibility | Exact MRMS historic archive/product-version/interval and aggregation; Storm Events file vintages, permissible hazard-only fields and reporting-bias treatment; calibration/evaluation non-overlap; a globally adequate observation strategy. |
 | ESWD access screen | Remains rejected unless a fresh official terms review demonstrates compatible open/no-fee use; then repeat the complete reproducibility and validation audit. |

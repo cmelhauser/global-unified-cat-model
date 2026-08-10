@@ -1,8 +1,8 @@
 # Pilot-peril evidence-readiness comparison
 
-Status: decision support only — no pilot selected
-Date: 2026-08-09
-Owner decision required: Christopher Melhauser
+Status: decision support complete — TC selected for D1 design only; no implementation approved
+Evidence date: 2026-08-09; D1 outcome recorded: 2026-08-10
+Owner decision required: D2 support choice for the selected TC pilot
 AI contributor: theonlymuffinbot
 
 ## Purpose and scoring rule
@@ -37,14 +37,15 @@ decision; it does not approve a dataset, a method, or an implementation.
 No peril is implementation-ready under the project gates. Tropical cyclone,
 hail, wildfire, drought, and coastal inundation have an initial conditional
 path; flood has a more immediate target-variable and data-eligibility gap.
-This is a readiness finding, not a recommendation to select any one of the five
-conditional perils.
+On 2026-08-10 the owner selected tropical cyclone for D1 design only; this
+does not alter its conditional status or accept data, a method, validation, or
+implementation.
 
 ## Owner decision requested
 
-Choose one of the following paths. A selected conditional path must name its
-endpoint family, geographic domain, historical/operational mode, and confirm
-that it authorizes decision drafting only:
+The owner selected path 1 for tropical cyclone on 2026-08-10. The active
+proposal is [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md).
+The historical options remain as a record of what the comparison supported:
 
 1. Name a pilot peril from the conditional set and authorize a pilot-specific
    hazard-output, data, and validation decision draft.

@@ -1,7 +1,7 @@
 # Evidence-pass provenance manifest
 
-Status: record of completed initial and recency evidence passes
-Coverage cutoff: 2026-08-09
+Status: record of completed initial, recency, and TC-pilot evidence passes
+Coverage cutoff: 2026-08-10
 AI contributor: theonlymuffinbot
 
 ## Purpose
@@ -28,7 +28,7 @@ does not certify product licensing or replace a D4 re-check of live terms.
 | Lane | Corpus location | Evidence outcome |
 |---|---|---|
 | Shared / governance | `docs/research_corpus/shared/`, `docs/research_corpus/governance/` | Common conditioning, architecture, and ML-evaluation boundaries |
-| Tropical cyclone | `docs/research_corpus/tc/` | Physics comparator and later ML benchmark; wind-validation gap retained |
+| Tropical cyclone | `docs/research_corpus/tc/` | Physics comparator, global parametric-footprint evidence, later ML benchmark, and conditional NBS/CYGNSS/ASCAT ocean-only validation leads; no global validation claim is cleared |
 | Hail | `docs/research_corpus/hail/` | Regional observation roles and global-retrieval limits retained |
 | Flood | `docs/research_corpus/flood/` | Driver/endpoint separation; extent/depth/terms gaps retained |
 | Wildfire | `docs/research_corpus/wildfire/` | Burned-area versus fire-danger roles and lineage controls retained |
@@ -42,7 +42,10 @@ are synthesized in [PHASE_1_SYNTHESIS.md](PHASE_1_SYNTHESIS.md) and
 
 ## Known gaps deliberately retained
 
-- No accepted globally independent TC wind-footprint validation path.
+- No accepted globally independent TC wind-footprint validation path. NBS v2,
+  CYGNSS V3.2, and ASCAT are conditional ocean-only leads with separate
+  terms/lineage/support limitations; none substitutes for land, high-latitude,
+  or full-field validation.
 - Hail targets and observation roles remain regional/mission-sensitive.
 - Flood is not a candidate pilot until an eligible driver-specific endpoint and
   validation route are identified.

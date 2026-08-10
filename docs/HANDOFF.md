@@ -1,4 +1,4 @@
-# Session snapshot — 2026-08-09
+# Session snapshot — 2026-08-10
 
 The canonical cross-tool handoff is [AGENT_HANDOFF.md](AGENT_HANDOFF.md). This
 file is a dated state snapshot and must not introduce a competing workflow.
@@ -15,7 +15,8 @@ file is a dated state snapshot and must not introduce a competing workflow.
   selecting a method; see [recent evidence synthesis](RECENT_EVIDENCE_SYNTHESIS.md)
 - Pre-decision audit complete; see [readiness](PRE_DECISION_READINESS.md) and
   [pilot package](PILOT_DECISION_PACKAGE.md)
-- Decision 0001 accepted 2026-08-10; next: select the bounded D1 pilot intent
+- Decisions 0001 and 0002 accepted 2026-08-10; global retrospective TC local-wind design intent selected
+- Decision 0003 is proposed but intentionally blocked pending D2 support, source terms/lineage, independent wind validation, and a complete non-ML footprint baseline
 
 ## Do not
 
