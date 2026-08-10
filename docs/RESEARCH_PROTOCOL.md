@@ -11,6 +11,11 @@ This protocol makes the research-first gate repeatable. It governs discovery,
 screening, recording, and synthesis of evidence for hazard-only GUCM-H stages.
 It does not select methods or datasets.
 
+The accepted Global Foundation applies this protocol to shared/global evidence
+and every peril. Before a later regional/peril package is proposed, read the
+[all-peril dependency map](PERIL_DEPENDENCY_MAP.md) as well as the relevant
+corpus lane.
+
 ## Discovery sources and search families
 
 Use primary papers, official provider catalogues, official data documentation,
@@ -37,7 +42,9 @@ Every source card must contain a citation and stable access link, access/reuse
 status, peril/domain scope, proposed role, unselected method/data options,
 validation and leakage implications, limitations/uncertainty, and the exact
 GUCM-H decision it supports. Product-level details additionally belong in
-`docs/data_inventory/`.
+`docs/data_inventory/`. Legacy evidence shorthand must be identified as
+non-authoritative and mapped to the canonical GF5/peril-local path in
+[PERIL_DEPENDENCY_MAP.md](PERIL_DEPENDENCY_MAP.md).
 
 ## Quality checks
 
@@ -55,10 +62,16 @@ Each in-scope peril, shared multi-peril/dependence, and governance needs a
 complete first evidence card. Each data lead that remains eligible needs a
 product-level inventory record. The literature review must link all cards, and
 the synthesis must distinguish established evidence from owner decisions still
-required. Subsequent corpus expansion is continuous, but a pilot decision may
-proceed when these conditions are met for the selected peril.
+required. Subsequent corpus expansion is continuous, but a peril-local decision
+may proceed only when these conditions are met **and** the accepted GF5 handoff
+and its own bounded intent/D2--D7 gates are satisfied.
 
 The completed-pass scope, cutoff, screening rules, and retained gaps are
 recorded in [EVIDENCE_SEARCH_MANIFEST.md](EVIDENCE_SEARCH_MANIFEST.md). Update
 that manifest when a new source changes a decision boundary, data-access
 conclusion, or known gap.
+
+A controlled global study needs a separately accepted GF4 package. A
+regional/peril decision may proceed only after the all-peril GF5 handoff and
+its own bounded intent/D2--D7 package; neither corpus completion nor GF0 alone
+authorizes retrieval or implementation.

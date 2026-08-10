@@ -1,6 +1,6 @@
 # Global Foundation evidence synthesis
 
-Status: research synthesis; no method or source selected
+Status: GF0 accepted; GF1--GF3 research synthesis; no method or source selected
 Date: 2026-08-10
 
 ## Bottom line
@@ -35,7 +35,9 @@ matrix, or a universal copula.
   merely because it comes from a different provider.
 - Cross-peril dependence must not be inferred from common seasonality, trends,
   or event-label overlap.
-- The foundation is descriptive/research-only until GF4 and GF5 are accepted.
+- The foundation remains descriptive/research-only. GF4 can separately
+  authorize only a controlled global study; GF5 is the later evidence handoff
+  required before a peril-local package can consume shared context.
 
 ## Source records
 
@@ -44,6 +46,9 @@ The primary shared records are listed in
 MERRA-2, JRA-3Q, compound-event typology, causal-discovery guidance, and
 spatial-extremes guidance. Source/product role and access details are in
 [data_inventory/reanalysis_comparison.md](data_inventory/reanalysis_comparison.md).
+The [all-peril dependency map](PERIL_DEPENDENCY_MAP.md) translates those shared
+evidence boundaries into peril-local requirements without selecting a source or
+method.
 
 ## Next evidence tasks
 
@@ -53,5 +58,5 @@ spatial-extremes guidance. Source/product role and access details are in
    product versions.
 3. Pre-register GF3 dependence hypotheses, anomaly/trend handling, regional
    crosswalk candidates, blocked validation, and UQ.
-4. Ask the owner whether to accept GF0 and later whether to authorize a
-   controlled, manifested GF4 numerical study.
+4. Prepare the all-peril GF1--GF3 owner-review package, record the optional
+   GF4-study disposition, and then prepare the GF5 evidence handoff.

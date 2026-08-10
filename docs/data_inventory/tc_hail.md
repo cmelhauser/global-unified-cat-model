@@ -12,6 +12,16 @@ package says otherwise.
 provider data-access/terms pages linked below. Where the provider material does
 not establish an item, this record says so rather than inferring it.
 
+## Canonical dependency and decision references
+
+Legacy identifiers in individual lead entries (for example, `TC-01`) are
+evidence-card shorthand only, not authorization or canonical decision gates.
+Their mapping and peril boundaries are in
+[PERIL_DEPENDENCY_MAP.md](../PERIL_DEPENDENCY_MAP.md). Any future tropical
+cyclone or hail package requires the accepted GF5 Global Context contract, its
+own local intent, and compatible D2--D7 decisions; this inventory selects no
+product, source role, method, or validation design.
+
 ## IBTrACS v04r01
 
 | Field | Audit finding |

@@ -7,8 +7,14 @@ Decision supported: GF2
 ## Core rule
 
 Select source roles, not one universal “best” reanalysis. Every proposed
-source is a research lead until GF2/GF4 decisions approve an exact version,
-terms conclusion, role, and provenance policy.
+source remains a research lead through GF2. An accepted GF4 study package, or
+an accepted GF5-linked peril D4 package, must name any exact version, terms
+conclusion, role, and provenance policy before use.
+
+The permitted role is assessed separately for each in-scope peril using the
+[all-peril dependency map](PERIL_DEPENDENCY_MAP.md). A source that is suitable
+as common context for one question is not thereby an input or validator for
+another.
 
 ## Layered selection model
 
@@ -61,5 +67,6 @@ version, code/environment lock, and parent lineage.
 GF2 is ready for owner review only when its role matrix identifies a candidate
 reference layer, at least one sensitivity path or documented reason it is
 infeasible, specialist/observation boundaries, every known dependency arrow,
-and the evidence needed before data retrieval. It must not choose a production
-grid or declare any source accepted.
+the applicable peril-dependency boundaries, and the evidence needed before
+data retrieval. It must not choose a production grid or declare any source
+accepted.

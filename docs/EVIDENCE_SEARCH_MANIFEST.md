@@ -54,7 +54,8 @@ are synthesized in [PHASE_1_SYNTHESIS.md](PHASE_1_SYNTHESIS.md) and
   and independent-endpoint decisions.
 - No universal reanalysis, global variable list, regional partition, raw
   correlation interpretation, causal graph, or generative dependence model is
-  accepted. The proposed GF0--GF5 path retains those as decision-gated work.
+  accepted. GF0 is accepted for all perils; GF1--GF3, the GF4 disposition,
+  and GF5 retain those as decision-gated work.
 - ERA5-Land inherits ERA5 forcing; IMERG Final has documented ERA5/MERRA-2/GPCC
   dependencies; JRA-3Q and ESA CCI soil-moisture terms require intended-use
   review. Cross-product agreement is not independent validation by default.

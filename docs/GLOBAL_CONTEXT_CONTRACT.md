@@ -18,6 +18,7 @@ selecting a grid, source, model, or implementation schema.
 | Support | Native CRS/grid/cell support, time/calendar/UTC semantics, domain masks, and analysis-crosswalk transform |
 | Conditioning | Anomaly baseline/trend/season treatment, climate-mode/regime definition, lag/window, and development/final split boundary |
 | Regionalization | Region-system ID/version, crosswalk/mask policy, overlap/area weighting, and invalid/unsupported-region behavior |
+| Peril dependencies | Applicable [PERIL_DEPENDENCY_MAP.md](PERIL_DEPENDENCY_MAP.md) section, endpoint/interface exclusions, and cross-peril relationships remaining diagnostic-only |
 | Lineage | Source/parent products, request/subset, checksums, transform/config/code/environment hashes, and controlled retention locator |
 | Validation | Physical hypothesis, role prohibition, source-independence verdict, blocked stability tests, diagnostics, and uncertainty scope |
 
@@ -32,7 +33,8 @@ selecting a grid, source, model, or implementation schema.
 4. Context data and derived diagnostics must be chunked/tiled/streamed if
    later authorized; dense global event cubes remain prohibited.
 5. A regional/peril decision must name exactly which context-contract version
-   it uses, which variables are permitted, and which ones remain diagnostics.
+   it uses, which dependency-map section applies, which variables are
+   permitted, and which ones remain diagnostics.
 6. A relationship in the dependence atlas is not causal or generative unless a
    later dedicated decision says so.
 

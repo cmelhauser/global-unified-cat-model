@@ -9,15 +9,15 @@ AI contributor: theonlymuffinbot
 
 This framework describes how GUCM-H can move from globally comparable physical
 context to regional, peril-specific research without treating the world as one
-homogeneous domain. It is a design input for the proposed Global Foundation
-sequence, not a selected regional model, data product, grid, schema, or
-implementation authorization.
+homogeneous domain. It is a design input for GF3 in the accepted Global
+Foundation sequence, not a selected regional model, data product, grid,
+schema, or implementation authorization.
 
-GF3 and GF5 below are names for proposed Global Foundation decisions. They are
-not accepted decisions in this repository and do not authorize credentials,
-terms acceptance, data retrieval, cache creation, numerical analysis, or science
-code. Any future use still requires the applicable accepted source and
-peril-specific decision package.
+GF3 and GF5 below remain unaccepted Global Foundation decisions; GF0 alone is
+accepted. GF3/GF5 do not authorize credentials, terms acceptance, data
+retrieval, cache creation, numerical analysis, or science code. Any future use
+still requires the applicable accepted source and peril-specific decision
+package.
 
 The framework has two distinct jobs:
 
@@ -28,6 +28,11 @@ The framework has two distinct jobs:
 
 It must not be used to infer a universal hazard partition, universal correlation
 coefficient, causal relationship, or cross-peril dependence distribution.
+
+Use this framework together with the
+[all-peril dependency map](PERIL_DEPENDENCY_MAP.md): the map specifies why a
+given peril/interface needs a layer and what endpoint/validation boundaries
+regionalization may not erase.
 
 ## Governing principles
 

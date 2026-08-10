@@ -34,9 +34,10 @@ repository alone.
 ### 1. Evidence and data inventory
 
 **Status:** complete for the initial, recency, targeted TC-pilot, and Global
-Foundation evidence passes; D0/D1 are accepted. The proposed Global Foundation
-sequence precedes the paused TC D2--D7 package, whose support, terms,
-independent-validation, and complete-baseline decisions remain open.
+Foundation evidence passes; D0/D1/GF0 are accepted. The all-peril GF1--GF3
+research/design package precedes every paused regional/peril D2--D7 package,
+whose support, terms, independent-validation, and complete-baseline decisions
+remain open.
 
 Run the parallel evidence wave described in the agent operating model.
 
@@ -60,10 +61,10 @@ they can become accepted sources/retrieval authorizations.
 
 ### 1A. Global Foundation — required before regional/peril pilot design
 
-**Status:** proposed, research-only re-sequencing. The accepted global
-retrospective TC intent remains valid but is paused before its D2 endpoint
-choice. The owner requested that common global variables, reanalysis roles,
-dependence research, and regionalization come first.
+**Status:** GF0 accepted, research-only all-peril workstream. The accepted
+global retrospective TC intent remains valid but is paused before its D2
+endpoint choice. Common global variables, reanalysis roles, dependence
+research, and regionalization now come first for every in-scope peril.
 
 Complete the Global Foundation sequence in
 [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md):
@@ -79,21 +80,22 @@ Complete the Global Foundation sequence in
 4. If the owner later accepts it, prepare a controlled GF4
    research-data/manifest package for chunked/tiled analysis. This is separate
    from a production cache or peril implementation.
-5. Review a versioned Global Context Contract (GF5) that later pilot packages
-   may reference.
+5. Review a versioned Global Context Contract (GF5) that later peril-local
+   packages may reference.
 
-**Exit evidence:** owner-approved GF0 charter; source-agnostic variable
+**Exit evidence:** accepted GF0 charter; source-agnostic all-peril variable
 ontology; comparative reanalysis/source-role audit; dependence/regionalization
-protocol with blocked-validation and uncertainty controls; and a documented
-boundary between descriptive global research and later generative
-multi-peril/UQ work. No primary data, grid, cache, schema, or science-stage
-work is authorized until the appropriate GF decision accepts it.
+protocol with blocked-validation and uncertainty controls; a linked
+all-peril dependency map; and a documented boundary between descriptive global
+research and later generative multi-peril/UQ work. No primary data, grid,
+cache, schema, or science-stage work is authorized until the appropriate GF
+decision accepts it.
 
 ### 1B. Pilot decision package — required before implementation
 
 The evidence scan is complete; it is not a data or method authorization. After
-D0, a bounded D1 intent, and an accepted GF5 handoff where the Global
-Foundation path is used, prepare one proposed package in the canonical order in
+D0, any bounded D1 intent, and the accepted all-peril GF5 handoff, prepare one
+proposed package in the canonical order in
 [the decision register](DECISION_REGISTER.md): endpoint (D2), minimum
 provenance/support contract (D3), source-role/access decision (D4),
 validation/UQ plan (D5), technical contracts (D6), and a physics/statistics
@@ -116,16 +118,17 @@ checklist, and stage charter. Templates and exact acceptance fields are in
 
 ### 2. Shared contracts and physical backbone
 
-After GF5 and the D2--D7 pilot package are accepted, add versioned schemas for
+After GF5 and a compatible D2--D7 peril-local package are accepted, add versioned schemas for
 sparse events, artifacts, runs, features, and validation results. Define grid
 identity, coordinate convention, missing-data policy, units/time standard,
 deterministic randomness, checksum policy, and data-retention layout.
-Implement a shared context cache only after an accepted GF4/GF5 contract and
-the compatible pilot D4 scope authorize it; never assume ERA5 or ERA5-Land is
-automatically that cache.
+Implement a shared context cache only when an accepted GF4 package specifically
+authorizes its controlled global study, or when an accepted GF5 handoff and
+compatible peril-local D2--D7 package (including D4) authorize the named use.
+Never assume ERA5 or ERA5-Land is automatically that cache.
 
 Use the accepted Global Context Contract, if one exists, as the semantic input
-to any pilot-local, testable `ClimateState` metadata interface. It must not
+to any peril-local, testable `ClimateState` metadata interface. It must not
 invent an inter-peril dependence model; that decision remains deferred to D10.
 Any accepted interface must retain enough metadata to audit conditioning and
 reproduce a catalog.
@@ -139,7 +142,8 @@ metadata, parent-manifest lineage, retention path, and RNG algorithm/seed scope.
 
 ### 3. First vertical slice — one approved peril
 
-Choose a pilot only after Phase 1 review; do not assume priority from this plan.
+Choose one peril-local vertical slice only after the all-peril GF5 handoff; do
+not assume priority from this plan.
 Before implementation, publish a non-authorizing stage charter naming each
 stage ID, input/output contract, owner, prerequisite decision, manifest, and
 test gate. The first vertical slice must then implement this smallest complete
@@ -159,9 +163,10 @@ acceptance review.
 
 Apply the vertical-slice template to tropical cyclone wind, severe convection/
 hail, riverine/pluvial flood, wildfire, drought, and coastal inundation. Each
-peril receives isolated code, tests, data manifests, validation, and a decision
-record before integration. Coupled hazards are modeled only when their shared
-data/method decision is accepted.
+peril receives isolated code, tests, data manifests, validation, a GF5
+context/dependency declaration, and a decision record before integration.
+Coupled hazards are modeled only when their shared data/method decision is
+accepted.
 
 **Exit evidence per peril:** all Phase 3 evidence plus documented interface
 compatibility with the shared grid, ClimateState, sparse catalog, and UQ APIs.
@@ -191,15 +196,17 @@ report, release provenance, and maintainer sign-off.
 The canonical dependency order is maintained in
 [DECISION_REGISTER.md](DECISION_REGISTER.md):
 
-1. Evidence gate and bounded pilot intent (D0--D1), both accepted.
-2. Global Foundation charter, variables, source roles, and
-   dependence/regionalization protocol (GF0--GF3).
-3. Optional controlled global research-data package (GF4), then the Global
-   Context Contract/evidence handoff (GF5).
-4. Pilot endpoint and minimum provenance/support contract (D2--D3).
+1. Evidence gate (D0), accepted.
+2. Accepted Global Foundation charter (GF0), then all-peril variables, source
+   roles, and dependence/regionalization protocol (GF1--GF3).
+3. Document the optional controlled global research-data package (GF4)
+   disposition, then the Global Context Contract/evidence handoff (GF5).
+4. Peril-local bounded intent (D1-equivalent; Decision 0002 is the already
+   accepted TC branch), then endpoint and minimum provenance/support contract
+   (D2--D3).
 5. Source-role/access decision (D4).
 6. Validation/UQ plan and baseline evaluation plan, drafted together (D5, D7).
-7. Pilot technical contracts, including grid/schema/manifest (D6).
+7. Peril technical contracts, including grid/schema/manifest (D6).
 8. Accept one compatible D2--D7 package, then implement the vertical slice.
 9. Optional ML only after validated baseline results (D8), then scale-out,
    multi-peril UQ, and release decisions (D9--D11).
@@ -215,8 +222,7 @@ and handoff model.
 
 ## Immediate next action
 
-D0/D1 are accepted. The next owner decision is GF0: accept the research-only
-Global Foundation sequence before the paused TC D2 choice. Do not add a
-reanalysis download stage, grid selection, production cache, or peril
-implementation until the relevant GF package and later compatible D2--D7
-package are accepted.
+D0/D1/GF0 are accepted. Complete the all-peril GF1--GF3 design package before
+any TC or other peril D2 choice. Do not add a reanalysis download stage, grid
+selection, production cache, or peril implementation until the relevant GF
+package and later compatible D2--D7 package are accepted.

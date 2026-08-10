@@ -11,6 +11,11 @@ correlation/covariance matrix or a generative multi-peril model. It separates
 shared drivers, within-peril spatial structure, cross-peril mechanisms,
 serial clustering, and cross-region concurrence.
 
+Every hypothesis must start from an allowed interface in the
+[all-peril dependency map](PERIL_DEPENDENCY_MAP.md). The map's default
+conditional-independence and endpoint/interface exclusions apply unless a
+later dedicated decision supersedes them.
+
 ## Required hypothesis record
 
 Before analysis, each tested relationship records its named variables or event

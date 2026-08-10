@@ -8,6 +8,11 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Accepted GF0 as an all-peril Global Foundation charter, clarified that the
+  retained TC intent is one peril-local branch rather than a global gate, and
+  added the research-only all-peril dependency map. GF1--GF3 preparation
+  remains non-authorizing; GF4 is a separately accepted controlled-study
+  exception and GF5 gates later peril-local D2--D7 implementation packages.
 - Simplified GitHub Actions to a single CI job aligned with
   `./scripts/quality_gate.sh` (policy, lint/format, 100% coverage, dry-runs);
   removed the separate AWS-only workflow job and pinned `ruff==0.16.2`.

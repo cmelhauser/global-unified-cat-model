@@ -50,14 +50,15 @@ The documented search cutoff and retained gaps are in
    structural uncertainties. They must be reported rather than erased through
    resampling or pooling.
 
-## Owner review outcome requested
+## Current decision status
 
 [Decision 0001](decisions/0001-phase-1-evidence-gate.md) and
 [Decision 0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md)
 are accepted. The active TC D2--D7 proposal is
 [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md), now paused
-pending the proposed
-[Global Foundation re-sequencing](decisions/0004-global-foundation-resequencing.md).
+by accepted [Global Foundation re-sequencing](decisions/0004-global-foundation-resequencing.md).
 No new evidence changes the current status: **no peril is implementation-ready
-until the Global Foundation handoff and a compatible D2--D7 package are
-accepted.**
+until the all-peril Global Foundation handoff and a compatible D2--D7 package
+are accepted.** The next active work is the all-peril GF1--GF3 package; use
+the [peril dependency map](PERIL_DEPENDENCY_MAP.md) to retain endpoint and
+validation boundaries while that shared evidence is prepared.

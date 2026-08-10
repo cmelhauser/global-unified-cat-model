@@ -2,6 +2,16 @@
 
 Status: Phase 1 design constraint — no pilot or metric selected
 
+## Canonical dependency boundary
+
+This pre-specification is research-only design evidence. Legacy decision
+identifiers retained in linked evidence are shorthand only; use
+[PERIL_DEPENDENCY_MAP.md](PERIL_DEPENDENCY_MAP.md) for the canonical all-peril
+mapping and boundary. Future per-peril validation implementation requires the
+accepted GF5 Global Context contract, that peril's own local intent, and a
+compatible D2--D7 package; this document selects no data, source role, method,
+or metric.
+
 ## Common rules
 
 1. Define the hazard output and observation support before choosing a score.
@@ -36,7 +46,7 @@ Status: Phase 1 design constraint — no pilot or metric selected
 | Drought | Time blocks, regions, and accumulation windows | Does a declared drought indicator/episode agree with an independent endpoint? | Drought type, window, climate regime, input lineage, station/satellite support; [evidence](research_corpus/drought/2016_wmo_handbook_drought-indicators.md) |
 | Coastal inundation | Events, stations/AOIs, and time blocks | Does the stated water-level/inundation output agree with a distinct station or map endpoint? | Datum, station/source lineage, tide/surge/wave component, map semantics and acquisition time; [evidence](research_corpus/coastal/2023_haigh_gesla-v3.md) |
 
-## Required pilot decision fields
+## Required peril-package decision fields
 
 A pilot-specific decision must name the target, split unit, source roles and
 lineage evidence, preprocessing lock, primary/secondary metrics, strata,

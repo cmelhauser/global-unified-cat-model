@@ -11,7 +11,8 @@ Unified Catastrophe Hazard Model (GUCM-H).
 2. Read task-specific docs: `docs/ARCHITECTURE.md` for contracts,
    `docs/AGENT_OPERATING_MODEL.md` for parallel work,
    `docs/DATA_AVAILABILITY.md` for data, and `docs/research_corpus/README.md`
-   for research work.
+   for research work. Before any regional/peril proposal, read
+   `docs/PERIL_DEPENDENCY_MAP.md`.
 3. Inspect `git status --short --branch` before editing. Treat existing changes
    as belonging to the current collaborator unless ownership is explicit.
 4. State the task boundary, files you will own, evidence required, and the
@@ -22,9 +23,9 @@ Unified Catastrophe Hazard Model (GUCM-H).
 | Item | Current state |
 |---|---|
 | Version / branch | `0.0.1` / `v0.0.1` |
-| Current project phase | Phase 1 evidence complete; D1 retained; proposed Global Foundation research/design gate |
+| Current project phase | Phase 1 evidence complete; D1 retained; GF0 accepted for an all-peril Global Foundation research/design gate |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
-| Immediate objective | Resolve GF0 and prepare the shared variable, reanalysis, dependence, and regionalization foundation; TC D2 is paused; do not implement |
+| Immediate objective | Complete the all-peril GF1--GF3 variable, source-role, dependence, and regionalization package; every D2 is paused; do not implement |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -85,28 +86,32 @@ updates the literature review and data inventory, prepares options in
 `docs/decisions/`, and requests the owner's decision. Stop there; do not begin
 implementation on an assumed approval.
 
-### Proposed Global Foundation packages
+### Active Global Foundation packages
 
-The owner has requested a large-scale-first sequence. Until
-[Decision 0004](decisions/0004-global-foundation-resequencing.md) is accepted,
-these are documentation/evidence tasks only:
+The owner accepted a large-scale-first sequence for every in-scope peril in
+[Decision 0004](decisions/0004-global-foundation-resequencing.md). These remain
+documentation/evidence tasks; a later GF4 authorization is needed only to
+begin a controlled global numerical study:
 
 | ID | Task | Allowed write scope | Required result |
 |---|---|---|---|
 | GF1-E | Global variable/driver evidence | Exclusive shared corpus cards or memo | Physical hypothesis, role, support, lags, confounders, and leakage boundary |
 | GF2-E | Reanalysis/specialist source audit | Isolated audit memo or exclusive card | Terms, vintage, lineage, source role, uncertainty, and validation limits |
 | GF3-E | Dependence methods/regionalization evidence | Exclusive shared corpus cards or memo | Anomaly/trend, blocking, tail, multiplicity, nonstationarity, and regional transfer controls |
+| GF-peril | All-peril dependency integration | Exclusive [PERIL_DEPENDENCY_MAP.md](PERIL_DEPENDENCY_MAP.md) or memo | Shared context, regionalization, validation, and conditional cross-peril boundaries for all six perils |
 | GF-review | Independent foundation review | Findings only | No universal truth/correlation/cause claim; no hidden grid/data authorization |
 
 The integrator alone updates the Global Foundation plans, data indexes,
-methodology, decision register, and owner prompt. GF4 is the only possible
-future authorization for a limited, manifested global research study; it is not
-a production cache or hazard implementation.
+methodology, decision register, and owner prompt. These are documentation and
+evidence tasks only; a future GF4 authorization is required only for a limited,
+manifested global research study, not for continued GF1--GF3/GF5 design work.
+It is not a production cache or hazard implementation.
 
 ## Implementation protocol after approval
 
-1. Reference the accepted GF5 context-contract version, if applicable, and
-   the compatible accepted D2--D7 pilot package in the task and commit message.
+1. Reference the accepted GF5 context-contract version, the
+   [peril dependency map](PERIL_DEPENDENCY_MAP.md) boundary, and the compatible
+   accepted D2--D7 peril-local package in the task and commit message.
 2. Add the smallest end-to-end slice, including manifest/provenance and sparse
    behavior; do not pre-build future stages.
 3. Add or update offline unit/contract tests and user/operator documentation.
@@ -128,8 +133,8 @@ a production cache or hazard implementation.
 - Do not run concurrent edits to shared indexes, contracts, configuration, CI,
   dependency files, or plans. The integrator is their single writer.
 - Keep research, implementation, and review separate. Research gathers evidence;
-  implementation works only from a compatible accepted pilot package; review
-  reports findings.
+  implementation works only from an accepted GF5 handoff plus a compatible
+  accepted peril-local package; review reports findings.
 - Review citations, public-data status, sparse safety, tests, and documentation
   before integration.
 - Use `docs/AGENT_OPERATING_MODEL.md` for recommended waves and task templates.
@@ -175,7 +180,8 @@ scope violations, select an isolated evidence-maintenance task when authorized,
 and know exactly when to stop for a decision. The evidence and recency passes
 are complete, and [Decisions 0001](decisions/0001-phase-1-evidence-gate.md)
 and [0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md) are
-accepted. [Decision 0004](decisions/0004-global-foundation-resequencing.md) is
-the active proposed re-sequencing choice. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
-remains a non-authorizing TC package, paused until the Global Foundation
-handoff; neither record authorizes science implementation.
+accepted (0002 is TC-local only). [Decision 0004](decisions/0004-global-foundation-resequencing.md) is
+the accepted all-peril Global Foundation charter. Every regional/peril package,
+including [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md),
+remains non-authorizing and paused until the Global Foundation handoff; neither
+record authorizes science implementation.

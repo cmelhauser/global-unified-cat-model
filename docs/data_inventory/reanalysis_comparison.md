@@ -30,13 +30,15 @@ Decision supported: proposed GF2; no retrieval authorized
 | ESA CCI Soil Moisture | [ESA CCI Soil Moisture product record](https://climate.esa.int/en/catalogue/d4e66299f5054129b8076fb7502949e1/); [terms](https://climate.esa.int/en/projects/soil-moisture/data/terms-and-conditions/) | Scientific-use-only restriction reported; production compatibility unresolved |
 | NASA SMAP soil moisture | [NSIDC SPL3SMP Version 9](https://nsidc.org/data/spl3smp/versions/9) | Earthdata/NSIDC collection terms and exact quality policy |
 
-## Required controls before GF4
+## Required controls before any authorized use
 
-No row above is an accepted source. A GF4 proposal must identify the exact
-product/version, role, official citation/link, access and reuse conclusion,
-native support, final/preliminary policy, variable/quality selection,
-source-dependency graph, request payload, checksum, retrieval timestamp,
-transformation, retention location, and validation boundary.
+No row above is an accepted source. A GF4 proposal must identify these fields
+for its exact controlled study; a GF5-linked D4 package must do the same for
+its named peril role: exact product/version, role, official citation/link,
+access and reuse conclusion, native support, final/preliminary policy,
+variable/quality selection, source-dependency graph, request payload, checksum,
+retrieval timestamp, transformation, retention location, and validation
+boundary.
 
 Known dependencies requiring explicit treatment include:
 

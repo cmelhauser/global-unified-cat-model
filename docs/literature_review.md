@@ -3,6 +3,11 @@
 Phase 1 populates this index and `docs/research_corpus/`. It summarizes and
 links evidence cards; it is not a substitute for them. No proposed method enters
 `docs/methodology.md` until its citation record and decision status are clear.
+Legacy decision identifiers retained by evidence cards are shorthand only; see
+[PERIL_DEPENDENCY_MAP.md](PERIL_DEPENDENCY_MAP.md) for the canonical all-peril
+mapping and boundaries. A future per-peril implementation requires the accepted
+GF5 Global Context contract, its own local intent, and compatible D2--D7
+decisions; this index selects no data or method.
 
 ## Shared architecture, conditioning, and governance
 

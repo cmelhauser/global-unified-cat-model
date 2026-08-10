@@ -36,3 +36,13 @@ Update `docs/literature_review.md` with the source's one-line synthesis and
 `docs/DATA_AVAILABILITY.md` whenever it introduces a primary-data **research
 lead**. Follow the data-admission state machine there; an evidence candidate is
 not automatically a proposed or accepted data candidate.
+
+## Canonical decision traceability
+
+A corpus card may retain a legacy decision identifier for evidence
+traceability, but that identifier is evidence shorthand only. The canonical
+all-peril mapping and boundary are in
+[PERIL_DEPENDENCY_MAP.md](../PERIL_DEPENDENCY_MAP.md). A future per-peril
+implementation requires the accepted GF5 Global Context contract, that peril's
+local intent, and compatible D2--D7 decisions; a corpus record makes no data,
+method, source-role, or validation selection.

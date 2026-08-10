@@ -43,4 +43,12 @@ sections of `docs/PLAN.md`.
 | [0001 — Phase 1 evidence gate and pilot-decision path](0001-phase-1-evidence-gate.md) | Accepted | Christopher Melhauser | Evidence gate accepted; enabled the subsequently accepted bounded D1 intent |
 | [0002 — Global retrospective tropical-cyclone wind pilot intent](0002-global-retrospective-tc-wind-pilot-intent.md) | Accepted | Christopher Melhauser | D1 selected: global retrospective TC local-wind-footprint design intent only |
 | [0003 — Proposed TC wind-pilot D2--D7 package and readiness gates](0003-tc-wind-pilot-package-readiness.md) | Proposed, paused | Christopher Melhauser | Retained D2--D7 draft; resumes after the Global Foundation handoff and still requires support, terms, independent validation, and baseline gates |
-| [0004 — Proposed Global Foundation re-sequencing](0004-global-foundation-resequencing.md) | Proposed | Christopher Melhauser | GF0 choice: shared global variables, reanalysis roles, dependence research, and regionalization before regional/peril pilots |
+| [0004 — Global Foundation re-sequencing and all-peril applicability](0004-global-foundation-resequencing.md) | Accepted | Christopher Melhauser | GF0 accepted: shared global variables, reanalysis roles, dependence research, and regionalization before every regional/peril pilot |
+
+## Evidence-card shorthand
+
+Some older corpus and inventory records use TC-01, FLOOD-01, Drought D-01
+through D-04, or Coastal C-01 through C-04 as evidence-card shorthand. They
+are not decision records and do not grant authority. Their canonical
+all-peril dependency path is defined in
+[PERIL_DEPENDENCY_MAP.md](../PERIL_DEPENDENCY_MAP.md).

@@ -58,7 +58,7 @@ code revision, parameters, RNG seed, input checksums, time coverage, grid
 version, and public-source attribution. A run manifest links all artifacts and
 records the selected stage range.
 
-Before the first schema writer is added, the pilot D6 decision must resolve:
+Before the first schema writer is added, the peril-local D6 decision must resolve:
 coordinate reference and cell indexing; row/column ordering and dtypes;
 duplicate-cell operator; value/unit/missing-value policy; event ID and ordering;
 schema compatibility; checksum algorithm; code/environment/terms/as-of
@@ -78,15 +78,16 @@ behavior must be reviewed and recorded. ML additionally requires the baseline,
 out-of-sample split, tolerance, OOD detector, and fallback stated in
 `AGENTS.md`.
 
-Before shared global-context or dependence work is implemented, the proposed
-Global Foundation sequence must also define the variable role/hypothesis,
-source-role and lineage boundary, native-support/analysis-crosswalk rules,
-blocked validation and uncertainty plan, and the distinction between
-descriptive association and a future generative dependence model. A
-documentation-only GF0--GF3 proposal authorizes neither data retrieval nor
-code; a controlled numerical study needs its own accepted GF4 package. A
+Before shared global-context or dependence work is implemented, the accepted
+all-peril GF0 charter and proposed GF1--GF3 package must define the variable
+role/hypothesis, source-role and lineage boundary, native-support/analysis
+crosswalk rules, blocked validation and uncertainty plan, and the distinction
+between descriptive association and a future generative dependence model. The
+[all-peril dependency map](PERIL_DEPENDENCY_MAP.md) supplies the required
+peril/interface exclusions. GF0--GF3 alone authorize neither data retrieval
+nor code; a controlled numerical study needs its own accepted GF4 package. A
 production cache, output grid, schema, and peril stage remain later
-decision-gated.
+GF5-linked/D2--D7-gated.
 
 ## Current state
 

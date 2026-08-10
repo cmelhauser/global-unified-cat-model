@@ -8,7 +8,8 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
 
 1. Read `AGENTS.md`, `docs/DECISION_REGISTER.md`, the active decision record,
    and `docs/PLAN.md` before implementing. When Global Foundation work is
-   active, also read `docs/GLOBAL_FOUNDATION_PLAN.md`.
+   active, also read `docs/GLOBAL_FOUNDATION_PLAN.md` and
+   `docs/PERIL_DEPENDENCY_MAP.md`.
 2. Prefer research-corpus-backed methods; cite sources.
 3. Keep sparse event representation; import constants from `scripts/_config.py`.
 4. Add tests + docs with every behavior change.
@@ -18,10 +19,14 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    when stabilizing a release, as specified in `CONTRIBUTING.md`.
 8. Use `docs/AGENT_OPERATING_MODEL.md` for parallel work; preserve single-writer
    ownership for shared contracts, constants, indexes, CI, and dependency files.
-9. Keep GF0--GF3 research-only. A controlled global numerical study requires
-   an accepted GF4 package; a peril science stage, primary input, grid choice,
-   schema, or methodology claim still requires a compatible accepted D2--D7
-   pilot package.
+9. Keep GF1--GF3 and GF5 documentation/evidence work research-only under the
+   accepted GF0 charter. A controlled global numerical study requires an
+   accepted GF4 package; a peril science stage, primary input, grid choice,
+   schema, or methodology claim requires an accepted GF5 handoff plus a
+   compatible accepted D2--D7 peril-local package. This applies to every
+   in-scope peril; each package must declare which accepted Global Context
+   Contract roles it consumes or excludes and which cross-peril relationships
+   remain diagnostic only.
 
 ## Never do
 

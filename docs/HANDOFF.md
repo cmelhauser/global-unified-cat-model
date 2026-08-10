@@ -10,18 +10,22 @@ file is a dated state snapshot and must not introduce a competing workflow.
 - Contract-oriented architecture, decision-record location, corpus lanes, and
   parallel-agent operating model established
 - Initial Phase 1 evidence cards and research-lead data ledger are complete;
-  [the synthesis](PHASE_1_SYNTHESIS.md) lists the owner decisions needed
+  [the synthesis](PHASE_1_SYNTHESIS.md) records the evidence and current
+  decision sequence
 - A second recency pass adds 2023--2026 method/product evidence without
   selecting a method; see [recent evidence synthesis](RECENT_EVIDENCE_SYNTHESIS.md)
 - Pre-decision audit complete; see [readiness](PRE_DECISION_READINESS.md) and
   [pilot package](PILOT_DECISION_PACKAGE.md)
 - Decisions 0001 and 0002 accepted 2026-08-10; global retrospective TC local-wind design intent retained
-- Decision 0004 proposes a Global Foundation-first sequence: shared variables,
-  comparative reanalysis roles, descriptive dependence research, and
-  regionalization before the next regional/peril choice
-- Decision 0003 remains proposed and intentionally blocked/paused pending the
-  Global Foundation handoff, D2 support, source terms/lineage, independent
-  wind validation, and a complete non-ML footprint baseline
+- Decision 0004 is accepted: Global Foundation-first sequencing applies shared
+  variables, comparative reanalysis roles, descriptive dependence research, and
+  regionalization to every current in-scope peril before regional/peril choices
+- [The all-peril dependency map](PERIL_DEPENDENCY_MAP.md) is the canonical
+  bridge from shared Global Foundation work to every peril-local package
+- Decision 0003 and every future peril package remain proposed and intentionally
+  blocked/paused pending the all-peril Global Foundation handoff, peril-specific
+  support, source terms/lineage, independent validation, and a complete
+  physics/statistics baseline
 
 ## Do not
 

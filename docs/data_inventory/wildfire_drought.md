@@ -4,6 +4,16 @@ Status: research leads — **not proposed data candidates and not accepted input
 
 Audit date: 2026-08-09. This record is an access/provenance review, not a retrieval instruction. Every possible role is **UNASSIGNED** until the relevant decision is accepted.
 
+## Canonical dependency and decision references
+
+Legacy identifiers in individual lead entries (for example, `Drought D-01`)
+are evidence-card shorthand only, not authorization or canonical decision
+gates. Their mapping and peril boundaries are in
+[PERIL_DEPENDENCY_MAP.md](../PERIL_DEPENDENCY_MAP.md). Any future wildfire or
+drought package requires the accepted GF5 Global Context contract, its own
+local intent, and compatible D2--D7 decisions; this inventory selects no
+product, source role, method, or validation design.
+
 ## Wildfire
 
 ### MODIS MCD64A1 Collection 6.1 burned area

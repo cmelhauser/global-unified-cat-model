@@ -38,7 +38,9 @@ event definition, dependence distribution, or ML model.
 
 ## Global Foundation before regional/peril models
 
-The proposed project sequence is:
+Accepted GF0 establishes this all-peril sequence. GF1--GF3 are proposed
+research/design work, GF4 is an optional controlled-study decision, and GF5 is
+the deferred evidence handoff:
 
     shared physical-context and variable semantics
       -> comparative reanalysis/source-role evidence
@@ -62,14 +64,15 @@ uncertainty treatment. Global context is then regionalized through a versioned
 crosswalk and partial pooling, rather than a forced worldwide response
 coefficient.
 
-See the proposed [Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md),
+See the accepted [Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md),
 [variable ontology](GLOBAL_VARIABLE_ONTOLOGY.md),
 [reanalysis selection protocol](REANALYSIS_SELECTION_PROTOCOL.md),
 [dependence protocol](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md), and
-[regionalization framework](REGIONALIZATION_FRAMEWORK.md). None selects a
-source, grid, cache, or peril model.
+[regionalization framework](REGIONALIZATION_FRAMEWORK.md), together with the
+[all-peril dependency map](PERIL_DEPENDENCY_MAP.md). None selects a source,
+grid, cache, or peril model.
 
-## Peril decision paths — none selected
+## Peril decision paths — no methods selected
 
 | Peril | Required first methodological decision | Evidence cards |
 |---|---|---|
@@ -82,17 +85,17 @@ source, grid, cache, or peril model.
 
 ## Decision sequence for an approved pilot
 
-1. Accept or revise the Global Foundation charter after the Phase 1 evidence
-   gate and bounded pilot intent.
-2. Establish a source-agnostic variable ontology, comparative source roles, and
+1. Apply the accepted Global Foundation charter after the Phase 1 evidence
+   gate; TC's D1 is a retained peril-local branch, not a global prerequisite.
+2. Establish a source-agnostic, all-peril variable ontology, comparative source roles, and
    dependence/regionalization protocol before resuming the pilot endpoint.
 3. If separately approved, conduct a controlled, manifested, chunked global
-   research study and review the Global Context Contract.
-4. Record the later one-sentence peril hazard output, spatial/temporal support,
+   research study and review the all-peril Global Context Contract.
+4. Record each later peril-local intent and one-sentence hazard output, spatial/temporal support,
    exclusions, historical period, and conditioning/stationarity boundary.
 5. Approve the minimum provenance/support contract, exact source roles,
    validation/UQ/baseline design, then grid/schema/manifest decisions as one
-   compatible pilot package before Stage-01 code or download automation.
+   compatible peril-local package before Stage-01 code or download automation.
 
 See [Decision 0001](decisions/0001-phase-1-evidence-gate.md), the
 [Phase 1 synthesis](PHASE_1_SYNTHESIS.md), and the

@@ -6,6 +6,16 @@ input, or authorised download.  **Prepared:** 2026-08-09 by
 checked on that date.  A future decision must re-check the live terms and
 service/version state before retrieval.
 
+## Canonical dependency and decision references
+
+Legacy identifiers in individual lead entries (for example, `FLOOD-01`) are
+evidence-card shorthand only, not authorization or canonical decision gates.
+Their mapping and peril boundaries are in
+[PERIL_DEPENDENCY_MAP.md](../PERIL_DEPENDENCY_MAP.md). Any future flood or
+coastal-inundation package requires the accepted GF5 Global Context contract,
+its own local intent, and compatible D2--D7 decisions; this inventory selects
+no product, source role, method, or validation design.
+
 ## Common controls and role rule
 
 Every proposed role below is **UNASSIGNED**.  In particular, an item listed as

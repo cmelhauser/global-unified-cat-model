@@ -1,8 +1,9 @@
 # Phase 1 initial evidence synthesis
 
-Status: evidence gate and TC pilot intent accepted; proposed Global Foundation
-re-sequencing pauses D2--D7
-Date: 2026-08-09
+Status: evidence gate, TC-local intent, and all-peril GF0 accepted; GF1--GF3,
+GF4 disposition, and GF5 pause all regional/peril D2--D7 packages
+Evidence date: 2026-08-09
+Status refreshed: 2026-08-10
 AI contributor: theonlymuffinbot
 
 This synthesis consolidates the first corpus pass. It is an evidence and
@@ -56,13 +57,13 @@ data register links each research lead or screen-out finding to its evidence.
 2. [Decision 0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md)
    accepted a global retrospective TC local-wind design intent; it remains
    retained, but its D2 support choice is paused.
-3. Review the proposed
-   [Global Foundation re-sequencing](decisions/0004-global-foundation-resequencing.md):
-   shared variables, source roles, dependence research, and regionalization
-   precede regional/peril pilot design.
-4. After the Global Context handoff, resolve product-level terms/access and
-   source roles, validation/UQ/baseline, then compatible grid/schema/manifest
-   decisions before any fitting or download.
+3. [Decision 0004](decisions/0004-global-foundation-resequencing.md) is
+   accepted: shared variables, source roles, dependence research, and
+   regionalization precede all regional/peril pilot design.
+4. Complete GF1--GF3, decide whether a controlled GF4 study is warranted, and
+   complete GF5 before resolving product-level terms/access and source roles,
+   validation/UQ/baseline, then compatible grid/schema/manifest decisions for
+   a peril-local package before any fitting or download.
 5. Use [the decision register](DECISION_REGISTER.md),
    [Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md), and
    [pilot package](PILOT_DECISION_PACKAGE.md) as the authoritative sequence.

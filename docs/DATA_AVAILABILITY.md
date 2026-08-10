@@ -15,8 +15,8 @@ state.
 |---|---|---|
 | Research lead | A source/product has been identified and cited | Read public landing pages, terms, and metadata only |
 | Audited lead / terms pending | Product-level coverage, access, lineage, and known gaps are recorded, but terms or role remain unresolved | Update the audit; no credentials acceptance, retrieval, cache, or artifact |
-| Proposed data candidate | A D4 pilot or GF4 research decision names an exact version and intended role, pending owner acceptance | Review the proposal and provenance only |
-| Accepted source / retrieval authorized | A compatible D2--D7 package or explicitly scoped GF4 research package is accepted and permits the named role | Perform only the approved, manifested retrieval and use |
+| Proposed data candidate | A GF4 research or GF5-linked D4 peril decision names an exact version and intended role, pending owner acceptance | Review the proposal and provenance only |
+| Accepted source / retrieval authorized | An accepted GF4 package permits only its exact research study; an accepted GF5 plus compatible D2--D7 package permits the named peril role | Perform only the approved, manifested retrieval and use |
 | Screened out / deprecated | Terms, lineage, quality, or supersession makes a source ineligible for the named role | Do not retrieve or use; retain the rationale |
 
 All entries below are `research lead` or `audited lead / terms pending` unless
@@ -32,7 +32,7 @@ explicitly marked screened out. None is a proposed or accepted data candidate.
 | Coverage | Native spatial/temporal coverage, cadence, latency, and record period |
 | Role | Primary hazard input, calibration, independent validation, or context only |
 | Controls | Checksums/version pinning, known gaps, and data-retention expectation |
-| Decision | Linked D4 pilot or GF4 research proposal and compatible accepted package; state transitions recorded |
+| Decision | Linked GF4 research or GF5-linked D4 peril proposal and compatible accepted package; state transitions recorded |
 
 ## Explicitly excluded
 
@@ -43,15 +43,18 @@ exposure inventories.
 
 The links below lead to the source cards that contain citations, scope,
 validation implications, and known limitations. A lead does not authorize
-retrieval or imply a final role. A pilot-specific D4 proposal and a compatible
-accepted D2--D7 package must complete the required fields above before a lead
-becomes an accepted source/retrieval authorization.
+retrieval or imply a final role. An accepted GF4 proposal can permit only its
+declared global research use. A regional/peril use requires the GF5 handoff,
+a peril-specific D4 proposal, and a compatible accepted D2--D7 package before
+a lead becomes an accepted source/retrieval authorization.
 `Screened out` products are not eligible for implementation unless a compatible
 licence/access finding replaces the screen.
 
 Detailed records are stored in [`docs/data_inventory/`](data_inventory/). They
 are the evidence source for eventually promoting a lead through the state
-machine.
+machine. The [all-peril dependency map](PERIL_DEPENDENCY_MAP.md) identifies
+the shared-context, regionalization, and cross-peril boundaries that every
+later source-role proposal must respect.
 
 | Product ID / family | Possible role — unassigned | Access / terms status | Evidence card | Product audit |
 |---|---|---|---|---|

@@ -31,9 +31,10 @@ integration, not parallel editing of the same scientific decision.
    test evidence before the integrator runs the mandatory quality gate.
 
 Official landing-page, terms, and metadata checks are permitted in a data-audit
-memo before D4. Credentials acceptance, primary-data retrieval, cache creation,
-and persistent artifacts are prohibited until the compatible D2--D7 package is
-accepted.
+memo before GF4/D4. Credentials acceptance, primary-data retrieval, cache
+creation, and persistent artifacts are prohibited until either an accepted GF4
+package authorizes its exact controlled global research study, or an accepted
+GF5 handoff plus compatible D2--D7 package authorizes the named peril use.
 
 ## Recommended execution waves
 
@@ -42,9 +43,10 @@ independent evidence lanes: global variable/physical-driver ontology,
 reanalysis/specialist-source comparison, dependence-statistics methods, and
 regionalization/teleconnections. A second review wave audits terms/lineage,
 validation/leakage, and scientific overclaiming. Only the integrator updates
-the Global Foundation plan, methodology, indexes, data inventory, and proposed
-GF decision records. This wave produces no source selection, data retrieval,
-grid, cache, code, or generative dependence model.
+the Global Foundation plan, methodology, indexes, data inventory, decision
+records, and the [all-peril dependency map](PERIL_DEPENDENCY_MAP.md). GF0 is
+accepted; GF1--GF3 remain research/design work. This wave produces no source
+selection, data retrieval, grid, cache, code, or generative dependence model.
 
 **Wave 1 — evidence (6–8 agents):** six peril corpus lanes, one shared
 multi-peril/dependence lane, and one data-access lane. The single writer merges
@@ -52,7 +54,8 @@ their summaries into the review and inventory.
 
 **Wave 2 — design (up to 4 agents):** a shared-contract author, a validation/UQ
 author, an engineering feasibility reviewer, and an independent research
-reviewer. Human approval is the wave exit.
+reviewer. The all-peril GF5 handoff and a peril-local D2--D7 package remain
+separate human approval gates.
 
 **Wave 3 — vertical slice (3 agents):** one Stage-01 implementation owner, one
 contract/test owner, and one documentation/validation owner. A fourth agent may

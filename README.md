@@ -28,12 +28,13 @@ implemented. [Decision 0001](docs/decisions/0001-phase-1-evidence-gate.md) and
 [Decision 0002](docs/decisions/0002-global-retrospective-tc-wind-pilot-intent.md)
 are accepted: the pilot intent is global retrospective tropical-cyclone local
 wind hazard. Before resuming its deliberately blocked D2--D7 proposal, the
-project has a proposed **Global Foundation** workstream: common variables,
-comparative reanalysis roles, descriptive dependence research, and
-regionalization. This prevents a peril model from being designed around
-unexamined global assumptions; see the
+project has accepted [Decision 0004](docs/decisions/0004-global-foundation-resequencing.md),
+the **Global Foundation** charter for every in-scope
+peril: common variables, comparative reanalysis roles, descriptive dependence
+research, and regionalization. This prevents any peril model from being
+designed around unexamined global assumptions; see the
 [Global Foundation plan](docs/GLOBAL_FOUNDATION_PLAN.md) and
-[decision register](docs/DECISION_REGISTER.md).
+[all-peril dependency map](docs/PERIL_DEPENDENCY_MAP.md).
 
 ---
 
@@ -98,11 +99,12 @@ python3 run_pipeline.py --dry-run
 | Doc | Purpose |
 |-----|---------|
 | [`docs/PLAN.md`](docs/PLAN.md) | Master plan — research corpus → algorithms → pipeline → validation |
-| [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | Proposed large-scale-first sequencing, gates, and parallel agent waves |
+| [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | Accepted all-peril GF0 sequencing; GF1--GF3 research/design gates and parallel agent waves |
 | [`docs/GLOBAL_VARIABLE_ONTOLOGY.md`](docs/GLOBAL_VARIABLE_ONTOLOGY.md) | Proposed source-agnostic common-variable roles and admission rules |
 | [`docs/REANALYSIS_SELECTION_PROTOCOL.md`](docs/REANALYSIS_SELECTION_PROTOCOL.md) | Proposed layered reanalysis/source-role comparison protocol |
 | [`docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md`](docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) | Proposed global association/dependence research safeguards |
 | [`docs/REGIONALIZATION_FRAMEWORK.md`](docs/REGIONALIZATION_FRAMEWORK.md) | Proposed global-to-regional crosswalk and transfer framework |
+| [`docs/PERIL_DEPENDENCY_MAP.md`](docs/PERIL_DEPENDENCY_MAP.md) | Shared-context, regionalization, validation, and cross-peril boundaries for every in-scope peril |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
 | [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
 | [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Tool-neutral, current-state onboarding and handoff guide |
@@ -114,7 +116,7 @@ python3 run_pipeline.py --dry-run
 | [`docs/RECENT_EVIDENCE_SYNTHESIS.md`](docs/RECENT_EVIDENCE_SYNTHESIS.md) | Current state-of-the-art evidence and decision gates |
 | [`docs/DECISION_REGISTER.md`](docs/DECISION_REGISTER.md) | Ordered owner decisions, status, and implementation boundaries |
 | [`docs/PRE_DECISION_READINESS.md`](docs/PRE_DECISION_READINESS.md) | Final readiness audit and no-go boundaries |
-| [`docs/PILOT_DECISION_PACKAGE.md`](docs/PILOT_DECISION_PACKAGE.md) | Required D2--D7 pilot decision template |
+| [`docs/PILOT_DECISION_PACKAGE.md`](docs/PILOT_DECISION_PACKAGE.md) | Required D2--D7 peril-local decision template |
 | [`docs/methodology.md`](docs/methodology.md) | Corpus- and decision-backed methods (currently intentionally unselected) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Branch / PR / quality-gate workflow |
 

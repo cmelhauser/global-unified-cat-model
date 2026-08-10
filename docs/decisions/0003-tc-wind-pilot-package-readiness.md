@@ -1,11 +1,11 @@
 # 0003 — Proposed TC wind-pilot D2--D7 package and readiness gates (paused)
 
-Status: proposed; paused pending Global Foundation gate
-Readiness: not acceptance-ready; GF0--GF5 and D4/D5/D7 evidence/terms gates remain open
+Status: proposed; paused pending all-peril GF5 handoff
+Readiness: not acceptance-ready; GF1--GF3, GF4 disposition, GF5, and D4/D5/D7 evidence/terms gates remain open
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
-Prerequisites: Decisions 0001 and 0002 accepted
+Prerequisites: Decisions 0001, 0002, and 0004 accepted; GF5 required before resumption
 Evidence snapshot: pending current documentation commit
 Acceptance: pending
 
@@ -17,10 +17,12 @@ transparent **no-go** assessment, not an implementation authorization. It
 identifies the smallest defensible retrospective TC wind pilot and the evidence
 that must close before the owner can accept it.
 
-The proposed Global Foundation sequence in
+The accepted all-peril Global Foundation sequence in
 [Decision 0004](0004-global-foundation-resequencing.md) now precedes D2. This
 record retains the TC evidence and options, but it is not the active next owner
-choice until GF5 has supplied any accepted shared-context semantics.
+choice until GF5 has supplied accepted shared-context semantics. The TC branch
+must also satisfy its [peril dependency-map](../PERIL_DEPENDENCY_MAP.md)
+boundary; it does not define shared context for other perils.
 
 The package is informed by the [TC options](../research_corpus/tc/2026_theonlymuffinbot_tropical-cyclone-options.md),
 [global parametric reconstruction evidence](../research_corpus/tc/2018_tan_global-parametric-wind-hazard.md),
@@ -173,8 +175,9 @@ rainfall/surge, ClimateState/dependence, AWS, and operational output.
 
 ## Owner choices needed before acceptance
 
-1. First accept or decline the Global Foundation-first re-sequencing in
-   Decision 0004. This remains research-only and does not retrieve data.
+1. Complete the all-peril GF1--GF3 package, record the optional GF4-study
+   disposition, and complete GF5 under accepted Decision 0004. This remains
+   research-only unless a later GF4 study is separately authorized.
 2. After GF5, choose D2 path A (validation-first open ocean) or B
    (all-surface, pending land-validation evidence).
 3. Then authorize only a targeted public terms/lineage and baseline/radius

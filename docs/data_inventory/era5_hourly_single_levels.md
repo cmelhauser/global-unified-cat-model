@@ -51,8 +51,8 @@ observation design.
 - [Shared evidence card](../research_corpus/shared/2020_hersbach_era5_global_reanalysis.md)
 - [TC evidence card](../research_corpus/tc/2020_hersbach_era5-global-reanalysis.md)
 
-Before use, proposed GF2/GF4 work must select the requested collection,
-variables, vertical/temporal aggregation, interpolation policy, provenance
-controls, and the boundary between conditioning, calibration, and validation.
-A later D4 pilot decision must additionally name the permitted hazard-model
-role; neither decision is accepted today.
+Before use, GF2 must document the candidate collection/variable and
+conditioning-versus-validation boundaries without selecting it. An accepted
+GF4 study package or GF5-linked D4 peril package must then name the exact
+collection, variables, vertical/temporal aggregation, interpolation policy,
+provenance controls, and permitted role. Neither authorization exists today.

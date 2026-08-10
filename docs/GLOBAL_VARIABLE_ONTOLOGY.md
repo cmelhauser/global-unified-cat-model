@@ -11,6 +11,10 @@ grid, feature cache, or peril model is selected. A variable belongs here only
 with a physical rationale, declared support, and explicit role. Statistical
 association alone is not a sufficient admission criterion.
 
+The [all-peril dependency map](PERIL_DEPENDENCY_MAP.md) supplies the
+peril-specific physical question, regionalization layers, endpoint exclusions,
+and validation boundary that every future ontology entry must reference.
+
 ## Role vocabulary
 
 | Role | Meaning | Prohibited interpretation |
@@ -60,7 +64,7 @@ A variable may progress only as follows:
       -> ontology complete
       -> GF2 source-role/lineage audit
       -> GF3 protocol and blocked validation
-      -> optional GF4 controlled study
+      -> optional GF4 controlled study or its documented disposition
       -> GF5 context-contract inclusion
       -> named later peril decision
 

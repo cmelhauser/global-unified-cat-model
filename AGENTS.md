@@ -8,8 +8,8 @@ pseudonym **theonlymuffinbot**. Scientific direction and accountability remain
 with Christopher Melhauser. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
-Last updated: 2026-08-10 (D1 global retrospective TC wind intent accepted;
-proposed Global Foundation re-sequencing before paused D2--D7).
+Last updated: 2026-08-10 (D1 global retrospective TC wind intent retained;
+GF0 accepted for all in-scope perils before paused D2--D7 packages).
 
 ## What this project is
 
@@ -54,6 +54,7 @@ stages are implemented.
 |-- docs/decisions/
 |-- docs/DECISION_REGISTER.md
 |-- docs/ARCHITECTURE.md
+|-- docs/PERIL_DEPENDENCY_MAP.md
 |-- docs/AGENT_OPERATING_MODEL.md
 |-- docs/AGENT_HANDOFF.md
 |-- schemas/
@@ -72,8 +73,9 @@ stages are implemented.
 
 1. Read `README.md` → this file → `docs/AGENT_HANDOFF.md` →
    `docs/DECISION_REGISTER.md` → the active decision record → `docs/PLAN.md`
-   → relevant docs. While GF0 is proposed, also read
-   `docs/GLOBAL_FOUNDATION_PLAN.md` before proposing regional/peril work.
+   → relevant docs. Before proposing any regional/peril work, also read
+   `docs/GLOBAL_FOUNDATION_PLAN.md`, `docs/PERIL_DEPENDENCY_MAP.md`, and,
+   after it is accepted, the applicable `docs/GLOBAL_CONTEXT_CONTRACT.md`.
 2. Prefer corpus-backed method choices; flag missing citations.
 3. Implement smallest vertical slice with tests + docs.
 4. Run `./scripts/quality_gate.sh` before committing.
@@ -84,10 +86,12 @@ stages are implemented.
 Use `docs/AGENT_OPERATING_MODEL.md` when dividing work. Give each agent a
 bounded deliverable and exclusive file ownership. Keep a single writer for
 shared contracts, constants, plans, methodology, data indexes, CI, and package
-configuration. Research agents collect comparable evidence. Proposed GF0--GF5
-work is research-only; only an accepted GF4 package may authorize its exact
-controlled research analysis, and only a compatible accepted D2--D7 package
-authorizes a peril science implementation.
+configuration. Research agents collect comparable evidence. GF0 applies to
+every in-scope peril; GF1--GF3 and GF5 documentation/evidence work remains
+research-only. An accepted GF4 package authorizes only its exact controlled
+analysis. Every later regional or peril package must declare its applicable
+Global Context Contract and dependency-map boundaries. Only GF5 plus a
+compatible accepted D2--D7 package authorizes a peril science implementation.
 
 ## Companion pattern sources
 
