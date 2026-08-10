@@ -41,9 +41,13 @@ event definition, dependence distribution, or ML model.
 Accepted GF0 establishes this all-peril sequence. GF1/GF2 governance is
 accepted by Decisions 0007/0008, GF3 descriptive governance is accepted by
 Decision 0005, GF4-A is an accepted synthetic/no-primary-data rehearsal, and
-Decision 0009 authorizes documents-only preparation of the proposed
-[GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md). The data-bearing
-study remains unaccepted, and GF5 is the deferred evidence handoff:
+[Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the
+[GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) as a research
+design with a hard pre-execution hold. Its candidate sources are H01-scoped
+design roles only, not global product selection. A separate completed,
+explicitly owner-approved
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), any later controlled
+study, and independent review precede the deferred GF5 evidence handoff:
 
     shared physical-context and variable semantics
       -> comparative reanalysis/source-role evidence
@@ -94,9 +98,13 @@ grid, cache, or peril model.
    source-role governance, and dependence/regionalization protocol before
    resuming the pilot endpoint; this does not select a source, terms outcome,
    or data request.
-3. Review the proposed H01 package; only if it is separately accepted may it
-   conduct its controlled, manifested, chunked global research study and inform
-   a review of the all-peril Global Context Contract.
+3. Keep the design-accepted H01 package under its hard pre-execution hold.
+   Only a separate completed, explicitly owner-approved execution manifest
+   could permit consideration of its exact controlled, manifested, chunked
+   global research study; any later evidence may inform a review of the
+   all-peril Global Context Contract. Design acceptance authorizes no terms,
+   credentials, requests, retrieval, cache, analysis/results, grid, schema,
+   pipeline, GF5, or peril work.
 4. Record each later peril-local intent and one-sentence hazard output, spatial/temporal support,
    exclusions, historical period, and conditioning/stationarity boundary.
 5. Approve the minimum provenance/support contract, exact source roles,

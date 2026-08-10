@@ -46,11 +46,14 @@ selecting a grid, source, model, or implementation schema.
 
 GF5 may accept this semantic contract only after GF1/GF2 governance is accepted
 through Decisions 0007/0008, GF3 is accepted through Decision 0005, and the
-proposed [GF4-DP-01 H01 package](GF4_DP_01_REVIEW_PACKAGE.md) has an explicit
-disposition. Decision 0006's synthetic GF4-A rehearsal and Decision 0009's
-documents-only package preparation do not satisfy the data-bearing evidence
-gate. If H01 is accepted, its controlled-study results and independent
-reproducibility review are required; if it is declined, the contract must state
-that it is evidence-only. GF5 still does not select a peril method or authorize
-an output grid, science stage, production cache, or a generative multi-peril
-dependence model.
+H01 design accepted in
+[Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) has first
+cleared its hard pre-execution hold through a separate completed, explicitly
+owner-approved [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Only
+then could its exact controlled study be executed and contribute results plus
+independent reproducibility review to a later GF5 decision. Design acceptance
+does not select a global product: its candidate sources retain H01-scoped
+design roles only. It also authorizes no provider terms, credentials, requests,
+retrieval, cache, analysis/result, grid, schema, or pipeline. GF5 still does
+not select a peril method or authorize an output grid, science stage,
+production cache, or a generative multi-peril dependence model.

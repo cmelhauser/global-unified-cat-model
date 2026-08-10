@@ -1,7 +1,7 @@
 # GF4 controlled-study package request and review
 
-Status: GF4-A accepted by Decision 0006; GF4-DP-01 review-package preparation
-authorized by Decision 0009; proposed H01 study remains unaccepted
+Status: GF4-A accepted by Decision 0006; H01 study design accepted by Decision
+0010; H01 execution held pending a separate execution-manifest acceptance
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -22,20 +22,21 @@ This document records two deliberately separate lanes:
 | Lane | Status | What it can authorize | What it cannot authorize |
 |---|---|---|---|
 | GF4-A — synthetic protocol/reproducibility rehearsal | **Accepted by Decision 0006** | Synthetic/no-primary-data checks of manifest completeness, chunk/tile resource logic, blocked/purged split handling, multiplicity workflow, and no-dense-allocation safeguards | A scientific result, source promotion, terms or credential acceptance, data retrieval, cache, grid, schema, peril method, or GF5 evidence |
-| GF4-DP-01 — data-bearing descriptive pilot | [H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) proposed; **not accepted or executable** | Decision 0009 authorizes documents-only preparation; nothing data-bearing until the owner accepts the exact package | Any primary-data retrieval, numerical analysis, source/terms conclusion, or scientific result |
+| GF4-DP-01 — data-bearing descriptive pilot | [H01 study design](GF4_DP_01_REVIEW_PACKAGE.md) accepted with a **hard pre-execution hold** | Decision 0010 fixes the H01 design only; nothing data-bearing until the owner accepts the completed [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) | Any primary-data retrieval, numerical analysis, source/terms conclusion, or scientific result |
 
 An acceptance of GF4-A does not resolve the data-bearing GF4-DP-01 gate.
 
 ## Review verdict
 
-GF1--GF3 are accepted as research governance, and Decision 0009 authorizes
-preparation of the proposed [H01 review package](GF4_DP_01_REVIEW_PACKAGE.md).
-The data-bearing study remains not acceptance-ready or executable because:
+GF1--GF3 are accepted as research governance, and Decision 0010 accepts the
+design in the [H01 package](GF4_DP_01_REVIEW_PACKAGE.md). Its execution remains
+held because:
 
 1. No exact source collection/run has a recorded permitted-use conclusion,
    immutable version, full lineage DAG, or pairwise-independence verdict.
-2. The proposed `GF3-H-ID` in H01 lacks accepted estimand, null, support,
-   regional crosswalk, holdouts, purge, and result boundary.
+2. The accepted `GF3-H-ID` design in H01 still lacks the execution-manifest
+   lock for its exact estimand fields, support/crosswalk, holdouts, purge, and
+   result boundary.
 3. No accepted manifest, retention location, resource envelope, reproducibility lock,
    or independent-review plan exists for a data-bearing study.
 
@@ -77,15 +78,16 @@ Stop and return a no-go result if a rehearsal would require real data, a source
 choice, dense allocation, an undeclared manifest field, a post-boundary input,
 or a scientific interpretation.
 
-## GF4-DP-01 — required data-bearing package
+## GF4-DP-01 — required execution manifest
 
 The smallest permissible future data-bearing study is one pre-registered,
 descriptive global-to-regional shared-context relationship. It is not an
 all-peril atlas, global correlation matrix, peril model, or source-selection
 shortcut.
 
-Before the owner can accept GF4-DP-01, its dated package must contain all of
-the following.
+Before the owner can authorize H01 execution, its dated
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must contain all of the
+following.
 
 ### 1. Scientific estimand and scope
 
@@ -129,23 +131,24 @@ the following.
   a synthetic dry-run that proves the no-dense-allocation invariant.
 - Independent reproducibility review before any result can contribute to GF5.
 
-### Mandatory data-bearing stop criteria
+### Mandatory execution stop criteria
 
-Do not accept or begin GF4-DP-01 if any terms, source version, provenance,
+Do not authorize or begin H01 execution if any terms, source version, provenance,
 lineage, support, holdout, retention right, reproducibility control, or
 effective-support requirement is unresolved. Stop if results would be framed
 as causal, predictive, generative, a peril endpoint choice, independent
 validation, or a production input.
 
-## Required owner decisions
+## Recorded and remaining owner decisions
 
 1. GF1 and GF2 governance are accepted in Decisions 0007 and 0008; neither
    record selects a variable, source, role, terms conclusion, or data access.
-2. GF4-A is accepted by Decision 0006, and Decision 0009 authorizes review-
-   package preparation only; neither authorizes data.
+2. GF4-A is accepted by Decision 0006. Decision 0009 authorized review-package
+   preparation, and Decision 0010 accepts the H01 study design only; neither
+   authorizes data access or execution.
 3. Complete and obtain an explicit accept, revise, or decline decision for the
-   proposed [GF4-DP-01 H01 package](GF4_DP_01_REVIEW_PACKAGE.md); do not infer
-   that its candidate source choices, data access, or outputs are approved.
+   [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md); do not infer that
+   the accepted design approves terms, source access, retrieval, or outputs.
 
 GF5 remains deferred until the data-bearing GF4-DP-01 disposition and any
 accepted data-bearing study's results and independent reproducibility review

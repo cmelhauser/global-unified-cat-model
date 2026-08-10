@@ -3,8 +3,9 @@
 Status: decision support complete — TC selected for one D1 branch only;
 GF0/GF1/GF2/GF3 governance accepted for all perils; no implementation approved
 Evidence date: 2026-08-09; D1 outcome recorded: 2026-08-10
-Owner decision required: explicit disposition of the proposed GF4-DP-01 H01
-package, then GF5; every regional/peril D2 is paused
+Next owner gate: complete and explicitly approve the separate H01 execution
+manifest; then any later controlled-study evidence and GF5; every regional/
+peril D2 is paused
 AI contributor: theonlymuffinbot
 
 ## Purpose and scoring rule
@@ -57,12 +58,16 @@ The historical options remain as a record of what the comparison supported:
 3. Revise the project scope or the selection criteria.
 
 Before returning to any proposed pilot data/method/validation decision, the
-accepted GF1/GF2/GF3 governance, the explicit disposition of the proposed
-[GF4-DP-01 H01 package](GF4_DP_01_REVIEW_PACKAGE.md), and GF5 will establish
-shared global variables, source-role controls, dependence controls, and
-regionalization for all perils. GF1/GF2/GF3 governance and synthetic GF4-A do
-not select data or implement a model; Decision 0009 authorizes H01 documents
-only.
+accepted GF1/GF2/GF3 governance, H01's design acceptance under
+[Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md), any later
+completed and explicitly owner-approved
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), controlled-study
+evidence, and GF5 must establish shared global variables, source-role controls,
+dependence controls, and regionalization for all perils. The H01 design has a
+hard pre-execution hold: candidate sources are H01-scoped design roles only,
+not global product selection, and no terms, credentials, requests, retrieval,
+cache, analysis/results, grid, schema, pipeline, GF5, or D2--D7 work is
+authorized.
 After that handoff, each D2--D7 package must still be accepted before any data
 retrieval automation, shared-grid choice, schema, or Stage-01 implementation
 begins.

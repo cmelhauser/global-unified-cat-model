@@ -1,6 +1,6 @@
 # ERA5 hourly data on single levels from 1940 to present
 
-Status: research lead — GF2 governance accepted by [Decision 0008](../decisions/0008-gf2-global-source-role-governance.md); not a proposed data candidate, selected source, or retrieval authorization
+Status: research lead — GF2 governance accepted by [Decision 0008](../decisions/0008-gf2-global-source-role-governance.md); this is not the H01 monthly pressure-level product, and it is not a proposed data candidate, selected source, or retrieval authorization
 
 ## Product identity and citation
 
@@ -30,6 +30,13 @@ replaced by a final release roughly 2–3 months later. File format is GRIB.
 - ClimateState conditioning/context lead.
 - Reanalysis uncertainty context through its ensemble products.
 
+[Decision 0010](../decisions/0010-gf4dp01-h01-design-acceptance.md) accepts
+the H01 research design under a hard pre-execution hold,
+but H01 names the distinct `reanalysis-era5-pressure-levels-monthly-means`
+collection, not this hourly single-levels collection. This record therefore
+remains an unselected research lead with no H01-scoped candidate role. No
+product becomes globally selected or accepted through H01.
+
 ERA5 must not serve as independent validation for any result calibrated or
 conditioned on ERA5-derived information.
 
@@ -53,9 +60,11 @@ observation design.
 
 Accepted GF2 governance requires a later source-role proposal to document the
 candidate collection/variable and conditioning-versus-validation boundaries
-without selecting it. An accepted data-bearing GF4-DP study package or
-GF5-linked D4 peril package must then name the exact collection, variables,
-vertical/temporal aggregation, interpolation policy, provenance controls, and
-permitted role. [Decision 0009](../decisions/0009-gf4dp01-package-preparation-authorization.md)
-permits review-package preparation only; the H01 package is proposed/unaccepted.
-Neither authorization exists today.
+without selecting it. If a future study proposes this exact collection, it must
+name variables, vertical/temporal aggregation, interpolation policy, provenance
+controls, and permitted role. H01 does not provide that path: its accepted
+design is execution-held and uses a different ERA5 product. Its
+[execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md) cannot authorize this
+record without a new explicit owner decision. No terms, credential, access,
+request, checksum, retention, retrieval, analysis, or result is authorized for
+this record today.

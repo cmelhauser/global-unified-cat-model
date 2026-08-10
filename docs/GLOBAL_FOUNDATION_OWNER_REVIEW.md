@@ -1,7 +1,7 @@
 # Global Foundation GF1--GF3 governance record and GF4 review route
 
-Status: GF1/GF2/GF3 governance accepted; GF4-A accepted; GF4-DP-01 review-
-package preparation authorized; proposed H01 study remains unaccepted
+Status: GF1/GF2/GF3 governance accepted; GF4-A accepted; H01 research design
+accepted with a hard pre-execution hold
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -18,17 +18,22 @@ peril endpoint, method, validation route, or generative multi-peril model.
 
 Decision 0005 accepts GF3 research governance, Decisions 0007 and 0008 accept
 GF1/GF2 governance, and Decision 0006 accepts only the synthetic/no-primary-
-data GF4-A rehearsal. Decision 0009 authorizes preparation of an exact review
-package, not a data-bearing study. The next owner decision, when the remaining
-fields are complete, is to accept, revise, or decline that proposed package.
-GF5 and every peril-local D2--D7 package remain blocked until the applicable
-GF4-DP outcome and evidence prerequisites are resolved.
+data GF4-A rehearsal. Decision 0009 authorized preparation of the exact H01
+review package, and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
+accepts its research design only. It imposes a hard pre-execution hold: the
+next owner gate is a separate completed, explicitly owner-approved
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), not study execution.
+GF5 and every peril-local D2--D7 package remain blocked until any later H01
+execution, evidence review, and GF5 decision are complete.
 
 The [GF4 controlled-study package](GF4_CONTROLLED_STUDY_PACKAGE.md) separates
-the accepted no-primary-data protocol rehearsal from the still-unaccepted
-data-bearing study. The proposed [H01 review package](GF4_DP_01_REVIEW_PACKAGE.md)
-is a document prepared under Decision 0009; neither it nor Decision 0006 is
-data-bearing GF4 authorization.
+the accepted no-primary-data protocol rehearsal from the H01 study design. The
+[H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) is accepted as a design
+boundary by Decision 0010, but not as execution authorization. Its candidate
+sources have H01-scoped design roles only; none is selected globally. Neither
+Decision 0006 nor 0010 authorizes provider terms, credentials, requests,
+retrieval, cache creation, data analysis/results, a grid, schema, pipeline, or
+peril work.
 
 ## Evidence and artifacts reviewed
 
@@ -128,25 +133,26 @@ GF1: accepted — Decision 0007; governance only, no variable/source/product sel
 GF2: accepted — Decision 0008; governance only, no source role, terms, or data acceptance
 GF3: accepted — Decision 0005; descriptive, regionalized, non-causal governance only
 GF4-A: accepted — Decision 0006; synthetic/no-primary-data rehearsal only
-GF4-DP-01-H01: proposed review package prepared under Decision 0009; accept exact package | revise <named fields> | decline
+GF4-DP-01-H01: research design accepted — Decision 0010; hard pre-execution hold pending a completed, explicitly owner-approved execution manifest
 ```
 
 The exact [GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) is
-proposed, not accepted. Only an owner acceptance, revision, or decline of that
-exact data-bearing package records its disposition. Prepare the GF5 Global
-Context Contract/evidence handoff only after that disposition and, if H01 is
-accepted, its results and independent reproducibility review are complete. A
-GF4 request, GF4-A acceptance, or package-preparation authorization is not
-permission to retrieve data.
+accepted only as a research design by Decision 0010. Its separate
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must be complete and
+explicitly owner-approved before the study may be considered for execution.
+Prepare the GF5 Global Context Contract/evidence handoff only after any later
+controlled-study results and independent reproducibility review are complete.
+Design acceptance is not permission to accept terms or credentials, issue a
+request, retrieve data, create a cache, analyze data, publish a result, select
+a global product, or begin grid/schema/pipeline/peril work.
 
 ## No-go reminder
 
-Until an accepted data-bearing GF4-DP package or accepted GF5 plus compatible
-peril-local D2--D7 package says otherwise, do not accept credentials or terms,
-retrieve primary data, or create artifacts/caches. Decision 0006 permits only
-synthetic/no-primary-data checks. An accepted data-bearing GF4-DP package can
-permit only its exact manifested, non-production descriptive study; it never
-authorizes an output grid, schema, peril method, or peril science
+Until a separate H01 execution manifest is both complete and explicitly
+owner-approved, do not accept credentials or terms, issue requests, retrieve
+primary data, create artifacts/caches, or perform analysis. Decision 0006
+permits only synthetic/no-primary-data checks. H01 design acceptance does not
+authorize an output grid, schema, pipeline, peril method, GF5, or peril science
 implementation. Those actions remain blocked until accepted GF5 plus a
 compatible peril-local D2--D7 package. This package is research governance,
 not an implementation approval.

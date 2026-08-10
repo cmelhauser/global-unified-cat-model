@@ -102,17 +102,20 @@ A variable may progress only as follows:
       -> ontology complete under accepted GF1 governance
       -> source-role/lineage audit under accepted GF2 governance
       -> accepted GF3 protocol and pre-registered blocked-validation design
-      -> synthetic GF4-A rehearsal only, or review-package preparation for a
-         proposed GF4-DP study (GF4-DP-01 H01 is proposed/unaccepted)
-      -> separately accepted data-bearing GF4-DP study/disposition
+      -> synthetic GF4-A rehearsal only, or H01 research-design acceptance
+         (Decision 0010; hard pre-execution hold)
+      -> separate execution manifest completed and explicitly owner-approved
+      -> any later permitted data-bearing GF4-DP study, results, and review
       -> GF5 context-contract inclusion
       -> named later peril decision
 
 No ontology entry alone authorizes download, regridding, derived fields,
-storage, model fitting, or a causal/correlation claim. Decision 0009 permits
-preparation only of the [proposed GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md);
-it does not accept its study, a variable, a source role, terms, or retrieval.
-Execution of a blocked-validation design requires a separately accepted
-data-bearing GF4-DP study or a later accepted peril-local package. Decision
-0006's synthetic GF4-A rehearsal does not execute a scientific
-blocked-validation design.
+storage, model fitting, or a causal/correlation claim. Decision 0010 accepts
+the [GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) as a research
+design only. It leaves candidate sources as H01-scoped design roles, not global
+product or source-role selection, and imposes a hard pre-execution hold pending
+a separate completed, explicitly owner-approved
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). No provider terms,
+credentials, requests, retrieval, cache, analysis/result, grid, schema,
+pipeline, GF5, or peril package is authorized. Decision 0006's synthetic GF4-A
+rehearsal does not execute a scientific blocked-validation design.
