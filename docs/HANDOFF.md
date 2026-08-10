@@ -15,7 +15,7 @@ file is a dated state snapshot and must not introduce a competing workflow.
   selecting a method; see [recent evidence synthesis](RECENT_EVIDENCE_SYNTHESIS.md)
 - Pre-decision audit complete; see [readiness](PRE_DECISION_READINESS.md) and
   [pilot package](PILOT_DECISION_PACKAGE.md)
-- Next: review Decision 0001 and select the bounded pilot-peril decision path
+- Decision 0001 accepted 2026-08-10; next: select the bounded D1 pilot intent
 
 ## Do not
 

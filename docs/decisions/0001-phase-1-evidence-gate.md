@@ -1,12 +1,12 @@
 # 0001 — Phase 1 evidence gate and pilot-decision path
 
-Status: proposed
+Status: accepted
 Date: 2026-08-09
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Prerequisites: none
-Evidence snapshot: pending documentation commit
-Acceptance: pending
+Evidence snapshot: `0ce34fea12f7b04a71a105db4f5a944989f33de0`
+Acceptance: 2026-08-10 — Christopher Melhauser, owner instruction in this task
 
 ## Context and corpus evidence
 
@@ -20,6 +20,13 @@ evaluation discipline. Peril evidence cards are indexed in
 
 This record is a review gate. It does not approve a peril method, grid,
 dataset, schema, or download.
+
+## Acceptance record
+
+Christopher Melhauser accepted option 2 on 2026-08-10. This authorizes only a
+bounded D1 pilot-intent decision and the preparation of a proposed D2--D7
+package. It does not select a peril or authorize data retrieval, code, a grid,
+schema, or a method.
 
 ## Options considered
 
@@ -71,4 +78,4 @@ the complete accepted D2--D7 package described in
 - [x] `docs/literature_review.md` links every card.
 - [x] [Candidate pilot-peril comparison](../PILOT_PERIL_COMPARISON.md) is attached.
 - [x] [Recency evidence synthesis](../RECENT_EVIDENCE_SYNTHESIS.md) is attached.
-- [ ] Christopher Melhauser accepts, rejects, or revises this record.
+- [x] Christopher Melhauser accepted this record on 2026-08-10.

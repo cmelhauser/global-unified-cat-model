@@ -33,8 +33,8 @@ repository alone.
 
 ### 1. Evidence and data inventory
 
-**Status:** complete for the initial and recency evidence passes; awaiting
-owner review and a bounded pilot decision.
+**Status:** complete for the initial and recency evidence passes; D0 accepted,
+awaiting a bounded D1 pilot intent.
 
 Run the parallel evidence wave described in the agent operating model.
 
@@ -169,7 +169,7 @@ dependency files, CI, and release artifacts have one owner at a time. See
 
 ## Immediate next action
 
-Review the completed Phase 1 and recency evidence synthesis, then accept,
-revise, or reject Decision 0001 and identify one bounded pilot decision path.
-Do not add an ERA5 download stage, grid selection, or peril implementation
-until that review and the corresponding decisions are accepted.
+D0 is accepted. Identify one bounded D1 pilot intent: peril, endpoint family,
+domain, retrospective/operational mode, and design-only status. Do not add an
+ERA5 download stage, grid selection, or peril implementation until the
+corresponding D2--D7 package is accepted.

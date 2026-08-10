@@ -155,6 +155,6 @@ change remote URLs.
 This handoff is ready when a new agent can identify the current phase, avoid
 scope violations, select an isolated evidence-maintenance task when authorized,
 and know exactly when to stop for a decision. The evidence and recency passes
-are complete; the next meaningful action is owner review of
-[Decision 0001](decisions/0001-phase-1-evidence-gate.md), followed by one
-bounded pilot decision draft if approved.
+are complete, and [Decision 0001](decisions/0001-phase-1-evidence-gate.md) is
+accepted; the next meaningful action is the owner’s bounded D1 pilot intent,
+followed by one pilot decision draft.

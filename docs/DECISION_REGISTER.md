@@ -1,6 +1,6 @@
 # Owner decision register
 
-Status: ready for D0/D1 owner review; not implementation-ready
+Status: D0 accepted; ready for D1 owner review; not implementation-ready
 Date: 2026-08-09
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -16,7 +16,7 @@ deferred until an earlier decision narrows their scope.
 ## Canonical decision path
 
 ```text
-D0 evidence gate
+D0 evidence gate (accepted)
   → D1 bounded pilot intent
   → D2 hazard endpoint
   → D3 minimum provenance/support contract
@@ -36,7 +36,7 @@ require a collectively accepted pilot package through D7.
 
 | ID | Decision | Status | Owner choice required now | Evidence and implementation boundary |
 |---|---|---|---|---|
-| D0 | Evidence gate and pilot-decision path | **Proposed** | Accept, revise, or reject [Decision 0001](decisions/0001-phase-1-evidence-gate.md) | Confirms evidence is sufficient to draft a bounded pilot package; it does not select a peril, data, grid, schema, or method |
+| D0 | Evidence gate and pilot-decision path | **Accepted 2026-08-10** | [Decision 0001](decisions/0001-phase-1-evidence-gate.md) accepted | Confirms evidence is sufficient to draft a bounded pilot package; it does not select a peril, data, grid, schema, or method |
 | D1 | Bounded pilot intent | **Required after D0** | Choose one conditional peril, endpoint family, geographic domain, retrospective/operational mode, and confirm this is a decision-design draft only. Or direct targeted evidence work/scope revision. Flood remains not ready | [Pilot comparison](PILOT_PERIL_COMPARISON.md); a peril name alone is not authorization or a global implementation claim |
 | D2 | Pilot hazard endpoint | **Conditional on D1** | State one hazard-only quantity, spatial/temporal support, event definition, units, exclusions, historical period, stationarity/conditioning assumption, and observing-system-shift treatment | [Literature review](literature_review.md); no method or product may define the endpoint by convenience |
 | D3 | Minimum provenance and support contract | **Conditional on D2** | Approve coordinate/time/units conventions, source-manifest fields, event/split identity, checksum policy, retention boundary, and as-of/operational policy needed to evaluate sources | [Pilot decision package](PILOT_DECISION_PACKAGE.md); no numeric grid or schema writer is approved here |
@@ -55,7 +55,7 @@ Reply using the IDs below. A partial response is sufficient: undecided items
 remain blocked rather than assumed.
 
 ```text
-D0: accept | revise | reject
+D0: accepted 2026-08-10
 D1: <peril>; <endpoint family>; <domain>; <retrospective|operational>;
     design draft only | targeted evidence on <gap> | scope revision
 D2--D7: request a proposed pilot decision package after D1
@@ -64,6 +64,6 @@ D8: decline for pilot | evaluate ML only after validated baseline  # optional
 
 ## Current recommendation
 
-Make **D0** first. If accepting it, make **D1** in the same response. The
-project will then prepare one reviewable D2--D7 package for that pilot rather
-than requesting speculative decisions for every peril.
+D0 is accepted. Make **D1** next. The project will then prepare one reviewable
+D2--D7 package for that pilot rather than requesting speculative decisions for
+every peril.

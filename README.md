@@ -24,8 +24,8 @@ no exposure, vulnerability, or financial loss.
 The initial evidence and research-lead discovery inventory, including a
 2023--2026 recency review, is complete and remains **unselected**. No peril
 science, production data retrieval, grid, or schema has been approved or
-implemented. The project is ready for owner review of
-[Decision 0001](docs/decisions/0001-phase-1-evidence-gate.md) and the staged
+implemented. [Decision 0001](docs/decisions/0001-phase-1-evidence-gate.md) is
+accepted; the project is ready for a bounded D1 pilot intent through the staged
 [decision register](docs/DECISION_REGISTER.md).
 
 ---

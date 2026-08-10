@@ -1,6 +1,6 @@
 # Phase 1 initial evidence synthesis
 
-Status: ready for owner review
+Status: evidence gate accepted; bounded pilot intent required
 Date: 2026-08-09
 AI contributor: theonlymuffinbot
 
@@ -50,7 +50,8 @@ data register links each research lead or screen-out finding to its evidence.
 
 ## Required owner decisions
 
-1. Accept, revise, or reject [Decision 0001](decisions/0001-phase-1-evidence-gate.md).
+1. [Decision 0001](decisions/0001-phase-1-evidence-gate.md) was accepted on
+   2026-08-10.
 2. Choose a bounded pilot intent: peril, endpoint family, domain,
    retrospective/operational mode, and design-only status.
 3. Approve a minimum provenance/support contract before product-specific data

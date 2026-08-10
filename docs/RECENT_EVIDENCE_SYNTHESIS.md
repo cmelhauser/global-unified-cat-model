@@ -51,8 +51,9 @@ The documented search cutoff and retained gaps are in
 
 ## Owner review outcome requested
 
-The next action remains the proposed [Phase 1 evidence gate](decisions/0001-phase-1-evidence-gate.md).
-For a selected pilot, turn only the relevant row above into a proposed
-method/data/validation decision with a source-role map and frozen manifests.
-No new evidence changes the current status: **no peril is implementation-ready
-until an owner accepts those decisions.**
+[Decision 0001](decisions/0001-phase-1-evidence-gate.md) was accepted on
+2026-08-10. The next action is D1: select a bounded pilot intent. For that
+pilot, turn only the relevant row above into a proposed method/data/validation
+decision with a source-role map and frozen manifests. No new evidence changes
+the current status: **no peril is implementation-ready until the owner accepts
+the compatible D2--D7 package.**

@@ -40,4 +40,4 @@ sections of `docs/PLAN.md`.
 
 | ID | Status | Owner | Scope |
 |---|---|---|---|
-| [0001 — Phase 1 evidence gate and pilot-decision path](0001-phase-1-evidence-gate.md) | Proposed | Christopher Melhauser | Review evidence completeness and authorize a bounded pilot-decision path |
+| [0001 — Phase 1 evidence gate and pilot-decision path](0001-phase-1-evidence-gate.md) | Accepted | Christopher Melhauser | Evidence gate accepted; bounded D1 pilot-intent decision required next |

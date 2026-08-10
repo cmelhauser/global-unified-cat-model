@@ -1,12 +1,12 @@
 # Pre-decision readiness review
 
-Status: D0/D1-ready; not implementation-ready
+Status: D0 accepted; D1-ready; not implementation-ready
 Audit date: 2026-08-09
 AI contributor: theonlymuffinbot
 
 ## Outcome
 
-No additional broad evidence pass is required before D0/D1. The corpus contains
+No additional broad evidence pass is required before D1. The corpus contains
 39 indexed cards across all in-scope perils, shared methodology, and governance;
 the current research/data state remains unselected. The audit found no silent
 method adoption, no accepted primary data source, and no authorized science
@@ -20,7 +20,7 @@ correct boundary, not a defect to bypass.
 
 | Area | Result | Required next action |
 |---|---|---|
-| Decision order | One D0--D11 dependency path now controls plan, methodology, and the register | Owner considers D0 then a bounded D1 intent |
+| Decision order | One D0--D11 dependency path now controls plan, methodology, and the register | D0 is accepted; owner selects a bounded D1 intent |
 | Data status | Research lead, audited lead, proposed candidate, accepted source, and screen-out now have distinct meanings | D4 assigns exact source roles and authorizes nothing until the full package is accepted |
 | Authorization | D0 only authorizes decision drafting; no ambiguous Stage-01 exception remains | Accept D2--D7 collectively before retrieval or code |
 | Contracts | Sparse/event/manifest invariants, high-occupancy behavior, and contract-test expectations are explicit | Resolve them in D6 for the chosen pilot |
@@ -42,8 +42,8 @@ correct boundary, not a defect to bypass.
 
 ## Go/no-go rule
 
-**Go for D0/D1:** evidence, audit, decision, and ownership documents are
-complete and internally sequenced.
+**Go for D1:** evidence, audit, decision, and ownership documents are complete
+and internally sequenced.
 
 **No-go for implementation:** any missing D2--D7 field, unresolved licence,
 non-independent claimed validation, missing sparse/contract test, or absent

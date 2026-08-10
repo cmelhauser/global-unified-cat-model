@@ -111,7 +111,8 @@ to fill a pipeline diagram.
 
 ## Acceptance checklist
 
-- [ ] D0 and D1 are accepted and linked.
+- [x] D0 is accepted and linked.
+- [ ] D1 is accepted and linked.
 - [ ] The endpoint and scope do not include exposure, vulnerability, loss, or
   out-of-scope perils.
 - [ ] Every proposed source has a role and lineage verdict; terms and access
