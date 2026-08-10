@@ -26,8 +26,8 @@ hazard dataset and names no GUCM-H reanalysis, observation product, or peril
 endpoint as selected. Its ERA5 case study is methodological illustration, not
 an independent-validation source or an approved GUCM-H input.
 
-Proposed role: evidence for preprocessing controls in **GF3 — proposed global
-correlation/dependence research design**, especially before evaluating whether
+Role in accepted GF3 governance: evidence for preprocessing controls in **global
+correlation/dependence research**, especially before evaluating whether
 global anomaly or co-occurrence patterns are statistically distinguishable
 from seasonality, trend, and autocorrelation.
 
@@ -77,7 +77,8 @@ preprocessing rule is accepted.
 
 ## GUCM-H decision supported
 
-Supports **GF3 — proposed global correlation/dependence research design**:
+Supports **accepted GF3 global correlation/dependence governance
+(Decision 0005)**:
 require a pre-registered anomaly, trend, effective-sample-size, split, and
 leakage policy for global association research before regional peril models or
 cross-peril dependence options are compared. It does **not** select a

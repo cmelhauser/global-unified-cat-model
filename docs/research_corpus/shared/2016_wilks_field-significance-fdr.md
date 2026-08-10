@@ -24,7 +24,7 @@ copyrighted content is stored in this repository.
   event catalogue, or analysis support is prescribed by the article.
 - **Data inputs/public status:** the article is a methodological discussion;
   it introduces no primary data product, public or otherwise, for GUCM-H.
-- **Proposed role:** evidence for GF3's pre-registered multiplicity and
+- **Role in accepted GF3 governance:** evidence for GF3's pre-registered multiplicity and
   field-significance policy when many regional, grid-support, lag, or
   cross-peril association diagnostics are examined.
 
@@ -38,7 +38,7 @@ effect size, uncertainty, and the number of effective spatial-temporal blocks.
 
 The relevant family must be physically bounded, for example by named
 mechanism/interface, association measure, lag/window, and regional crosswalk
-stratum. A later GF3 protocol must state whether it uses a field-significance,
+stratum. The accepted GF3 protocol states whether it uses a field-significance,
 false-discovery-rate, or other family-level procedure, the procedure's
 assumptions, and how its null/resampling design respects autocorrelation and
 spatial dependence. A nominal p-value or map-stipple alone cannot promote a
@@ -61,7 +61,8 @@ shared driver or cross-peril relationship.
 
 ## GUCM-H decision supported
 
-Supports **GF3 — proposed global dependence and regionalization protocol**:
+Supports **accepted GF3 global dependence and regionalization governance
+(Decision 0005)**:
 require a pre-registered multiplicity/field-significance policy and
 dependence-aware uncertainty reporting for global-to-regional association
 research. It does **not** authorize a primary-data retrieval, numerical study,

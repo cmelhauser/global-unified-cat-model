@@ -1,7 +1,9 @@
 # 0003 — Proposed TC wind-pilot D2--D7 package and readiness gates (paused)
 
 Status: proposed; paused pending all-peril GF5 handoff
-Readiness: not acceptance-ready; GF1--GF3, GF4 disposition, GF5, and D4/D5/D7 evidence/terms gates remain open
+Readiness: not acceptance-ready; GF1/GF2, data-bearing GF4-DP-01, GF5, and
+D4/D5/D7 evidence/terms gates remain open. GF3 governance and synthetic GF4-A
+are accepted but do not advance this package.
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -175,9 +177,9 @@ rainfall/surge, ClimateState/dependence, AWS, and operational output.
 
 ## Owner choices needed before acceptance
 
-1. Complete the all-peril GF1--GF3 package, record the optional GF4-study
-   disposition, and complete GF5 under accepted Decision 0004. This remains
-   research-only unless a later GF4 study is separately authorized.
+1. Resolve all-peril GF1/GF2, record the data-bearing GF4-DP-01 disposition if
+   it is pursued, and complete GF5 under accepted Decisions 0004--0006. GF3
+   governance and GF4-A remain research-only and do not authorize this branch.
 2. After GF5, choose D2 path A (validation-first open ocean) or B
    (all-surface, pending land-validation evidence).
 3. Then authorize only a targeted public terms/lineage and baseline/radius

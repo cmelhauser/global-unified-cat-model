@@ -89,6 +89,6 @@ or coastlines.
 
 No source, variable list, product role, grid, cache, event catalogue, model,
 correlation claim, or data retrieval is adopted by this card. GF1 remains
-documentation and evidence work; GF2/GF3, any separately accepted GF4 study,
+documentation and evidence work; GF2/GF3, any separately accepted data-bearing GF4-DP study,
 GF5, and a compatible flood-local decision package remain required before
 implementation.

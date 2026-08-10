@@ -1,6 +1,6 @@
 # GF4 controlled-study package request and review
 
-Status: requested; no data-bearing study is acceptance-ready
+Status: GF4-A accepted by Decision 0006; GF4-DP-01 requested and not acceptance-ready
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -19,7 +19,7 @@ This document records two deliberately separate lanes:
 
 | Lane | Status | What it can authorize | What it cannot authorize |
 |---|---|---|---|
-| GF4-A — synthetic protocol/reproducibility rehearsal | Ready for a separately scoped owner decision | Synthetic/no-primary-data checks of manifest completeness, chunk/tile resource logic, blocked/purged split handling, multiplicity workflow, and no-dense-allocation safeguards | A scientific result, source promotion, terms or credential acceptance, data retrieval, cache, grid, schema, peril method, or GF5 evidence |
+| GF4-A — synthetic protocol/reproducibility rehearsal | **Accepted by Decision 0006** | Synthetic/no-primary-data checks of manifest completeness, chunk/tile resource logic, blocked/purged split handling, multiplicity workflow, and no-dense-allocation safeguards | A scientific result, source promotion, terms or credential acceptance, data retrieval, cache, grid, schema, peril method, or GF5 evidence |
 | GF4-DP-01 — data-bearing descriptive pilot | Requested; **not acceptance-ready** | Nothing until its complete package is accepted | Any primary-data retrieval or numerical analysis |
 
 An acceptance of GF4-A does not resolve the data-bearing GF4-DP-01 gate.
@@ -44,10 +44,11 @@ Those are intentional gates, not omissions to bypass.
 ### Objective
 
 Verify the **process controls**, using only synthetic inputs or existing
-repository test fixtures, before a future data-bearing study is proposed. It
-must not estimate, report, or imply any physical relationship.
+repository test fixtures that are demonstrably synthetic and contain no
+primary data, before a future data-bearing study is proposed. It must not
+estimate, report, or imply any physical relationship.
 
-### Allowed scope if separately accepted
+### Allowed scope (accepted by Decision 0006)
 
 1. Check a sample manifest against the required fields in the
    [Global Context Contract](GLOBAL_CONTEXT_CONTRACT.md).
@@ -136,12 +137,12 @@ validation, or a production input.
 
 ## Required owner decisions
 
-1. Resolve GF1 and GF2, as well as GF3, in dated decision records before a
-   data-bearing GF4 authorization.
-2. Decide whether to accept the no-data GF4-A rehearsal separately.
+1. Resolve GF1 and GF2 in dated decision records before a data-bearing GF4
+   authorization. GF3 is accepted by Decision 0005.
+2. GF4-A is accepted by Decision 0006, but it does not authorize data.
 3. After GF4-A, request a fully specified GF4-DP-01 package; do not infer that
    its future source choices, data access, or outputs are approved.
 
-GF5 remains deferred until the applicable GF4 disposition and any accepted
-data-bearing study's results and independent reproducibility review are
-complete.
+GF5 remains deferred until the data-bearing GF4-DP-01 disposition and any
+accepted data-bearing study's results and independent reproducibility review
+are complete.

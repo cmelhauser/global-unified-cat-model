@@ -92,5 +92,5 @@ for a separate track-to-wind footprint hypothesis.
 
 No source, variable list, grid, cache, feature derivation, model, correlation
 claim, or data retrieval is adopted by this card. GF1 remains documentation
-and evidence work; GF2/GF3, any separately accepted GF4 study, GF5, and a
+and evidence work; GF2/GF3, any separately accepted data-bearing GF4-DP study, GF5, and a
 compatible TC-local decision package remain required before implementation.

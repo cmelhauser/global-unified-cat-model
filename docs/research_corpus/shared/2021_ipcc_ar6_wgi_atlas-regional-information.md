@@ -35,8 +35,8 @@ artifact is stored or retrieved by this card.
   observational, reanalysis, global-model, and regional-model datasets. Each
   exact product remains a separate GF2/GF4/GF5 access, terms, lineage, and
   role decision; this assessment introduces no approved GUCM-H primary input.
-- **Proposed role:** evidence that a regional layer has a stated purpose and
-  scale. A later GF3 crosswalk may consider a climate-context/reporting layer
+- **Role in accepted GF3 governance:** evidence that a regional layer has a
+  stated purpose and scale. A later authorized crosswalk may consider a climate-context/reporting layer
   alongside, but never in place of, peril-specific process domains,
   observation-support regimes, and validation units.
 
@@ -74,7 +74,8 @@ or a cross-peril dependence distribution.
 
 ## GUCM-H decision supported
 
-Supports **GF3 — proposed global dependence and regionalization protocol**:
+Supports **accepted GF3 global dependence and regionalization governance
+(Decision 0005)**:
 require purpose-specific, versioned, many-to-many regional crosswalks and
 explicit limits on global-to-regional transfer. It does **not** authorize data
 retrieval, terms acceptance, a numerical analysis, source/product selection,

@@ -1,15 +1,16 @@
 # Global dependence research protocol
 
-Status: proposed, descriptive, and non-authorizing
+Status: GF3 governance accepted by Decision 0005; descriptive and non-authorizing
 Date: 2026-08-10
 Decision supported: GF3
 
 ## Scope
 
-The first global product is a hypothesis-led dependence atlas, not a universal
-correlation/covariance matrix or a generative multi-peril model. It separates
-shared drivers, within-peril spatial structure, cross-peril mechanisms,
-serial clustering, and cross-region concurrence.
+Any future data-bearing GF4-DP research output may be a hypothesis-led
+dependence atlas, not a universal correlation/covariance matrix or a generative
+multi-peril model. It must separate shared drivers, within-peril spatial
+structure, cross-peril mechanisms, serial clustering, and cross-region
+concurrence. GF3 governance and GF4-A authorize no such output.
 
 Every hypothesis must start from an allowed interface in the
 [all-peril dependency map](PERIL_DEPENDENCY_MAP.md). The map's default

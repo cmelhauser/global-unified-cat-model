@@ -1,6 +1,7 @@
 # Global Foundation evidence synthesis
 
-Status: GF0 accepted; GF1--GF3 owner-review package ready; no method or source selected
+Status: GF0/GF3 accepted; GF4-A synthetic rehearsal accepted; no method or
+source selected; GF1/GF2/GF4-DP-01 remain open
 Date: 2026-08-10
 
 ## Bottom line
@@ -35,9 +36,11 @@ matrix, or a universal copula.
   merely because it comes from a different provider.
 - Cross-peril dependence must not be inferred from common seasonality, trends,
   or event-label overlap.
-- The foundation remains descriptive/research-only. GF4 can separately
-  authorize only a controlled global study; GF5 is the later evidence handoff
-  required before a peril-local package can consume shared context.
+- The foundation remains descriptive/research-only. Decision 0006 authorizes
+  only a synthetic/no-primary-data GF4-A rehearsal. A data-bearing GF4-DP-01
+  study needs GF1/GF2 resolution and its own exact acceptance; GF5 is the
+  later evidence handoff required before a peril-local package can consume
+  shared context.
 
 ## Source records
 
@@ -56,11 +59,11 @@ method.
 
 ## Next evidence tasks
 
-1. Owner: accept, revise, or defer the GF1 variable/physical-hypothesis
-   matrix, GF2 role/terms/lineage policy, and GF3 descriptive-dependence
-   protocol in [GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md).
-2. Record a separate GF4 disposition. An acceptance may authorize only the
-   exact controlled, manifested study described in its later decision record.
-3. After those outcomes are recorded, prepare—not assume—the GF5 evidence
-   handoff. No peril-local source, endpoint, grid, cache, schema, or method is
-   selected by this synthesis.
+1. Owner: accept, revise, or defer the remaining GF1 variable/physical-
+   hypothesis matrix and GF2 role/terms/lineage policy in
+   [GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md).
+2. Run only the accepted synthetic GF4-A controls, or prepare—not begin—the
+   exact data-bearing GF4-DP-01 package after GF1/GF2 resolve.
+3. After those outcomes and any applicable GF4-DP-01 review are recorded,
+   prepare—not assume—the GF5 evidence handoff. No peril-local source,
+   endpoint, grid, cache, schema, or method is selected by this synthesis.

@@ -32,7 +32,7 @@ Decision supported: proposed GF2; no retrieval authorized
 
 ## Required controls before any authorized use
 
-No row above is an accepted source. A GF4 proposal must identify these fields
+No row above is an accepted source. A data-bearing GF4-DP proposal must identify these fields
 for its exact controlled study; a GF5-linked D4 package must do the same for
 its named peril role: exact product/collection/run/version, role, official
 citation/link, access and reuse conclusion, native support,

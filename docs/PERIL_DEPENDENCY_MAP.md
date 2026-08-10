@@ -19,9 +19,10 @@ and where peril interfaces must not be silently merged.
 
 An arrow or relationship below is a **candidate physical hypothesis or
 conditioning relationship**, not a selected predictor, causal claim, data role,
-or model edge. The first global product remains a hypothesis-led, regionalized
-dependence atlas—not a worldwide correlation matrix, joint event generator, or
-universal copula ([dependence protocol](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md)).
+or model edge. Any future data-bearing global study output must be a
+hypothesis-led, regionalized dependence atlas—not a worldwide correlation
+matrix, joint event generator, or universal copula
+([dependence protocol](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md)).
 
 This document does not authorize primary-data retrieval, a cache, a numerical
 study, a grid, a schema, a peril stage, or a generative multi-peril model. Those
@@ -79,8 +80,8 @@ many-to-many and purpose-specific, not one universal global partition.
 The canonical path is:
 
     D0 evidence gate
-      -> GF0, then GF1--GF3 shared all-peril foundation
-      -> GF4 disposition (optional controlled study), then GF5 handoff
+      -> GF0, then GF1/GF2 shared-variable/source-role decisions and accepted GF3 governance
+      -> accepted synthetic GF4-A only; after GF1/GF2 resolve, data-bearing GF4-DP disposition if pursued, then GF5 handoff
       -> one peril-local intent
       -> that peril's D2--D7 package
       -> validated peril slice and later D9 scale-out
@@ -220,7 +221,7 @@ the separation of ordinary association from causation are set out in the
 
 ## Global-to-regional analysis safeguards
 
-Before GF4 could authorize any controlled research analysis, each candidate
+Before data-bearing GF4-DP could authorize any controlled research analysis, each candidate
 relationship in this map needs a pre-registered `GF3-H-ID` and estimand record:
 event or variable, mechanism class, support, expected lag/sign, confounders,
 region, season/regime, source-lineage and pairwise-independence verdict,

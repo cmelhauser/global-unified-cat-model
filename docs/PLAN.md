@@ -34,10 +34,11 @@ repository alone.
 ### 1. Evidence and data inventory
 
 **Status:** complete for the initial, recency, targeted TC-pilot, and Global
-Foundation evidence passes; D0/D1/GF0 are accepted. The all-peril GF1--GF3
-owner-review package is ready but remains unaccepted and precedes every paused
-regional/peril D2--D7 package, whose support, terms, independent-validation,
-and complete-baseline decisions remain open.
+Foundation evidence passes; D0/D1/GF0/GF3 are accepted, as is the narrow
+synthetic/no-primary-data GF4-A rehearsal. GF1, GF2, and data-bearing
+GF4-DP-01 remain unresolved and precede every paused regional/peril D2--D7
+package, whose support, terms, independent-validation, and complete-baseline
+decisions remain open.
 
 Run the parallel evidence wave described in the agent operating model.
 
@@ -61,11 +62,12 @@ they can become accepted sources/retrieval authorizations.
 
 ### 1A. Global Foundation — required before regional/peril pilot design
 
-**Status:** GF0 accepted; the research-only all-peril GF1--GF3 owner-review
-package is ready but unaccepted. The accepted global retrospective TC intent
-remains valid but is paused before its D2 endpoint choice. Common global
-variables, reanalysis roles, dependence research, and regionalization now come
-first for every in-scope peril.
+**Status:** GF0 and GF3 governance are accepted, and Decision 0006 accepts
+only a synthetic/no-primary-data GF4-A rehearsal. GF1 variables, GF2
+source-role/terms governance, and data-bearing GF4-DP-01 remain unresolved.
+The accepted global retrospective TC intent remains valid but is paused before
+its D2 endpoint choice. Common global variables, reanalysis roles, dependence
+research, and regionalization come first for every in-scope peril.
 
 Complete the Global Foundation sequence in
 [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md):
@@ -74,28 +76,31 @@ Complete the Global Foundation sequence in
    (GF1), without choosing a source or a production feature list.
 2. Compare global reanalysis, specialist, and observation source roles (GF2),
    including final-vintage, terms, source-lineage, and validation boundaries.
-3. Pre-register a descriptive dependence and regionalization protocol (GF3).
+3. Follow the accepted descriptive dependence and regionalization protocol
+   (GF3, Decision 0005).
    It must distinguish shared drivers, event footprints, cross-peril mechanisms,
    serial clustering, and cross-region concurrence; it must not create a
    universal correlation matrix or a generative dependence model.
-4. The [requested GF4 package](GF4_CONTROLLED_STUDY_PACKAGE.md) separates a
-   no-primary-data protocol rehearsal from a future data-bearing,
-   chunked/tiled study. Only a separate owner acceptance or decline of the
-   exact package records the GF4 disposition. This is separate from a
-   production cache or peril implementation.
+4. The [GF4 package](GF4_CONTROLLED_STUDY_PACKAGE.md) separates the accepted
+   synthetic/no-primary-data GF4-A rehearsal from the blocked future
+   data-bearing GF4-DP-01 study. GF4-A cannot retrieve data or produce a
+   scientific result; only a later exact GF4-DP-01 decision, after GF1/GF2
+   resolution, can consider a manifested study. Neither is a production cache
+   or peril implementation authorization.
 5. Review a versioned Global Context Contract (GF5) that later peril-local
    packages may reference.
 
 **Exit evidence:** accepted GF0 charter; source-agnostic all-peril variable
-ontology; comparative reanalysis/source-role audit; dependence/regionalization
-protocol with blocked-validation and uncertainty controls; a linked all-peril
-dependency map; and a documented boundary between descriptive global research
-and later generative multi-peril/UQ work. These artifacts are now assembled in
-[the GF1--GF3 owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md). No
-output grid, cache, schema, or science-stage work is authorized by GF1--GF3.
-Primary data remain blocked unless a later accepted GF4 package permits its
-exact controlled study; peril implementation still requires the GF5 handoff and
-a compatible accepted D2--D7 package.
+ontology; comparative reanalysis/source-role audit; accepted GF3 dependence/
+regionalization protocol with blocked-validation and uncertainty controls; a
+linked all-peril dependency map; and a documented boundary between descriptive
+global research and later generative multi-peril/UQ work. These artifacts are
+assembled in [the owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md).
+No output grid, cache, schema, or science-stage work is authorized by GF3 or
+the accepted GF4-A rehearsal. Primary data remain blocked unless GF1/GF2 are
+resolved and a later accepted GF4-DP-01 package permits its exact controlled
+study; peril implementation still requires the GF5 handoff and a compatible
+accepted D2--D7 package.
 
 ### 1B. Pilot decision package — required before implementation
 
@@ -129,9 +134,10 @@ After GF5 and a compatible D2--D7 peril-local package are accepted, add versione
 sparse events, artifacts, runs, features, and validation results. Define grid
 identity, coordinate convention, missing-data policy, units/time standard,
 deterministic randomness, checksum policy, and data-retention layout.
-Implement a shared context cache only when an accepted GF4 package specifically
-authorizes its controlled global study, or when an accepted GF5 handoff and
-compatible peril-local D2--D7 package (including D4) authorize the named use.
+Implement a shared context cache only when an accepted data-bearing GF4-DP
+package specifically authorizes its controlled global study, or when an
+accepted GF5 handoff and compatible peril-local D2--D7 package (including D4)
+authorize the named use. GF4-A never authorizes a cache.
 Never assume ERA5 or ERA5-Land is automatically that cache.
 
 Use the accepted Global Context Contract, if one exists, as the semantic input
@@ -204,10 +210,12 @@ The canonical dependency order is maintained in
 [DECISION_REGISTER.md](DECISION_REGISTER.md):
 
 1. Evidence gate (D0), accepted.
-2. Accepted Global Foundation charter (GF0), then all-peril variables, source
-   roles, and dependence/regionalization protocol (GF1--GF3).
-3. Document the optional controlled global research-data package (GF4)
-   disposition, then the Global Context Contract/evidence handoff (GF5).
+2. Accepted Global Foundation charter (GF0), unresolved all-peril variables
+   and source roles (GF1/GF2), and accepted dependence/regionalization
+   governance (GF3).
+3. Run only the accepted synthetic GF4-A rehearsal; then, after GF1/GF2
+   resolve, document the exact data-bearing GF4-DP-01 package/disposition
+   before the Global Context Contract/evidence handoff (GF5).
 4. Peril-local bounded intent (D1-equivalent; Decision 0002 is the already
    accepted TC branch), then endpoint and minimum provenance/support contract
    (D2--D3).
@@ -229,8 +237,9 @@ and handoff model.
 
 ## Immediate next action
 
-D0/D1/GF0 are accepted. Obtain an explicit owner response to the all-peril
-[GF1--GF3 review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md) before any TC or
-other peril D2 choice. Do not add a reanalysis download stage, grid selection,
-production cache, or peril implementation until the relevant GF package and
-later compatible D2--D7 package are accepted.
+D0/D1/GF0/GF3 and synthetic GF4-A are accepted. Obtain explicit owner
+responses to GF1/GF2 in the [Global Foundation review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md)
+before any TC or other peril D2 choice. Do not add a reanalysis download stage,
+grid selection, production cache, or peril implementation until an exact
+data-bearing GF4-DP package (if pursued), GF5, and the later compatible D2--D7
+package are accepted.

@@ -53,6 +53,6 @@ observation design.
 
 Before use, GF2 must document the candidate collection/variable and
 conditioning-versus-validation boundaries without selecting it. An accepted
-GF4 study package or GF5-linked D4 peril package must then name the exact
+data-bearing GF4-DP study package or GF5-linked D4 peril package must then name the exact
 collection, variables, vertical/temporal aggregation, interpolation policy,
 provenance controls, and permitted role. Neither authorization exists today.

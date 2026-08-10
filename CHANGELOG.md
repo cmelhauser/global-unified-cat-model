@@ -16,11 +16,16 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - Added the requested GF4 controlled-study package, separating a synthetic
   no-primary-data rehearsal from a future data-bearing descriptive study whose
   terms, source, lineage, estimand, and reproducibility gates remain open.
+- Accepted GF3 descriptive dependence/regionalization governance (Decision
+  0005) and the strictly synthetic, no-primary-data GF4-A protocol rehearsal
+  (Decision 0006). GF1, GF2, data-bearing GF4-DP-01, GF5, and all peril-local
+  packages remain unresolved; no source, data, numerical result, grid, cache,
+  schema, or peril method was authorized.
 - Accepted GF0 as an all-peril Global Foundation charter, clarified that the
   retained TC intent is one peril-local branch rather than a global gate, and
-  added the research-only all-peril dependency map. GF1--GF3 preparation
-  remains non-authorizing; GF4 is a separately accepted controlled-study
-  exception and GF5 gates later peril-local D2--D7 implementation packages.
+  added the research-only all-peril dependency map. GF3 is non-authorizing
+  governance; GF4-A is a synthetic-only exception; data-bearing GF4-DP and
+  GF5 still gate later peril-local D2--D7 implementation packages.
 - Simplified GitHub Actions to a single CI job aligned with
   `./scripts/quality_gate.sh` (policy, lint/format, 100% coverage, dry-runs);
   removed the separate AWS-only workflow job and pinned `ruff==0.16.2`.

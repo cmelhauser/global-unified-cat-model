@@ -99,12 +99,13 @@ A variable may progress only as follows:
     research hypothesis
       -> ontology complete
       -> GF2 source-role/lineage audit
-      -> GF3 protocol and pre-registered blocked-validation design
-      -> optional GF4 controlled study or its documented disposition
+      -> accepted GF3 protocol and pre-registered blocked-validation design
+      -> synthetic GF4-A rehearsal only, or a later exact data-bearing GF4-DP study/disposition
       -> GF5 context-contract inclusion
       -> named later peril decision
 
 No ontology entry alone authorizes download, regridding, derived fields,
 storage, model fitting, or a causal/correlation claim. Execution of a
-blocked-validation design requires an accepted GF4 study or a later accepted
-peril-local package.
+blocked-validation design requires an accepted data-bearing GF4-DP study or a
+later accepted peril-local package. Decision 0006's synthetic GF4-A rehearsal
+does not execute a scientific blocked-validation design.

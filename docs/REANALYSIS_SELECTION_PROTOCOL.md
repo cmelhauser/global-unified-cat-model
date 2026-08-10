@@ -7,9 +7,10 @@ Decision supported: GF2
 ## Core rule
 
 Select source roles, not one universal “best” reanalysis. Every proposed
-source remains a research lead through GF2. An accepted GF4 study package, or
-an accepted GF5-linked peril D4 package, must name any exact version, terms
-conclusion, role, and provenance policy before use.
+source remains a research lead through GF2. Only an accepted **data-bearing**
+GF4-DP study package, or an accepted GF5-linked peril D4 package, may name an
+exact version, terms conclusion, role, and provenance policy before use.
+Decision 0006's synthetic GF4-A rehearsal cannot promote a source.
 
 The permitted role is assessed separately for each in-scope peril using the
 [all-peril dependency map](PERIL_DEPENDENCY_MAP.md). A source that is suitable

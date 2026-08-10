@@ -38,9 +38,10 @@ event definition, dependence distribution, or ML model.
 
 ## Global Foundation before regional/peril models
 
-Accepted GF0 establishes this all-peril sequence. GF1--GF3 are proposed
-research/design work, GF4 is an optional controlled-study decision, and GF5 is
-the deferred evidence handoff:
+Accepted GF0 establishes this all-peril sequence. GF3 descriptive governance
+is accepted by Decision 0005; GF1/GF2 remain proposed, GF4-A is an accepted
+synthetic/no-primary-data rehearsal, data-bearing GF4-DP-01 remains requested,
+and GF5 is the deferred evidence handoff:
 
     shared physical-context and variable semantics
       -> comparative reanalysis/source-role evidence

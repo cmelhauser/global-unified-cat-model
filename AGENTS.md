@@ -8,8 +8,8 @@ pseudonym **theonlymuffinbot**. Scientific direction and accountability remain
 with Christopher Melhauser. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
-Last updated: 2026-08-10 (D1 global retrospective TC wind intent retained;
-GF0 accepted for all in-scope perils before paused D2--D7 packages).
+Last updated: 2026-08-10 (D1 TC intent retained; GF0/GF3 and synthetic-only
+GF4-A accepted before paused GF1/GF2/GF4-DP/GF5 and D2--D7 packages).
 
 ## What this project is
 
@@ -73,9 +73,12 @@ stages are implemented.
 
 1. Read `README.md` → this file → `docs/AGENT_HANDOFF.md` → accepted
    `docs/decisions/0004-global-foundation-resequencing.md` →
+   `docs/decisions/0005-gf3-descriptive-dependence-governance.md` →
+   `docs/decisions/0006-gf4a-synthetic-protocol-rehearsal.md` →
    `docs/DECISION_REGISTER.md` → `docs/PLAN.md` → relevant docs. Decision
-   0004 governs current GF1--GF3 work; Decision 0003 is a paused TC-only
-   branch. Before proposing any regional/peril work, also read
+   0004 governs all-peril sequencing; Decision 0005 accepts GF3 governance and
+   Decision 0006 permits only synthetic/no-primary-data GF4-A checks. Decision
+   0003 is a paused TC-only branch. Before proposing any regional/peril work, also read
    `docs/GLOBAL_FOUNDATION_PLAN.md`, `docs/PERIL_DEPENDENCY_MAP.md`, and,
    after it is accepted, the applicable `docs/GLOBAL_CONTEXT_CONTRACT.md`.
 2. Prefer corpus-backed method choices; flag missing citations.
@@ -90,8 +93,9 @@ Use `docs/AGENT_OPERATING_MODEL.md` when dividing work. Give each agent a
 bounded deliverable and exclusive file ownership. Keep a single writer for
 shared contracts, constants, plans, methodology, data indexes, CI, and package
 configuration. Research agents collect comparable evidence. GF0 applies to
-every in-scope peril; GF1--GF3 and GF5 documentation/evidence work remains
-research-only. An accepted GF4 package authorizes only its exact controlled
-analysis. Every later regional or peril package must declare its applicable
+every in-scope peril. GF3 governance is accepted, but GF1/GF2 and the
+data-bearing GF4-DP-01 study remain research-only and unresolved. Decision
+0006 authorizes only its synthetic/no-primary-data rehearsal. Every later
+regional or peril package must declare its applicable
 Global Context Contract and dependency-map boundaries. Only GF5 plus a
 compatible accepted D2--D7 package authorizes a peril science implementation.

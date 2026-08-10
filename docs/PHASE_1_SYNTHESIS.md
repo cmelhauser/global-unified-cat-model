@@ -1,7 +1,8 @@
 # Phase 1 initial evidence synthesis
 
-Status: evidence gate, TC-local intent, and all-peril GF0 accepted; GF1--GF3,
-GF4 disposition, and GF5 pause all regional/peril D2--D7 packages
+Status: evidence gate, TC-local intent, all-peril GF0/GF3, and synthetic GF4-A
+accepted; GF1/GF2, data-bearing GF4-DP-01, and GF5 pause all regional/peril
+D2--D7 packages
 Evidence date: 2026-08-09
 Status refreshed: 2026-08-10
 AI contributor: theonlymuffinbot
@@ -60,11 +61,15 @@ data register links each research lead or screen-out finding to its evidence.
 3. [Decision 0004](decisions/0004-global-foundation-resequencing.md) is
    accepted: shared variables, source roles, dependence research, and
    regionalization precede all regional/peril pilot design.
-4. Complete GF1--GF3, decide whether a controlled GF4 study is warranted, and
-   complete GF5 before resolving product-level terms/access and source roles,
-   validation/UQ/baseline, then compatible grid/schema/manifest decisions for
-   a peril-local package before any fitting or download.
-5. Use [the decision register](DECISION_REGISTER.md),
+4. [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md)
+   accepts descriptive GF3 governance, and [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md)
+   accepts only a synthetic/no-primary-data rehearsal; neither selects data or
+   advances a peril package.
+5. Resolve GF1/GF2, then decide whether the exact data-bearing GF4-DP-01 study
+   is warranted and complete GF5 before resolving product-level terms/access
+   and source roles, validation/UQ/baseline, then compatible grid/schema/
+   manifest decisions for a peril-local package before any fitting or download.
+6. Use [the decision register](DECISION_REGISTER.md),
    [Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md), and
    [pilot package](PILOT_DECISION_PACKAGE.md) as the authoritative sequence.
 

@@ -20,7 +20,7 @@ event catalogue, reanalysis product, or validation dataset. Its examples draw
 on observational and simulated Earth-system data, but it introduces no
 GUCM-H candidate input and makes no public-data admission claim.
 
-Proposed role: evidence for a **research-only GF3 global
+Role in accepted GF3 governance: evidence for a **research-only GF3 global
 correlation/dependence workflow** that keeps exploratory correlation,
 candidate causal drivers, and later hazard-dependence modeling separate.
 
@@ -33,7 +33,7 @@ that one climate variable, region, or peril causes another. Causal-discovery
 results also depend on explicit assumptions such as temporal ordering,
 observed common drivers, time resolution, and the causal graph class.
 
-For GF3, a future research protocol can retain a hypothesis record for each
+For GF3, a future authorized research package must retain a hypothesis record for each
 candidate relationship: variables, physical mechanism, spatial and temporal
 support, lag convention, putative common drivers, conditioning set, and the
 assumptions that would make a causal interpretation identifiable. Physical
@@ -70,7 +70,8 @@ licence to extrapolate beyond observed climate states.
 
 ## GUCM-H decision supported
 
-Supports **GF3 — proposed global correlation/dependence research design**:
+Supports **accepted GF3 global correlation/dependence governance
+(Decision 0005)**:
 require an auditable distinction between descriptive association, shared-driver
 conditioning, and causal hypotheses before any regional peril model or
 cross-peril dependence representation is proposed. It does **not** select a

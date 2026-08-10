@@ -44,6 +44,8 @@ sections of `docs/PLAN.md`.
 | [0002 — Global retrospective tropical-cyclone wind pilot intent](0002-global-retrospective-tc-wind-pilot-intent.md) | Accepted | Christopher Melhauser | D1 selected: global retrospective TC local-wind-footprint design intent only |
 | [0003 — Proposed TC wind-pilot D2--D7 package and readiness gates](0003-tc-wind-pilot-package-readiness.md) | Proposed, paused | Christopher Melhauser | Retained D2--D7 draft; resumes after the Global Foundation handoff and still requires support, terms, independent validation, and baseline gates |
 | [0004 — Global Foundation re-sequencing and all-peril applicability](0004-global-foundation-resequencing.md) | Accepted | Christopher Melhauser | GF0 accepted: shared global variables, reanalysis roles, dependence research, and regionalization before every regional/peril pilot |
+| [0005 — GF3 descriptive dependence and regionalization governance](0005-gf3-descriptive-dependence-governance.md) | Accepted | Christopher Melhauser | Descriptive, pre-registered, regionalized governance only; no source, data, model, or numerical result |
+| [0006 — GF4-A synthetic protocol and reproducibility rehearsal](0006-gf4a-synthetic-protocol-rehearsal.md) | Accepted, scope-limited | Christopher Melhauser | Synthetic/no-primary-data rehearsal only; GF4-DP-01 data-bearing study remains requested and blocked |
 
 ## Evidence-card shorthand
 
@@ -55,8 +57,10 @@ all-peril dependency path is defined in
 
 ## Current routing
 
-Decision 0004 governs the current all-peril GF1--GF3 sequence and supersedes
+Decision 0004 governs the all-peril Global Foundation sequence and supersedes
 the earlier **sequencing implication** of Decisions 0001 and 0002 without
-rewriting their accepted historical evidence. Decision 0002 remains the
+rewriting their accepted historical evidence. Decision 0005 accepts GF3
+governance and Decision 0006 accepts only the non-data GF4-A rehearsal; GF1,
+GF2, and data-bearing GF4-DP-01 remain open. Decision 0002 remains the
 TC-only D1 intent; Decision 0003 remains a paused TC D2--D7 proposal. Use the
 [decision register](../DECISION_REGISTER.md) for the current order.

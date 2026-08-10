@@ -33,9 +33,12 @@ research, and regionalization. This prevents any peril model from being
 designed around unexamined global assumptions; see the
 [Global Foundation plan](docs/GLOBAL_FOUNDATION_PLAN.md) and
 [all-peril dependency map](docs/PERIL_DEPENDENCY_MAP.md). The resulting
-[GF1--GF3 owner-review package](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) is
-ready for an explicit accept/revise/defer response; it remains non-authorizing
-until that outcome is recorded.
+[GF3 governance](docs/decisions/0005-gf3-descriptive-dependence-governance.md)
+is accepted and [Decision 0006](docs/decisions/0006-gf4a-synthetic-protocol-rehearsal.md)
+authorizes a synthetic, no-primary-data protocol rehearsal only. GF1 variables,
+GF2 source-role/terms governance, and the exact data-bearing GF4-DP-01 study
+remain unresolved. No source, data retrieval, grid, schema, peril method, or
+science stage is authorized.
 
 ---
 
@@ -94,13 +97,13 @@ python3 run_pipeline.py --dry-run
 | Doc | Purpose |
 |-----|---------|
 | [`docs/PLAN.md`](docs/PLAN.md) | Master plan — research corpus → algorithms → pipeline → validation |
-| [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | Accepted all-peril GF0 sequencing; GF1--GF3 research/design gates and parallel agent waves |
-| [`docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md`](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Proposed owner choices for shared variables, source roles, descriptive dependence, and GF4 disposition |
-| [`docs/GF4_CONTROLLED_STUDY_PACKAGE.md`](docs/GF4_CONTROLLED_STUDY_PACKAGE.md) | Requested GF4 no-data rehearsal and data-bearing study requirements; no data authorization |
+| [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | All-peril GF0 sequence, accepted GF3/GF4-A controls, and remaining GF1/GF2/GF4-DP gates |
+| [`docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md`](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Current owner choices: GF1 variables, GF2 source roles, and the later GF4-DP study package |
+| [`docs/GF4_CONTROLLED_STUDY_PACKAGE.md`](docs/GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted synthetic GF4-A scope and blocked data-bearing GF4-DP-01 package requirements |
 | [`docs/GLOBAL_VARIABLE_ONTOLOGY.md`](docs/GLOBAL_VARIABLE_ONTOLOGY.md) | Proposed source-agnostic common-variable roles and admission rules |
 | [`docs/REANALYSIS_SELECTION_PROTOCOL.md`](docs/REANALYSIS_SELECTION_PROTOCOL.md) | Proposed layered reanalysis/source-role comparison protocol |
-| [`docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md`](docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) | Proposed global association/dependence research safeguards |
-| [`docs/REGIONALIZATION_FRAMEWORK.md`](docs/REGIONALIZATION_FRAMEWORK.md) | Proposed global-to-regional crosswalk and transfer framework |
+| [`docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md`](docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) | Accepted GF3 descriptive-association/dependence safeguards; no generative model |
+| [`docs/REGIONALIZATION_FRAMEWORK.md`](docs/REGIONALIZATION_FRAMEWORK.md) | Accepted GF3 global-to-regional crosswalk and transfer governance |
 | [`docs/PERIL_DEPENDENCY_MAP.md`](docs/PERIL_DEPENDENCY_MAP.md) | Shared-context, regionalization, validation, and cross-peril boundaries for every in-scope peril |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
 | [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |

@@ -1,6 +1,6 @@
 # Global Foundation GF1--GF3 owner-review package
 
-Status: proposed for owner review; non-authorizing
+Status: GF3 accepted; GF1/GF2 remain proposed; GF4-A accepted; GF4-DP-01 requested
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -8,21 +8,23 @@ Authority: [Decision 0004](decisions/0004-global-foundation-resequencing.md)
 
 ## Purpose and decision boundary
 
-This package converts the accepted GF0 sequence into three reviewable design
-outcomes. It is intentionally source- and method-neutral: accepting GF1, GF2,
-or GF3 would establish research governance only. It would **not** accept a
-data product, terms, credentials, primary-data retrieval, numerical study,
-grid, cache, schema, peril endpoint, method, validation route, or generative
-multi-peril model.
+This package converts the accepted GF0 sequence into reviewable design
+outcomes. It is intentionally source- and method-neutral: GF3 is accepted
+research governance, while GF1 and GF2 remain owner choices. None of these
+records accepts a data product, terms, credentials, primary-data retrieval,
+numerical study, grid, cache, schema, peril endpoint, method, validation route,
+or generative multi-peril model.
 
-The next owner action is to accept, revise, or defer each of GF1, GF2, and
-GF3, then state a separate GF4 disposition. A later dated decision record must
-record any accepted outcome. GF5 and every peril-local D2--D7 package remain
-blocked until then.
+Decision 0005 accepts GF3 research governance and Decision 0006 accepts only
+the synthetic/no-primary-data GF4-A rehearsal. The next owner action is to
+accept, revise, or defer GF1 and GF2, then review the exact data-bearing
+GF4-DP-01 package. GF5 and every peril-local D2--D7 package remain blocked
+until those prerequisites are resolved.
 
-The reviewed [GF4 controlled-study request](GF4_CONTROLLED_STUDY_PACKAGE.md)
-separates a no-primary-data protocol rehearsal from the still-blocked,
-data-bearing study. It is not an accepted GF4 authorization.
+The reviewed [GF4 controlled-study package](GF4_CONTROLLED_STUDY_PACKAGE.md)
+separates the accepted no-primary-data protocol rehearsal from the still-
+blocked data-bearing study. Decision 0006 is not data-bearing GF4
+authorization.
 
 ## Evidence and artifacts reviewed
 
@@ -86,9 +88,9 @@ The package records these non-negotiable current warnings:
 The complete source-role control is the
 [GF2 protocol](REANALYSIS_SELECTION_PROTOCOL.md#mandatory-gf2-evidence-row-and-pairwise-independence-register).
 
-## GF3 — proposed descriptive dependence and regionalization governance
+## GF3 — accepted descriptive dependence and regionalization governance
 
-Accepting GF3 would require a pre-registered `GF3-H-ID` for every relationship:
+Decision 0005 requires a pre-registered `GF3-H-ID` for every relationship:
 mechanism/interface, endpoint/event system, native support and crosswalk,
 conditioning/lineage, comparator/null, multiplicity family, nested blocked
 evaluation, purge/embargo, effective support, uncertainty, and result class.
@@ -113,31 +115,33 @@ regional partition, copula, or joint event generator. See the
 [dependence protocol](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) and
 [regionalization framework](REGIONALIZATION_FRAMEWORK.md).
 
-## Requested owner response
+## Recorded outcome and remaining owner response
 
 Reply with the following, changing only the choice and any requested revision:
 
 ```text
 GF1: accept | revise | defer — all-peril physical-hypothesis and leakage governance
 GF2: accept | revise | defer — layered source-role, terms, vintage, lineage, and pairwise-independence governance
-GF3: accept | revise | defer — descriptive, regionalized, non-causal dependence protocol
-GF4: request/review the controlled-study package | defer | decline
+GF3: accepted — Decision 0005; descriptive, regionalized, non-causal governance only
+GF4-A: accepted — Decision 0006; synthetic/no-primary-data rehearsal only
+GF4-DP-01: prepare/review exact package only after GF1/GF2 resolve
 ```
 
-If all three are accepted, the next bounded task is to write the corresponding
-dated decision record(s). The [GF4 request](GF4_CONTROLLED_STUDY_PACKAGE.md)
-then identifies the proposed study scope; only an owner acceptance or decline
-of an exact package records the GF4 disposition. Prepare the GF5 Global Context
-Contract/evidence handoff only after those accepted/resolved GF1--GF3 records
-and the GF4 disposition exist. A GF4 request is not permission to retrieve
-data until the owner accepts its exact package.
+If GF1 and GF2 are accepted or otherwise resolved, the next bounded task is to
+prepare the exact [GF4-DP-01 package](GF4_CONTROLLED_STUDY_PACKAGE.md). Only an
+owner acceptance or decline of that exact data-bearing package records its
+disposition. Prepare the GF5 Global Context Contract/evidence handoff only
+after GF1/GF2 are resolved and the applicable GF4-DP-01 results and independent
+reproducibility review are complete. A GF4 request or GF4-A acceptance is not
+permission to retrieve data.
 
 ## No-go reminder
 
-Until an accepted GF4 package or accepted GF5 plus compatible peril-local
-D2--D7 package says otherwise, do not accept credentials or terms, retrieve
-primary data, or create artifacts/caches. An accepted GF4 package can permit
-only its exact manifested, non-production descriptive study; it never
+Until an accepted data-bearing GF4-DP package or accepted GF5 plus compatible
+peril-local D2--D7 package says otherwise, do not accept credentials or terms,
+retrieve primary data, or create artifacts/caches. Decision 0006 permits only
+synthetic/no-primary-data checks. An accepted data-bearing GF4-DP package can
+permit only its exact manifested, non-production descriptive study; it never
 authorizes an output grid, schema, peril method, or peril science
 implementation. Those actions remain blocked until accepted GF5 plus a
 compatible peril-local D2--D7 package. This package is research governance,

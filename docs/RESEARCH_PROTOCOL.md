@@ -71,7 +71,8 @@ recorded in [EVIDENCE_SEARCH_MANIFEST.md](EVIDENCE_SEARCH_MANIFEST.md). Update
 that manifest when a new source changes a decision boundary, data-access
 conclusion, or known gap.
 
-A controlled global study needs a separately accepted GF4 package. A
-regional/peril decision may proceed only after the all-peril GF5 handoff and
+A controlled global primary-data study needs a separately accepted data-bearing
+GF4-DP package. A regional/peril decision may proceed only after the all-peril
+GF5 handoff and
 its own bounded intent/D2--D7 package; neither corpus completion nor GF0 alone
 authorizes retrieval or implementation.
