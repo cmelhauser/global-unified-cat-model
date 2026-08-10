@@ -12,7 +12,8 @@ Secrets (when data download stages exist): use environment variables only
 (e.g., CDS API credentials). Never commit keys.
 
 The v0.0.1 substrate is continuously tested on Python 3.10--3.12; the supplied
-Micromamba environment targets Python 3.11. An accepted GF4 package must state
+Micromamba environment targets Python 3.11. An accepted data-bearing GF4-DP
+package must state
 the reproducibility environment and immutable code/configuration inputs for its
 exact controlled global research study before any resulting analysis is
 retained or reported. For a peril result, the compatible accepted D6 package

@@ -18,8 +18,8 @@ Each record must include:
 - Linked corpus evidence, validation/leakage considerations, and the decision
   required before use.
 
-Use `proposed data candidate` only in a D4 peril package or GF4 research
-decision draft. An accepted **GF4** package can authorize only its exact,
+Use `proposed data candidate` only in a D4 peril package or data-bearing GF4-DP
+research decision draft. An accepted **GF4-DP** package can authorize only its exact,
 manifested, chunked/tiled global research retrieval and analysis; it cannot
 authorize a peril cache, grid, schema, validation claim, or science stage. An
 accepted **GF5 plus compatible D2--D7** package is required before a source can

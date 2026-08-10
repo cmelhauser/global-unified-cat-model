@@ -79,15 +79,16 @@ out-of-sample split, tolerance, OOD detector, and fallback stated in
 `AGENTS.md`.
 
 Before shared global-context or dependence work is implemented, the accepted
-all-peril GF0 charter and proposed GF1--GF3 package must define the variable
-role/hypothesis, source-role and lineage boundary, native-support/analysis
-crosswalk rules, blocked validation and uncertainty plan, and the distinction
-between descriptive association and a future generative dependence model. The
+all-peril GF0 charter, unresolved GF1/GF2 choices, and accepted GF3 governance
+must define the variable role/hypothesis, source-role and lineage boundary,
+native-support/analysis crosswalk rules, blocked validation and uncertainty
+plan, and the distinction between descriptive association and a future
+generative dependence model. The
 [all-peril dependency map](PERIL_DEPENDENCY_MAP.md) supplies the required
-peril/interface exclusions. GF0--GF3 alone authorize neither data retrieval
-nor code; a controlled numerical study needs its own accepted GF4 package. A
-production cache, output grid, schema, and peril stage remain later
-GF5-linked/D2--D7-gated.
+peril/interface exclusions. GF0/GF3 and synthetic GF4-A authorize neither data
+retrieval nor code; a controlled numerical study needs an accepted exact
+data-bearing GF4-DP package after GF1/GF2 resolve. A production cache, output
+grid, schema, and peril stage remain later GF5-linked/D2--D7-gated.
 
 ## Current state
 

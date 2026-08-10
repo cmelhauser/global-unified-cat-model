@@ -8,9 +8,13 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
 
 1. Read `README.md`, `AGENTS.md`, `docs/AGENT_HANDOFF.md`, accepted
    `docs/decisions/0004-global-foundation-resequencing.md`,
+   `docs/decisions/0005-gf3-descriptive-dependence-governance.md`,
+   `docs/decisions/0006-gf4a-synthetic-protocol-rehearsal.md`,
    `docs/DECISION_REGISTER.md`, and `docs/PLAN.md` before implementing.
-   Decision 0004 governs current GF1--GF3 work; Decision 0003 is a paused
-   TC-only branch. When Global Foundation work is active, also read
+   Decision 0004 governs all-peril sequencing; Decision 0005 accepts GF3
+   governance and Decision 0006 permits only the synthetic/no-primary-data
+   GF4-A rehearsal. Decision 0003 is a paused TC-only branch. When Global
+   Foundation work is active, also read
    `docs/GLOBAL_FOUNDATION_PLAN.md` and `docs/PERIL_DEPENDENCY_MAP.md`.
 2. Prefer research-corpus-backed methods; cite sources.
 3. Keep sparse event representation; import constants from `scripts/_config.py`.
@@ -21,10 +25,12 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    when stabilizing a release, as specified in `CONTRIBUTING.md`.
 8. Use `docs/AGENT_OPERATING_MODEL.md` for parallel work; preserve single-writer
    ownership for shared contracts, constants, indexes, CI, and dependency files.
-9. Keep GF1--GF3 and GF5 documentation/evidence work research-only under the
-   accepted GF0 charter. A controlled global numerical study requires an
-   accepted GF4 package; a peril science stage, primary input, grid choice,
-   schema, or methodology claim requires an accepted GF5 handoff plus a
+9. Keep GF1/GF2/GF5 documentation/evidence work research-only under the
+   accepted GF0 charter. GF3 is accepted descriptive governance, while Decision
+   0006 permits only synthetic/no-primary-data GF4-A checks. A data-bearing
+   global numerical study requires GF1/GF2 resolution and an accepted exact
+   GF4-DP package; a peril science stage, primary input, grid choice, schema,
+   or methodology claim requires an accepted GF5 handoff plus a
    compatible accepted D2--D7 peril-local package. This applies to every
    in-scope peril; each package must declare which accepted Global Context
    Contract roles it consumes or excludes and which cross-peril relationships

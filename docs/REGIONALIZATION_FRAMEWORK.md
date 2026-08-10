@@ -1,6 +1,6 @@
 # Proposed regionalization framework
 
-Status: proposed research framework; non-authorizing
+Status: GF3 governance accepted by Decision 0005; non-authorizing
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -13,10 +13,10 @@ homogeneous domain. It is a design input for GF3 in the accepted Global
 Foundation sequence, not a selected regional model, data product, grid,
 schema, or implementation authorization.
 
-GF3 and GF5 below remain unaccepted Global Foundation decisions; GF0 alone is
-accepted. GF3/GF5 do not authorize credentials, terms acceptance, data
-retrieval, cache creation, numerical analysis, or science code. Any future use
-still requires the applicable accepted source and peril-specific decision
+GF3 is accepted descriptive governance; GF5 remains unaccepted. Neither GF3
+nor the synthetic-only GF4-A rehearsal authorizes credentials, terms acceptance,
+data retrieval, cache creation, numerical analysis, or science code. Any future
+use still requires the applicable accepted source and peril-specific decision
 package.
 
 The framework has two distinct jobs:
@@ -104,6 +104,19 @@ record at least:
 This is a documentation contract only. It does not create a machine-readable
 schema or set a production output grid.
 
+### Crosswalk ledger and operator order
+
+Every relationship needs role-separated layers for its process unit,
+conditioning stratum, spatial holdout, observation-support regime, and
+reporting geography. One region set may serve more than one role only when the
+role-specific justification and resulting leakage risk are explicit.
+
+Record the ordered ledger from native source support through temporal
+aggregation and quality control, spatial intersection/weighting, and regional
+summary. These operations need not commute. A future study must preserve the
+ledger version, assess plausible boundary/crosswalk perturbations, and state
+whether a changed layer alters the estimand, support, or only the report.
+
 ## Versioning and change control
 
 Regionalization is a structural modelling choice and must be reproducible.
@@ -169,6 +182,12 @@ meaningful holdouts:
 | Regional heterogeneity | Report performance and coverage by every layer that materially changes the target, observation process, or transfer claim |
 | Unsupported areas | Report abstention or unsupported status; never encode absent observations or outside-support areas as zero hazard |
 
+Temporal blocking must include a declared purge/embargo at least as long as the
+relevant lag, accumulation, declustering, and parent-event window. Fit
+regionalization, transforms, and related preprocessing only in the development
+chronology; assess crosswalk-version and boundary perturbations as structural
+sensitivities.
+
 Peril-specific evidence reinforces these requirements. Coastal regional-frequency
 work calls for complete station, time, storm, and regional holdouts and an
 explicit fallback for non-homogeneous regions
@@ -182,8 +201,8 @@ pluvial, coastal, and TC-rainfall pathways distinct
 ## Dependence, stability, and uncertainty
 
 Global correlation research should produce a regionalized descriptive evidence
-base, not a single global number. Before numerical analysis, the future GF3
-protocol must state:
+base, not a single global number. Before any data-bearing numerical analysis,
+the accepted GF3 governance requires:
 
 1. the unit of analysis: event, time block, basin/catchment/coast segment,
    region aggregate, or other explicitly supported unit;
@@ -227,9 +246,9 @@ into a global estimate solely to obtain a more precise-looking result.
 
 ## Decision boundary and acceptance gates
 
-### GF3 — proposed regionalization and dependence research protocol
+### GF3 — accepted regionalization and dependence governance
 
-GF3 may approve a research protocol only when it names:
+Decision 0005 accepts this research governance because it names:
 
 - the global questions and candidate associations to investigate;
 - the allowed layer types, their intended roles, and no-universal-partition
@@ -247,8 +266,9 @@ cross-peril dependence distribution.
 
 ### GF5 — proposed global-foundation handoff gate
 
-GF5 may accept a reusable Global Context Contract only after GF1--GF3 evidence
-and, if separately authorized, any GF4 numerical research have established:
+GF5 may accept a reusable Global Context Contract only after GF1/GF2 are
+accepted or otherwise resolved, the accepted GF3 governance is satisfied, and
+the data-bearing GF4-DP-01 disposition (if proposed) has established:
 
 - versioned region layers/crosswalks with source and terms provenance;
 - explicit supported/unsupported regions for each permitted variable/source role;
@@ -260,7 +280,9 @@ and, if separately authorized, any GF4 numerical research have established:
   endpoint, inputs, independent validation, uncertainty, grid/schema, and
   physics/statistics baseline.
 
-GF5 is a handoff gate, not a hazard-model or multi-peril-dependence acceptance.
+Decision 0006's synthetic GF4-A rehearsal provides none of the data-bearing
+evidence above. GF5 is a handoff gate, not a hazard-model or
+multi-peril-dependence acceptance.
 The existing later integration decision remains the place for any generative
 cross-peril dependence/UQ proposal after compatible, validated peril catalogs
 exist.

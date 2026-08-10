@@ -31,9 +31,10 @@ integration, not parallel editing of the same scientific decision.
    test evidence before the integrator runs the mandatory quality gate.
 
 Official landing-page, terms, and metadata checks are permitted in a data-audit
-memo before GF4/D4. Credentials acceptance, primary-data retrieval, cache
-creation, and persistent artifacts are prohibited until either an accepted GF4
-package authorizes its exact controlled global research study, or an accepted
+memo before data-bearing GF4-DP/D4. Credentials acceptance, primary-data retrieval, cache
+creation, and persistent artifacts are prohibited until either an accepted
+data-bearing GF4-DP package authorizes its exact controlled global research
+study, or an accepted
 GF5 handoff plus compatible D2--D7 package authorizes the named peril use.
 
 ## Recommended execution waves
@@ -45,8 +46,11 @@ regionalization/teleconnections. A second review wave audits terms/lineage,
 validation/leakage, and scientific overclaiming. Only the integrator updates
 the Global Foundation plan, methodology, indexes, data inventory, decision
 records, and the [all-peril dependency map](PERIL_DEPENDENCY_MAP.md). GF0 is
-accepted; GF1--GF3 remain research/design work. This wave produces no source
-selection, data retrieval, grid, cache, code, or generative dependence model.
+accepted; GF3 governance is accepted through Decision 0005 and Decision 0006
+permits only a synthetic/no-primary-data GF4-A rehearsal. GF1/GF2 remain owner
+choices, and data-bearing GF4-DP-01 remains blocked. This wave produces no
+source selection, data retrieval, grid, cache, code, or generative dependence
+model.
 
 **Wave 1 — evidence (6–8 agents):** six peril corpus lanes, one shared
 multi-peril/dependence lane, and one data-access lane. The single writer merges
@@ -65,12 +69,14 @@ review, but only the integrator changes shared files.
 peril. Do not run two changes that edit the same shared schema, grid registry,
 or orchestrator concurrently.
 
-**Wave GF4 — controlled global study (only after owner acceptance):** an
-analysis-feasibility owner, statistical-protocol owner, and independent
-reproducibility reviewer work from an accepted manifest/source package. They
-use chunked/tiled reductions and return descriptive diagnostics only. The
-integrator alone may change shared contracts/configuration, and no peril model
-is authorized by this wave.
+**Wave GF4-A — synthetic rehearsal (accepted):** an analysis-feasibility
+owner, statistical-protocol owner, and independent reproducibility reviewer may
+exercise only demonstrably synthetic, no-primary-data fixtures, manifest
+fields, chunk/tile budgets, split/purge handling, multiplicity controls, and
+sparse-safety checks. No
+source, credentials, primary data, cache, numerical result, shared contract,
+or peril model is allowed. A later data-bearing GF4-DP wave needs GF1/GF2
+resolution and its own accepted exact package.
 
 ## Agent task template
 

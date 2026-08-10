@@ -12,11 +12,12 @@ Santa Barbara, *CHIRPS v3*,
 <https://www.chc.ucsb.edu/data/chirps3>; public product repository,
 <https://data.chc.ucsb.edu/products/CHIRPS/v3.0/>.
 
-**Open-access/licence status:** the owner describes CHIRPS as publicly
-available. The CHIRPS v2 page states that the data are dedicated to the public
-domain; a production decision must verify the licence and attribution terms for
-the selected **v3** release and retain the downloaded product's README and
-checksum.
+**Open-access/licence status:** the current CHIRPS v3 page describes the
+product as public-domain-to-the-extent-possible and CC BY 4.0, and identifies
+the CHIRPS3 repository DOI [10.15780/G2JQ0P](https://doi.org/10.15780/G2JQ0P).
+A production decision must still snapshot the exact v3 path's licence/README,
+fulfil attribution and change-notice obligations, and retain the selected
+artifact checksum.
 
 ## Scope and evidence
 
@@ -28,7 +29,11 @@ checksum.
   land coverage, including high-latitude regions outside that band.
 - **Temporal form:** the producer describes pentad/monthly as fundamental,
   with other supplied timesteps derived from those; preliminary and final
-  products have different latency and station inputs.
+  products have different latency and station inputs. The current v3 product
+  documentation separately identifies daily-rnl as ERA5-partitioned and
+  daily-sat as IMERG Late V07-partitioned. These are different parent-lineage
+  paths and must not be silently mixed or treated as independent of their
+  parents.
 - **Public inputs:** the CHIRPS files are public candidates; underlying station
   data provenance and release mix vary by place/time and must be treated as
   part of the product's observation-dependence metadata.
@@ -41,9 +46,10 @@ checksum.
   version, preliminary/final state, climatology, period, missing-value policy,
   and revisions.
 - **Independent validation:** not independent of station observations
-  assimilated into CHIRPS. Use withheld gauge networks/periods where legally
-  and practically available, or a different observation family/product with
-  documented dependence limits.
+  assimilated into CHIRPS, ERA5 when the selected path is daily-rnl, or IMERG
+  Late V07 when the selected path is daily-sat. Use withheld gauge
+  networks/periods where legally and practically available, or a different
+  observation family/product with documented dependence limits.
 
 ## Method options supported (none selected)
 
@@ -62,7 +68,9 @@ threshold is selected here.
 ## Independent-validation implications
 
 - Separate preliminary from final data in both training/calibration and
-  validation; they have different latency and station availability.
+  validation; they have different latency and station availability. Also
+  separate daily-rnl from daily-sat and preserve their different ERA5 versus
+  IMERG Late V07 lineage.
 - Do not score CHIRPS-derived drought indicators against gauges already
   ingested by CHIRPS without an explicit withheld station/time design.
 - Validation needs geographic stratification for sparse-station regions,
@@ -73,7 +81,8 @@ threshold is selected here.
 ## Assumptions, limitations, and uncertainty
 
 - Satellite–station blending and changes in station availability can introduce
-  spatially and temporally varying error; the nominal 0.05° grid must not be
+  spatially and temporally varying error; ERA5/IMERG parent dependence adds a
+  separate source-lineage limitation. The nominal 0.05° grid must not be
   mistaken for observation resolution or accuracy.
 - The v3 product transition and revision behavior make product version and
   retrieval date mandatory provenance fields.

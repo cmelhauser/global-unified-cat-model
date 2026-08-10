@@ -22,8 +22,8 @@ hazard dataset, does not supply a public primary input, and does not validate a
 specific GUCM-H peril. Its environmental applications are method examples, not
 recommended data sources.
 
-Proposed role: evidence for **GF3 — proposed global
-correlation/dependence research design** and for later regional, peril-specific
+Role in accepted GF3 governance: evidence for **global
+correlation/dependence research controls** and for later regional, peril-specific
 evaluation of spatial/tail dependence alternatives.
 
 ## Relevance and method implications
@@ -72,7 +72,8 @@ assumption.
 
 ## GUCM-H decision supported
 
-Supports **GF3 — proposed global correlation/dependence research design**:
+Supports **accepted GF3 global correlation/dependence governance
+(Decision 0005)**:
 separate global driver diagnostics from event-scale spatial/tail-dependence
 research, and defer all spatial-extremes selections until a regional peril
 package defines its target, support, data lineage, validation, uncertainty, and

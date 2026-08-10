@@ -7,9 +7,10 @@ Decision supported: GF2
 ## Core rule
 
 Select source roles, not one universal “best” reanalysis. Every proposed
-source remains a research lead through GF2. An accepted GF4 study package, or
-an accepted GF5-linked peril D4 package, must name any exact version, terms
-conclusion, role, and provenance policy before use.
+source remains a research lead through GF2. Only an accepted **data-bearing**
+GF4-DP study package, or an accepted GF5-linked peril D4 package, may name an
+exact version, terms conclusion, role, and provenance policy before use.
+Decision 0006's synthetic GF4-A rehearsal cannot promote a source.
 
 The permitted role is assessed separately for each in-scope peril using the
 [all-peril dependency map](PERIL_DEPENDENCY_MAP.md). A source that is suitable
@@ -43,6 +44,38 @@ The GF2 audit must compare each exact product/version by:
   deprecation policy; and
 - independent validation and alternate-source sensitivity design.
 
+## Mandatory GF2 evidence row and pairwise-independence register
+
+Independence is a verdict about a proposed pair and claim, not an attribute
+inferred from different provider names, grids, or product names. Before a
+source can progress beyond a research lead, the GF2 register records:
+
+| Field | Required audit content |
+|---|---|
+| Identity | Family, exact product/collection/run/release, publisher, distributor, DOI, and official landing page |
+| Role | Candidate role, prohibited roles, applicable peril/dependency-map boundary, and explicit unselected status |
+| Terms and access | Exact terms URL/version/review date, account/authentication, attribution, redistribution/derivative/commercial limits, and who may accept terms |
+| Vintage and lifecycle | Final/preliminary/NRT state, replacement/reprocessing/deprecation rule, as-of date, temporal cutoff, and immutable asset/checksum path |
+| Support and semantics | Native and delivery support, cadence, calendar, units/accumulation, masks/QC, uncertainty/ensemble, and known coverage gaps |
+| Lineage DAG | Upstream observations, assimilation, forcing, gauge adjustment, calibration, static masks, transforms, and algorithm release; every arrow is versioned and time-bounded |
+| Pairwise independence | `dependent`, `unproven`, or `conditionally viable`; name the overlap route and required holdout, exclusion, or other remedy |
+| Provenance plan | Request/query, checksum, raw-retention locator outside git, and transform/config/code/environment identifiers |
+| GF2 status | Research lead, audited lead, terms pending, or screened out; name the later gate required before a proposal |
+
+Known lineage warnings already require at least the following graph entries:
+
+```text
+ERA5 -> ERA5-Land
+ERA5 -> GloFAS reanalysis
+ERA5 -> GTSM-ERA5-E
+ERA5 -> CHIRPS v3 daily-rnl
+MERRA-2 + GPCC + ERA5-linked retrievals -> IMERG Final V07
+IMERG Late V07 -> CHIRPS v3 daily-sat
+```
+
+These arrows are provenance warnings, not a complete DAG or a selection of any
+source. They rule out automatic independent-validation claims.
+
 ## Preliminary evidence limits
 
 ERA5-Land is forced by ERA5 and therefore cannot validate an ERA5-driven
@@ -53,20 +86,28 @@ claim. JRA-3Q distribution terms need an explicit intended-use determination.
 The detailed audit belongs in
 [data_inventory/reanalysis_comparison.md](data_inventory/reanalysis_comparison.md).
 
+Current audit flags include ERA5/ERA5-Land finalisation and `expver` policy;
+the transition from IMERG V07 Final, whose record ends in September 2025, to a
+later V08 audit; and product-specific terms/vintage review for every specialist
+or derived field. A current-source status card is evidence only, not a source
+admission decision.
+
 ## Final-vintage and reproducibility policy
 
 Historical analysis must use a declared final-vintage policy. Preliminary
 products that are later overwritten may be inspected as research metadata but
 cannot be silently mixed with final records. Any authorized request must retain
-its source identifier, version, terms URL/review date, request payload,
-retrieval time, source time coverage, checksums, quality masks, transform
-version, code/environment lock, and parent lineage.
+its source identifier, exact product/collection/run, final/preliminary state,
+`product_type`/`expver` where relevant, terms URL/review date, request payload,
+retrieval time, source time coverage, as-of cutoff, checksums, quality masks,
+transform version, code/environment lock, and parent lineage.
 
 ## GF2 exit evidence
 
 GF2 is ready for owner review only when its role matrix identifies a candidate
 reference layer, at least one sensitivity path or documented reason it is
 infeasible, specialist/observation boundaries, every known dependency arrow,
-the applicable peril-dependency boundaries, and the evidence needed before
-data retrieval. It must not choose a production grid or declare any source
-accepted.
+a pairwise-independence verdict for each proposed input/validation or
+sensitivity comparison, the applicable peril-dependency boundaries, and the
+evidence needed before data retrieval. It must not choose a production grid or
+declare any source accepted.

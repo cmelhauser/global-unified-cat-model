@@ -3,7 +3,8 @@
 Status: decision support complete — TC selected for one D1 branch only; GF0
 accepted for all perils; no implementation approved
 Evidence date: 2026-08-09; D1 outcome recorded: 2026-08-10
-Owner decision required: all-peril GF1--GF3 package; every regional/peril D2 is paused
+Owner decision required: GF1/GF2, then any exact data-bearing GF4-DP-01 package;
+every regional/peril D2 is paused
 AI contributor: theonlymuffinbot
 
 ## Purpose and scoring rule
@@ -44,7 +45,7 @@ implementation.
 
 ## Owner decision record
 
-The owner selected path 1 for tropical cyclone on 2026-08-10. The active
+The owner selected path 1 for tropical cyclone on 2026-08-10. The retained
 TC proposal is [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md),
 but it is paused by accepted
 [Global Foundation re-sequencing](decisions/0004-global-foundation-resequencing.md).
@@ -56,9 +57,10 @@ The historical options remain as a record of what the comparison supported:
 3. Revise the project scope or the selection criteria.
 
 Before returning to any proposed pilot data/method/validation decision,
-GF1--GF3, the GF4 disposition, and GF5 will establish shared global variables,
-source roles, dependence controls, and regionalization for all perils. This
-does not select data or implement a model.
+GF1/GF2, the data-bearing GF4-DP-01 disposition (if pursued), and GF5 will
+establish shared global variables, source roles, dependence controls, and
+regionalization for all perils. GF3 governance and synthetic GF4-A are already
+accepted but do not select data or implement a model.
 After that handoff, each D2--D7 package must still be accepted before any data
 retrieval automation, shared-grid choice, schema, or Stage-01 implementation
 begins.

@@ -13,14 +13,15 @@ selecting a grid, source, model, or implementation schema.
 
 | Field group | Required content |
 |---|---|
-| Context identity | Contract version, GF decision IDs, source/product/version, role, historical/vintage policy, and terms review date |
+| Context identity | Contract version, GF decision IDs, source/product/collection/run, publisher/distributor, role, historical/vintage/as-of policy, terms-artifact ID, and terms review date |
 | Variable semantics | Quantity, units, reference/level, aggregation/accumulation, quality flags, missingness, and uncertainty field/method |
 | Support | Native CRS/grid/cell support, time/calendar/UTC semantics, domain masks, and analysis-crosswalk transform |
-| Conditioning | Anomaly baseline/trend/season treatment, climate-mode/regime definition, lag/window, and development/final split boundary |
-| Regionalization | Region-system ID/version, crosswalk/mask policy, overlap/area weighting, and invalid/unsupported-region behavior |
+| Conditioning | Reference-time/as-of availability, anomaly baseline/trend/season treatment, climate-mode/regime definition, permitted lag/window, post-event exclusion, and development/final split boundary |
+| Regionalization | Region-system ID/version, crosswalk-ledger version and operator order, mask/overlap/area-weighting policy, perturbation sensitivity, and invalid/unsupported-region behavior |
 | Peril dependencies | Applicable [PERIL_DEPENDENCY_MAP.md](PERIL_DEPENDENCY_MAP.md) section, endpoint/interface exclusions, and cross-peril relationships remaining diagnostic-only |
-| Lineage | Source/parent products, request/subset, checksums, transform/config/code/environment hashes, and controlled retention locator |
-| Validation | Physical hypothesis, role prohibition, source-independence verdict, blocked stability tests, diagnostics, and uncertainty scope |
+| Lineage | Versioned source/parent DAG, request/subset, checksums, transform/config/code/environment hashes, target-proxy verdict, and controlled retention locator |
+| Analysis estimand | `GF3-H-ID`, mechanism/interface, conditioning set, null/comparator, multiplicity family/outcome, and allowed result classification |
+| Validation | Physical hypothesis, role prohibition, pairwise independence/split verdict, purge/block definition, effective support, tail/marginal diagnostic boundary, stability/abstention verdict, and uncertainty scope |
 
 ## Invariants
 
@@ -37,12 +38,18 @@ selecting a grid, source, model, or implementation schema.
    permitted, and which ones remain diagnostics.
 6. A relationship in the dependence atlas is not causal or generative unless a
    later dedicated decision says so.
+7. Availability, temporal anchoring, preprocessing, and regionalization fitting
+   must not use information beyond the declared development/reference-time
+   boundary.
 
 ## Acceptance boundary
 
-GF5 may accept this semantic contract only after GF1--GF3 evidence/reviews and
-the GF4 disposition are complete. If GF4 was accepted, its controlled study
-results/reproducibility review are required; if GF4 was declined, the contract
-must state that it is evidence-only. GF5 still does not select a peril method
-or authorize an output grid, science stage, production cache, or a generative
-multi-peril dependence model.
+GF5 may accept this semantic contract only after GF1 and GF2 are accepted or
+otherwise resolved, GF3 is accepted through Decision 0005, and the
+data-bearing GF4-DP-01 disposition is complete. Decision 0006's synthetic
+GF4-A rehearsal does not satisfy the data-bearing evidence gate. If GF4-DP-01
+is accepted, its controlled-study results and independent reproducibility
+review are required; if it is declined, the contract must state that it is
+evidence-only. GF5 still does not select a peril method or authorize an output
+grid, science stage, production cache, or a generative multi-peril dependence
+model.

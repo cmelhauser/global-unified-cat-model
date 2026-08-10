@@ -1,6 +1,7 @@
 # Global Foundation evidence synthesis
 
-Status: GF0 accepted; GF1--GF3 research synthesis; no method or source selected
+Status: GF0/GF3 accepted; GF4-A synthetic rehearsal accepted; no method or
+source selected; GF1/GF2/GF4-DP-01 remain open
 Date: 2026-08-10
 
 ## Bottom line
@@ -35,16 +36,22 @@ matrix, or a universal copula.
   merely because it comes from a different provider.
 - Cross-peril dependence must not be inferred from common seasonality, trends,
   or event-label overlap.
-- The foundation remains descriptive/research-only. GF4 can separately
-  authorize only a controlled global study; GF5 is the later evidence handoff
-  required before a peril-local package can consume shared context.
+- The foundation remains descriptive/research-only. Decision 0006 authorizes
+  only a synthetic/no-primary-data GF4-A rehearsal. A data-bearing GF4-DP-01
+  study needs GF1/GF2 resolution and its own exact acceptance; GF5 is the
+  later evidence handoff required before a peril-local package can consume
+  shared context.
 
 ## Source records
 
 The primary shared records are listed in
 [literature_review.md](literature_review.md), including ERA5, ERA5-Land,
-MERRA-2, JRA-3Q, compound-event typology, causal-discovery guidance, and
-spatial-extremes guidance. Source/product role and access details are in
+MERRA-2, JRA-3Q, compound-event typology, causal-discovery guidance,
+spatial-extremes guidance, field-significance safeguards, the IPCC regional
+information framework, and the current IMERG version-transition notice. The
+TC vertical-wind-shear and riverine/coastal-process reviews, plus the GloFAS v5
+reanalysis documentation, add peril/interface and lineage evidence without
+selecting a source. Source/product role and access details are in
 [data_inventory/reanalysis_comparison.md](data_inventory/reanalysis_comparison.md).
 The [all-peril dependency map](PERIL_DEPENDENCY_MAP.md) translates those shared
 evidence boundaries into peril-local requirements without selecting a source or
@@ -52,11 +59,11 @@ method.
 
 ## Next evidence tasks
 
-1. Complete GF1 variable/physical-hypothesis matrix by in-scope peril and
-   cross-peril mechanism.
-2. Complete GF2 role/terms/lineage audit for exact reanalysis and specialist
-   product versions.
-3. Pre-register GF3 dependence hypotheses, anomaly/trend handling, regional
-   crosswalk candidates, blocked validation, and UQ.
-4. Prepare the all-peril GF1--GF3 owner-review package, record the optional
-   GF4-study disposition, and then prepare the GF5 evidence handoff.
+1. Owner: accept, revise, or defer the remaining GF1 variable/physical-
+   hypothesis matrix and GF2 role/terms/lineage policy in
+   [GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md).
+2. Run only the accepted synthetic GF4-A controls, or prepare—not begin—the
+   exact data-bearing GF4-DP-01 package after GF1/GF2 resolve.
+3. After those outcomes and any applicable GF4-DP-01 review are recorded,
+   prepare—not assume—the GF5 evidence handoff. No peril-local source,
+   endpoint, grid, cache, schema, or method is selected by this synthesis.
