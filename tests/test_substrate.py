@@ -96,6 +96,16 @@ def test_policy_consistency():
     assert policy_main() == 0
 
 
+def test_policy_skips_generated_tree_markdown(tmp_path: Path):
+    """Ignore broken links under data/, logs/, and .venv (CI has no .venv)."""
+    for dirname in ("data", "logs", ".venv"):
+        folder = tmp_path / dirname
+        folder.mkdir()
+        (folder / "note.md").write_text("[broken](missing.md)\n", encoding="utf-8")
+
+    assert collect_local_markdown_link_errors(tmp_path) == []
+
+
 def test_policy_detects_broken_local_markdown_links(tmp_path: Path):
     doc = tmp_path / "doc.md"
     doc.write_text(

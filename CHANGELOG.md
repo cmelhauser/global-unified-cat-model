@@ -8,6 +8,9 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Simplified GitHub Actions to a single CI job aligned with
+  `./scripts/quality_gate.sh` (policy, lint/format, 100% coverage, dry-runs);
+  removed the separate AWS-only workflow job and pinned `ruff==0.16.2`.
 - Added a contract-oriented target architecture, decision-record directory,
   organized research-corpus lanes, versioned schema location, and project-wide
   research-first delivery plan.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mandatory repository quality gate.
+# Mandatory repository quality gate — must match .github/workflows/tests.yml.
 # Run before every git commit. Writes .git/quality-gate.stamp on success.
 set -euo pipefail
 
@@ -39,7 +39,7 @@ if [[ "${QUALITY_GATE_FORCE:-}" != "1" && -f "$STAMP_FILE" ]]; then
 fi
 
 echo "════════════════════════════════════════════════════════════"
-echo " Quality gate — 100% coverage, format, lint, dry-run, docs policy"
+echo " Quality gate (mirrors CI) — policy, lint, coverage, dry-run"
 echo "════════════════════════════════════════════════════════════"
 
 echo ""
@@ -47,7 +47,7 @@ echo "[1/7] Policy / documentation consistency"
 "$PYTHON" scripts/check_policy_consistency.py
 
 echo ""
-echo "[2/7] Recursive syntax check (compileall)"
+echo "[2/7] Syntax check (compileall)"
 "$PYTHON" -m compileall -q run_pipeline.py scripts aws/run_pipeline_aws.py aws/gucm_aws
 
 echo ""
@@ -56,7 +56,7 @@ echo "[3/7] Ruff lint and format"
 "$PYTHON" -m ruff format --check .
 
 echo ""
-echo "[4/7] Pipeline unit tests + 100% coverage (scripts + run_pipeline)"
+echo "[4/7] Unit tests + 100% coverage (scripts + run_pipeline)"
 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
   "$PYTHON" -m pytest -q tests -p pytest_cov \
   -m "not integration and not regression and not slow" \

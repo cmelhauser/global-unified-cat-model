@@ -44,7 +44,7 @@ dev = [
     "pytest>=7.0",
     "pytest-cov>=4.0",
     "pytest-timeout>=2.3",
-    "ruff>=0.4",
+    "ruff==0.16.2",
     "mypy>=1.0",
     "pre-commit>=3.0",
 ]
@@ -98,7 +98,7 @@ warn_unused_ignores = true
 
 [tool.coverage.run]
 source = ["scripts", "run_pipeline"]
-omit = ["scripts/archive/*", "aws/cdk/*"]
+omit = ["scripts/archive/*"]
 branch = false
 
 [tool.coverage.report]
