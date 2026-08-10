@@ -7,7 +7,8 @@ tool-neutral; repository instructions take precedence over a client's default
 behavior.
 
 Review baseline: GF3 governance and the narrowly synthetic GF4-A rehearsal are
-accepted on `v0.0.1`. GF1, GF2, data-bearing GF4-DP-01, and GF5 remain open.
+accepted on `v0.0.1`. GF1/GF2 remain proposed, data-bearing GF4-DP-01 is
+blocked, and GF5 is deferred.
 Always trust `git status --short --branch` and the current decision register
 over a static snapshot when beginning a new task.
 
@@ -45,8 +46,10 @@ over a static snapshot when beginning a new task.
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
 
-The infrastructure and test suite are green. That is not authorization to
-choose a grid, download production data, or start a peril stage: those actions
+The repository provides a quality gate and CI workflow, but a historical green
+result is not evidence for the current SHA. Verify the current branch's local
+gate and CI status before relying on it. Neither result authorizes choosing a
+grid, downloading production data, or starting a peril stage: those actions
 remain behind the research and decision gates.
 
 ## Decision state — read this correctly

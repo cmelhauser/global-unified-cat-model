@@ -45,7 +45,7 @@ implementation.
 
 ## Owner decision record
 
-The owner selected path 1 for tropical cyclone on 2026-08-10. The active
+The owner selected path 1 for tropical cyclone on 2026-08-10. The retained
 TC proposal is [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md),
 but it is paused by accepted
 [Global Foundation re-sequencing](decisions/0004-global-foundation-resequencing.md).

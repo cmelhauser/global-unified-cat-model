@@ -8,6 +8,11 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Completed a final repository-readiness audit: reconciled GF4-A versus
+  data-bearing GF4-DP wording, indexed current OISST/ESA CCI/SMAP GF2 research
+  leads with official-source/terms caveats, and refreshed the pre-commit hook
+  configuration. No decision gate, data authorization, source selection, or
+  implementation authority changed.
 - Completed the research-only GF1--GF3 owner-review package: an all-peril
   physical-hypothesis/leakage matrix, source-vintage/lineage and
   pairwise-independence controls, descriptive dependence/regionalization

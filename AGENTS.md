@@ -9,7 +9,8 @@ with Christopher Melhauser. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
 Last updated: 2026-08-10 (D1 TC intent retained; GF0/GF3 and synthetic-only
-GF4-A accepted before paused GF1/GF2/GF4-DP/GF5 and D2--D7 packages).
+GF4-A accepted; GF1/GF2 proposed; data-bearing GF4-DP blocked; GF5 and
+D2--D7 deferred/paused).
 
 ## What this project is
 
