@@ -1,8 +1,8 @@
 # All-peril global-context and dependency map
 
-Status: GF1/GF2/GF3 governance accepted; research-only dependency map; no
-source, method, grid, schema, data-bearing GF4-DP study, or peril
-implementation is selected
+Status: GF1/GF2/GF3 governance accepted; H01 research design accepted with a
+hard pre-execution hold; research-only dependency map; no source, method,
+grid, schema, data-bearing study execution, or peril implementation selected
 
 Date: 2026-08-10
 Owner: Christopher Melhauser
@@ -82,8 +82,9 @@ The canonical path is:
 
     D0 evidence gate
       -> GF0, accepted GF1/GF2 shared-variable/source-role governance, and accepted GF3 governance
-      -> accepted synthetic GF4-A; documents-only preparation of proposed H01 under Decision 0009
-      -> H01 disposition (and, if accepted, results/independent review), then GF5 handoff
+      -> accepted synthetic GF4-A; H01 design accepted under Decision 0010 with a hard pre-execution hold
+      -> separate H01 execution manifest completed and explicitly owner-approved
+      -> any later H01 execution, results, and independent review, then GF5 handoff
       -> one peril-local intent
       -> that peril's D2--D7 package
       -> validated peril slice and later D9 scale-out
@@ -223,9 +224,10 @@ the separation of ordinary association from causation are set out in the
 
 ## Global-to-regional analysis safeguards
 
-Before a proposed data-bearing GF4-DP package could be accepted to authorize
-any controlled research analysis, each candidate relationship in this map needs
-a pre-registered `GF3-H-ID` and estimand record:
+Before the H01 study design accepted in Decision 0010 could be considered for
+execution, its separate execution manifest must be complete and explicitly
+owner-approved. Each candidate relationship in this map also needs a
+pre-registered `GF3-H-ID` and estimand record:
 event or variable, mechanism class, support, expected lag/sign, confounders,
 region, season/regime, source-lineage and pairwise-independence verdict,
 crosswalk-ledger version, null/comparator, hypothesis family, and intended
@@ -236,9 +238,14 @@ stability checks. Anomaly, detrending, scaling, imputation, feature-selection,
 and regionalization rules must be estimated within the permitted development
 chronology, not with future/final-holdout information
 ([preprocessing evidence](research_corpus/shared/2026_furtado_compound-event-statistical-significance.md)).
-It must not materialize dense global event cubes. Decision 0009 permits only
-preparation of [H01](GF4_DP_01_REVIEW_PACKAGE.md), so none of these controls
-authorizes a request, download, analysis, or result.
+It must not materialize dense global event cubes. H01 design acceptance is
+subject to the hard pre-execution hold in
+[Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md); its candidate
+sources are study-scoped design roles only. Until the separate
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) is complete and
+explicitly owner-approved, none of these controls authorizes provider terms,
+credentials, requests, retrieval, cache, analysis/results, a grid, schema,
+pipeline, GF5, or D2--D7 work.
 
 The project must keep three questions separate:
 

@@ -94,6 +94,12 @@ No source, variable list, grid, cache, feature derivation, model, correlation
 claim, or data retrieval is adopted by this card. GF1 governance is accepted,
 but it remains source-agnostic and non-authorizing; GF2 governance is also
 accepted, but no product, source role, terms conclusion, or retrieval is
-accepted. GF3, a separately accepted data-bearing GF4-DP study (the H01 review
-package is proposed/unaccepted), GF5, and a compatible TC-local decision
-package remain required before implementation.
+accepted. [Decision 0010](../../decisions/0010-gf4dp01-h01-design-acceptance.md)
+accepts a separate H01 ocean–atmosphere research design only, under a hard
+pre-execution hold. Its three candidate design roles (OISST v2.1, ERA5 monthly
+pressure levels, and MERRA-2 `M2IMNPASM_5.12.4`) are not globally selected or
+accepted and do not advance TC source, model, or endpoint work. The owner must
+approve the [H01 execution manifest](../../GF4_DP_01_EXECUTION_MANIFEST.md)
+before any terms, credential, access, request, checksum, retention, or
+retrieval action; no H01 data analysis or result is authorized. GF5 and a
+compatible TC-local decision package remain required before implementation.

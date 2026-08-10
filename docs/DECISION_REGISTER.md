@@ -1,9 +1,8 @@
 # Owner decision register
 
-Status: D0/D1/GF0/GF1/GF2/GF3 and no-data GF4-A accepted; GF4-DP-01 review-
-package preparation is authorized; the proposed H01 data-bearing study remains
-unaccepted; GF5 is deferred and regional/peril D2--D7 packages are paused; not
-implementation-ready
+Status: D0/D1/GF0/GF1/GF2/GF3 and no-data GF4-A accepted; the H01 study design
+is accepted with a hard pre-execution hold; GF5 is deferred and regional/peril
+D2--D7 packages are paused; not implementation-ready
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -27,9 +26,10 @@ D0 evidence gate (accepted)
           → GF4-A synthetic protocol rehearsal (accepted; no data and no scientific result)
       [GF1 + GF2 + GF3 accepted] → GF4-DP-01 review-package preparation
           (accepted, documents only; Decision 0009)
-          → H01 data-bearing descriptive study (proposed and unaccepted;
-            exact owner acceptance, revision, or decline required)
-      [H01 disposition; if accepted, results and independent review complete]
+          → H01 study design (accepted with hard pre-execution hold;
+            Decision 0010)
+          → H01 execution manifest (separate owner acceptance required)
+      [authorized H01 execution, results, and independent review complete]
           → GF5 Global Context Contract/evidence handoff
   → peril-local intent branch
       → D1-equivalent bounded intent
@@ -47,9 +47,9 @@ D0 evidence gate (accepted)
 No primary-data retrieval, cache creation, schema writer, or science-stage
 implementation is authorized by D0, D1, GF0, GF1, GF2, or a proposal alone.
 Decision 0006 accepts only a synthetic/no-primary-data GF4-A rehearsal, and
-Decision 0009 accepts documents-only preparation of an exact GF4-DP-01 review
-package. A narrowly controlled, manifested data-bearing global research study
-still requires a separate acceptance of its exact package; a peril
+Decision 0009 accepted documents-only preparation of an exact GF4-DP-01 review
+package. Decision 0010 accepts the H01 design but holds execution until the
+owner accepts its completed execution manifest; a peril
 cache/schema/science stage requires an accepted GF5 Global Context Contract
 plus a collectively accepted peril-local package through D7.
 
@@ -63,8 +63,8 @@ plus a collectively accepted peril-local package through D7.
 | GF1 | Global variable ontology | **Accepted governance, 2026-08-10** | [Decision 0007](decisions/0007-gf1-global-variable-governance.md) accepts source-agnostic variables, roles, physical hypotheses, support, and leakage rules across every peril | [Owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md), [variable ontology](GLOBAL_VARIABLE_ONTOLOGY.md), and [peril dependency map](PERIL_DEPENDENCY_MAP.md); no variable family, source, grid, cache, or feature list is selected |
 | GF2 | Comparative reanalysis/source-role policy | **Accepted governance, 2026-08-10** | [Decision 0008](decisions/0008-gf2-global-source-role-governance.md) accepts layered role, provenance, terms, and lineage controls across every peril | [Owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md) and [selection protocol](REANALYSIS_SELECTION_PROTOCOL.md); no product, source role, terms conclusion, or data request is accepted |
 | GF3 | Global dependence and regionalization protocol | **Accepted 2026-08-10** | [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md) accepted descriptive research governance | [Dependence protocol](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md), [regionalization framework](REGIONALIZATION_FRAMEWORK.md), and [peril dependency map](PERIL_DEPENDENCY_MAP.md); no correlation model, source, or numerical result is selected |
-| GF4 | Controlled global research-study package | **GF4-A and review-package preparation accepted; H01 proposed and unaccepted** | [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) accepts synthetic/no-primary-data controls; [Decision 0009](decisions/0009-gf4dp01-package-preparation-authorization.md) authorizes preparation only; review proposed [H01](GF4_DP_01_REVIEW_PACKAGE.md) when its unresolved fields are complete | Not a production cache, grid, schema, peril stage, GF5 handoff, source/terms acceptance, data authorization, or scientific result |
-| GF5 | Global Context Contract/evidence handoff | **Deferred pending H01 disposition; if accepted, its results and independent review** | Approve shared semantics/evidence limits for later regional/peril packages only after the applicable H01 outcome and evidence prerequisites close | [Context contract](GLOBAL_CONTEXT_CONTRACT.md); does not approve a hazard method or generative dependence model |
+| GF4 | Controlled global research-study package | **GF4-A and H01 design accepted; H01 execution held** | [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) accepts synthetic/no-primary-data controls; [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) fixes H01 design only; the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) needs separate owner acceptance | Not a production cache, grid, schema, peril stage, GF5 handoff, provider terms/credential acceptance, data authorization, or scientific result |
+| GF5 | Global Context Contract/evidence handoff | **Deferred pending authorized H01 execution, results, and independent review** | Approve shared semantics/evidence limits for later regional/peril packages only after the applicable H01 evidence prerequisites close | [Context contract](GLOBAL_CONTEXT_CONTRACT.md); does not approve a hazard method or generative dependence model |
 | D2 | Peril hazard endpoint | **Paused pending all-peril GF5** | Resume the TC choice or draft another peril endpoint only after the foundation handoff and that peril's D1-equivalent intent | [Peril decision package](PILOT_DECISION_PACKAGE.md) and [peril dependency map](PERIL_DEPENDENCY_MAP.md); [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md) is the TC-only instance; no method or product may define an endpoint by convenience |
 | D3 | Peril provenance and support contract | **Paused pending GF5/peril D2** | Review the peril-local semantic/provenance contract after shared and endpoint support are selected | [Peril decision package](PILOT_DECISION_PACKAGE.md) and [peril dependency map](PERIL_DEPENDENCY_MAP.md); no numeric grid or schema writer is approved here |
 | D4 | Peril source-role and data-access decision | **Blocked pending GF5/peril D2, terms, and lineage audit** | Resolve exact peril source roles, terms, and lineage verdicts | [Peril decision package](PILOT_DECISION_PACKAGE.md); credentials acceptance, primary-data retrieval, caches, and persistent artifacts remain blocked |
@@ -89,7 +89,7 @@ GF1: accepted — Decision 0007; governance only, no variable/source/product sel
 GF2: accepted — Decision 0008; governance only, no source role, terms, or data acceptance
 GF3: accepted — Decision 0005; descriptive governance only
 GF4-A: accepted — Decision 0006; synthetic/no-primary-data rehearsal only
-GF4-DP-01-H01: proposed review package prepared under Decision 0009; accept exact package | revise <named fields> | decline
+GF4-DP-01-H01: study design accepted — Decision 0010; execution held pending a separately accepted execution manifest
 D2: every regional/peril endpoint decision paused until GF5
 D8: decline for pilot | evaluate ML only after validated baseline  # optional
 ```
@@ -99,8 +99,10 @@ D8: decline for pilot | evaluate ML only after validated baseline  # optional
 D0 and GF0 are accepted; D1 is separately accepted for the TC branch only.
 GF1, GF2, and GF3 governance are accepted through Decisions 0007, 0008, and
 0005, while Decision 0006 accepts only the non-data GF4-A rehearsal. Decision
-0009 authorizes preparation only of the proposed [GF4-DP-01 H01 review
-package](GF4_DP_01_REVIEW_PACKAGE.md); it does not accept the data-bearing
-study. Decision 0003 remains transparent and non-authorizing, but its TC D2
-choice—and every other regional/peril D2 package—remains paused until the GF4-
-DP outcome and the Global Context Contract/evidence handoff are complete.
+0010 accepts the [GF4-DP-01 H01 study design](GF4_DP_01_REVIEW_PACKAGE.md) but
+holds execution until a separately accepted [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md)
+resolves its access and reproducibility controls. Decision 0003 remains
+transparent and non-authorizing, but its TC D2 choice—and every other
+regional/peril D2 package—remains paused until authorized H01 execution, its
+independent review, and the Global Context Contract/evidence handoff are
+complete.

@@ -9,9 +9,15 @@ accepted sources or retrieval authorizations.
 variable-governance controls and [Decision 0008](decisions/0008-gf2-global-source-role-governance.md)
 accepts GF2 source-role, terms, and lineage governance. Neither decision
 accepts a variable, product, source role, terms conclusion, credential, or
-retrieval. [Decision 0009](decisions/0009-gf4dp01-package-preparation-authorization.md)
-permits preparation only of the [proposed/unaccepted GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md);
-it does not authorize its data-bearing study or alter any inventory entry.
+retrieval. Decision 0009 authorized preparation of the H01 package;
+[Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts its
+**research design only**, subject to a hard pre-execution
+hold. The only H01-scoped candidate design roles are NOAA OISST v2.1, ERA5
+monthly pressure-level means, and MERRA-2 `M2IMNPASM_5.12.4`. They remain
+unselected research/audited leads, not globally accepted sources. An
+owner-approved [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must
+settle terms, credentials, access, requests, checksums, and retention before
+any retrieval; it does not authorize analysis or scientific results.
 
 ## Data-admission state machine
 
@@ -24,11 +30,15 @@ state.
 | Research lead | A source/product has been identified and cited | Read public landing pages, terms, and metadata only |
 | Audited lead / terms pending | Product-level coverage, access, lineage, and known gaps are recorded, but terms or role remain unresolved | Update the audit; no credentials acceptance, retrieval, cache, or artifact |
 | Proposed data candidate | A future data-bearing GF4-DP research or GF5-linked D4 peril decision names an exact version and intended role, pending owner acceptance | Review the proposal and provenance only |
-| Accepted source / retrieval authorized | An accepted data-bearing GF4-DP package permits only its exact research study; an accepted GF5 plus compatible D2--D7 package permits the named peril role | Perform only the approved, manifested retrieval and use |
+| Accepted research design / pre-execution hold | The owner accepts an exact study design but has not approved source terms, access, requests, checksums, retention, or execution | Prepare and review the required execution manifest only; no retrieval, analysis, result, cache, grid, schema, or peril work |
+| Accepted source / retrieval authorized | An accepted data-bearing GF4-DP package **and its owner-approved execution manifest** permit only their exact research study; an accepted GF5 plus compatible D2--D7 package permits the named peril role | Perform only the approved, manifested retrieval and use |
 | Screened out / deprecated | Terms, lineage, quality, or supersession makes a source ineligible for the named role | Do not retrieve or use; retain the rationale |
 
-All entries below are `research lead` or `audited lead / terms pending` unless
-explicitly marked screened out. None is a proposed or accepted data candidate.
+All entries below remain `research lead` or `audited lead / terms pending`
+unless explicitly marked screened out. [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
+names three entries as
+H01-scoped **candidate design roles**, but that designation does not change
+their data-admission state or make any product globally selected or accepted.
 Decision 0006's synthetic/no-primary-data GF4-A rehearsal does not promote or
 authorize any entry.
 
@@ -42,6 +52,7 @@ authorize any entry.
 | Coverage | Native spatial/temporal coverage, cadence, latency, and record period |
 | Role | Primary hazard input, calibration, independent validation, or context only |
 | Controls | Checksums/version pinning, known gaps, and data-retention expectation |
+| Execution gate | For H01, the owner-approved [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must record terms, credentials, access, exact request, checksums, and retention before retrieval |
 | Decision | Linked future data-bearing GF4-DP research or GF5-linked D4 peril proposal and compatible accepted package; state transitions recorded |
 
 ## Explicitly excluded
@@ -53,11 +64,13 @@ exposure inventories.
 
 The links below lead to the source cards that contain citations, scope,
 validation implications, and known limitations. A lead does not authorize
-retrieval or imply a final role. Only an accepted data-bearing GF4-DP study
-package can permit its declared global research use; the current H01 package is
-proposed/unaccepted. A regional/peril use requires the GF5 handoff,
-a peril-specific D4 proposal, and a compatible accepted D2--D7 package before
-a lead becomes an accepted source/retrieval authorization.
+retrieval or imply a final role. [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
+accepts the H01 design but not
+its sources or execution: H01 can proceed no further until the owner approves
+the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). A regional/peril use
+requires the GF5 handoff, a peril-specific D4 proposal, and a compatible
+accepted D2--D7 package before a lead becomes an accepted source/retrieval
+authorization.
 `Screened out` products are not eligible for implementation unless a compatible
 licence/access finding replaces the screen.
 
@@ -67,17 +80,33 @@ machine. The [all-peril dependency map](PERIL_DEPENDENCY_MAP.md) identifies
 the shared-context, regionalization, and cross-peril boundaries that every
 later source-role proposal must respect.
 
+## H01-scoped candidate design roles — pre-execution hold
+
+[Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the
+`GF3-H01-ocean-atmosphere-sst-wind-difference-context-v0.1`
+research design only. It does not globally select or accept a source/product,
+authorize terms or credentials, permit data access or retrieval, or permit
+analysis/results. The following are the only H01-scoped candidate design roles:
+
+| Exact product | H01-scoped candidate design role | Non-adoption and execution boundary |
+|---|---|---|
+| NOAA OISST v2.1, DOI [10.25921/RE9P-PT57](https://doi.org/10.25921/RE9P-PT57) | Monthly SST-anomaly context/diagnostic | Not SST truth, a TC target, independent validation, or a globally selected source; the owner-approved [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must resolve terms, access, request, checksum, and retention before retrieval. |
+| ERA5 monthly pressure levels `reanalysis-era5-pressure-levels-monthly-means`, DOI [10.24381/cds.6860a573](https://doi.org/10.24381/cds.6860a573) | Monthly 200–850-hPa wind-difference reference context path | Not local wind truth, independent validation, a production backbone, or a globally selected source; H01 does not use the separate hourly single-levels product, and the same owner-approved execution-manifest gate applies. |
+| MERRA-2 `M2IMNPASM_5.12.4`, DOI [10.5067/2E096JV59PK7](https://doi.org/10.5067/2E096JV59PK7) | Monthly 200–850-hPa wind-difference structural-sensitivity path | Not independent truth/validation or a globally selected source; the same owner-approved execution-manifest gate applies. |
+
+No H01 data have been retrieved or analyzed, and no H01 result exists.
+
 | Product ID / family | Possible role — unassigned | Access / terms status | Evidence card | Product audit |
 |---|---|---|---|---|
 | IBTrACS v04r01 | TC historical track/intensity lead | Reuse of multi-agency contributions needs owner determination | [TC options](research_corpus/tc/2026_theonlymuffinbot_tropical-cyclone-options.md) | [TC/hail audit](data_inventory/tc_hail.md) |
 | NASA CYGNSS Level 2 V3.2 | TC open-ocean wind-validation lead | Earthdata Login, exact terms, retrieval lineage, and support policy required | [CYGNSS ocean winds](research_corpus/tc/2024_nasa_cygnss-l2-ocean-winds.md) | [TC/hail audit](data_inventory/tc_hail.md) |
 | NOAA NBS v2 blended sea winds | TC conditional open-ocean field-validation lead | Exact terms, source/algorithm lineage, and 10-m-neutral support policy required | [NBS v2 TC winds](research_corpus/tc/2022_saha_nbs-v2-tc-winds.md) | [TC/hail audit](data_inventory/tc_hail.md) |
 | MetOp-A ASCAT coastal CDR v1.0 | TC direct-sensor sensitivity lead | Earthdata Login, EUMETSAT credit, quality, and NBS-lineage policy required | [ASCAT coastal winds](research_corpus/tc/2018_eumetsat_ascat-coastal-winds.md) | [TC/hail audit](data_inventory/tc_hail.md) |
-| ERA5 hourly single levels | Shared/TC/flood/wildfire physical context | CC BY displayed; CDS account/terms and finalization policy required | [ERA5 shared](research_corpus/shared/2020_hersbach_era5_global_reanalysis.md) | [ERA5 audit](data_inventory/era5_hourly_single_levels.md) |
+| ERA5 hourly single levels | Shared/TC/flood/wildfire physical-context lead; not the H01 monthly pressure-level product | CC BY displayed; CDS account/terms and finalization policy required | [ERA5 shared](research_corpus/shared/2020_hersbach_era5_global_reanalysis.md) | [ERA5 audit](data_inventory/era5_hourly_single_levels.md) |
 | ERA5-Land | Global land-state refinement/diagnostic lead | CC BY displayed; CDS account/terms; structurally ERA5-forced and not independent | [ERA5-Land](research_corpus/shared/2021_munoz_sabater_era5_land.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
-| MERRA-2 | Cross-reanalysis structural-sensitivity lead | NASA collection-specific access/terms and lineage audit required | [MERRA-2](research_corpus/shared/2017_gelaro_merra2.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
+| MERRA-2 | Cross-reanalysis structural-sensitivity lead; `M2IMNPASM_5.12.4` is H01-scoped only | NASA collection-specific access/terms and lineage audit required | [MERRA-2](research_corpus/shared/2017_gelaro_merra2.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
 | JRA-3Q | Long-record cross-reanalysis sensitivity lead | Public distribution exists, but intended-use / non-commercial terms need resolution | [JRA-3Q](research_corpus/shared/2025_jma_jra3q.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
-| NOAA OISST v2.1 | SST observational-anchor lead | Exact product/version, CDR terms, update, access, and lineage audit required | [OISST v2.1](research_corpus/shared/2026_noaa_oisst-v21.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
+| NOAA OISST v2.1 | SST observational-anchor lead; H01-scoped monthly-context candidate only | Exact product/version, CDR terms, update, access, and lineage audit required | [OISST v2.1](research_corpus/shared/2026_noaa_oisst-v21.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
 | ESA CCI Soil Moisture v09.2 | Long-record soil-moisture diagnostic lead | Scientific-use-only terms and data-page/terms-page access discrepancy; production compatibility unresolved | [ESA CCI Soil Moisture](research_corpus/shared/2026_esa_cci-soil-moisture-v092.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
 | NASA SMAP SPL3SMP v9 | Recent soil-moisture diagnostic lead | Earthdata account, collection-specific terms, flags, and limited record period need audit | [SMAP SPL3SMP](research_corpus/shared/2026_nasa_smap-spl3smp-v09.md) | [Reanalysis comparison](data_inventory/reanalysis_comparison.md) |
 | GPM IMERG Final V07 / V08 transition | Flood precipitation lead | Exact current Final-run/version, NASA endpoint/terms, version-break, and lineage policy required | [IMERG transition](research_corpus/shared/2026_nasa_imerg-v08-transition.md) | [Flood/coastal audit](data_inventory/flood_coastal.md) |

@@ -1,8 +1,8 @@
 # Global Foundation evidence synthesis
 
 Status: GF0/GF1/GF2/GF3 governance and GF4-A synthetic rehearsal accepted;
-GF4-DP-01 review-package preparation authorized; proposed H01 study unaccepted;
-no method or source selected
+H01 research design accepted with a hard pre-execution hold; no method or
+global source selected
 Date: 2026-08-10
 
 ## Bottom line
@@ -38,10 +38,13 @@ matrix, or a universal copula.
 - Cross-peril dependence must not be inferred from common seasonality, trends,
   or event-label overlap.
 - The foundation remains descriptive/research-only. Decision 0006 authorizes
-  only a synthetic/no-primary-data GF4-A rehearsal, and Decision 0009
-  authorizes documents-only preparation of proposed H01. A data-bearing
-  GF4-DP-01 study needs its own exact acceptance; GF5 is the later evidence
-  handoff required before a peril-local package can consume shared context.
+  only a synthetic/no-primary-data GF4-A rehearsal. Decision 0010 accepts the
+  H01 research design but places it under a hard pre-execution hold pending a
+  separate completed, owner-approved execution manifest. H01 candidate sources
+  are design roles within that study only, not global product selection. No
+  terms, credentials, requests, retrieval, cache, analysis/result, grid,
+  schema, or pipeline is authorized. GF5 remains the later evidence handoff
+  required before a peril-local package can consume shared context.
 
 ## Source records
 
@@ -62,10 +65,11 @@ method.
 
 1. Apply the accepted GF1/GF2 governance in Decisions 0007/0008; it selects no
    variable, product, source role, terms conclusion, or data access.
-2. Run only the accepted synthetic GF4-A controls, or review—not begin—the
-   proposed [GF4-DP-01 H01 package](GF4_DP_01_REVIEW_PACKAGE.md) prepared
-   under Decision 0009.
-3. After an H01 disposition and, if accepted, its results and independent
-   review are recorded, prepare—not assume—the GF5 evidence handoff. No peril-
-   local source, endpoint, grid, cache, schema, or method is selected by this
-   synthesis.
+2. Keep H01 under the hard pre-execution hold recorded by
+   [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md). The next
+   gated artifact is a separate completed, explicitly owner-approved
+   [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), not study execution.
+3. Only after any later manifest approval, controlled-study execution, and
+   independent review are recorded, prepare—not assume—the GF5 evidence
+   handoff. No peril-local source, endpoint, grid, cache, schema, or method is
+   selected by this synthesis.

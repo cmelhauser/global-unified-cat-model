@@ -1,15 +1,16 @@
 # 0003 — Proposed TC wind-pilot D2--D7 package and readiness gates (paused)
 
 Status: proposed; paused pending all-peril GF5 handoff
-Readiness: not acceptance-ready; the proposed data-bearing GF4-DP-01 H01,
-GF5, and D4/D5/D7 evidence/terms gates remain open. GF1/GF2/GF3 governance
-and synthetic GF4-A are accepted but do not advance this package; Decision
-0009 authorizes H01 documents only.
+Readiness: not acceptance-ready; the H01 research design is accepted but under
+a hard pre-execution hold, while GF5 and D4/D5/D7 evidence/terms gates remain
+open. GF1/GF2/GF3 governance and synthetic GF4-A do not advance this package;
+Decision 0010 does not authorize H01 execution.
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
-Prerequisites: Decisions 0001, 0002, and 0004--0009 accepted; explicit H01
-disposition and GF5 required before resumption
+Prerequisites: Decisions 0001, 0002, and 0004--0010 accepted; H01 execution
+manifest completion/explicit owner approval, any later study evidence and GF5
+required before resumption
 Evidence snapshot: 56c8aeaf013897d40e40ccdb1e647b58c12db882
 Acceptance: pending
 
@@ -179,11 +180,15 @@ rainfall/surge, ClimateState/dependence, AWS, and operational output.
 
 ## Owner choices needed before acceptance
 
-1. Apply accepted all-peril GF1/GF2/GF3 governance, obtain a disposition of the
-   proposed [GF4-DP-01 H01 package](../GF4_DP_01_REVIEW_PACKAGE.md) if
-   pursued, and complete GF5 under accepted Decisions 0004--0009. Governance,
-   GF4-A, and H01 package preparation remain research-only and do not authorize
-   this branch.
+1. Apply accepted all-peril GF1/GF2/GF3 governance and retain the
+   design-accepted [GF4-DP-01 H01 package](../GF4_DP_01_REVIEW_PACKAGE.md)
+   under its hard pre-execution hold. Its separate
+   [execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md) must be complete
+   and explicitly owner-approved before any H01 study may be considered for
+   execution; only later study evidence and GF5 can advance this branch.
+   H01 design acceptance does not authorize provider terms, credentials,
+   requests, retrieval, cache, analysis/results, a global source/product,
+   grid/schema/pipeline, or this D2--D7 package.
 2. After GF5, choose D2 path A (validation-first open ocean) or B
    (all-surface, pending land-validation evidence).
 3. Then authorize only a targeted public terms/lineage and baseline/radius

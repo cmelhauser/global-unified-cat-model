@@ -1,8 +1,8 @@
 # Phase 1 initial evidence synthesis
 
 Status: evidence gate, TC-local intent, all-peril GF0/GF1/GF2/GF3, and
-synthetic GF4-A accepted; GF4-DP-01 review-package preparation authorized;
-proposed H01 study and deferred GF5 pause all regional/peril D2--D7 packages
+synthetic GF4-A accepted; H01 research design accepted with a hard
+pre-execution hold; deferred GF5 pauses all regional/peril D2--D7 packages
 Evidence date: 2026-08-09
 Status refreshed: 2026-08-10
 AI contributor: theonlymuffinbot
@@ -67,11 +67,15 @@ data register links each research lead or screen-out finding to its evidence.
    and [0008](decisions/0008-gf2-global-source-role-governance.md) accept GF1/GF2
    governance only. None selects data or advances a peril package.
 5. [Decision 0009](decisions/0009-gf4dp01-package-preparation-authorization.md)
-   authorizes preparation only of the proposed [H01 review package](GF4_DP_01_REVIEW_PACKAGE.md).
-   Obtain its separate disposition and complete GF5 before resolving product-
-   level terms/access and source roles, validation/UQ/baseline, then compatible
-   grid/schema/manifest decisions for a peril-local package before any fitting
-   or download.
+   authorized preparation of the [H01 review package](GF4_DP_01_REVIEW_PACKAGE.md),
+   and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
+   accepts its research design with a hard pre-execution hold. Complete and
+   explicitly owner-approve its separate
+   [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) before any study may
+   be considered for execution. No provider terms, credentials, requests,
+   retrieval, cache, analysis/results, global source/product selection, GF5,
+   grid/schema/pipeline, or peril D2--D7 decision is authorized by design
+   acceptance.
 6. Use [the decision register](DECISION_REGISTER.md),
    [Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md), and
    [pilot package](PILOT_DECISION_PACKAGE.md) as the authoritative sequence.

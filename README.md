@@ -39,12 +39,15 @@ authorizes a synthetic, no-primary-data protocol rehearsal only.
 [Decision 0007](docs/decisions/0007-gf1-global-variable-governance.md) and
 [Decision 0008](docs/decisions/0008-gf2-global-source-role-governance.md)
 accept GF1 and GF2 **governance only**. [Decision 0009](docs/decisions/0009-gf4dp01-package-preparation-authorization.md)
-authorizes preparation of the proposed
-[GF4-DP-01-H01 review package](docs/GF4_DP_01_REVIEW_PACKAGE.md), not its
-data-bearing study. H01 remains unaccepted. No source or product is selected,
-no terms or credentials are accepted, and no retrieval, grid, schema, cache,
-method, peril work, or science stage is authorized. GF5 and all peril-local
-D2--D7 packages remain deferred or paused.
+authorized review-package preparation. [Decision 0010](docs/decisions/0010-gf4dp01-h01-design-acceptance.md)
+accepts the [GF4-DP-01-H01 research design](docs/GF4_DP_01_REVIEW_PACKAGE.md)
+with a hard pre-execution hold. H01 candidate sources have proposed roles
+within that design only; this is not a global source or product acceptance. No
+provider terms or credentials are accepted, and no data retrieval, cache,
+analysis, scientific result, GF5 handoff, or peril-local D2--D7 work is
+authorized. The sole next bounded task is to complete and obtain owner approval
+for the [H01 execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md), then
+stop.
 
 ---
 
@@ -103,9 +106,10 @@ python3 run_pipeline.py --dry-run
 | Doc | Purpose |
 |-----|---------|
 | [`docs/PLAN.md`](docs/PLAN.md) | Master plan — research corpus → algorithms → pipeline → validation |
-| [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | All-peril GF0 sequence, accepted GF1/GF2/GF3 governance and GF4-A controls, and the proposed GF4-DP gate |
-| [`docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md`](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the separately proposed GF4-DP study |
-| [`docs/GF4_DP_01_REVIEW_PACKAGE.md`](docs/GF4_DP_01_REVIEW_PACKAGE.md) | Proposed H01 context-only data-bearing-study package; preparation is authorized, execution is not |
+| [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | All-peril GF0 sequence, accepted GF1/GF2/GF3 governance and GF4-A controls, and the H01 pre-execution hold |
+| [`docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md`](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the H01 design decision |
+| [`docs/GF4_DP_01_REVIEW_PACKAGE.md`](docs/GF4_DP_01_REVIEW_PACKAGE.md) | Accepted H01 research design; candidate sources have H01-scoped proposed roles only |
+| [`docs/GF4_DP_01_EXECUTION_MANIFEST.md`](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | Required pre-execution manifest: complete and obtain owner approval, then stop |
 | [`docs/GF4_CONTROLLED_STUDY_PACKAGE.md`](docs/GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted synthetic GF4-A scope and data-bearing GF4-DP-01 acceptance requirements |
 | [`docs/GLOBAL_VARIABLE_ONTOLOGY.md`](docs/GLOBAL_VARIABLE_ONTOLOGY.md) | Accepted source-agnostic GF1 governance; no variable, product, or method selection |
 | [`docs/REANALYSIS_SELECTION_PROTOCOL.md`](docs/REANALYSIS_SELECTION_PROTOCOL.md) | Accepted GF2 source-role governance; no source, terms, or validation selection |
@@ -125,6 +129,7 @@ python3 run_pipeline.py --dry-run
 | [`docs/decisions/0007-gf1-global-variable-governance.md`](docs/decisions/0007-gf1-global-variable-governance.md) | Accepted GF1 physical-variable and leakage governance only |
 | [`docs/decisions/0008-gf2-global-source-role-governance.md`](docs/decisions/0008-gf2-global-source-role-governance.md) | Accepted GF2 source-role, terms, and lineage governance only |
 | [`docs/decisions/0009-gf4dp01-package-preparation-authorization.md`](docs/decisions/0009-gf4dp01-package-preparation-authorization.md) | Scope-limited authorization to prepare the proposed GF4-DP-01 review package only |
+| [`docs/decisions/0010-gf4dp01-h01-design-acceptance.md`](docs/decisions/0010-gf4dp01-h01-design-acceptance.md) | Accepted H01 research design with a hard pre-execution hold; no execution authority |
 | [`docs/PRE_DECISION_READINESS.md`](docs/PRE_DECISION_READINESS.md) | Final readiness audit and no-go boundaries |
 | [`docs/PILOT_DECISION_PACKAGE.md`](docs/PILOT_DECISION_PACKAGE.md) | Required D2--D7 peril-local decision template |
 | [`docs/methodology.md`](docs/methodology.md) | Corpus- and decision-backed methods (currently intentionally unselected) |

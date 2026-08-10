@@ -9,9 +9,9 @@ with Christopher Melhauser. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
 Last updated: 2026-08-10 (D1 TC intent retained; GF0/GF3, synthetic-only
-GF4-A, and GF1/GF2 governance accepted; Decision 0009 authorizes GF4-DP-01
-review-package preparation only; proposed data-bearing H01 remains unaccepted;
-GF5 and D2--D7 deferred/paused).
+GF4-A, and GF1/GF2 governance accepted; Decision 0010 accepts the GF4-DP-01
+H01 research design with a hard pre-execution hold. Candidate sources have
+H01-scoped proposed roles only; execution, GF5, and D2--D7 remain blocked.)
 
 ## What this project is
 
@@ -80,14 +80,21 @@ stages are implemented.
    `docs/decisions/0007-gf1-global-variable-governance.md` →
    `docs/decisions/0008-gf2-global-source-role-governance.md` →
    `docs/decisions/0009-gf4dp01-package-preparation-authorization.md` →
+   `docs/decisions/0010-gf4dp01-h01-design-acceptance.md` →
+   `docs/GF4_DP_01_REVIEW_PACKAGE.md` →
+   `docs/GF4_DP_01_EXECUTION_MANIFEST.md` →
    `docs/DECISION_REGISTER.md` → `docs/PLAN.md` → relevant docs. Decision
    0004 governs all-peril sequencing; Decision 0005 accepts GF3 governance and
    Decision 0006 permits only synthetic/no-primary-data GF4-A checks.
    Decisions 0007 and 0008 accept governance only; Decision 0009 permits
-   preparation of the proposed H01 review package only. Decision 0003 is a
-   paused TC-only branch. Before proposing any GF4-DP review or regional/peril
-   work, also read `docs/GLOBAL_FOUNDATION_PLAN.md`,
-   `docs/GF4_DP_01_REVIEW_PACKAGE.md`, `docs/PERIL_DEPENDENCY_MAP.md`, and,
+   review-package preparation; Decision 0010 accepts H01's research design
+   only, subject to a hard pre-execution hold. Candidate sources retain
+   H01-scoped proposed roles and are not globally accepted. Complete and obtain
+   owner approval for the execution manifest, then stop; do not infer execution
+   authority. Decision 0003 is a paused TC-only branch. Before proposing any
+   GF4-DP review or regional/peril work, also read
+   `docs/GLOBAL_FOUNDATION_PLAN.md`, `docs/GF4_DP_01_REVIEW_PACKAGE.md`,
+   `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, `docs/PERIL_DEPENDENCY_MAP.md`, and,
    after it is accepted, the applicable `docs/GLOBAL_CONTEXT_CONTRACT.md`.
 2. Prefer corpus-backed method choices; flag missing citations.
 3. Only after the applicable decisions are accepted, implement the smallest
@@ -101,11 +108,14 @@ Use `docs/AGENT_OPERATING_MODEL.md` when dividing work. Give each agent a
 bounded deliverable and exclusive file ownership. Keep a single writer for
 shared contracts, constants, plans, methodology, data indexes, CI, and package
 configuration. Research agents collect comparable evidence. GF0 applies to
-every in-scope peril. GF1, GF2, and GF3 governance are accepted, while
-Decision 0006 authorizes only a synthetic/no-primary-data rehearsal and
-Decision 0009 authorizes only review-package documents for proposed
-GF4-DP-01-H01. The data-bearing study remains unaccepted: no source or product
-is selected, no terms outcome, retrieval, cache, grid, schema, method, or peril
-work is authorized. Every later regional or peril package must declare its
-applicable Global Context Contract and dependency-map boundaries. Only GF5 plus
-a compatible accepted D2--D7 package authorizes a peril science implementation.
+every in-scope peril. GF1, GF2, and GF3 governance are accepted, while Decision
+0006 authorizes only a synthetic/no-primary-data rehearsal. Decision 0010
+accepts the H01 research design with a hard pre-execution hold; its candidate
+source roles are proposed within H01 only and are not a global source or product
+acceptance. No provider terms or credentials are accepted, and no data
+retrieval, cache, analysis, scientific result, GF5 handoff, or peril D2--D7 work
+is authorized. The next bounded task is to complete and obtain owner approval
+for `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, then stop. Every later regional or
+peril package must declare its applicable Global Context Contract and
+dependency-map boundaries. Only GF5 plus a compatible accepted D2--D7 package
+authorizes a peril science implementation.

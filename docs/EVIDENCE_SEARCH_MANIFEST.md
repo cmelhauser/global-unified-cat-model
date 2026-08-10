@@ -1,8 +1,8 @@
 # Evidence-pass provenance manifest
 
 Status: record of completed initial, recency, TC-pilot, and Global Foundation
-evidence passes; GF1/GF2/GF3 governance accepted; proposed H01 remains
-unaccepted
+evidence passes; GF1/GF2/GF3 governance accepted; H01 research design accepted
+with a hard pre-execution hold
 Coverage cutoff: 2026-08-10
 AI contributor: theonlymuffinbot
 
@@ -56,9 +56,13 @@ are synthesized in [PHASE_1_SYNTHESIS.md](PHASE_1_SYNTHESIS.md) and
 - No universal reanalysis, global variable list, regional partition, raw
   correlation interpretation, causal graph, or generative dependence model is
   accepted. GF0/GF1/GF2/GF3 governance is accepted for all perils; GF4-A is a
-  synthetic/no-primary-data rehearsal only; and Decision 0009 authorizes
-  documents-only preparation of proposed H01. The data-bearing study, GF5, and
-  later peril packages retain the remaining work as decision-gated.
+  synthetic/no-primary-data rehearsal only; and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
+  accepts the H01 research design with a hard pre-execution hold. Its candidate
+  sources are study-scoped design roles only, not global product selections.
+  The separate [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), study
+  execution, GF5, and later peril packages retain the remaining work as
+  decision-gated; no terms, credentials, requests, retrieval, cache, analysis,
+  result, grid, schema, or pipeline is authorized by this evidence record.
 - ERA5-Land inherits ERA5 forcing; IMERG Final has documented ERA5/MERRA-2/GPCC
   dependencies; JRA-3Q and ESA CCI soil-moisture terms require intended-use
   review. Cross-product agreement is not independent validation by default.

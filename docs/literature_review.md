@@ -7,8 +7,13 @@ links evidence cards; it is not a substitute for them. No proposed method enters
 [Decision 0008](decisions/0008-gf2-global-source-role-governance.md) accept
 governance only: evidence cards and products remain unselected unless a later,
 source-specific decision says otherwise. [Decision 0009](decisions/0009-gf4dp01-package-preparation-authorization.md)
-permits preparation only of the proposed/unaccepted GF4-DP-01 H01 review
-package; it does not admit a product or authorize data access.
+authorized preparation of the H01 package, and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
+accepts its research design under a hard pre-execution hold. Only NOAA OISST
+v2.1, ERA5 monthly pressure levels, and MERRA-2 `M2IMNPASM_5.12.4` have
+H01-scoped candidate design roles; none is a globally selected or accepted
+source. The owner must approve the [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md)
+before terms, credentials, access, requests, checksums, retention, or retrieval;
+the design acceptance does not authorize analysis or scientific results.
 Legacy decision identifiers retained by evidence cards are shorthand only; see
 [PERIL_DEPENDENCY_MAP.md](PERIL_DEPENDENCY_MAP.md) for the canonical all-peril
 mapping and boundaries. A future per-peril implementation requires the accepted
@@ -19,11 +24,11 @@ decisions; this index selects no data or method.
 
 | Evidence card | Citation | GUCM-H use | Status |
 |---|---|---|---|
-| [ERA5 global reanalysis](research_corpus/shared/2020_hersbach_era5_global_reanalysis.md) | Hersbach et al. (2020), [doi:10.1002/qj.3803](https://doi.org/10.1002/qj.3803) | Candidate shared conditioning/cache input | Unselected; GF2 governance accepted (Decision 0008), source-role/terms decision pending |
-| [MERRA-2 global reanalysis](research_corpus/shared/2017_gelaro_merra2.md) | Gelaro et al. (2017), [doi:10.1175/JCLI-D-16-0758.1](https://doi.org/10.1175/JCLI-D-16-0758.1) | Cross-reanalysis structural-sensitivity option | Unselected; GF2 governance accepted (Decision 0008), source-role/terms decision pending |
+| [ERA5 global reanalysis](research_corpus/shared/2020_hersbach_era5_global_reanalysis.md) | Hersbach et al. (2020), [doi:10.1002/qj.3803](https://doi.org/10.1002/qj.3803) | Candidate shared conditioning/cache input | Unselected globally; only the distinct ERA5 monthly pressure-level collection has an H01-scoped design role, execution-held by Decision 0010 |
+| [MERRA-2 global reanalysis](research_corpus/shared/2017_gelaro_merra2.md) | Gelaro et al. (2017), [doi:10.1175/JCLI-D-16-0758.1](https://doi.org/10.1175/JCLI-D-16-0758.1) | Cross-reanalysis structural-sensitivity option | Unselected globally; only `M2IMNPASM_5.12.4` has an H01-scoped design role, execution-held by Decision 0010 |
 | [ERA5-Land land-surface reanalysis](research_corpus/shared/2021_munoz_sabater_era5_land.md) | Muñoz-Sabater et al. (2021), [doi:10.5194/essd-13-4349-2021](https://doi.org/10.5194/essd-13-4349-2021) | ERA5-forced land diagnostic/refinement option | Unselected; GF2 governance accepted (Decision 0008), source-role/terms decision pending |
 | [JRA-3Q global reanalysis](research_corpus/shared/2025_jma_jra3q.md) | Kosaka et al. (2024), [doi:10.2151/jmsj.2024-004](https://doi.org/10.2151/jmsj.2024-004); JMA (2025) | Long-record sensitivity option | Unselected; GF2 governance accepted (Decision 0008), terms/intended-use decision pending |
-| [NOAA OISST v2.1](research_corpus/shared/2026_noaa_oisst-v21.md) | Huang et al. (2020), [doi:10.25921/RE9P-PT57](https://doi.org/10.25921/RE9P-PT57) | SST observational-anchor or diagnostic/sensitivity option | Unselected; GF2 governance accepted (Decision 0008), terms/lineage decision pending |
+| [NOAA OISST v2.1](research_corpus/shared/2026_noaa_oisst-v21.md) | Huang et al. (2020), [doi:10.25921/RE9P-PT57](https://doi.org/10.25921/RE9P-PT57) | SST observational-anchor or diagnostic/sensitivity option | Unselected globally; H01-scoped monthly-context design candidate only, execution-held by Decision 0010 |
 | [ESA CCI Soil Moisture v09.2](research_corpus/shared/2026_esa_cci-soil-moisture-v092.md) | ESA CCI (2026); Gruber et al. (2019), [doi:10.5194/essd-11-717-2019](https://doi.org/10.5194/essd-11-717-2019) | Long-record land-state diagnostic/sensitivity option | Unselected; GF2 governance accepted (Decision 0008), terms/lineage decision pending |
 | [NASA SMAP SPL3SMP v9](research_corpus/shared/2026_nasa_smap-spl3smp-v09.md) | O'Neill et al. (2023), [doi:10.5067/4XXOGX0OOW1S](https://doi.org/10.5067/4XXOGX0OOW1S) | Recent satellite land-state diagnostic/sensitivity option | Unselected; GF2 governance accepted (Decision 0008), terms/lineage decision pending |
 | [Compound-event typology](research_corpus/shared/2020_zscheischler_compound_event_typology.md) | Zscheischler et al. (2020), [doi:10.1038/s43017-020-0060-z](https://doi.org/10.1038/s43017-020-0060-z) | ClimateState/dependence-contract scope | Candidate; decision required |
@@ -51,7 +56,7 @@ is accepted. This label never grants a product data role; see the
 | Tropical cyclone | [ERA5 for TC](research_corpus/tc/2020_hersbach_era5-global-reanalysis.md) | Candidate conditioning input and limitations | Candidate; decision required |
 | Tropical cyclone | [Physics-based downscaling](research_corpus/tc/2023_lin_physics-based-downscaling.md) | Physics/statistics comparator option | Candidate; baseline decision required |
 | Tropical cyclone | [TC-GEN ML downscaling](research_corpus/tc/2024_jing_tc-gen.md) | State-of-the-art ML comparator architecture | Candidate; ML eligibility gate required |
-| Tropical cyclone | [Environmental vertical-wind-shear review](research_corpus/tc/2024_rios-berrios_tc-environmental-vertical-wind-shear.md) | Lifecycle-aware TC physical-context and leakage boundaries | Unselected evidence; GF1 governance accepted (Decision 0007), variable/source decision pending |
+| Tropical cyclone | [Environmental vertical-wind-shear review](research_corpus/tc/2024_rios-berrios_tc-environmental-vertical-wind-shear.md) | Lifecycle-aware TC physical-context and leakage boundaries | Unselected evidence; H01's execution-held context design does not select a TC source, method, or result |
 | Tropical cyclone | [Global parametric wind reconstruction](research_corpus/tc/2018_tan_global-parametric-wind-hazard.md) | Global historical footprint baseline family and land/uncertainty limits | Candidate; baseline and validation decision required |
 | Tropical cyclone | [NASA CYGNSS Level 2 ocean winds](research_corpus/tc/2024_nasa_cygnss-l2-ocean-winds.md) | Open-ocean independent footprint-validation candidate | Audited lead; terms/lineage decision required |
 | Tropical cyclone | [NOAA NBS v2 blended sea winds](research_corpus/tc/2022_saha_nbs-v2-tc-winds.md) | Conditional global open-ocean field-validation candidate | Audited lead; terms/lineage decision required |
@@ -63,7 +68,7 @@ is accepted. This label never grants a product data role; see the
 | Severe convection/hail | [Global very-large-hail reconstruction](research_corpus/hail/2026_battaglioli_global-very-large-hail.md) | Global target/transferability comparison evidence | Candidate; target distinction required |
 | Severe convection/hail | [NASA passive-microwave climatology](research_corpus/hail/2026_nasa_passive-microwave-hail-climatology.md) | Mission-aware global climatological comparison | Candidate; product audit and role decision required |
 | Flood | [Flood options](research_corpus/flood/2026_theonlymuffinbot_flood-options.md) | Hazard-variable, input, baseline, and validation options | Candidate; decision required |
-| Flood | [Riverine/coastal flood-modeling review](research_corpus/flood/2023_jafarzadegan_riverine-coastal-flood-modeling.md) | Riverine/coastal process and endpoint/interface boundaries | Unselected evidence; GF1 governance accepted (Decision 0007), variable/source decision pending |
+| Flood | [Riverine/coastal flood-modeling review](research_corpus/flood/2023_jafarzadegan_riverine-coastal-flood-modeling.md) | Riverine/coastal process and endpoint/interface boundaries | Unselected evidence; H01's execution-held context design does not advance flood source, method, or result decisions |
 | Flood | [CEMS GloFAS v5 reanalysis](research_corpus/flood/2026_ecmwf_glofas-v5-reanalysis.md) | Exact-version hydrological lineage and non-circular-validation evidence | Unselected; GF2 governance accepted (Decision 0008), source-role decision pending |
 | Flood | [Global Flood Database](research_corpus/flood/2021_tellman_global-flood-database.md) | Event-footprint candidate and licence screen | Not eligible pending licence resolution |
 | Flood | [Copernicus Global Flood Monitoring v4](research_corpus/flood/2024_copernicus_global-flood-monitoring.md) | Uncertainty-aware extent-validation candidate | Candidate; product audit and cause boundary required |

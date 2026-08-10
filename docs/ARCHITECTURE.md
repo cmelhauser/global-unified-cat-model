@@ -84,11 +84,15 @@ source-role and lineage boundary, native-support/analysis crosswalk rules,
 blocked validation and uncertainty plan, and the distinction between
 descriptive association and a future generative dependence model. The
 [all-peril dependency map](PERIL_DEPENDENCY_MAP.md) supplies the required
-peril/interface exclusions. GF0/GF1/GF2/GF3, synthetic GF4-A, and H01 package
-preparation authorize neither data retrieval nor code; a controlled numerical
-study needs a separate acceptance of its exact proposed
-[GF4-DP-01 H01 package](GF4_DP_01_REVIEW_PACKAGE.md). A production cache,
-output grid, schema, and peril stage remain later GF5-linked/D2--D7-gated.
+peril/interface exclusions. GF0/GF1/GF2/GF3 and synthetic GF4-A authorize
+neither data retrieval nor code. [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
+accepts the H01 research design only, with a hard pre-execution hold pending a
+separate completed, owner-approved
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). H01 candidate sources
+have study-scoped design roles only and are not global product selections. No
+provider terms, credentials, requests, retrieval, cache, numerical analysis or
+result, grid, schema, or pipeline is authorized. A production cache, output
+grid, schema, and peril stage remain later GF5-linked/D2--D7-gated.
 
 ## Current state
 

@@ -30,12 +30,16 @@ integration, not parallel editing of the same scientific decision.
 5. A reviewer agent verifies citations, public-data status, sparse safety, and
    test evidence before the integrator runs the mandatory quality gate.
 
-Official landing-page, terms, and metadata checks are permitted in a data-audit
-memo before data-bearing GF4-DP/D4. Credentials acceptance, primary-data retrieval, cache
-creation, and persistent artifacts are prohibited until either an accepted
-data-bearing GF4-DP package authorizes its exact controlled global research
-study, or an accepted
-GF5 handoff plus compatible D2--D7 package authorizes the named peril use.
+Read-only official landing-page, terms, and metadata citation checks may be
+recorded in a data-audit memo before data-bearing GF4-DP/D4; they are not a
+terms conclusion or access authorization. Decision 0010 accepts the H01 research
+design, but imposes a hard pre-execution hold: credentials acceptance,
+primary-data retrieval, cache creation, and persistent artifacts remain
+prohibited until a separate
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) is completed and
+explicitly owner-approved for that exact controlled study. An accepted GF5
+handoff plus a compatible D2--D7 package is still required for any named
+peril use.
 
 ## Recommended execution waves
 
@@ -48,9 +52,12 @@ the Global Foundation plan, methodology, indexes, data inventory, decision
 records, and the [all-peril dependency map](PERIL_DEPENDENCY_MAP.md). GF0 is
 accepted; GF1/GF2 governance is accepted through Decisions 0007/0008; GF3
 governance is accepted through Decision 0005; and Decision 0006 permits only a
-synthetic/no-primary-data GF4-A rehearsal. Decision 0009 authorizes documents-
-only preparation of proposed H01. This wave produces no source selection,
-terms conclusion, data retrieval, grid, cache, code, numerical result, or
+synthetic/no-primary-data GF4-A rehearsal. Decision 0009 authorized H01
+package preparation, and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
+accepts its research design with a hard pre-execution hold. Candidate sources
+have H01-scoped design roles only; they are not global product selections. This
+wave produces no provider-terms conclusion, credential acceptance, request,
+retrieval, cache, code, numerical analysis/result, grid, schema, pipeline, or
 generative dependence model.
 
 **Wave 1 — evidence (6–8 agents):** six peril corpus lanes, one shared
@@ -59,8 +66,10 @@ their summaries into the review and inventory.
 
 **Wave 2 — design (up to 4 agents):** a shared-contract author, a validation/UQ
 author, an engineering feasibility reviewer, and an independent research
-reviewer. The all-peril GF5 handoff and a peril-local D2--D7 package remain
-separate human approval gates.
+reviewer. The next H01 gate is completion and explicit owner approval of its
+separate execution manifest; design acceptance is not execution approval. The
+all-peril GF5 handoff and a peril-local D2--D7 package remain separate human
+approval gates.
 
 **Wave 3 — vertical slice (3 agents):** one Stage-01 implementation owner, one
 contract/test owner, and one documentation/validation owner. A fourth agent may
@@ -76,9 +85,11 @@ exercise only demonstrably synthetic, no-primary-data fixtures, manifest
 fields, chunk/tile budgets, split/purge handling, multiplicity controls, and
 sparse-safety checks. No
 source, credentials, primary data, cache, numerical result, shared contract,
-or peril model is allowed. A later data-bearing GF4-DP wave needs a separate
-acceptance of its exact proposed package; H01 preparation under Decision 0009
-does not provide that acceptance.
+or peril model is allowed. H01's design acceptance under Decision 0010 does
+not lift those restrictions: only a completed, explicitly owner-approved
+execution manifest could authorize its exact controlled study, and it would
+still not authorize GF5, a grid, schema, pipeline, production cache, or a
+peril package.
 
 ## Agent task template
 

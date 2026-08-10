@@ -35,11 +35,11 @@ repository alone.
 
 **Status:** complete for the initial, recency, targeted TC-pilot, and Global
 Foundation evidence passes; D0/D1/GF0/GF1/GF2/GF3 are accepted, as is the
-narrow synthetic/no-primary-data GF4-A rehearsal. Decision 0009 authorizes
-review-package preparation only; the proposed GF4-DP-01 H01 data-bearing study
-remains unaccepted and precedes GF5 and every paused regional/peril D2--D7
-package, whose support, terms, independent-validation, and complete-baseline
-decisions remain open.
+narrow synthetic/no-primary-data GF4-A rehearsal. Decision 0010 accepts the
+GF4-DP-01 H01 research design with a hard pre-execution hold pending a separate
+completed, explicitly owner-approved execution manifest. It precedes GF5 and
+every paused regional/peril D2--D7 package, whose support, terms,
+independent-validation, and complete-baseline decisions remain open.
 
 Run the parallel evidence wave described in the agent operating model.
 
@@ -64,12 +64,14 @@ they can become accepted sources/retrieval authorizations.
 ### 1A. Global Foundation — required before regional/peril pilot design
 
 **Status:** GF0/GF1/GF2/GF3 governance is accepted, and Decision 0006 accepts
-only a synthetic/no-primary-data GF4-A rehearsal. Decision 0009 authorizes
-documents-only preparation of the proposed [GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md);
-the data-bearing study itself remains unaccepted. The accepted global
-retrospective TC intent remains valid but is paused before its D2 endpoint
-choice. Common global variables, reanalysis roles, dependence research, and
-regionalization come first for every in-scope peril.
+only a synthetic/no-primary-data GF4-A rehearsal. Decision 0010 accepts the
+[GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) as a research
+design, with a hard pre-execution hold pending a separate completed, explicitly
+owner-approved [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Candidate
+sources have H01-scoped design roles only, not global product selection. The
+accepted global retrospective TC intent remains valid but is paused before its
+D2 endpoint choice. Common global variables, reanalysis roles, dependence
+research, and regionalization come first for every in-scope peril.
 
 Complete the Global Foundation sequence in
 [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md):
@@ -87,12 +89,14 @@ Complete the Global Foundation sequence in
    serial clustering, and cross-region concurrence; it must not create a
    universal correlation matrix or a generative dependence model.
 4. The [GF4 package](GF4_CONTROLLED_STUDY_PACKAGE.md) separates the accepted
-   synthetic/no-primary-data GF4-A rehearsal from the proposed
-   [GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md). Decision 0009
-   authorizes H01 documentation only; GF4-A and H01 preparation cannot retrieve
-   data or produce a scientific result. Only a later explicit acceptance of
-   H01 can consider its manifested study. Neither is a production cache or
-   peril implementation authorization.
+   synthetic/no-primary-data GF4-A rehearsal from the H01 research design
+   accepted by [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md).
+   The design has a hard pre-execution hold: a separate
+   [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must be completed and
+   explicitly owner-approved before any study may be considered for execution.
+   Neither GF4-A nor H01 design acceptance authorizes provider terms,
+   credentials, requests, retrieval, cache, analysis/results, a global source
+   product, grid, schema, pipeline, GF5, or peril implementation.
 5. Review a versioned Global Context Contract (GF5) that later peril-local
    packages may reference.
 
@@ -102,11 +106,11 @@ regionalization protocol with blocked-validation and uncertainty controls; a
 linked all-peril dependency map; and a documented boundary between descriptive
 global research and later generative multi-peril/UQ work. These artifacts are
 assembled in [the owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md).
-No output grid, cache, schema, or science-stage work is authorized by GF1,
-GF2, GF3, the accepted GF4-A rehearsal, or H01 package preparation. Primary
-data remain blocked unless a later accepted GF4-DP-01 package permits its exact
-controlled study; peril implementation still requires the GF5 handoff and a
-compatible accepted D2--D7 package.
+No output grid, cache, schema, pipeline, or science-stage work is authorized
+by GF1, GF2, GF3, the accepted GF4-A rehearsal, or H01 design acceptance.
+Primary data remain blocked until a separate H01 execution manifest is both
+complete and explicitly owner-approved; even then, peril implementation still
+requires the GF5 handoff and a compatible accepted D2--D7 package.
 
 ### 1B. Pilot decision package — required before implementation
 
@@ -126,8 +130,9 @@ authorization.
 **Hard stop:** do not accept credentials, retrieve primary data, create a
 cache, write a schema producer, select a numeric grid, or implement a science
 stage until the all-peril GF5 handoff and compatible D2--D7 package are
-accepted. Official landing-page, terms, and metadata checks remain permissible
-research activity before D4.
+accepted. Read-only official landing-page, terms, and metadata citation checks
+may inform a future D4 audit, but they do not accept provider terms or confer
+access authorization.
 
 **Required package artifacts:** a source-lineage map, validation
 pre-registration, operational-versus-retrospective/as-of policy, contract test
@@ -140,10 +145,11 @@ After GF5 and a compatible D2--D7 peril-local package are accepted, add versione
 sparse events, artifacts, runs, features, and validation results. Define grid
 identity, coordinate convention, missing-data policy, units/time standard,
 deterministic randomness, checksum policy, and data-retention layout.
-Implement a shared context cache only when an accepted data-bearing GF4-DP
-package specifically authorizes its controlled global study, or when an
-accepted GF5 handoff and compatible peril-local D2--D7 package (including D4)
-authorize the named use. GF4-A never authorizes a cache.
+Do not implement a shared context cache under the present H01 design
+acceptance. Any future non-production artifact for an H01 study would require
+its own completed, explicitly owner-approved execution manifest, while a
+production shared cache still requires an accepted GF5 handoff and compatible
+peril-local D2--D7 package (including D4). GF4-A never authorizes a cache.
 Never assume ERA5 or ERA5-Land is automatically that cache.
 
 Use the accepted Global Context Contract, if one exists, as the semantic input
@@ -219,9 +225,11 @@ The canonical dependency order is maintained in
 2. Accepted Global Foundation charter (GF0), all-peril variable governance
    (GF1), source-role governance (GF2), and dependence/regionalization
    governance (GF3).
-3. Run only the accepted synthetic GF4-A rehearsal and prepare the proposed
-   H01 review package under Decision 0009; obtain a separate H01 disposition
-   before the Global Context Contract/evidence handoff (GF5).
+3. Run only the accepted synthetic GF4-A rehearsal and retain the H01 design
+   under its hard pre-execution hold. Complete and explicitly owner-approve its
+   separate execution manifest before any H01 study can be considered for
+   execution; only later study evidence and independent review can inform the
+   Global Context Contract/evidence handoff (GF5).
 4. Peril-local bounded intent (D1-equivalent; Decision 0002 is the already
    accepted TC branch), then endpoint and minimum provenance/support contract
    (D2--D3).
@@ -243,9 +251,13 @@ and handoff model.
 
 ## Immediate next action
 
-D0/D1/GF0/GF1/GF2/GF3 and synthetic GF4-A are accepted. The proposed
-[GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) is prepared under
-Decision 0009 but is not accepted for data-bearing work. Do not add a
-reanalysis download stage, grid selection, production cache, or peril
-implementation until an exact data-bearing GF4-DP package (if pursued), GF5,
-and the later compatible D2--D7 package are accepted.
+D0/D1/GF0/GF1/GF2/GF3 and synthetic GF4-A are accepted. The
+[GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) is accepted as a
+research design by [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md),
+but is under a hard pre-execution hold pending a separate completed,
+explicitly owner-approved
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Do not accept provider
+terms or credentials, issue requests, retrieve data, create a cache, analyze
+data, publish results, select a global product, add a reanalysis download
+stage, select a grid, define a schema/pipeline, begin GF5, or implement a peril
+until the applicable later gates are satisfied.

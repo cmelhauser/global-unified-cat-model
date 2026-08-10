@@ -13,14 +13,19 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    `docs/decisions/0007-gf1-global-variable-governance.md`,
    `docs/decisions/0008-gf2-global-source-role-governance.md`,
    `docs/decisions/0009-gf4dp01-package-preparation-authorization.md`,
+   `docs/decisions/0010-gf4dp01-h01-design-acceptance.md`,
+   `docs/GF4_DP_01_REVIEW_PACKAGE.md`,
+   `docs/GF4_DP_01_EXECUTION_MANIFEST.md`,
    `docs/DECISION_REGISTER.md`, and `docs/PLAN.md` before implementing.
    Decision 0004 governs all-peril sequencing; Decision 0005 accepts GF3
    governance and Decision 0006 permits only the synthetic/no-primary-data
    GF4-A rehearsal. Decisions 0007 and 0008 accept GF1/GF2 governance only;
-   Decision 0009 permits preparation of the proposed H01 review package only.
-   Decision 0003 is a paused TC-only branch. When Global Foundation work is
-   active, also read `docs/GLOBAL_FOUNDATION_PLAN.md`,
-   `docs/GF4_DP_01_REVIEW_PACKAGE.md`, and
+   Decision 0009 permits H01 review-package preparation and Decision 0010
+   accepts the H01 research design with a hard pre-execution hold. Candidate
+   sources retain H01-scoped proposed roles only. Decision 0003 is a paused
+   TC-only branch. When Global Foundation work is active, also read
+   `docs/GLOBAL_FOUNDATION_PLAN.md`, `docs/GF4_DP_01_REVIEW_PACKAGE.md`,
+   `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, and
    `docs/PERIL_DEPENDENCY_MAP.md`.
 2. Prefer research-corpus-backed methods; cite sources.
 3. Keep sparse event representation; import constants from `scripts/_config.py`.
@@ -32,17 +37,20 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
 8. Use `docs/AGENT_OPERATING_MODEL.md` for parallel work; preserve single-writer
    ownership for shared contracts, constants, indexes, CI, and dependency files.
 9. Apply the accepted GF1/GF2/GF3 governance under the accepted GF0 charter.
-   Decision 0006 permits only synthetic/no-primary-data GF4-A checks, and
-   Decision 0009 permits only preparation of the proposed
-   `GF3-H01-ocean-atmosphere-sst-wind-difference-context-v0.1` review package.
-   The data-bearing GF4-DP study remains unaccepted: do not select a source or
-   product, accept terms or credentials, retrieve data, create a cache, choose
-   a grid or schema, claim a method or result, or begin peril work. A peril
-   science stage, primary input, grid choice, schema, or methodology claim
-   requires an accepted GF5 handoff plus a compatible accepted D2--D7
-   peril-local package. This applies to every in-scope peril; each package must
-   declare which accepted Global Context Contract roles it consumes or excludes
-   and which cross-peril relationships remain diagnostic only.
+   Decision 0006 permits only synthetic/no-primary-data GF4-A checks. Decision
+   0010 accepts the research design for
+   `GF3-H01-ocean-atmosphere-sst-wind-difference-context-v0.1`, but imposes a
+   hard pre-execution hold. Its candidate sources are H01-scoped proposed roles,
+   not a global source or product acceptance. Do not accept provider terms or
+   credentials, retrieve data, create a cache, analyze data, claim a scientific
+   result, advance GF5, or begin peril-local D2--D7 work. The only next task is
+   to complete and obtain owner approval for
+   `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, then stop. A peril science stage,
+   primary input, grid choice, schema, or methodology claim still requires an
+   accepted GF5 handoff plus a compatible accepted D2--D7 peril-local package.
+   This applies to every in-scope peril; each package must declare which
+   accepted Global Context Contract roles it consumes or excludes and which
+   cross-peril relationships remain diagnostic only.
 
 ## Never do
 

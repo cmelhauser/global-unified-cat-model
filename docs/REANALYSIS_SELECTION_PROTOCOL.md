@@ -1,20 +1,25 @@
 # Reanalysis and global-source selection protocol
 
-Status: accepted governance — [Decision 0008](decisions/0008-gf2-global-source-role-governance.md); no source, source role, terms conclusion, or retrieval accepted
+Status: accepted GF2 governance; [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the H01 research design under a hard pre-execution hold; no source/product is globally selected or accepted, and no retrieval is authorized
 Date: 2026-08-10
 Governance authority: GF2, accepted by Decision 0008
 
 ## Core rule
 
 Select source roles, not one universal “best” reanalysis. Decision 0008 accepts
-the source-admission governance in this protocol; it does not advance any
-product beyond a research lead or accept a source role, terms conclusion,
-credential, request, or retrieval. Only a separately accepted **data-bearing**
-GF4-DP study package, or an accepted GF5-linked peril D4 package, may authorize
-an exact version, terms conclusion, role, and provenance policy for use.
-Decision 0006's synthetic GF4-A rehearsal cannot promote a source. Decision
-0009 permits review-package preparation only for the proposed/unaccepted
-[GF4-DP-01 H01 package](GF4_DP_01_REVIEW_PACKAGE.md).
+the source-admission governance in this protocol; it does not globally select
+or accept any product, source role, terms conclusion, credential, request, or
+retrieval.
+[Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the
+H01 research design and its three narrow
+candidate design roles, but they remain unselected and execution-held. Before
+any H01 retrieval, the owner must approve the completed
+[H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), including terms,
+credentials, access, exact requests, checksums, and retention. No H01 data
+analysis or scientific result is authorized by the design acceptance. A
+separately accepted GF5-linked peril D4 package remains required for any
+regional/peril role. Decision 0006's synthetic GF4-A rehearsal cannot promote a
+source.
 
 The permitted role is assessed separately for each in-scope peril using the
 [all-peril dependency map](PERIL_DEPENDENCY_MAP.md). A source that is suitable
@@ -29,6 +34,24 @@ another.
 | Structural sensitivity | Test response sensitivity to a materially different assimilation/model system | MERRA-2; JRA-3Q if intended-use terms permit | Agreement is robustness evidence, not independent truth |
 | Surface specialist | Add a variable where a common reanalysis is insufficient | ERA5-Land; audited SST, precipitation, soil-moisture, snow, and wave products | Preserve forcing/assimilation lineage; do not call a downstream product independent |
 | Observation/validation | Peril-specific external validation | Regional stations, radar, gauges, satellite products, event surveys | Must prove non-overlap in observations, calibration, and transforms |
+
+## H01-scoped candidate design roles — not source selection
+
+[Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) applies only to
+`GF3-H01-ocean-atmosphere-sst-wind-difference-context-v0.1`. It accepts no
+global source/product and does not authorize retrieval, analysis, or results.
+The exact H01-scoped candidates are:
+
+| Exact product | Candidate design role within H01 only | Prohibited interpretation |
+|---|---|---|
+| NOAA OISST v2.1 | Monthly SST-anomaly context/diagnostic | Not SST truth, a TC target, independent validation, or a selected/global source |
+| ERA5 monthly pressure levels `reanalysis-era5-pressure-levels-monthly-means` | Monthly 200–850-hPa wind-difference reference context path | Not local wind truth, independent validation, a production backbone, or a selected/global source |
+| MERRA-2 `M2IMNPASM_5.12.4` | Monthly 200–850-hPa wind-difference structural-sensitivity path | Not independent truth/validation or a selected/global source |
+
+All three remain at their existing data-admission state until the owner approves
+the [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). That manifest,
+not the design decision, must resolve the terms/access, credential, exact
+request, checksum, retention, lineage, and execution controls before retrieval.
 
 ## Comparative scorecard
 
@@ -66,7 +89,7 @@ by GF2 governance records:
 | Lineage DAG | Upstream observations, assimilation, forcing, gauge adjustment, calibration, static masks, transforms, and algorithm release; every arrow is versioned and time-bounded |
 | Pairwise independence | `dependent`, `unproven`, or `conditionally viable`; name the overlap route and required holdout, exclusion, or other remedy |
 | Provenance plan | Request/query, checksum, raw-retention locator outside git, and transform/config/code/environment identifiers |
-| Source status under GF2 governance | Research lead, audited lead, terms pending, or screened out; name the later gate required before a proposal |
+| Source status under GF2 governance | Research lead, audited lead, terms pending, or screened out; an H01-scoped candidate design role is not a state promotion; name the later gate required before a proposal or retrieval |
 
 Known lineage warnings already require at least the following graph entries:
 
@@ -102,20 +125,25 @@ admission decision.
 
 Historical analysis must use a declared final-vintage policy. Preliminary
 products that are later overwritten may be inspected as research metadata but
-cannot be silently mixed with final records. Any authorized request must retain
-its source identifier, exact product/collection/run, final/preliminary state,
-`product_type`/`expver` where relevant, terms URL/review date, request payload,
-retrieval time, source time coverage, as-of cutoff, checksums, quality masks,
-transform version, code/environment lock, and parent lineage.
+cannot be silently mixed with final records. For H01, no request may be made
+until the owner approves the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md).
+Any subsequently authorized request must retain its source identifier, exact
+product/collection/run, final/preliminary state, `product_type`/`expver` where
+relevant, terms URL/review date, request payload, retrieval time, source time
+coverage, as-of cutoff, checksums, quality masks, transform version,
+code/environment lock, and parent lineage.
 
 ## Evidence required for a later source-role proposal
 
-Decision 0008 has accepted GF2 governance, not a source-selection outcome. A
+Decision 0008 has accepted GF2 governance, not a source-selection outcome.
+[Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the
+H01 design but not a source/product admission. A
 later source-role proposal is ready for owner review only when its role matrix
 identifies a candidate reference layer, at least one sensitivity path or
 documented reason it is infeasible, specialist/observation boundaries, every
 known dependency arrow, a pairwise-independence verdict for each proposed
 input/validation or sensitivity comparison, the applicable peril-dependency
-boundaries, and the evidence needed before data retrieval. It must not choose a
-production grid or declare any source accepted. The current H01 review package
-is proposed/unaccepted, so it does not supply that authorization.
+boundaries, and the evidence needed before data retrieval. For H01, the
+additional owner-approved [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md)
+is mandatory before retrieval. No document may choose a production grid, declare
+any source globally accepted, or turn the H01 design into data analysis/results.

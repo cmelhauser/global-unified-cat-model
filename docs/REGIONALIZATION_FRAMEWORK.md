@@ -1,7 +1,7 @@
 # Proposed regionalization framework
 
-Status: GF1/GF2/GF3 governance accepted; GF4-DP-01 H01 package preparation
-authorized; non-authorizing
+Status: GF1/GF2/GF3 governance accepted; H01 research design accepted with a
+hard pre-execution hold; non-authorizing
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -15,10 +15,15 @@ Foundation sequence, not a selected regional model, data product, grid,
 schema, or implementation authorization.
 
 GF1/GF2/GF3 are accepted governance; GF5 remains unaccepted. Neither those
-governance decisions, the synthetic-only GF4-A rehearsal, nor Decision 0009's
-documents-only H01 package preparation authorizes credentials, terms acceptance,
-data retrieval, cache creation, numerical analysis, or science code. Any future
-use still requires the applicable accepted source and peril-specific decision
+governance decisions, the synthetic-only GF4-A rehearsal, nor H01 design
+acceptance under [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
+authorizes provider terms, credentials, requests, data retrieval, cache
+creation, numerical analysis/results, a grid, schema, pipeline, or science
+code. H01 is under a hard pre-execution hold pending a separate completed,
+explicitly owner-approved
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Candidate sources have
+H01-scoped design roles only, not global product selection. Any future use
+still requires the applicable accepted source and peril-specific decision
 package.
 
 The framework has two distinct jobs:
@@ -270,9 +275,10 @@ cross-peril dependence distribution.
 
 GF5 may accept a reusable Global Context Contract only after GF1/GF2 governance
 is accepted through Decisions 0007/0008, the accepted GF3 governance is
-satisfied, and the proposed [GF4-DP-01 H01 package](GF4_DP_01_REVIEW_PACKAGE.md)
-has an explicit disposition. If H01 is accepted, its controlled study must
-establish:
+satisfied, the H01 design accepted in Decision 0010 has cleared its hard
+pre-execution hold through a completed, explicitly owner-approved execution
+manifest, and any later controlled study plus independent review has
+established:
 
 - versioned region layers/crosswalks with source and terms provenance;
 - explicit supported/unsupported regions for each permitted variable/source role;
@@ -284,9 +290,10 @@ establish:
   endpoint, inputs, independent validation, uncertainty, grid/schema, and
   physics/statistics baseline.
 
-Decision 0006's synthetic GF4-A rehearsal and Decision 0009's documents-only
-H01 preparation provide none of the data-bearing evidence above. GF5 is a
-handoff gate, not a hazard-model or multi-peril-dependence acceptance.
+Decision 0006's synthetic GF4-A rehearsal and H01 design acceptance provide
+none of the data-bearing evidence above while the execution hold remains in
+place. GF5 is a handoff gate, not a hazard-model or multi-peril-dependence
+acceptance.
 The existing later integration decision remains the place for any generative
 cross-peril dependence/UQ proposal after compatible, validated peril catalogs
 exist.

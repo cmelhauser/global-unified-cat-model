@@ -9,8 +9,14 @@ for any later promotion.
 [Decision 0007](../decisions/0007-gf1-global-variable-governance.md) and
 [Decision 0008](../decisions/0008-gf2-global-source-role-governance.md) accept
 governance only. They do not select a product or source role, accept terms, or
-authorize credentials or retrieval. [Decision 0009](../decisions/0009-gf4dp01-package-preparation-authorization.md)
-permits documentation preparation only for the [proposed/unaccepted GF4-DP-01 H01 review package](../GF4_DP_01_REVIEW_PACKAGE.md).
+authorize credentials or retrieval. [Decision 0010](../decisions/0010-gf4dp01-h01-design-acceptance.md)
+accepts the H01 research
+design under a hard pre-execution hold. Only NOAA OISST v2.1, ERA5 monthly
+pressure-level means, and MERRA-2 `M2IMNPASM_5.12.4` have H01-scoped candidate
+design roles; none is globally selected or accepted. The owner must approve the
+[H01 execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md) before any terms,
+credential, access, request, checksum, retention, or retrieval action, and the
+design decision does not authorize analysis or results.
 
 Each record must include:
 
@@ -25,17 +31,20 @@ Each record must include:
   required before use.
 
 Use `proposed data candidate` only in a D4 peril package or a future
-data-bearing GF4-DP research decision draft. An accepted **GF4-DP** package can
-authorize only its exact, manifested, chunked/tiled global research retrieval
-and analysis; it cannot
-authorize a peril cache, grid, schema, validation claim, or science stage. An
-accepted **GF5 plus compatible D2--D7** package is required before a source can
-be used in a regional/peril implementation. `screened out` must state the
-incompatibility and a possible remedy, if any.
+data-bearing GF4-DP research decision draft. H01's accepted design does not
+promote any record: its three scope-limited candidates remain unselected until
+the owner approves the [execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md).
+Only that manifest can authorize H01's exact, bounded retrieval; it cannot
+authorize a peril cache, grid, schema, validation claim, science stage, data
+analysis, or result. An accepted **GF5 plus compatible D2--D7** package is
+required before a source can be used in a regional/peril implementation.
+`screened out` must state the incompatibility and a possible remedy, if any.
 
-Current records include the cross-peril [recency-pass product audit](recency_products.md);
-the [Global Foundation reanalysis comparison](reanalysis_comparison.md); all of
-their roles remain unassigned.
+Current records include the cross-peril [recency-pass product audit](recency_products.md)
+and the [Global Foundation reanalysis comparison](reanalysis_comparison.md).
+All global/peril roles remain unassigned; the comparison identifies the three
+H01-only candidates without promoting any of them to a selected or accepted
+source.
 
 Legacy labels such as FLOOD-01, Drought D-01--D-04, and Coastal C-01--C-04 are
 traceability shorthand only. See the canonical
