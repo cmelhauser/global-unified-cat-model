@@ -36,5 +36,14 @@ def test_cli_dry_run(capsys):
     assert "aws dry-run ok" in out
 
 
-def test_cli_default():
-    assert run_pipeline_aws.main([]) == 0
+def test_cli_validate(capsys):
+    assert run_pipeline_aws.main(["--validate"]) == 0
+    assert "aws validation ok" in capsys.readouterr().out
+
+
+def test_cli_requires_an_explicit_mode():
+    try:
+        run_pipeline_aws.main([])
+        raise AssertionError("expected SystemExit")
+    except SystemExit as exc:
+        assert exc.code == 2

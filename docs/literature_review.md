@@ -1,21 +1,61 @@
 # Literature review (living index)
 
-Phase 1 populates this index and `docs/research_corpus/`. It must summarize and
-link evidence cards; it is not a substitute for them. No proposed method becomes
-part of `docs/methodology.md` until its citation record and decision status are
-clear.
+Phase 1 populates this index and `docs/research_corpus/`. It summarizes and
+links evidence cards; it is not a substitute for them. No proposed method enters
+`docs/methodology.md` until its citation record and decision status are clear.
 
-Seed themes (to expand with citations):
+## Shared architecture, conditioning, and governance
 
-1. Multi-peril catastrophe hazard architecture and open models (e.g., CLIMADA)
-2. ERA5-conditioned hazard generation and climate non-stationarity
-3. TC track/intensity stochastic models; Holland vortex; surge coupling
-4. SCS/hail radar MESH EVT and ingredient-based occurrence
-5. Flood rainfall-runoff / LISFLOOD-class reduced-form methods
-6. Wildfire weather indices + spread models
-7. Drought SPI/SPEI and compound drought-heat
-8. Coastal SLR convolution with storm surge
-9. ML governance for scientific hazard systems
-10. Sparse stochastic catalog engineering at global scale
+| Evidence card | Citation | GUCM-H use | Status |
+|---|---|---|---|
+| [ERA5 global reanalysis](research_corpus/shared/2020_hersbach_era5_global_reanalysis.md) | Hersbach et al. (2020), [doi:10.1002/qj.3803](https://doi.org/10.1002/qj.3803) | Candidate shared conditioning/cache input | Candidate; decision required |
+| [Compound-event typology](research_corpus/shared/2020_zscheischler_compound_event_typology.md) | Zscheischler et al. (2020), [doi:10.1038/s43017-020-0060-z](https://doi.org/10.1038/s43017-020-0060-z) | ClimateState/dependence-contract scope | Candidate; decision required |
+| [CLIMADA architecture](research_corpus/shared/2019_aznar_siguan_climada_architecture.md) | Aznar-Siguan & Bresch (2019), [doi:10.5194/gmd-12-3085-2019](https://doi.org/10.5194/gmd-12-3085-2019) | Hazard-only modular architecture exemplar | Design reference only |
+| [WeatherBench evaluation](research_corpus/governance/2020_rasp_weatherbench_evaluation.md) | Rasp et al. (2020), [doi:10.1029/2020MS002203](https://doi.org/10.1029/2020MS002203) | ML evaluation governance | Design reference only |
+| [Climate-consistent multi-hazard construction](research_corpus/shared/2024_stalhandske_multihazard_climate_consistency.md) | Stalhandske et al. (2024), [doi:10.1038/s41598-024-55775-2](https://doi.org/10.1038/s41598-024-55775-2) | Shared-conditioning provenance and dependence diagnostics | Design reference only; hazard-only boundary |
+| [WeatherBench 2 evaluation](research_corpus/governance/2024_rasp_weatherbench2_evaluation.md) | Rasp et al. (2024), [doi:10.1029/2023MS004019](https://doi.org/10.1029/2023MS004019) | Versioned ML-comparison governance | Design reference only |
+
+## Peril evidence
+
+Add one row per completed evidence card below. Each row must link the card,
+state its purpose, and remain an **evidence candidate** until a decision record
+is accepted. This label never grants a product data role; see the
+[data-admission state machine](DATA_AVAILABILITY.md#data-admission-state-machine).
+
+| Peril | Evidence card | Proposed use | Status |
+|---|---|---|---|
+| Tropical cyclone | [TC options](research_corpus/tc/2026_theonlymuffinbot_tropical-cyclone-options.md) | Scope, input, baseline, and validation options | Candidate; decision required |
+| Tropical cyclone | [ERA5 for TC](research_corpus/tc/2020_hersbach_era5-global-reanalysis.md) | Candidate conditioning input and limitations | Candidate; decision required |
+| Tropical cyclone | [Physics-based downscaling](research_corpus/tc/2023_lin_physics-based-downscaling.md) | Physics/statistics comparator option | Candidate; baseline decision required |
+| Tropical cyclone | [TC-GEN ML downscaling](research_corpus/tc/2024_jing_tc-gen.md) | State-of-the-art ML comparator architecture | Candidate; ML eligibility gate required |
+| Severe convection/hail | [Hail earth-system review](research_corpus/hail/2020_allen_understanding-hail-earth-system.md) | Hazard-definition and observation-role options | Candidate; decision required |
+| Severe convection/hail | [NOAA MRMS MESH](research_corpus/hail/2023_noaa_mrms-mesh.md) | U.S. regional calibration/evaluation candidate | Candidate; access review required |
+| Severe convection/hail | [NOAA Storm Events](research_corpus/hail/2026_noaa_storm-events-hail.md) | U.S. report-based diagnostic candidate | Candidate; role split required |
+| Severe convection/hail | [ESWD access screen](research_corpus/hail/2026_essl_eswd-access-screen.md) | European report source eligibility screen | Rejected pending compatible terms |
+| Severe convection/hail | [Global very-large-hail reconstruction](research_corpus/hail/2026_battaglioli_global-very-large-hail.md) | Global target/transferability comparison evidence | Candidate; target distinction required |
+| Severe convection/hail | [NASA passive-microwave climatology](research_corpus/hail/2026_nasa_passive-microwave-hail-climatology.md) | Mission-aware global climatological comparison | Candidate; product audit and role decision required |
+| Flood | [Flood options](research_corpus/flood/2026_theonlymuffinbot_flood-options.md) | Hazard-variable, input, baseline, and validation options | Candidate; decision required |
+| Flood | [Global Flood Database](research_corpus/flood/2021_tellman_global-flood-database.md) | Event-footprint candidate and licence screen | Not eligible pending licence resolution |
+| Flood | [Copernicus Global Flood Monitoring v4](research_corpus/flood/2024_copernicus_global-flood-monitoring.md) | Uncertainty-aware extent-validation candidate | Candidate; product audit and cause boundary required |
+| Flood | [Terrain-constrained satellite depth inference](research_corpus/flood/2024_betterle_satellite-flood-depth.md) | Conditional depth/extent post-processing comparator | Candidate; datum and independent-depth validation required |
+| Wildfire | [MODIS MCD64A1](research_corpus/wildfire/2018_giglio_modis-mcd64a1-burned-area.md) | Burned-area calibration/validation candidate | Candidate; product terms required |
+| Wildfire | [ESA FireCCI](research_corpus/wildfire/2020_esa_firecci-burned-area.md) | Alternate burned-area/reference candidate | Candidate; product terms required |
+| Wildfire | [ECMWF GEFF](research_corpus/wildfire/2021_ecmwf_geff-era5-fire-danger.md) | Weather-based fire-danger input candidate | Candidate; role decision required |
+| Wildfire | [NASA FIRMS](research_corpus/wildfire/2026_nasa_firms-active-fire.md) | Activity/timing diagnostic candidate | Candidate; archive policy required |
+| Wildfire | [GEFF seasonal fire danger](research_corpus/wildfire/2024_di-giuseppe_global-seasonal-fire-danger.md) | Ensemble and operational-baseline comparison | Candidate; hindcast/operations split required |
+| Wildfire | [VIIRS VNP64A1 v002](research_corpus/wildfire/2024_giglio_viirs-vnp64a1-v002-burned-area.md) | Post-2012 burned-area sensitivity/benchmark | Candidate; product audit and lineage control required |
+| Drought | [WMO/GWP indicator handbook](research_corpus/drought/2016_wmo_handbook_drought-indicators.md) | Drought-hazard definition options | Design evidence only |
+| Drought | [SPEI](research_corpus/drought/2010_vicente-serrano_spei.md) | Multiscale index option | Candidate; indicator decision required |
+| Drought | [CHIRPS](research_corpus/drought/2015_funk_chirps_precipitation.md) | Precipitation input/validation candidate | Candidate; v3 terms required |
+| Drought | [Copernicus GDO](research_corpus/drought/2026_copernicus_gdo_indicator-service.md) | Indicator/diagnostic candidate | Candidate; product terms required |
+| Drought | [Operational composite indicator](research_corpus/drought/2024_bergaoui_operational-composite-drought-indicator.md) | Transparent multi-indicator comparison evidence | Design evidence only |
+| Drought | [ERA5-Land input governance](research_corpus/drought/2024_ecmwf_era5-land-drought-input-governance.md) | Revision, PET, and final-versus-NRT controls | Candidate; source-role decision required |
+| Drought | [ERA5-Drought ensemble indices](research_corpus/drought/2026_ecmwf_era5-drought-ensemble-indices.md) | Versioned uncertainty-aware benchmark | Candidate; product audit and dependence control required |
+| Coastal inundation | [IPCC AR6 sea level](research_corpus/coastal/2021_ipcc_ar6_wgi_ch09_sea-level.md) | Physical-scope and uncertainty context | Design evidence only |
+| Coastal inundation | [GTSR](research_corpus/coastal/2016_muis_global-tide-surge-reanalysis.md) | Surge/extreme-water-level candidate | Candidate; artifact access required |
+| Coastal inundation | [GESLA v3](research_corpus/coastal/2023_haigh_gesla-v3.md) | Tide-gauge validation candidate | Candidate; station/terms review required |
+| Coastal inundation | [Copernicus EMS Rapid Mapping](research_corpus/coastal/2026_copernicus_ems_rapid-mapping.md) | Event-specific inundation diagnostic | Candidate; activation review required |
+| Coastal inundation | [Global regional-frequency analysis](research_corpus/coastal/2024_collings_global-regional-frequency-analysis.md) | Pooled-extremes comparator and leakage controls | Candidate; component/split decision required |
+| Coastal inundation | [GTSM-ERA5-E](research_corpus/coastal/2025_aleksandrova_gtsm-era5-e.md) | Contemporary historical still-water-level benchmark | Candidate; licence/provenance and validation gate required |
 
 Do not assert methods in `methodology.md` without a corpus citation.

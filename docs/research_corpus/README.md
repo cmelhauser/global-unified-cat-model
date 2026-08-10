@@ -33,4 +33,6 @@ Every record must state:
 - The GUCM-H decision it supports, or why it was not adopted.
 
 Update `docs/literature_review.md` with the source's one-line synthesis and
-`docs/DATA_AVAILABILITY.md` whenever it introduces a candidate primary dataset.
+`docs/DATA_AVAILABILITY.md` whenever it introduces a primary-data **research
+lead**. Follow the data-admission state machine there; an evidence candidate is
+not automatically a proposed or accepted data candidate.

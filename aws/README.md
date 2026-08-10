@@ -7,5 +7,5 @@ This package mirrors the engineering home for cloud execution from
 orchestration is deferred until shared ERA5 backbone and peril stages exist.
 
 ```bash
-PYTHONPATH=aws python aws/run_pipeline_aws.py --dry-run
+PYTHONPATH=aws python3 aws/run_pipeline_aws.py --dry-run
 ```

@@ -8,7 +8,7 @@ pseudonym **theonlymuffinbot**. Scientific direction and accountability remain
 with Christopher Melhauser. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
-Last updated: 2026-08-09 (greenfield reset; hail-structure mirror; research-first plan).
+Last updated: 2026-08-10 (evidence-complete, decision-gated; hail-structure mirror).
 
 ## What this project is
 
@@ -51,6 +51,7 @@ stages are implemented.
 |-- docs/methodology.md
 |-- docs/research_corpus/
 |-- docs/decisions/
+|-- docs/DECISION_REGISTER.md
 |-- docs/ARCHITECTURE.md
 |-- docs/AGENT_OPERATING_MODEL.md
 |-- docs/AGENT_HANDOFF.md
@@ -68,7 +69,9 @@ stages are implemented.
 
 ## Default workflow for theonlymuffinbot
 
-1. Read `README.md` → this file → `docs/AGENT_HANDOFF.md` → `docs/PLAN.md` → relevant docs.
+1. Read `README.md` → this file → `docs/AGENT_HANDOFF.md` →
+   `docs/DECISION_REGISTER.md` → the active decision record → `docs/PLAN.md`
+   → relevant docs.
 2. Prefer corpus-backed method choices; flag missing citations.
 3. Implement smallest vertical slice with tests + docs.
 4. Run `./scripts/quality_gate.sh` before committing.
@@ -79,8 +82,8 @@ stages are implemented.
 Use `docs/AGENT_OPERATING_MODEL.md` when dividing work. Give each agent a
 bounded deliverable and exclusive file ownership. Keep a single writer for
 shared contracts, constants, plans, methodology, data indexes, CI, and package
-configuration. Research agents collect comparable evidence; only an accepted
-decision record authorizes a science implementation.
+configuration. Research agents collect comparable evidence; only a compatible
+accepted pilot decision package authorizes a science implementation.
 
 ## Companion pattern sources
 

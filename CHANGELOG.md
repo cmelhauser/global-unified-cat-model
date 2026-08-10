@@ -16,6 +16,12 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   and human collaborators.
 - Made pipeline stage selection reject unregistered requests instead of silently
   accepting them; expanded policy consistency coverage for planning artifacts.
+- Completed the initial and recency research evidence passes across all
+  in-scope perils, updated the public-data lead audits, and added the ordered
+  owner decision register. No peril method or data product was selected.
+- Tightened the pre-decision path: data-admission states, decision lifecycle,
+  pilot package templates, evidence-pass provenance, static Markdown-link
+  checks, non-mutating pipeline/AWS dry runs, and recursive format/syntax gates.
 
 ## [0.0.1] - 2026-08-09
 

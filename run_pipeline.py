@@ -7,11 +7,11 @@ supports dry-run / validate scaffolding only.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from collections.abc import Sequence
 
 from scripts._config import AI_COLLABORATOR, MODEL_NAME, MODEL_VERSION, PIPELINE_STAGES
-from scripts._io import ensure_dir, write_json
 from scripts._logging import get_logger
 
 logger = get_logger("run_pipeline")
@@ -19,8 +19,11 @@ logger = get_logger("run_pipeline")
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=f"{MODEL_NAME} orchestrator ({MODEL_VERSION})")
-    p.add_argument("--dry-run", action="store_true", help="Write bootstrap manifest only")
-    p.add_argument("--validate", action="store_true", help="Validate substrate configuration")
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--dry-run", action="store_true", help="Print non-mutating bootstrap status")
+    mode.add_argument(
+        "--validate", action="store_true", help="Validate substrate configuration only"
+    )
     stage_selection = p.add_mutually_exclusive_group()
     stage_selection.add_argument("--from", dest="from_stage", type=int, default=0)
     stage_selection.add_argument("--only", dest="only_stage", type=int, default=None)
@@ -45,31 +48,34 @@ def select_stages(from_stage: int, only_stage: int | None) -> tuple[tuple[int, s
     return selected
 
 
-def run_bootstrap(dry_run: bool, stages: tuple[tuple[int, str, str], ...]) -> dict:
-    ensure_dir("logs")
-    ensure_dir("data")
-    payload = {
+def build_bootstrap_status(stages: tuple[tuple[int, str, str], ...]) -> dict:
+    """Return a non-provenance status record for the substrate dry run."""
+    return {
+        "record_type": "bootstrap_status",
         "model": MODEL_NAME,
         "version": MODEL_VERSION,
         "ai_collaborator": AI_COLLABORATOR,
-        "dry_run": dry_run,
+        "dry_run": True,
         "stages": [{"id": s[0], "key": s[1], "desc": s[2]} for s in stages],
         "status": "bootstrap_ok",
     }
-    write_json("logs/bootstrap_manifest.json", payload)
-    logger.info("bootstrap complete version=%s dry_run=%s", MODEL_VERSION, dry_run)
-    return payload
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(list(argv) if argv is not None else None)
     validate_substrate()
+    if args.validate:
+        if args.only_stage is not None or args.from_stage != 0:
+            build_parser().error("--from/--only may be used only with --dry-run")
+        logger.info("substrate validation complete version=%s", MODEL_VERSION)
+        return 0
     try:
         stages = select_stages(args.from_stage, args.only_stage)
     except ValueError as exc:
         build_parser().error(str(exc))
-    # v0.0.1: emit bootstrap manifest for dry-run and validate until real stages exist.
-    run_bootstrap(dry_run=bool(args.dry_run) or not args.validate, stages=stages)
+    payload = build_bootstrap_status(stages)
+    print(json.dumps(payload, sort_keys=True))
+    logger.info("bootstrap status complete version=%s", MODEL_VERSION)
     return 0
 
 

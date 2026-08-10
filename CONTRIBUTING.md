@@ -9,7 +9,7 @@ Sole remote: `origin` → `cmelhauser/global-unified-cat-model`.
 |--------|---------|
 | `v0.0.1` | Active development |
 | `main` | Stable mirror |
-| `feature/*` / `fix/*` / `docs/*` | Topic branches off `v0.0.1` |
+| `feature/*` / `fix/*` / `docs/*` / `codex/*` | Topic branches off `v0.0.1` |
 
 ### Mandatory before every commit
 

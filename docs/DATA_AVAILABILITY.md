@@ -2,10 +2,27 @@
 
 Only free / publicly accessible primary inputs are in scope. This inventory is
 the authoritative planning index; it is not approval to download or use a
-product. A product becomes eligible only through a linked accepted decision
-record and a corpus-backed method/validation plan.
+product. The initial leads in this document are research findings, not
+accepted sources or retrieval authorizations.
 
-## Required fields for every candidate
+## Data-admission state machine
+
+Use these states consistently. A method/evidence card may use the word
+`candidate` for a comparison option; that does **not** change a product's data
+state.
+
+| State | Meaning | Permitted activity |
+|---|---|---|
+| Research lead | A source/product has been identified and cited | Read public landing pages, terms, and metadata only |
+| Audited lead / terms pending | Product-level coverage, access, lineage, and known gaps are recorded, but terms or role remain unresolved | Update the audit; no credentials acceptance, retrieval, cache, or artifact |
+| Proposed data candidate | A D4 pilot decision names an exact version and intended role, pending owner acceptance | Review the proposal and provenance only |
+| Accepted source / retrieval authorized | A compatible D2--D7 package is accepted and permits the named role | Perform only the approved, manifested retrieval and use |
+| Screened out / deprecated | Terms, lineage, quality, or supersession makes a source ineligible for the named role | Do not retrieve or use; retain the rationale |
+
+All entries below are `research lead` or `audited lead / terms pending` unless
+explicitly marked screened out. None is a proposed or accepted data candidate.
+
+## Required fields before proposal or authorization
 
 | Field | Requirement |
 |---|---|
@@ -15,27 +32,48 @@ record and a corpus-backed method/validation plan.
 | Coverage | Native spatial/temporal coverage, cadence, latency, and record period |
 | Role | Primary hazard input, calibration, independent validation, or context only |
 | Controls | Checksums/version pinning, known gaps, and data-retention expectation |
-| Decision | Linked decision record; `candidate` until explicitly accepted |
-
-## NWP / reanalysis
-
-| Product | Provider | Proposed role | Status |
-|---------|----------|---------------|--------|
-| ERA5 / ERA5-Land | ECMWF / Copernicus CDS | Shared physical backbone candidate | Candidate — fields pending |
-| GFS / NAM archives | NOAA | Forecast/conditioning candidate | Candidate — fields pending |
-
-## Observations (hazard inputs vs validation)
-
-| Product | Provider | Proposed role | Status |
-|---------|----------|---------------|--------|
-| MRMS / MYRORSS / GridRad | NOAA / NCAR | Convective hazard candidate | Candidate — fields pending |
-| IBTrACS / HURDAT2 | NOAA | TC track candidate | Candidate — fields pending |
-| METAR / ASOS | NOAA | Station validation candidate | Candidate — fields pending |
-| Satellite precip / fire | NASA / partners | Flood/wildfire candidate | Candidate — fields pending |
-| GloFAS / open gauge networks | Copernicus / national | Flood validation candidate | Candidate — fields pending |
-| MTBS | USGS | Burned-area candidate | Candidate — fields pending |
+| Decision | Linked D4 proposal and compatible accepted D2--D7 package; state transitions recorded |
 
 ## Explicitly excluded
 
 Paywalled commercial catalogs, proprietary vulnerability curves, and non-public
 exposure inventories.
+
+## Evidence-backed research leads
+
+The links below lead to the source cards that contain citations, scope,
+validation implications, and known limitations. A lead does not authorize
+retrieval or imply a final role. A pilot-specific D4 proposal and a compatible
+accepted D2--D7 package must complete the required fields above before a lead
+becomes an accepted source/retrieval authorization.
+`Screened out` products are not eligible for implementation unless a compatible
+licence/access finding replaces the screen.
+
+Detailed records are stored in [`docs/data_inventory/`](data_inventory/). They
+are the evidence source for eventually promoting a lead through the state
+machine.
+
+| Product ID / family | Possible role — unassigned | Access / terms status | Evidence card | Product audit |
+|---|---|---|---|---|
+| IBTrACS v04r01 | TC historical track/intensity lead | Reuse of multi-agency contributions needs owner determination | [TC options](research_corpus/tc/2026_theonlymuffinbot_tropical-cyclone-options.md) | [TC/hail audit](data_inventory/tc_hail.md) |
+| ERA5 hourly single levels | Shared/TC/flood/wildfire physical context | CC BY displayed; CDS account/terms and finalization policy required | [ERA5 shared](research_corpus/shared/2020_hersbach_era5_global_reanalysis.md) | [ERA5 audit](data_inventory/era5_hourly_single_levels.md) |
+| GPM IMERG V07 | Flood precipitation lead | NASA endpoint/terms and run/release policy required | [Flood options](research_corpus/flood/2026_theonlymuffinbot_flood-options.md) | [Flood/coastal audit](data_inventory/flood_coastal.md) |
+| CEMS GloFAS | Flood discharge/hydrology lead | Product-specific CDS terms and role separation required | [Flood options](research_corpus/flood/2026_theonlymuffinbot_flood-options.md) | [Flood/coastal audit](data_inventory/flood_coastal.md) |
+| CEMS Global Flood Monitoring v4 | Flood extent-validation lead | Open-service claim; exact API/assets/terms and Sentinel-1 lineage required | [GFM v4](research_corpus/flood/2024_copernicus_global-flood-monitoring.md) | [Recency product audit](data_inventory/recency_products.md) |
+| Global Flood Database v1 | Flood-event footprint lead | **Screened out: CC BY-NC 4.0 / Earth Engine constraints** | [Global Flood Database](research_corpus/flood/2021_tellman_global-flood-database.md) | [Flood/coastal audit](data_inventory/flood_coastal.md) |
+| NOAA MRMS MESH | Regional hail lead | Public routes exist; exact historic version/archive must be pinned | [MRMS MESH](research_corpus/hail/2023_noaa_mrms-mesh.md) | [TC/hail audit](data_inventory/tc_hail.md) |
+| NOAA Storm Events | U.S. hail report diagnostic lead | Public files; rolling-file/rights and non-leakage policy required | [Storm Events](research_corpus/hail/2026_noaa_storm-events-hail.md) | [TC/hail audit](data_inventory/tc_hail.md) |
+| NASA passive-microwave hail climatology V1 | Hail climatological-comparison lead | Public catalogue; exact GHRC/Earthdata file-level terms required | [NASA hail climatology](research_corpus/hail/2026_nasa_passive-microwave-hail-climatology.md) | [Recency product audit](data_inventory/recency_products.md) |
+| ESWD | European severe-weather report lead | **Screened out: commercial use prohibited / paid route** | [ESWD screen](research_corpus/hail/2026_essl_eswd-access-screen.md) | [TC/hail audit](data_inventory/tc_hail.md) |
+| MODIS MCD64A1.061 | Global burned-area lead | Earthdata endpoint/agreement and derivative-use review required | [MCD64A1](research_corpus/wildfire/2018_giglio_modis-mcd64a1-burned-area.md) | [Wildfire/drought audit](data_inventory/wildfire_drought.md) |
+| ESA FireCCI51 / BARD | Burned-area/reference leads | Exact product/deposit terms and lineage need approval | [FireCCI](research_corpus/wildfire/2020_esa_firecci-burned-area.md) | [Wildfire/drought audit](data_inventory/wildfire_drought.md) |
+| CEMS GEFF fire-danger | Weather-based wildfire feature lead | Historical CDS route/terms and state policy required | [GEFF](research_corpus/wildfire/2021_ecmwf_geff-era5-fire-danger.md) | [Wildfire/drought audit](data_inventory/wildfire_drought.md) |
+| NASA FIRMS | Active-fire timing/diagnostic lead | Sensor/collection/standard-vs-NRT archive policy required | [FIRMS](research_corpus/wildfire/2026_nasa_firms-active-fire.md) | [Wildfire/drought audit](data_inventory/wildfire_drought.md) |
+| VIIRS VNP64A1 v002 | Post-2012 burned-area sensitivity lead | Earthdata collection/granule terms, lag, and shared-algorithm lineage required | [VNP64A1](research_corpus/wildfire/2024_giglio_viirs-vnp64a1-v002-burned-area.md) | [Recency product audit](data_inventory/recency_products.md) |
+| CHIRPS v3 | Drought precipitation lead | Public distribution; exact v3 terms/finalization required | [CHIRPS](research_corpus/drought/2015_funk_chirps_precipitation.md) | [Wildfire/drought audit](data_inventory/wildfire_drought.md) |
+| CEMS Global Drought Observatory | Drought indicator/diagnostic lead | Layer-specific terms/dependencies required | [GDO](research_corpus/drought/2026_copernicus_gdo_indicator-service.md) | [Wildfire/drought audit](data_inventory/wildfire_drought.md) |
+| ERA5-Drought ensemble indices | Drought benchmark/uncertainty lead | CDS terms, version/as-of state, and ERA5 dependence required | [ERA5-Drought](research_corpus/drought/2026_ecmwf_era5-drought-ensemble-indices.md) | [Recency product audit](data_inventory/recency_products.md) |
+| GTSR | Coastal surge/extreme-water-level lead | Exact deposit artifact/terms must be confirmed | [GTSR](research_corpus/coastal/2016_muis_global-tide-surge-reanalysis.md) | [Flood/coastal audit](data_inventory/flood_coastal.md) |
+| GTSM-ERA5-E v2 | Coastal historical still-water-level benchmark lead | Public download; displayed Zenodo licence absent and CDS/provenance review required | [GTSM-ERA5-E](research_corpus/coastal/2025_aleksandrova_gtsm-era5-e.md) | [Recency product audit](data_inventory/recency_products.md) |
+| GESLA v3 | Coastal tide-gauge lead | Station/source-specific licences and provenance required | [GESLA v3](research_corpus/coastal/2023_haigh_gesla-v3.md) | [Flood/coastal audit](data_inventory/flood_coastal.md) |
+| Copernicus EMS Rapid Mapping | Coastal event-map diagnostic lead | Activation-specific terms/imagery/revision review required | [Rapid Mapping](research_corpus/coastal/2026_copernicus_ems_rapid-mapping.md) | [Flood/coastal audit](data_inventory/flood_coastal.md) |

@@ -21,7 +21,7 @@ repos:
     hooks:
       - id: policy-consistency
         name: Policy / documentation consistency
-        entry: python scripts/check_policy_consistency.py
+        entry: python3 scripts/check_policy_consistency.py
         language: system
         pass_filenames: false
         always_run: true

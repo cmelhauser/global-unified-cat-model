@@ -10,11 +10,10 @@ MODEL_VERSION = "0.0.1"
 MODEL_NAME = "global-unified-cat-model"
 AI_COLLABORATOR = "theonlymuffinbot"
 
-# Placeholder global grid — finalize in Phase C with a version bump.
-# Values are intentionally unset-scale placeholders until corpus + methodology
-# lock the resolution.
-GRID_RESOLUTION_DEG = 0.05
-# Full global 0.05° would be huge; do not materialize dense arrays at this scale.
+# Grid selection is intentionally deferred until an accepted pilot decision.
+# `None` is a guard against accidentally treating a scaffold value as the
+# project grid. No code may infer a default resolution from this module.
+GRID_RESOLUTION_DEG: float | None = None
 SPARSE_EVENT_KEYS = ("rows", "cols", "vals")
 
 RNG_SEED = 42

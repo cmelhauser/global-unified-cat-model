@@ -1,0 +1,58 @@
+# Recent evidence and state-of-the-art synthesis
+
+Status: complete second evidence pass; no method or data product selected
+As of: 2026-08-09
+AI contributor: theonlymuffinbot
+
+## Purpose and boundary
+
+This is a dated update to the initial [Phase 1 synthesis](PHASE_1_SYNTHESIS.md).
+It incorporates decision-relevant 2023--2026 research and current official
+product documentation into the evidence base. `State of the art` here means
+methods and products that must be considered in a future comparison; it does
+**not** mean that GUCM-H has adopted, downloaded, or validated them.
+
+All linked cards retain the project constraints: hazard-only scope, public-data
+review, sparse events, explicit source lineage, and physics/statistics before
+ML. Product access shown in a catalogue is not an implementation licence.
+The documented search cutoff and retained gaps are in
+[EVIDENCE_SEARCH_MANIFEST.md](EVIDENCE_SEARCH_MANIFEST.md).
+
+## Evidence added and its controlled implication
+
+| Area | New evidence | State-of-the-art implication for GUCM-H | Still required before any use |
+|---|---|---|---|
+| Shared governance | [Climate-consistent construction](research_corpus/shared/2024_stalhandske_multihazard_climate_consistency.md); [WeatherBench 2](research_corpus/governance/2024_rasp_weatherbench2_evaluation.md) | Keep common conditioning and ML-comparison configuration fully versioned; diagnose shared-driver co-occurrence rather than aggregate independently generated catalogs without provenance | A ClimateState/dependence decision; a peril-specific baseline, OOS tolerance, OOD rule, and fallback |
+| Tropical cyclone | [Physics-based downscaling](research_corpus/tc/2023_lin_physics-based-downscaling.md); [TC-GEN](research_corpus/tc/2024_jing_tc-gen.md) | A current physics-based global comparator exists, while ML weather-model downscaling is a later benchmark—not a first implementation | Output/footprint decision, independent wind validation, complete storm/basin holdouts, and ML gate |
+| Hail | [Global very-large-hail reconstruction](research_corpus/hail/2026_battaglioli_global-very-large-hail.md); [NASA passive-microwave climatology](research_corpus/hail/2026_nasa_passive-microwave-hail-climatology.md) | Global evidence improves comparison coverage, but very-large-hail probability, radar MESH, satellite retrievals, reports, and footprints remain different targets | Target/threshold and region-specific observation-role decision; transfer and mission-aware validation |
+| Flood | [CEMS GFM v4](research_corpus/flood/2024_copernicus_global-flood-monitoring.md); [terrain-constrained depth inference](research_corpus/flood/2024_betterle_satellite-flood-depth.md) | Current SAR extent products and transparent terrain-constrained depth methods are valuable comparators, but neither establishes flood cause or turns extent into independent depth truth | Product terms/lineage audit, riverine/pluvial/compound boundary, vertical datum, and independent depth/extent split |
+| Wildfire | [GEFF seasonal ensemble](research_corpus/wildfire/2024_di-giuseppe_global-seasonal-fire-danger.md); [VIIRS burned area](research_corpus/wildfire/2024_giglio_viirs-vnp64a1-v002-burned-area.md) | Ensemble fire danger and a newer burned-area sensor enable uncertainty and continuity comparisons; weather danger is not burned area and cross-sensor agreement is not automatically independent | Target/segmentation and source-lineage decision; hindcast-to-operations split and frozen collection policy |
+| Drought | [Composite-indicator evidence](research_corpus/drought/2024_bergaoui_operational-composite-drought-indicator.md); [ERA5-Land governance](research_corpus/drought/2024_ecmwf_era5-land-drought-input-governance.md); [ERA5-Drought ensemble](research_corpus/drought/2026_ecmwf_era5-drought-ensemble-indices.md) | Preserve component states and compare transparent baselines; current ensemble products make revision/as-of dates and uncertainty reporting first-class | Drought type/window and component architecture; final-versus-NRT policy, dependence map, and independent validation route |
+| Coastal | [Global regional-frequency analysis](research_corpus/coastal/2024_collings_global-regional-frequency-analysis.md); [GTSM-ERA5-E](research_corpus/coastal/2025_aleksandrova_gtsm-era5-e.md) | Pooled extreme-value and longer tide/surge records are comparison baselines, not defaults; still-water level is not wave/runup or inundation | Component target, licence/provenance review, station/event splits, datum treatment, and local-process sensitivity |
+
+## Decision gates reinforced
+
+1. **Target before technique.** Every latest product is tied to a specific
+   observed quantity. No product may redefine a peril endpoint by convenience.
+2. **Lineage before independence.** New satellite, reanalysis, and derived
+   index products can share algorithms, source observations, or forcing. A
+   source-dependence map is required before calling a result independent.
+3. **Operational state before score.** Revisions, latency, collection changes,
+   and hindcast-to-operations discontinuities require frozen version and
+   as-of-date policies; retrospective final data cannot silently stand in for
+   what would have been available operationally.
+4. **Physics/statistics before ML.** The ML frontier is retained as a
+   controlled comparator only. It needs a declared non-ML baseline, untouched
+   final evaluation, tolerance, OOD detector, and fallback.
+5. **Uncertainty at native support.** Mission sampling, SAR observability,
+   reanalysis ensembles, datums, sensor lineage, and regional transfer are
+   structural uncertainties. They must be reported rather than erased through
+   resampling or pooling.
+
+## Owner review outcome requested
+
+The next action remains the proposed [Phase 1 evidence gate](decisions/0001-phase-1-evidence-gate.md).
+For a selected pilot, turn only the relevant row above into a proposed
+method/data/validation decision with a source-role map and frozen manifests.
+No new evidence changes the current status: **no peril is implementation-ready
+until an owner accepts those decisions.**

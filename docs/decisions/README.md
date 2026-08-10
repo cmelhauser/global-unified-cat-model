@@ -1,8 +1,15 @@
 # Decision records
 
-Use this directory for immutable, reviewable decisions that cross a peril,
-contract, data source, or validation boundary. The record is accepted only when
-the maintainer explicitly approves it; drafts do not authorize implementation.
+Use this directory for reviewable decisions that cross a peril, contract, data
+source, or validation boundary. A proposal is editable until the owner accepts
+it; an accepted record is immutable and may change only through a new,
+superseding record. Drafts do not authorize implementation.
+
+Every accepted record must state its acceptance date, approver, approval
+reference (for example, an issue, PR, or owner message), prerequisite decision
+IDs, and the evidence-snapshot commit. Pilot selection (D1) must be captured
+either in its own accepted record or as an explicit, accepted section of the
+pilot D2--D7 package.
 
 Create `NNNN-short-title.md` using this structure:
 
@@ -13,6 +20,9 @@ Status: proposed | accepted | rejected | superseded
 Date: YYYY-MM-DD
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
+Prerequisites: <decision IDs or none>
+Evidence snapshot: <commit SHA or pending while proposed>
+Acceptance: pending | <date, approver, reference>
 
 ## Context and corpus evidence
 ## Options considered
@@ -25,3 +35,9 @@ AI contributor: theonlymuffinbot
 Record grid, ClimateState, sparse schema, primary-data, method, validation, ML,
 and release decisions here. Link supporting corpus records and the affected
 sections of `docs/PLAN.md`.
+
+## Decision index
+
+| ID | Status | Owner | Scope |
+|---|---|---|---|
+| [0001 — Phase 1 evidence gate and pilot-decision path](0001-phase-1-evidence-gate.md) | Proposed | Christopher Melhauser | Review evidence completeness and authorize a bounded pilot-decision path |

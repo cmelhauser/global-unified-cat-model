@@ -8,6 +8,7 @@ are not created merely to mirror this diagram.
 global-unified-cat-model/
 |-- docs/
 |   |-- research_corpus/<peril>/   # evidence and method cards
+|   |-- data_inventory/            # product-level public-data audit records
 |   |-- decisions/                 # accepted decision records
 |   |-- PLAN.md                    # single project delivery plan
 |   `-- ARCHITECTURE.md             # this contract-oriented map
@@ -19,7 +20,7 @@ global-unified-cat-model/
 |   |-- perils/<peril>/             # peril-local implementation after approval
 |   `-- diagnostics/                # validation and audit outputs
 |-- tests/
-|   |-- unit/                       # pure, offline behavior tests
+|   |-- test_substrate.py           # root-level pure, offline substrate tests
 |   |-- contracts/                  # schema, sparse, manifest invariants
 |   `-- integration/                # opt-in public-data smoke tests
 |-- aws/                            # cloud adapter; no scientific logic
@@ -34,6 +35,10 @@ constants. Shared code owns serialization, deterministic seeding, manifests,
 and the sparse-contract validator. Peril code owns only transformations that
 are specific to its approved evidence base. AWS code may schedule or transfer
 artifacts, but must not duplicate scientific transformations.
+
+At v0.0.1, `GRID_RESOLUTION_DEG` is intentionally `None`. It becomes a numeric
+constant only after D6 in the decision register is accepted; no stage may infer
+or substitute a default grid before then.
 
 ## Contracts
 
@@ -52,6 +57,18 @@ result receives a manifest containing its schema version, producing stage,
 code revision, parameters, RNG seed, input checksums, time coverage, grid
 version, and public-source attribution. A run manifest links all artifacts and
 records the selected stage range.
+
+Before the first schema writer is added, the pilot D6 decision must resolve:
+coordinate reference and cell indexing; row/column ordering and dtypes;
+duplicate-cell operator; value/unit/missing-value policy; event ID and ordering;
+schema compatibility; checksum algorithm; code/environment/terms/as-of
+metadata; parent-manifest lineage; retention path; and deterministic RNG
+algorithm/seed scope. Contract tests must assert every chosen invariant using
+synthetic, sparse fixtures.
+
+The current `run_pipeline.py --dry-run` output is a bootstrap **status record**,
+not a contract-compliant run or artifact manifest. It is non-mutating and
+cannot be cited as provenance for any science result.
 
 ### Research gate
 

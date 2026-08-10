@@ -1,17 +1,60 @@
-# Methodology (stub — v0.0.1)
+# Methodology status and decision framework (v0.0.1)
 
-Scientific methods are intentionally **not locked** until the research corpus
-(Phase 1) is populated and a decision record is accepted. Engineering constraints
-that are already locked:
+## Status
 
-- Hazard-only module
-- Public data only
-- Sparse `(rows, cols, vals)` events
-- Shared ERA5 backbone (to be implemented in Phase 2)
-- Earthquake / tsunami / volcanic out of scope
-- AI collaborator attribution: **theonlymuffinbot**
+No peril-generation methodology is accepted in v0.0.1. This document records
+the common constraints and cited decision paths that must be satisfied before a
+method is adopted. It deliberately does not prescribe a grid, data product,
+event definition, dependence distribution, or ML model.
 
-Add approved methods by linking the supporting corpus records, data decision,
-validation design, uncertainty treatment, and implementation boundary. See
-`docs/PLAN.md` for the build sequence and `docs/decisions/README.md` for the
-required decision record.
+## Locked engineering and scope constraints
+
+- Hazard-only output; no exposure, vulnerability, MDR, financial loss, or
+  treaty calculation.
+- Public/open primary inputs only, with product-level access/terms provenance.
+- Sparse event payloads: aligned `(rows, cols, vals)` only; no dense global
+  event cubes.
+- Grid and physical constants live only in `scripts/_config.py` after an
+  accepted grid decision.
+- Earthquake, tsunami, and volcanic eruption are out of scope.
+- Physics/statistics baselines precede ML; ML requires baseline comparison,
+  OOS evaluation, tolerance, OOD detection, and fallback.
+
+## Shared methodological evidence
+
+| Topic | Cited evidence | Implication for a future decision |
+|---|---|---|
+| Common physical context | [Hersbach et al. (2020)](research_corpus/shared/2020_hersbach_era5_global_reanalysis.md) | Specify reanalysis collection, variables, final/preliminary policy, and independent-validation boundary before use |
+| Cross-peril conditioning | [Zscheischler et al. (2020)](research_corpus/shared/2020_zscheischler_compound_event_typology.md) | Define a neutral ClimateState contract before selecting a dependence model |
+| Modular event architecture | [Aznar-Siguan & Bresch (2019)](research_corpus/shared/2019_aznar_siguan_climada_architecture.md) | Use event/provenance modularity while excluding the cited platform's exposure/loss components |
+| ML evaluation governance | [Rasp et al. (2020)](research_corpus/governance/2020_rasp_weatherbench_evaluation.md) | Pre-specify baselines and evaluation; do not borrow weather-benchmark metrics as universal peril validation |
+| Reproducible contemporary ML comparison | [Rasp et al. (2024)](research_corpus/governance/2024_rasp_weatherbench2_evaluation.md) | Freeze data/configuration/baseline/score definitions; retain peril-specific lineage controls |
+| Climate-consistent catalog provenance | [Stalhandske et al. (2024)](research_corpus/shared/2024_stalhandske_multihazard_climate_consistency.md) | Track shared conditioning and diagnose co-occurrence without selecting a dependence distribution or importing exposure/loss work |
+
+## Peril decision paths — none selected
+
+| Peril | Required first methodological decision | Evidence cards |
+|---|---|---|
+| Tropical cyclone | Hazard output and physics/statistics baseline/validation boundary before ML | [Options](research_corpus/tc/2026_theonlymuffinbot_tropical-cyclone-options.md), [physics comparator](research_corpus/tc/2023_lin_physics-based-downscaling.md), [ML frontier](research_corpus/tc/2024_jing_tc-gen.md) |
+| Severe convection/hail | Target quantity/threshold and observation roles; do not conflate retrieval families | [Review](research_corpus/hail/2020_allen_understanding-hail-earth-system.md), [global VLH](research_corpus/hail/2026_battaglioli_global-very-large-hail.md), [NASA climatology](research_corpus/hail/2026_nasa_passive-microwave-hail-climatology.md) |
+| Flood | Riverine/pluvial scope and target variable; extent, depth, and driver must remain distinct | [Options](research_corpus/flood/2026_theonlymuffinbot_flood-options.md), [GFM v4](research_corpus/flood/2024_copernicus_global-flood-monitoring.md), [depth comparator](research_corpus/flood/2024_betterle_satellite-flood-depth.md) |
+| Wildfire | Burned-area target, event segmentation, independent reference, and hindcast/operations boundary | [MCD64A1](research_corpus/wildfire/2018_giglio_modis-mcd64a1-burned-area.md), [VIIRS burned area](research_corpus/wildfire/2024_giglio_viirs-vnp64a1-v002-burned-area.md), [GEFF seasonal](research_corpus/wildfire/2024_di-giuseppe_global-seasonal-fire-danger.md) |
+| Drought | Hazard class, accumulation window, source revisions, and indicator/input roles | [WMO/GWP](research_corpus/drought/2016_wmo_handbook_drought-indicators.md), [composite evidence](research_corpus/drought/2024_bergaoui_operational-composite-drought-indicator.md), [ERA5-Drought ensemble](research_corpus/drought/2026_ecmwf_era5-drought-ensemble-indices.md) |
+| Coastal inundation | Included physical components, observed endpoint, datum, and extreme-value comparison boundary | [IPCC AR6 context](research_corpus/coastal/2021_ipcc_ar6_wgi_ch09_sea-level.md), [regional-frequency comparator](research_corpus/coastal/2024_collings_global-regional-frequency-analysis.md), [GTSM-ERA5-E](research_corpus/coastal/2025_aleksandrova_gtsm-era5-e.md) |
+
+## Decision sequence for an approved pilot
+
+1. Accept or revise the Phase 1 evidence gate and identify a bounded pilot
+   intent, not merely a peril name.
+2. Record the one-sentence hazard output, spatial/temporal support, exclusions,
+   historical period, and conditioning/stationarity boundary.
+3. Approve the minimum provenance/support contract before product-specific
+   access decisions.
+4. Propose exact data roles and source lineage, then pre-specify validation,
+   UQ, baseline comparison, failure conditions, and fallback together.
+5. Approve grid/schema/manifest decisions and the physics/statistics baseline
+   as one compatible pilot package before Stage-01 code or download automation.
+
+See [Decision 0001](decisions/0001-phase-1-evidence-gate.md), the
+[Phase 1 synthesis](PHASE_1_SYNTHESIS.md), and the
+[research protocol](RESEARCH_PROTOCOL.md) for the governing evidence gate.

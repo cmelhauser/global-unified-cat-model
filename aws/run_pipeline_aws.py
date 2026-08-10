@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Cloud entrypoint stub for GUCM-H.
 
-Real Fargate/ECS orchestration will mirror the hail aws adapter after Phase C.
+Real Fargate/ECS orchestration is deferred until an accepted pilot package and
+a separate cloud-execution decision exist.
 """
 
 from __future__ import annotations
@@ -15,7 +16,9 @@ from gucm_aws.config import load_default_config
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="GUCM-H AWS pipeline stub")
-    p.add_argument("--dry-run", action="store_true", help="Validate config only")
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--dry-run", action="store_true", help="Validate config and print status")
+    mode.add_argument("--validate", action="store_true", help="Validate config only")
     return p
 
 
@@ -25,6 +28,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     cfg.validate()
     if args.dry_run:
         print(f"aws dry-run ok region={cfg.region} cluster={cfg.cluster}")
+    else:
+        print(f"aws validation ok region={cfg.region} cluster={cfg.cluster}")
     return 0
 
 

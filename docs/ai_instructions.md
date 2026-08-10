@@ -6,17 +6,19 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
 
 ## Always do
 
-1. Read `AGENTS.md` and `docs/PLAN.md` before implementing.
+1. Read `AGENTS.md`, `docs/DECISION_REGISTER.md`, the active decision record,
+   and `docs/PLAN.md` before implementing.
 2. Prefer research-corpus-backed methods; cite sources.
 3. Keep sparse event representation; import constants from `scripts/_config.py`.
 4. Add tests + docs with every behavior change.
 5. Run `./scripts/quality_gate.sh` before every commit.
 6. Keep 100% coverage on `scripts`+`run_pipeline` and `gucm_aws`+`run_pipeline_aws`.
-7. Push only to `origin`; open PRs against `cmelhauser/global-unified-cat-model`.
+7. Push only to `origin`; target `v0.0.1` for ongoing work and `main` only
+   when stabilizing a release, as specified in `CONTRIBUTING.md`.
 8. Use `docs/AGENT_OPERATING_MODEL.md` for parallel work; preserve single-writer
    ownership for shared contracts, constants, indexes, CI, and dependency files.
-9. Create an accepted decision record before adding a science stage, primary
-   input, grid choice, schema, or methodology claim.
+9. Create a compatible accepted D2--D7 pilot package before adding a science
+   stage, primary input, grid choice, schema, or methodology claim.
 
 ## Never do
 

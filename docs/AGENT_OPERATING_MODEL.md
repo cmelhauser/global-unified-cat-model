@@ -10,8 +10,8 @@ integration, not parallel editing of the same scientific decision.
 | Lane | Parallel work | Shared write boundary | Completion evidence |
 |---|---|---|---|
 | Corpus | One agent per peril plus shared/governance | Its own `research_corpus/<lane>/` directory | Complete source records and synthesis |
-| Data | One agent per data family (reanalysis, tracks, radar, hydro, fire, coastal) | A claimed table section in `DATA_AVAILABILITY.md` | Product IDs, terms, access test, citation |
-| Validation | One agent per peril | Its proposed decision record | Independent holdout design and metrics |
+| Data | One agent per data family (reanalysis, tracks, radar, hydro, fire, coastal) | Isolated audit memo only; integrator owns `DATA_AVAILABILITY.md` | Product IDs, terms/metadata check, citation, and no-retrieval finding |
+| Validation | One agent per peril | Isolated validation memo only; integrator owns decision records | Independent holdout design and metrics |
 | Engineering | One agent per bounded contract or stage | Claimed package/file set | Tests, manifest, docs, quality gate |
 | Review | Independent agent after implementation | No direct implementation files | Evidence-backed review findings |
 
@@ -23,11 +23,17 @@ integration, not parallel editing of the same scientific decision.
    schemas, `docs/methodology.md`, `docs/PLAN.md`, dependency files, and CI.
    Other agents submit findings or focused patches to the integrator.
 3. Parallel research agents may not decide a method. They produce comparable
-   evidence cards; the integrator prepares an options record for human approval.
+   evidence cards or isolated validation/data memos; the integrator alone
+   updates shared indexes and prepares decision records for human approval.
 4. Run implementation agents only after the relevant decision record is
    accepted. Keep agents on disjoint packages and tests to avoid merge churn.
 5. A reviewer agent verifies citations, public-data status, sparse safety, and
    test evidence before the integrator runs the mandatory quality gate.
+
+Official landing-page, terms, and metadata checks are permitted in a data-audit
+memo before D4. Credentials acceptance, primary-data retrieval, cache creation,
+and persistent artifacts are prohibited until the compatible D2--D7 package is
+accepted.
 
 ## Recommended execution waves
 

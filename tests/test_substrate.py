@@ -6,7 +6,11 @@ from pathlib import Path
 
 import run_pipeline
 from scripts import _config, _io, _logging
-from scripts.check_policy_consistency import collect_errors
+from scripts.check_policy_consistency import (
+    collect_corpus_index_errors,
+    collect_errors,
+    collect_local_markdown_link_errors,
+)
 from scripts.check_policy_consistency import main as policy_main
 
 
@@ -15,6 +19,7 @@ def test_config_identity():
     assert _config.AI_COLLABORATOR == "theonlymuffinbot"
     assert "earthquake" in _config.PERILS_OUT_OF_SCOPE
     assert _config.SPARSE_EVENT_KEYS == ("rows", "cols", "vals")
+    assert _config.GRID_RESOLUTION_DEG is None
 
 
 def test_logging_and_io(tmp_path: Path):
@@ -29,10 +34,12 @@ def test_logging_and_io(tmp_path: Path):
     assert _io.ensure_dir(tmp_path / "c").is_dir()
 
 
-def test_run_pipeline_dry_run(tmp_path: Path, monkeypatch):
+def test_run_pipeline_dry_run(tmp_path: Path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     assert run_pipeline.main(["--dry-run"]) == 0
-    assert (tmp_path / "logs" / "bootstrap_manifest.json").is_file()
+    assert '"record_type": "bootstrap_status"' in capsys.readouterr().out
+    assert not (tmp_path / "logs").exists()
+    assert not (tmp_path / "data").exists()
 
 
 def test_run_pipeline_validate(tmp_path: Path, monkeypatch):
@@ -52,7 +59,7 @@ def test_stage_selection():
 
 def test_run_pipeline_rejects_unregistered_stage():
     try:
-        run_pipeline.main(["--only", "99"])
+        run_pipeline.main(["--dry-run", "--only", "99"])
         raise AssertionError("expected SystemExit")
     except SystemExit as exc:
         assert exc.code == 2
@@ -89,6 +96,36 @@ def test_policy_consistency():
     assert policy_main() == 0
 
 
+def test_policy_detects_broken_local_markdown_links(tmp_path: Path):
+    doc = tmp_path / "doc.md"
+    doc.write_text(
+        "[broken](missing.md) [web](https://example.com) [anchor](#heading) ![image](missing.png)\n",
+        encoding="utf-8",
+    )
+    assert collect_local_markdown_link_errors(tmp_path) == [
+        "broken local Markdown link: doc.md -> missing.md"
+    ]
+
+    (tmp_path / "missing.md").write_text("ok\n", encoding="utf-8")
+    assert collect_local_markdown_link_errors(tmp_path) == []
+
+
+def test_policy_detects_unindexed_corpus_cards(tmp_path: Path):
+    corpus = tmp_path / "docs" / "research_corpus" / "hail"
+    corpus.mkdir(parents=True)
+    card = corpus / "2026_example.md"
+    card.write_text("# Example\n", encoding="utf-8")
+    index = tmp_path / "docs" / "literature_review.md"
+    index.write_text("# Index\n", encoding="utf-8")
+
+    assert collect_corpus_index_errors(tmp_path) == [
+        "corpus card missing from literature index: hail/2026_example.md"
+    ]
+
+    index.write_text("[Example](research_corpus/hail/2026_example.md)\n", encoding="utf-8")
+    assert collect_corpus_index_errors(tmp_path) == []
+
+
 def test_policy_detects_problems(tmp_path: Path):
     # Missing required files
     assert any("missing required file" in e for e in collect_errors(tmp_path))
@@ -121,6 +158,22 @@ def test_build_parser():
     ns = p.parse_args(["--dry-run", "--from", "0"])
     assert ns.dry_run is True
     assert ns.from_stage == 0
+
+
+def test_run_pipeline_requires_an_explicit_mode():
+    try:
+        run_pipeline.main([])
+        raise AssertionError("expected SystemExit")
+    except SystemExit as exc:
+        assert exc.code == 2
+
+
+def test_run_pipeline_rejects_stage_selection_during_validation():
+    try:
+        run_pipeline.main(["--validate", "--only", "0"])
+        raise AssertionError("expected SystemExit")
+    except SystemExit as exc:
+        assert exc.code == 2
 
 
 def test_diagnostics_flag():

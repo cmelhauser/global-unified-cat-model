@@ -6,7 +6,8 @@ Unified Catastrophe Hazard Model (GUCM-H).
 
 ## Read this first
 
-1. Read `README.md`, `AGENTS.md`, this guide, and `docs/PLAN.md` in that order.
+1. Read `README.md`, `AGENTS.md`, this guide, `docs/DECISION_REGISTER.md`,
+   the active decision record, and `docs/PLAN.md` in that order.
 2. Read task-specific docs: `docs/ARCHITECTURE.md` for contracts,
    `docs/AGENT_OPERATING_MODEL.md` for parallel work,
    `docs/DATA_AVAILABILITY.md` for data, and `docs/research_corpus/README.md`
@@ -21,9 +22,9 @@ Unified Catastrophe Hazard Model (GUCM-H).
 | Item | Current state |
 |---|---|
 | Version / branch | `0.0.1` / `v0.0.1` |
-| Current project phase | Phase 1 — evidence and data inventory |
+| Current project phase | Phase 1 evidence complete — owner decision gate |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
-| Immediate objective | Decision-ready corpus and public-data evidence, then pilot-peril selection |
+| Immediate objective | Review the completed evidence corpus, then take the owner-gated pilot-peril decision path |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -55,17 +56,18 @@ remain behind the research and decision gates.
 | `docs/research_corpus/<lane>/` | Evidence cards and source notes | One researcher per lane |
 | `docs/DATA_AVAILABILITY.md` | Controlled public-data inventory | Single writer; others submit findings |
 | `docs/decisions/` | Proposed/accepted decisions | Integrator drafts; owner accepts |
-| `docs/methodology.md` | Approved methods only | Single writer after decision acceptance |
+| `docs/methodology.md` | Method status, cited options, and accepted methods | Single writer; only accepted methods may be stated as selected |
 | `schemas/vN/` | Versioned machine-readable contracts | Single writer plus contract review |
 | `scripts/_config.py`, `run_pipeline.py` | Shared constants and orchestration | Single writer |
 | `scripts/stages/`, `scripts/perils/` | Approved implementation only | Peril owner after approval |
 | `tests/contracts/`, `tests/integration/` | Contract and opt-in smoke tests | Offline by default |
 | `aws/` | Execution adapter only | No scientific logic |
 
-## Phase 1 work packages
+## Phase 1 work packages (completed; reuse only for authorized maintenance)
 
-These tasks may proceed in parallel when each agent stays in its own corpus
-lane. They produce evidence, not production code.
+The initial and recency work packages below are complete. Reopen a lane only
+for a bounded, authorized evidence correction or update; it produces evidence,
+not production code.
 
 | ID | Task | Allowed write scope | Required result |
 |---|---|---|---|
@@ -76,7 +78,7 @@ lane. They produce evidence, not production code.
 | R5 | Drought evidence | `docs/research_corpus/drought/` | Method/data/validation cards |
 | R6 | Coastal evidence | `docs/research_corpus/coastal/` | Inundation/SLR context and validation cards |
 | R7 | Shared dependence/UQ/ML governance | `shared/`, `governance/` corpus lanes | Evidence for contracts and governance choices |
-| R8 | Data-access audit | Findings only; no shared-index edit | Complete candidate rows for the integrator |
+| R8 | Data-access audit | Findings only; no shared-index edit | Complete an audit memo for integrator promotion review |
 
 Each evidence card follows `docs/research_corpus/README.md`. The integrator
 updates the literature review and data inventory, prepares options in
@@ -85,7 +87,8 @@ implementation on an assumed approval.
 
 ## Implementation protocol after approval
 
-1. Reference the accepted decision record in the task and commit message.
+1. Reference the compatible accepted D2--D7 pilot package in the task and
+   commit message.
 2. Add the smallest end-to-end slice, including manifest/provenance and sparse
    behavior; do not pre-build future stages.
 3. Add or update offline unit/contract tests and user/operator documentation.
@@ -93,8 +96,8 @@ implementation on an assumed approval.
 
    ```bash
    ./scripts/quality_gate.sh
-   python run_pipeline.py --dry-run
-   PYTHONPATH=aws python aws/run_pipeline_aws.py --dry-run
+   python3 run_pipeline.py --dry-run
+   PYTHONPATH=aws python3 aws/run_pipeline_aws.py --dry-run
    ```
 
 5. Confirm `git diff --check` and `git status --short` before staging.
@@ -107,7 +110,8 @@ implementation on an assumed approval.
 - Do not run concurrent edits to shared indexes, contracts, configuration, CI,
   dependency files, or plans. The integrator is their single writer.
 - Keep research, implementation, and review separate. Research gathers evidence;
-  implementation works only from an accepted decision; review reports findings.
+  implementation works only from a compatible accepted pilot package; review
+  reports findings.
 - Review citations, public-data status, sparse safety, tests, and documentation
   before integration.
 - Use `docs/AGENT_OPERATING_MODEL.md` for recommended waves and task templates.
@@ -149,6 +153,8 @@ change remote URLs.
 ## Definition of ready
 
 This handoff is ready when a new agent can identify the current phase, avoid
-scope violations, select an isolated Phase 1 task, know what evidence to
-produce, and know exactly when to stop for a decision. The next meaningful
-action is to launch the Phase 1 evidence/data work packages above.
+scope violations, select an isolated evidence-maintenance task when authorized,
+and know exactly when to stop for a decision. The evidence and recency passes
+are complete; the next meaningful action is owner review of
+[Decision 0001](decisions/0001-phase-1-evidence-gate.md), followed by one
+bounded pilot decision draft if approved.

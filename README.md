@@ -19,6 +19,15 @@ no exposure, vulnerability, or financial loss.
 > [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and
 > [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md).
 
+## Project status
+
+The initial evidence and research-lead discovery inventory, including a
+2023--2026 recency review, is complete and remains **unselected**. No peril
+science, production data retrieval, grid, or schema has been approved or
+implemented. The project is ready for owner review of
+[Decision 0001](docs/decisions/0001-phase-1-evidence-gate.md) and the staged
+[decision register](docs/DECISION_REGISTER.md).
+
 ---
 
 ## Vision
@@ -72,9 +81,9 @@ Companion pattern references (not upstream remotes):
 ```bash
 micromamba create -f environment.yml
 micromamba activate gucm
-pip install -e ".[dev]"
+pip install -e ".[aws,dev]"
 ./scripts/quality_gate.sh
-python run_pipeline.py --dry-run
+python3 run_pipeline.py --dry-run
 ```
 
 ## Documentation
@@ -84,11 +93,16 @@ python run_pipeline.py --dry-run
 | [`docs/PLAN.md`](docs/PLAN.md) | Master plan — research corpus → algorithms → pipeline → validation |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
 | [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
+| [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Tool-neutral, current-state onboarding and handoff guide |
 | [`AGENTS.md`](AGENTS.md) | Rules for humans + theonlymuffinbot |
 | [`docs/ai_instructions.md`](docs/ai_instructions.md) | Always / never for agents |
 | [`docs/GIT_REMOTES.md`](docs/GIT_REMOTES.md) | Origin-only git policy |
-| [`docs/DATA_AVAILABILITY.md`](docs/DATA_AVAILABILITY.md) | Candidate public data sources |
+| [`docs/DATA_AVAILABILITY.md`](docs/DATA_AVAILABILITY.md) | Public research leads and data-admission status |
 | [`docs/literature_review.md`](docs/literature_review.md) | Living research corpus index |
+| [`docs/RECENT_EVIDENCE_SYNTHESIS.md`](docs/RECENT_EVIDENCE_SYNTHESIS.md) | Current state-of-the-art evidence and decision gates |
+| [`docs/DECISION_REGISTER.md`](docs/DECISION_REGISTER.md) | Ordered owner decisions, status, and implementation boundaries |
+| [`docs/PRE_DECISION_READINESS.md`](docs/PRE_DECISION_READINESS.md) | Final readiness audit and no-go boundaries |
+| [`docs/PILOT_DECISION_PACKAGE.md`](docs/PILOT_DECISION_PACKAGE.md) | Required D2--D7 pilot decision template |
 | [`docs/methodology.md`](docs/methodology.md) | Corpus- and decision-backed methods (currently intentionally unselected) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Branch / PR / quality-gate workflow |
 

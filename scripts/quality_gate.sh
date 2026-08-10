@@ -39,23 +39,24 @@ if [[ "${QUALITY_GATE_FORCE:-}" != "1" && -f "$STAMP_FILE" ]]; then
 fi
 
 echo "════════════════════════════════════════════════════════════"
-echo " Quality gate — 100% coverage, lint, dry-run, docs policy"
+echo " Quality gate — 100% coverage, format, lint, dry-run, docs policy"
 echo "════════════════════════════════════════════════════════════"
 
 echo ""
-echo "[1/6] Policy / documentation consistency"
+echo "[1/7] Policy / documentation consistency"
 "$PYTHON" scripts/check_policy_consistency.py
 
 echo ""
-echo "[2/6] Syntax check (py_compile)"
-"$PYTHON" -m py_compile run_pipeline.py scripts/*.py scripts/diagnostics/*.py
+echo "[2/7] Recursive syntax check (compileall)"
+"$PYTHON" -m compileall -q run_pipeline.py scripts aws/run_pipeline_aws.py aws/gucm_aws
 
 echo ""
-echo "[3/6] Ruff"
+echo "[3/7] Ruff lint and format"
 "$PYTHON" -m ruff check .
+"$PYTHON" -m ruff format --check .
 
 echo ""
-echo "[4/6] Pipeline unit tests + 100% coverage (scripts + run_pipeline)"
+echo "[4/7] Pipeline unit tests + 100% coverage (scripts + run_pipeline)"
 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
   "$PYTHON" -m pytest -q tests -p pytest_cov \
   -m "not integration and not regression and not slow" \
@@ -64,7 +65,7 @@ OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
   --cov-fail-under=100
 
 echo ""
-echo "[5/6] AWS adapter tests + 100% coverage"
+echo "[5/7] AWS adapter tests + 100% coverage"
 PYTHONPATH=aws OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
   "$PYTHON" -m pytest -q aws/tests -m 'not localstack' \
   -p pytest_cov \
@@ -73,8 +74,12 @@ PYTHONPATH=aws OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
   --cov-fail-under=100
 
 echo ""
-echo "[6/6] Pipeline dry-run"
+echo "[6/7] Pipeline dry-run"
 "$PYTHON" run_pipeline.py --dry-run
+
+echo ""
+echo "[7/7] AWS adapter dry-run"
+PYTHONPATH=aws "$PYTHON" aws/run_pipeline_aws.py --dry-run
 
 current_stamp > "$STAMP_FILE"
 echo ""

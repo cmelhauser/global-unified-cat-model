@@ -1,0 +1,56 @@
+# Pilot-peril evidence-readiness comparison
+
+Status: decision support only — no pilot selected
+Date: 2026-08-09
+Owner decision required: Christopher Melhauser
+AI contributor: theonlymuffinbot
+
+## Purpose and scoring rule
+
+This memo compares the **readiness of the evidence package**, not scientific
+importance, expected model skill, commercial value, or eventual priority. A
+`ready` result means the initial corpus contains a plausible path to the next
+decision; it does not approve a dataset, a method, or an implementation.
+
+| Criterion | Ready means | Blocking condition |
+|---|---|---|
+| Hazard scope | A hazard-only output can be written in one sentence | Output conflates hazard with exposure, loss, or unrelated perils |
+| Evidence | At least one open method/context source and a documented uncertainty boundary | Unsupported method assertion |
+| Data eligibility | A public-data lead is identified and no known incompatible terms are relied on | Required source is screened out or terms are unknown for the minimum path |
+| Validation | A distinct validation candidate and leakage concern are identified | Same lineage silently used for fit and claimed independent validation |
+| Vertical-slice bound | A small historical baseline can be specified without grid/schema decisions | The first stage necessarily commits unapproved shared contracts |
+| Bounded pilot intent | Endpoint family, domain, time mode, and physical exclusions can be stated before data selection | A peril name silently implies a global, operational, or broader hazard claim |
+
+## Initial comparison
+
+| Peril | Evidence and scope readiness | Data/validation readiness | Current gate | Basis |
+|---|---|---|---|---|
+| Tropical cyclone | Initial scope/options and shared reanalysis context documented | Track data lead documented; a gridded wind-footprint claim still needs an independent wind-validation route | **Conditional** | [TC options](research_corpus/tc/2026_theonlymuffinbot_tropical-cyclone-options.md) |
+| Severe convection/hail | Strong hazard-definition and observation-limit evidence | Regional products exist; global VLH, MESH, reports, and satellite climatology remain distinct targets | **Conditional** | [Hail review](research_corpus/hail/2020_allen_understanding-hail-earth-system.md) |
+| Flood | Scope options documented | Several leads exist, but target variable and lineage controls unresolved; Global Flood Database screened out | **Not ready** | [Flood options](research_corpus/flood/2026_theonlymuffinbot_flood-options.md) |
+| Wildfire | Target/feature distinction documented | Multiple global leads; a rights-cleared independent perimeter/reference route and source-lineage map are unresolved | **Conditional** | [MCD64A1](research_corpus/wildfire/2018_giglio_modis-mcd64a1-burned-area.md) |
+| Drought | Indicator and hazard-class options documented | Public leads exist, but drought type/window, source-dependence map, and independent endpoint are unresolved | **Conditional** | [WMO/GWP handbook](research_corpus/drought/2016_wmo_handbook_drought-indicators.md) |
+| Coastal inundation | Physical component boundaries documented | Quantitative leads principally support still water level; a separate licensed, datum-consistent inundation route is unresolved | **Conditional** | [IPCC sea-level context](research_corpus/coastal/2021_ipcc_ar6_wgi_ch09_sea-level.md) |
+
+## Interpretation
+
+No peril is implementation-ready under the project gates. Tropical cyclone,
+hail, wildfire, drought, and coastal inundation have an initial conditional
+path; flood has a more immediate target-variable and data-eligibility gap.
+This is a readiness finding, not a recommendation to select any one of the five
+conditional perils.
+
+## Owner decision requested
+
+Choose one of the following paths. A selected conditional path must name its
+endpoint family, geographic domain, historical/operational mode, and confirm
+that it authorizes decision drafting only:
+
+1. Name a pilot peril from the conditional set and authorize a pilot-specific
+   hazard-output, data, and validation decision draft.
+2. Direct a second evidence pass for one or more gaps before pilot selection.
+3. Revise the project scope or the selection criteria.
+
+After path 1, the next artifact is a **proposed** pilot data/method/validation
+decision. It must still be accepted before any data retrieval automation,
+shared-grid choice, schema, or Stage-01 implementation begins.
