@@ -1,91 +1,35 @@
-## Contributing to the Global Unified Catastrophe Model (GUCM)
+## Contributing to GUCM-H
 
-Thank you for your interest in contributing. This document explains how to
-submit changes and what standards the project holds contributors to. This
-repository is currently **research-documentation-first** (with implementation
-code added over time), so most contributions are edits to `docs/`.
+Active development branch: **`v0.0.1`**. AI collaborator: **theonlymuffinbot**.
+Sole remote: `origin` → `cmelhauser/global-unified-cat-model`.
 
----
-
-## Table of Contents
-
-1. [Code of Conduct](#code-of-conduct)
-2. [Branch Workflow](#branch-workflow)
-3. [Making Changes](#making-changes)
-4. [Documentation standards](#documentation-standards)
-5. [Submitting a Pull Request](#submitting-a-pull-request)
-6. [Methodology Change Policy](#methodology-change-policy)
-
----
-
-## Code of Conduct
-
-This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md). Be
-respectful, constructive, and assume good faith.
-
----
-
-## Branch Workflow
+### Branch workflow
 
 | Branch | Purpose |
 |--------|---------|
-| `main` | Stable |
-| `codex/<name>` | AI-assisted or local work branches |
-| `feature/<name>` | New features or methodology changes |
-| `fix/<name>` | Bug fixes |
-| `docs/<name>` | Documentation-only changes |
+| `v0.0.1` | Active development |
+| `main` | Stable mirror |
+| `feature/*` / `fix/*` / `docs/*` / `codex/*` | Topic branches off `v0.0.1` |
 
-Base all new branches off `main` unless explicitly coordinating with the
-maintainer. Keep branches focused; one concern per PR.
+### Mandatory before every commit
 
----
+```bash
+./scripts/quality_gate.sh
+```
 
-## Python tooling
+That script mirrors GitHub Actions CI: policy/docs consistency, syntax check,
+ruff lint/format, 100% coverage on the substrate + AWS stub, and dry-runs.
+Do not use `--no-verify` unless the maintainer explicitly orders it.
 
-If you add Python code later, align with `pyproject.toml` (**Python 3.10+**). There is no CI configured in this repository yet.
+For an additional local guard after installing the development dependencies, run
+`pre-commit install`. This is optional and does not replace manually running
+the full quality gate before a commit.
 
----
+### PR checklist
 
-## Making Changes
+- Target `v0.0.1` for ongoing work (or `main` when stabilizing a release)
+- Sync `AGENTS.md` / `docs/ai_instructions.md` / touched docs
+- Keep 100% coverage gates
+- No paywalled data, vulnerability/loss modules, or seismic perils
 
-Before editing core methodology documents:
-
-1. Read `README.md` for intended scope.
-2. Start from `docs/Literature_and_methodology_review.md` to understand the
-   architecture and review plan.
-
----
-
-## Documentation standards
-
-- Prefer **precise citations** for claims about hazard science, climate trends,
-  uncertainty, or model governance.
-- When adding or changing links, prefer stable sources (journals, standards,
-  official docs) and include enough context in the surrounding text so the link
-  is not the only source of meaning.
-- Keep filenames and cross-references consistent. Documents live under `docs/`
-  and should link using `docs/...` paths.
-
----
-
-## Submitting a Pull Request
-
-1. Fork the repository and create your branch.
-2. Make your changes and update any linked docs in the same PR.
-3. If you add code, include a minimal test plan in the PR description.
-4. Open a PR against `main`. Describe *what* changed and *why*.
-
-PRs are merged by the maintainer after review. Expect comments on scientific
-defensibility as well as clarity and reproducibility.
-
----
-
-## Methodology Change Policy
-
-This project is a scientific artifact. Changes that materially affect the
-recommended modelling approach (e.g., event generation philosophy, uncertainty
-taxonomy, dependence approach, climate conditioning) should include:
-
-1. A citation or derivation supporting the change.
-2. An update to the relevant section(s) in `docs/Literature_and_methodology_review.md`.
-
+See `docs/PLAN.md` for scientific sequencing (research corpus before stages).

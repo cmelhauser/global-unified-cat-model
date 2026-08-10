@@ -1,165 +1,117 @@
-# Global Unified Catastrophe Model — Hazard Module (GUCM-H)
+# Global Unified Catastrophe Hazard Model (GUCM-H) — v0.0.1
 
-> **Status:** Documentation- and manuscript-led. Pipelines are being scaffolded; treat all numerical claims as **design intent** until tagged, validated releases land. See [`docs/implementation_plan.md`](docs/implementation_plan.md) for the build-out roadmap.
+[![Version](https://img.shields.io/badge/version-v0.0.1-blue)]()
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)]()
+[![License](https://img.shields.io/badge/license-MIT-green)]()
+[![CI](https://github.com/cmelhauser/global-unified-cat-model/actions/workflows/tests.yml/badge.svg)](https://github.com/cmelhauser/global-unified-cat-model/actions/workflows/tests.yml)
 
-The Global Unified Catastrophe Model — Hazard Module (GUCM-H) is an open, reproducible, multi-peril hazard generation platform built organically from publicly available Numerical Weather Prediction (NWP) reanalysis data. ERA5 (and ERA5-Land) provides a shared physical backbone across all in-scope perils; statistical-dynamical generators, parametric footprints, and **governed** machine learning compose on top of that backbone to produce long-horizon stochastic event catalogs and analytical return-period hazard surfaces suitable for (re)insurance capital modeling, regulatory stress testing, and climate-risk disclosure.
+An open, AI-first, research-driven **global multi-peril catastrophe hazard module**
+built only from free public NWP/reanalysis and observational data. Hazard-only —
+no exposure, vulnerability, or financial loss.
 
----
+**Active development branch:** `v0.0.1` · **AI collaborator:** `theonlymuffinbot`
 
-## Why this exists
+> The v0.0.1 baseline is research-first: it starts from a curated corpus and
+> decision plan before pipeline science lands.
+> See [`docs/PLAN.md`](docs/PLAN.md),
+> [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and
+> [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md).
 
-The quantitative core of commercial catastrophe modeling — stochastic event catalogs, parametric intensity footprints, frequency–severity distributions, and their uncertainty characterizations — is built from public data but maintained as proprietary by a small number of vendors. Adjacent fields (seismic hazard via the GEM OpenQuake engine, the U.S. National Seismic Hazard Model; flood via LISFLOOD-FP and Fathom Global; multi-peril analytics via ETH Zürich's CLIMADA) have demonstrated that open, peer-reviewable hazard infrastructure is feasible. The (re)insurance catastrophe modeling industry remains the conspicuous exception. The GUCM-H is a direct attempt to change that — not by reverse-engineering commercial systems, but by building an auditable hazard platform from public data, with NWP reanalysis as the common backbone across perils.
+## Project status
 
-The full scientific rationale is in the draft manuscript:
-
-- [`docs/pnas_unified_multipleril_article.md`](docs/pnas_unified_multipleril_article.md) — *NWP-Driven Organic Hazard Generation for a Global Unified Catastrophe Model* (PNAS-style draft).
-
-The methodology context, peril-by-peril literature review, and reading-list plan are in:
-
-- [`docs/Literature_and_methodology_review.md`](docs/Literature_and_methodology_review.md) — combined literature review and exhaustive methodology plan.
-
----
-
-## Scientific scope
-
-The GUCM-H is the **hazard module** layer of the broader Global Unified Catastrophe Model. It produces, for each in-scope peril:
-
-1. Calibrated historical event catalogs with source provenance manifests.
-2. Regional frequency–severity distributions with quantified credible intervals.
-3. Sparse stochastic event catalogs at return periods relevant for (re)insurance capital modeling (target: 100,000 simulated years).
-4. Analytical return-period hazard intensity surfaces with propagated uncertainty.
-
-These outputs are designed to be consumed by any vulnerability and financial analytics layer — including the broader GUCM, but not exclusively.
-
-### Perils in scope
-
-Six peril classes, all meteorologically or hydrologically driven, all conditionable on the shared ERA5 backbone:
-
-| # | Peril class | Subcomponents | Primary NWP predictors |
-|---|-------------|---------------|------------------------|
-| 1 | Tropical cyclone | wind, storm surge, inland flood | SST, 850 hPa vorticity, 200–850 hPa shear, 600 hPa RH, ENSO 3.4 |
-| 2 | Severe convective storm and hail | hail (and large-scale wind) | mixed-layer CAPE, CIN, 0–6 km bulk shear, freezing-level height |
-| 3 | Riverine and pluvial flood | basin flood, urban pluvial | total/convective precipitation, soil moisture, blocking index |
-| 4 | Wildfire | ignition + spread | ERA5-derived FWI components, NDVI anomaly, PDSI |
-| 5 | Drought | meteorological / agricultural / hydrological + compound drought–heat | SPI-3/6/12, soil-water index, surface-temperature anomaly |
-| 6 | Coastal inundation | sea-level-rise + storm-surge convolution | TC track surge + Kopp et al. (2014) SLR; ERA5 coastal forcing |
-
-### Perils explicitly out of scope
-
-**Earthquake (and the closely related geophysical perils — tsunami and volcanic eruption) is intentionally out of scope.** Earthquake is a major driver of insured and economic catastrophe loss and any complete portfolio risk view must address it. However, earthquake hazard is not driven by atmospheric state and therefore cannot share the ERA5 NWP conditioning backbone that defines this architecture. Embedding it inside the same generation engine would either (i) require a parallel seismic source model whose physics is independent of ERA5 — defeating the architectural rationale for "unified" — or (ii) reduce earthquake to a co-occurrence layer with no physical basis.
-
-The pragmatic position is to leave earthquake to the mature, openly governed seismic-hazard infrastructure already in production use — the **GEM OpenQuake engine** (Pagani et al. 2014; Silva et al. 2020), the **U.S. National Seismic Hazard Model** (Petersen et al. 2020), and the **European Seismic Risk Model** (Crowley et al. 2021) — and to compose with it at the **exposure / loss aggregation stage** rather than inside this hazard generation engine. The earthquake / tsunami / volcanic literature review is preserved in full in `docs/Literature_and_methodology_review.md` Section 3 for completeness and future extensibility.
+The initial evidence and research-lead discovery inventory, including a
+2023--2026 recency review, is complete and remains **unselected**. No peril
+science, production data retrieval, grid, or schema has been approved or
+implemented. [Decision 0001](docs/decisions/0001-phase-1-evidence-gate.md) and
+[Decision 0002](docs/decisions/0002-global-retrospective-tc-wind-pilot-intent.md)
+are accepted: the pilot intent is global retrospective tropical-cyclone local
+wind hazard. Before resuming its deliberately blocked D2--D7 proposal, the
+project has accepted [Decision 0004](docs/decisions/0004-global-foundation-resequencing.md),
+the **Global Foundation** charter for every in-scope
+peril: common variables, comparative reanalysis roles, descriptive dependence
+research, and regionalization. This prevents any peril model from being
+designed around unexamined global assumptions; see the
+[Global Foundation plan](docs/GLOBAL_FOUNDATION_PLAN.md) and
+[all-peril dependency map](docs/PERIL_DEPENDENCY_MAP.md).
 
 ---
 
-## Architecture (four layers)
+## Vision
 
-1. **NWP feature extraction and climate conditioning.** ERA5 / ERA5-Land (and CMIP6 where relevant) → interpretable, peril-specific environmental predictors. Annual climate-state indices (ENSO, AMO, PDO) condition event frequency in Layer 2 so multi-peril co-occurrence in the stochastic catalog reflects shared climate drivers rather than independent draws.
-2. **Physically constrained stochastic event generation.** Statistical-dynamical generators anchored to historical observations and expanded through physically bounded perturbation. Per-peril event frequency is conditioned on the Layer 1 ERA5 climate state — not a static unconditional historical rate.
-3. **First-order parametric hazard footprint construction.** The simplest credible parametric model for each peril (Holland-type TC vortex with Kaplan–DeMaria inland decay; sparse MESH75 templates for hail; rainfall-runoff proxies for flood; Rothermel spread for wildfire; etc.) — modeling complexity matched to the decision variable.
-4. **Selective, governed ML refinement.** ML is deployed only when **all five** governance components are satisfied: (i) documented physical/statistical baseline, (ii) out-of-sample validation design, (iii) pre-specified error tolerance, (iv) out-of-support detector, (v) fallback rule. Canonical applications: residual bias correction; surrogate emulation of computationally expensive local operators (ADCIRC storm surge, LISFLOOD-FP hydraulic flood); ingredient-based hazard classification.
+Build, test, and validate a global catastrophe **hazard** model that:
 
-All peril events, at every stage of stochastic simulation, are stored in a shared **sparse `(rows, cols, vals)`** schema. Dense `(n_events, n_rows, n_cols)` arrays are never materialized; the sparse-safety constraint is enforced by CI tests, not just convention.
+1. Uses **only free public data** (NOAA, ECMWF/ERA5, radar, satellite, METAR/ASOS,
+   surface networks, open TC archives, open fire/flood products, etc.).
+2. Starts from a curated **research corpus** and state-of-the-art methods.
+3. Uses **AI (theonlymuffinbot) wherever possible** for literature synthesis,
+   algorithm design, coding, testing, monitoring, and pipeline operation —
+   with minimal human intervention beyond scientific direction and acceptance.
+4. Produces auditable sparse stochastic catalogs and return-period hazard surfaces.
 
-The implementation is governed by an explicit pipeline contract:
+## Non-negotiables
 
-- **15-stage peril pipelines** (uniform stage numbering across perils; stage 14 reserved for governed ML; stage 15 hazard diagnostics only).
-- **Registry-driven orchestration**: perils, stable IDs, and intensity metrics live in a single registry (`gucm/perils/registry.py`).
-- **Shared `ClimateState` stream**: every simulated year uses a single per-year climate-state draw derived from the shared ERA5/ERA5-Land backbone; each peril’s stochastic catalog consumes the same stream and records it in manifests.
-- **Output/manifest contracts enforced by CI**: sparse event catalogs (`event_peaks.npz`), Stage 11/13 manifests, and Stage 15 RP GeoTIFF metadata have explicit, versioned contracts (see `docs/implementation_plan.md`).
-
----
+| # | Rule |
+|---|------|
+| 1 | Public / open data only — no paywalled primary inputs |
+| 2 | Hazard-only — no exposure, vulnerability, or insured-loss modules |
+| 3 | Earthquake / tsunami / volcanic eruption out of scope (not ERA5-conditionable) |
+| 4 | Sparse `(rows, cols, vals)` event representation — never dense global cubes |
+| 5 | Sole remote is `origin` → `cmelhauser/global-unified-cat-model` |
+| 6 | All AI work credited as **theonlymuffinbot** |
+| 7 | `./scripts/quality_gate.sh` before every commit; CI green on `main` / `v*` |
 
 ## Repository layout
 
-The repository is currently documentation-led. Code modules will be added per the implementation plan.
-
-```
+```text
 global-unified-cat-model/
-├── README.md                          ← this file
-├── AGENTS.md                          ← guidance for humans + AI assistants
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-├── SECURITY.md
-├── LICENSE
-├── CHANGELOG.md
-├── pyproject.toml
-├── .gitignore
-│
-├── docs/
-│   ├── pnas_unified_multipleril_article.md     ← draft PNAS manuscript
-│   ├── Literature_and_methodology_review.md    ← lit review + methodology plan
-│   └── implementation_plan.md                  ← phase-by-phase build-out roadmap
-│
-└── (planned, see implementation plan)
-    ├── gucm/                          ← shared library (config, schema, ERA5 cache)
-    ├── runs/                          ← run artifacts + manifests (gitignored)
-    ├── perils/                        ← per-peril 15-stage pipelines (TC, hail, flood, wildfire, drought, coastal)
-    ├── stochastic/                    ← multi-peril catalog integration
-    ├── uq/                            ← uncertainty-quantification outer loop
-    ├── tests/                         ← unit + integration + governance CI
-    └── figures/                       ← generated diagnostics (gitignored)
+|-- AGENTS.md                 <- agent operating guide (read first)
+|-- docs/PLAN.md              <- master build plan (research → pipeline → validate)
+|-- docs/                     <- methodology, corpus, operator docs
+|-- scripts/                  <- shared helpers + future numbered stages
+|-- run_pipeline.py           <- orchestrator (dry-run ready)
+|-- tests/                    <- offline unit/contract tests (100% scripts coverage)
+|-- aws/                      <- optional cloud adapter skeleton (gucm_aws)
+|-- data/                     <- generated outputs (gitignored)
+|-- logs/                     <- run logs (gitignored)
+|-- .github/                  <- CI + issue/PR templates
 ```
 
-The companion CONUS hail and US hurricane proof-of-concept models — which establish the 15-stage pipeline pattern, the sparse-event architecture, and the AI-assisted development workflow — live in separate repositories:
+## Quick start
 
-- **CONUS hail (Melhauser 2026a):** [`github.com/cmelhauser/us-hail-cat-model`](https://github.com/cmelhauser/us-hail-cat-model)
-- **US hurricane (Melhauser 2026b):** [`github.com/cmelhauser/us-hurricane-cat-model`](https://github.com/cmelhauser/us-hurricane-cat-model)
+```bash
+micromamba create -f environment.yml
+micromamba activate gucm
+pip install -e ".[aws,dev]"
+./scripts/quality_gate.sh
+python3 run_pipeline.py --dry-run
+```
 
-The GUCM-H reuses their pipeline pattern, lifts CONUS-specific outputs (sparse hail event templates; HURDAT2-calibrated TC track perturbation parameters) into the global model, and extends to perils and regions outside their CONUS domain through the shared ERA5 backbone.
+## Documentation
 
----
-
-## Limitations (read before consuming any output)
-
-These limitations are deliberately surfaced at the top level so that consumers do not mistake them for fine print. They are propagated in detail in the manuscript Limitations section and the implementation plan's risk register.
-
-- **Earthquake out of scope.** As described above, the GUCM-H does not generate seismic events. Pair with an external seismic module at the exposure/loss aggregation stage if needed.
-- **ERA5 spatial resolution.** ERA5 is ~31 km — it does not resolve individual convective updrafts, mesoscale TC inner-core structure, or fine-scale topographic effects on wind or flood. Layers 3 and 4 add parametric and ML refinement, but the conditioning uncertainty for sub-synoptic perils is irreducibly larger than for synoptic ones.
-- **Pre-1979 ERA5 quality.** ERA5 covers 1940–present, but quality degrades substantially before the modern satellite era (1979). The era-stratified observational uncertainty framework propagates this explicitly; it does not eliminate it.
-- **Global ML extrapolation.** Convective-occurrence and wildfire ML components are trained on US-dense observations and extrapolated globally. Geographic cross-validation (ESWD, GFED) constrains performance, but credible intervals widen in proportion to feature-space distance from the training support, and out-of-distribution failure modes may not be fully bounded.
-- **TC coupling.** TC wind, surge, and inland flood are forced by the same simulated track but through partially independent physical models; full coupling requires a TC-rainfall model calibrated against observed TC precipitation datasets (a v2.0 priority).
-- **Exposure, vulnerability, and financial layers are out of scope.** This is a *hazard* module. The GUCM-H does not include exposure inventories, fragility curves, mean damage ratios, claims-calibrated impact functions, or any policy-condition / treaty / financial-loss logic. No insured-loss number, ground-up loss number, or damage-ratio number is produced. The composition pattern with external exposure / vulnerability / financial layers is documented as future work in the manuscript Discussion.
-- **Design intent vs validated implementation.** Until pipelines are built and outputs are tagged with provenance and validation reports, all quantitative claims in the manuscript are design intent.
-
----
-
-## Reproducibility and governance
-
-Every decision that materially affects hazard outputs is intended to be auditable:
-
-- **Versioned constants registry.** All grid dimensions, physical constants, return-period definitions, and intensity-metric units are defined once in a single registry and imported by every module.
-- **Provenance manifests.** Every pipeline stage emits a manifest recording what data entered, what quality flags were applied, and what assumptions were active.
-- **Sparse-event schema CI enforcement.** A test suite fails any commit that materializes dense global event arrays exceeding a configured memory threshold.
-- **Offline contract tests by default.** Unit and contract tests run without downloading data; integration tests that touch real datasets are opt-in and run only when explicitly requested (see `docs/implementation_plan.md`).
-- **ML governance is mandatory, not aspirational.** Every ML component must pass the five-component governance standard (baseline / OOS validation / pre-specified tolerance / out-of-support detector / fallback) before deployment.
-- **AI-assisted development is disclosed.** All AI assistance is recorded in the manuscript's AI-disclosure section; AI systems are not authors and are not accountable scientific contributors.
-
-### Quality bar
-
-This repository enforces a dual quality bar:
-
-- **Production-quality engineering**: deterministic runs for fixed seeds, well-documented code (docstrings), typed interfaces where practical, offline-by-default unit/contract tests, and CI-gated lint/format/type/test checks.
-- **PhD-quality scientific standards**: explicit assumptions, citations for hazard-science claims, pre-specified validation designs for new model components, uncertainty treatment appropriate to the component, and audit-ready provenance manifests.
-
-The implementation plan ([`docs/implementation_plan.md`](docs/implementation_plan.md)) defines the CI gates and the sequencing of governance checks across the build-out.
-
----
-
-## Getting oriented
-
-For first-time readers, the recommended order is:
-
-1. This README — scope and limitations.
-2. [`AGENTS.md`](AGENTS.md) — operating principles for humans and AI assistants in this repo.
-3. [`docs/pnas_unified_multipleril_article.md`](docs/pnas_unified_multipleril_article.md) — full hazard-module design.
-4. [`docs/Literature_and_methodology_review.md`](docs/Literature_and_methodology_review.md) — broader literature and methodology context.
-5. [`docs/implementation_plan.md`](docs/implementation_plan.md) — phase-by-phase build-out plan.
-
-For contributors, also read [`CONTRIBUTING.md`](CONTRIBUTING.md) and the methodology change policy described there.
-
----
+| Doc | Purpose |
+|-----|---------|
+| [`docs/PLAN.md`](docs/PLAN.md) | Master plan — research corpus → algorithms → pipeline → validation |
+| [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | Accepted all-peril GF0 sequencing; GF1--GF3 research/design gates and parallel agent waves |
+| [`docs/GLOBAL_VARIABLE_ONTOLOGY.md`](docs/GLOBAL_VARIABLE_ONTOLOGY.md) | Proposed source-agnostic common-variable roles and admission rules |
+| [`docs/REANALYSIS_SELECTION_PROTOCOL.md`](docs/REANALYSIS_SELECTION_PROTOCOL.md) | Proposed layered reanalysis/source-role comparison protocol |
+| [`docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md`](docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) | Proposed global association/dependence research safeguards |
+| [`docs/REGIONALIZATION_FRAMEWORK.md`](docs/REGIONALIZATION_FRAMEWORK.md) | Proposed global-to-regional crosswalk and transfer framework |
+| [`docs/PERIL_DEPENDENCY_MAP.md`](docs/PERIL_DEPENDENCY_MAP.md) | Shared-context, regionalization, validation, and cross-peril boundaries for every in-scope peril |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
+| [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
+| [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Canonical current-state handoff for Cursor, Claude, ChatGPT, and human collaborators |
+| [`AGENTS.md`](AGENTS.md) | Rules for humans + theonlymuffinbot |
+| [`docs/ai_instructions.md`](docs/ai_instructions.md) | Always / never for agents |
+| [`docs/GIT_REMOTES.md`](docs/GIT_REMOTES.md) | Origin-only git policy |
+| [`docs/DATA_AVAILABILITY.md`](docs/DATA_AVAILABILITY.md) | Public research leads and data-admission status |
+| [`docs/literature_review.md`](docs/literature_review.md) | Living research corpus index |
+| [`docs/RECENT_EVIDENCE_SYNTHESIS.md`](docs/RECENT_EVIDENCE_SYNTHESIS.md) | Current state-of-the-art evidence and decision gates |
+| [`docs/DECISION_REGISTER.md`](docs/DECISION_REGISTER.md) | Ordered owner decisions, status, and implementation boundaries |
+| [`docs/PRE_DECISION_READINESS.md`](docs/PRE_DECISION_READINESS.md) | Final readiness audit and no-go boundaries |
+| [`docs/PILOT_DECISION_PACKAGE.md`](docs/PILOT_DECISION_PACKAGE.md) | Required D2--D7 peril-local decision template |
+| [`docs/methodology.md`](docs/methodology.md) | Corpus- and decision-backed methods (currently intentionally unselected) |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Branch / PR / quality-gate workflow |
 
 ## License
 
-See [`LICENSE`](LICENSE).
+MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 Christopher Melhauser and theonlymuffinbot.

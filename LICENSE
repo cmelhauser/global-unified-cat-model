@@ -1,6 +1,11 @@
 MIT License
 
-Copyright (c) 2026 Christopher Melhauser
+Copyright (c) 2026 Christopher Melhauser and theonlymuffinbot
+
+`theonlymuffinbot` is the project pseudonym for all AI collaboration on this
+repository (code, documentation, tests, diagnostics, and manuscript drafting).
+It is not a separate GitHub repository. Scientific direction and accountability
+remain with Christopher Melhauser.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,3 +25,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+---
+
+## Data Licenses
+
+This model will be built on publicly available data. Users of derived outputs
+must comply with each source licence (e.g., NOAA public-domain works, Copernicus
+ERA5 terms, NCAR RDA terms where applicable). The MIT licence covers only the
+code and documentation in this repository.

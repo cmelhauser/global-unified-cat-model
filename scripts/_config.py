@@ -1,0 +1,39 @@
+"""Shared constants registry for GUCM-H.
+
+All grid dimensions, version identity, and pipeline stage metadata live here.
+Stage scripts must import from this module — never redefine constants inline.
+"""
+
+from __future__ import annotations
+
+MODEL_VERSION = "0.0.1"
+MODEL_NAME = "global-unified-cat-model"
+AI_COLLABORATOR = "theonlymuffinbot"
+
+# Grid selection is intentionally deferred until an accepted pilot decision.
+# `None` is a guard against accidentally treating a scaffold value as the
+# project grid. No code may infer a default resolution from this module.
+GRID_RESOLUTION_DEG: float | None = None
+SPARSE_EVENT_KEYS = ("rows", "cols", "vals")
+
+RNG_SEED = 42
+
+# Stage registry grows as peril pipelines are designed from the research corpus.
+PIPELINE_STAGES: tuple[tuple[int, str, str], ...] = (
+    (0, "bootstrap", "Repository substrate / dry-run placeholder"),
+)
+
+PERILS_IN_SCOPE: tuple[str, ...] = (
+    "tc",
+    "hail",
+    "flood",
+    "wildfire",
+    "drought",
+    "coastal",
+)
+
+PERILS_OUT_OF_SCOPE: tuple[str, ...] = (
+    "earthquake",
+    "tsunami",
+    "volcanic",
+)

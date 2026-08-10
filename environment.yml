@@ -1,27 +1,25 @@
+# Conda environment for GUCM-H v0.0.1
+# Create: micromamba create -f environment.yml
+# Activate: micromamba activate gucm
+# Then: pip install -e ".[dev]"
+
 name: gucm
 channels:
   - conda-forge
+  - defaults
+
 dependencies:
   - python=3.11
-  - pip=24.0
-  - numpy=2.0.*
-  - pandas=2.2.*
-  - scipy=1.14.*
-  - xarray=2024.10.*
-  - rasterio=1.4.*
-  - shapely=2.0.*
-  - pyproj=3.7.*
-  - netcdf4=1.7.*
-  - cftime=1.6.*
-  - bottleneck=1.4.*
-  - dask=2024.10.*
-  - zarr=2.18.*
-  - numcodecs=0.13.*
-  - tenacity=9.0.*
-  - pyyaml=6.0.*
-  - pip:
-      - cdsapi==0.7.6
-      - ruff==0.6.9
-      - mypy==1.11.2
-      - pytest==8.3.3
-      - pytest-cov==5.0.0
+  - numpy>=1.24
+  - pandas>=1.5
+  - scipy>=1.9
+  - pyyaml>=6.0
+  - tqdm>=4.64
+  - requests>=2.28
+  - tenacity>=8.0
+  - pip
+  - pytest>=7.0
+  - pytest-cov>=4.0
+  - ruff>=0.4
+  - mypy>=1.0
+  - pre-commit>=3.0
