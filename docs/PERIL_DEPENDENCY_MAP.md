@@ -1,7 +1,8 @@
 # All-peril global-context and dependency map
 
-Status: research-only dependency map; no source, method, grid, schema, or
-peril implementation is selected
+Status: GF1/GF2/GF3 governance accepted; research-only dependency map; no
+source, method, grid, schema, data-bearing GF4-DP study, or peril
+implementation is selected
 
 Date: 2026-08-10
 Owner: Christopher Melhauser
@@ -30,8 +31,8 @@ remain behind the Global Foundation gates and later peril-specific decisions.
 
 ## Shared global context: permitted roles, not a universal model
 
-The proposed [global variable ontology](GLOBAL_VARIABLE_ONTOLOGY.md) defines
-five distinct roles: shared context, process driver, state/precondition,
+The GF1-governed [global variable ontology](GLOBAL_VARIABLE_ONTOLOGY.md)
+defines five distinct roles: shared context, process driver, state/precondition,
 diagnostic, and independent validation. A future source may have only the role
 documented in its accepted context and peril package; a common-context field is
 never, by that fact alone, local hazard truth or independent validation.
@@ -80,8 +81,9 @@ many-to-many and purpose-specific, not one universal global partition.
 The canonical path is:
 
     D0 evidence gate
-      -> GF0, then GF1/GF2 shared-variable/source-role decisions and accepted GF3 governance
-      -> accepted synthetic GF4-A only; after GF1/GF2 resolve, data-bearing GF4-DP disposition if pursued, then GF5 handoff
+      -> GF0, accepted GF1/GF2 shared-variable/source-role governance, and accepted GF3 governance
+      -> accepted synthetic GF4-A; documents-only preparation of proposed H01 under Decision 0009
+      -> H01 disposition (and, if accepted, results/independent review), then GF5 handoff
       -> one peril-local intent
       -> that peril's D2--D7 package
       -> validated peril slice and later D9 scale-out
@@ -221,8 +223,9 @@ the separation of ordinary association from causation are set out in the
 
 ## Global-to-regional analysis safeguards
 
-Before data-bearing GF4-DP could authorize any controlled research analysis, each candidate
-relationship in this map needs a pre-registered `GF3-H-ID` and estimand record:
+Before a proposed data-bearing GF4-DP package could be accepted to authorize
+any controlled research analysis, each candidate relationship in this map needs
+a pre-registered `GF3-H-ID` and estimand record:
 event or variable, mechanism class, support, expected lag/sign, confounders,
 region, season/regime, source-lineage and pairwise-independence verdict,
 crosswalk-ledger version, null/comparator, hypothesis family, and intended
@@ -233,7 +236,9 @@ stability checks. Anomaly, detrending, scaling, imputation, feature-selection,
 and regionalization rules must be estimated within the permitted development
 chronology, not with future/final-holdout information
 ([preprocessing evidence](research_corpus/shared/2026_furtado_compound-event-statistical-significance.md)).
-It must not materialize dense global event cubes.
+It must not materialize dense global event cubes. Decision 0009 permits only
+preparation of [H01](GF4_DP_01_REVIEW_PACKAGE.md), so none of these controls
+authorizes a request, download, analysis, or result.
 
 The project must keep three questions separate:
 

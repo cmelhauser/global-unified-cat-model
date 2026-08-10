@@ -44,12 +44,13 @@ selecting a grid, source, model, or implementation schema.
 
 ## Acceptance boundary
 
-GF5 may accept this semantic contract only after GF1 and GF2 are accepted or
-otherwise resolved, GF3 is accepted through Decision 0005, and the
-data-bearing GF4-DP-01 disposition is complete. Decision 0006's synthetic
-GF4-A rehearsal does not satisfy the data-bearing evidence gate. If GF4-DP-01
-is accepted, its controlled-study results and independent reproducibility
-review are required; if it is declined, the contract must state that it is
-evidence-only. GF5 still does not select a peril method or authorize an output
-grid, science stage, production cache, or a generative multi-peril dependence
-model.
+GF5 may accept this semantic contract only after GF1/GF2 governance is accepted
+through Decisions 0007/0008, GF3 is accepted through Decision 0005, and the
+proposed [GF4-DP-01 H01 package](GF4_DP_01_REVIEW_PACKAGE.md) has an explicit
+disposition. Decision 0006's synthetic GF4-A rehearsal and Decision 0009's
+documents-only package preparation do not satisfy the data-bearing evidence
+gate. If H01 is accepted, its controlled-study results and independent
+reproducibility review are required; if it is declined, the contract must state
+that it is evidence-only. GF5 still does not select a peril method or authorize
+an output grid, science stage, production cache, or a generative multi-peril
+dependence model.

@@ -35,10 +35,16 @@ designed around unexamined global assumptions; see the
 [all-peril dependency map](docs/PERIL_DEPENDENCY_MAP.md). The resulting
 [GF3 governance](docs/decisions/0005-gf3-descriptive-dependence-governance.md)
 is accepted and [Decision 0006](docs/decisions/0006-gf4a-synthetic-protocol-rehearsal.md)
-authorizes a synthetic, no-primary-data protocol rehearsal only. GF1 variables,
-GF2 source-role/terms governance, and the exact data-bearing GF4-DP-01 study
-remain unresolved. No source, data retrieval, grid, schema, peril method, or
-science stage is authorized.
+authorizes a synthetic, no-primary-data protocol rehearsal only.
+[Decision 0007](docs/decisions/0007-gf1-global-variable-governance.md) and
+[Decision 0008](docs/decisions/0008-gf2-global-source-role-governance.md)
+accept GF1 and GF2 **governance only**. [Decision 0009](docs/decisions/0009-gf4dp01-package-preparation-authorization.md)
+authorizes preparation of the proposed
+[GF4-DP-01-H01 review package](docs/GF4_DP_01_REVIEW_PACKAGE.md), not its
+data-bearing study. H01 remains unaccepted. No source or product is selected,
+no terms or credentials are accepted, and no retrieval, grid, schema, cache,
+method, peril work, or science stage is authorized. GF5 and all peril-local
+D2--D7 packages remain deferred or paused.
 
 ---
 
@@ -97,11 +103,12 @@ python3 run_pipeline.py --dry-run
 | Doc | Purpose |
 |-----|---------|
 | [`docs/PLAN.md`](docs/PLAN.md) | Master plan — research corpus → algorithms → pipeline → validation |
-| [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | All-peril GF0 sequence, accepted GF3/GF4-A controls, and remaining GF1/GF2/GF4-DP gates |
-| [`docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md`](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Current owner choices: GF1 variables, GF2 source roles, and the later GF4-DP study package |
-| [`docs/GF4_CONTROLLED_STUDY_PACKAGE.md`](docs/GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted synthetic GF4-A scope and blocked data-bearing GF4-DP-01 package requirements |
-| [`docs/GLOBAL_VARIABLE_ONTOLOGY.md`](docs/GLOBAL_VARIABLE_ONTOLOGY.md) | Proposed source-agnostic common-variable roles and admission rules |
-| [`docs/REANALYSIS_SELECTION_PROTOCOL.md`](docs/REANALYSIS_SELECTION_PROTOCOL.md) | Proposed layered reanalysis/source-role comparison protocol |
+| [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | All-peril GF0 sequence, accepted GF1/GF2/GF3 governance and GF4-A controls, and the proposed GF4-DP gate |
+| [`docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md`](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the separately proposed GF4-DP study |
+| [`docs/GF4_DP_01_REVIEW_PACKAGE.md`](docs/GF4_DP_01_REVIEW_PACKAGE.md) | Proposed H01 context-only data-bearing-study package; preparation is authorized, execution is not |
+| [`docs/GF4_CONTROLLED_STUDY_PACKAGE.md`](docs/GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted synthetic GF4-A scope and data-bearing GF4-DP-01 acceptance requirements |
+| [`docs/GLOBAL_VARIABLE_ONTOLOGY.md`](docs/GLOBAL_VARIABLE_ONTOLOGY.md) | Accepted source-agnostic GF1 governance; no variable, product, or method selection |
+| [`docs/REANALYSIS_SELECTION_PROTOCOL.md`](docs/REANALYSIS_SELECTION_PROTOCOL.md) | Accepted GF2 source-role governance; no source, terms, or validation selection |
 | [`docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md`](docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) | Accepted GF3 descriptive-association/dependence safeguards; no generative model |
 | [`docs/REGIONALIZATION_FRAMEWORK.md`](docs/REGIONALIZATION_FRAMEWORK.md) | Accepted GF3 global-to-regional crosswalk and transfer governance |
 | [`docs/PERIL_DEPENDENCY_MAP.md`](docs/PERIL_DEPENDENCY_MAP.md) | Shared-context, regionalization, validation, and cross-peril boundaries for every in-scope peril |
@@ -115,6 +122,9 @@ python3 run_pipeline.py --dry-run
 | [`docs/literature_review.md`](docs/literature_review.md) | Living research corpus index |
 | [`docs/RECENT_EVIDENCE_SYNTHESIS.md`](docs/RECENT_EVIDENCE_SYNTHESIS.md) | Current state-of-the-art evidence and decision gates |
 | [`docs/DECISION_REGISTER.md`](docs/DECISION_REGISTER.md) | Ordered owner decisions, status, and implementation boundaries |
+| [`docs/decisions/0007-gf1-global-variable-governance.md`](docs/decisions/0007-gf1-global-variable-governance.md) | Accepted GF1 physical-variable and leakage governance only |
+| [`docs/decisions/0008-gf2-global-source-role-governance.md`](docs/decisions/0008-gf2-global-source-role-governance.md) | Accepted GF2 source-role, terms, and lineage governance only |
+| [`docs/decisions/0009-gf4dp01-package-preparation-authorization.md`](docs/decisions/0009-gf4dp01-package-preparation-authorization.md) | Scope-limited authorization to prepare the proposed GF4-DP-01 review package only |
 | [`docs/PRE_DECISION_READINESS.md`](docs/PRE_DECISION_READINESS.md) | Final readiness audit and no-go boundaries |
 | [`docs/PILOT_DECISION_PACKAGE.md`](docs/PILOT_DECISION_PACKAGE.md) | Required D2--D7 peril-local decision template |
 | [`docs/methodology.md`](docs/methodology.md) | Corpus- and decision-backed methods (currently intentionally unselected) |

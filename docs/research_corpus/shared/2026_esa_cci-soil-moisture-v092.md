@@ -20,9 +20,10 @@ the latest release and says current and past versions are freely downloadable
 from CEDA without registration. Its current terms page, however, says that
 registration is required, use is scientific-only, and onward distribution of
 original data is prohibited. Treat the delivery-route and terms discrepancy as
-an unresolved GF2 finding: a future proposal must preserve the exact source,
-version, terms artifact, account/authorization state, intended use, derivative
-and retention rights, and required attribution. This card accepts none of them.
+an unresolved source-role/terms finding under GF2 governance: a future proposal
+must preserve the exact source, version, terms artifact, account/authorization
+state, intended use, derivative and retention rights, and required attribution.
+This card accepts none of them.
 
 ## Peril and domain scope
 
@@ -53,10 +54,10 @@ missing-value rule, or retrieving data. None is selected by this card.
 ESA documents that the product merges active scatterometer and passive
 radiometer soil-moisture retrievals; v09.2 uses multiple active and passive
 satellite sensors, and the COMBINED product adds its own merging/rescaling
-lineage. A future GF2 record must pin ACTIVE, PASSIVE, or COMBINED identity;
-v09.2 release and product-user-guide/ATBD revisions; contributing missions and
-algorithms; masks and uncertainty fields; temporal coverage; and any
-rescaling, break-adjustment, or transform.
+lineage. A future source-role record applying GF2 governance must pin ACTIVE,
+PASSIVE, or COMBINED identity; v09.2 release and product-user-guide/ATBD
+revisions; contributing missions and algorithms; masks and uncertainty fields;
+temporal coverage; and any rescaling, break-adjustment, or transform.
 
 Cross-sensor agreement is not independent validation. A result using ESA CCI
 Soil Moisture, a shared sensor/algorithm, or a common rescaling/calibration
@@ -76,8 +77,9 @@ native-support limits, and sensitivity to active/passive/combined choices.
 
 ## GUCM-H decision supported
 
-Supports **proposed GF2**, the shared global-substrate source-role, provenance,
-terms, and validation-boundary decision. GF2 is not accepted. This card
-supports only a later eligibility and lineage decision for ESA CCI Soil
-Moisture; it does not authorize data access, a cache, a grid, a schema, or any
-peril method.
+Supports accepted [GF2 governance](../../decisions/0008-gf2-global-source-role-governance.md)
+for shared global-substrate source roles, provenance, terms, and validation
+boundaries. That governance does not select ESA CCI Soil Moisture or accept its
+terms, access route, source role, or retrieval. This card supports only a later
+eligibility and lineage decision; it does not authorize data access, a cache, a
+grid, a schema, or any peril method.

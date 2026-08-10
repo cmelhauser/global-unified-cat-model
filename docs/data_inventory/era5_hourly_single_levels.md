@@ -1,6 +1,6 @@
 # ERA5 hourly data on single levels from 1940 to present
 
-Status: research lead — not a proposed data candidate or accepted source
+Status: research lead — GF2 governance accepted by [Decision 0008](../decisions/0008-gf2-global-source-role-governance.md); not a proposed data candidate, selected source, or retrieval authorization
 
 ## Product identity and citation
 
@@ -51,8 +51,11 @@ observation design.
 - [Shared evidence card](../research_corpus/shared/2020_hersbach_era5_global_reanalysis.md)
 - [TC evidence card](../research_corpus/tc/2020_hersbach_era5-global-reanalysis.md)
 
-Before use, GF2 must document the candidate collection/variable and
-conditioning-versus-validation boundaries without selecting it. An accepted
-data-bearing GF4-DP study package or GF5-linked D4 peril package must then name the exact
-collection, variables, vertical/temporal aggregation, interpolation policy,
-provenance controls, and permitted role. Neither authorization exists today.
+Accepted GF2 governance requires a later source-role proposal to document the
+candidate collection/variable and conditioning-versus-validation boundaries
+without selecting it. An accepted data-bearing GF4-DP study package or
+GF5-linked D4 peril package must then name the exact collection, variables,
+vertical/temporal aggregation, interpolation policy, provenance controls, and
+permitted role. [Decision 0009](../decisions/0009-gf4dp01-package-preparation-authorization.md)
+permits review-package preparation only; the H01 package is proposed/unaccepted.
+Neither authorization exists today.

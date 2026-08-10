@@ -1,6 +1,7 @@
 # Proposed regionalization framework
 
-Status: GF3 governance accepted by Decision 0005; non-authorizing
+Status: GF1/GF2/GF3 governance accepted; GF4-DP-01 H01 package preparation
+authorized; non-authorizing
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -13,8 +14,9 @@ homogeneous domain. It is a design input for GF3 in the accepted Global
 Foundation sequence, not a selected regional model, data product, grid,
 schema, or implementation authorization.
 
-GF3 is accepted descriptive governance; GF5 remains unaccepted. Neither GF3
-nor the synthetic-only GF4-A rehearsal authorizes credentials, terms acceptance,
+GF1/GF2/GF3 are accepted governance; GF5 remains unaccepted. Neither those
+governance decisions, the synthetic-only GF4-A rehearsal, nor Decision 0009's
+documents-only H01 package preparation authorizes credentials, terms acceptance,
 data retrieval, cache creation, numerical analysis, or science code. Any future
 use still requires the applicable accepted source and peril-specific decision
 package.
@@ -266,9 +268,11 @@ cross-peril dependence distribution.
 
 ### GF5 — proposed global-foundation handoff gate
 
-GF5 may accept a reusable Global Context Contract only after GF1/GF2 are
-accepted or otherwise resolved, the accepted GF3 governance is satisfied, and
-the data-bearing GF4-DP-01 disposition (if proposed) has established:
+GF5 may accept a reusable Global Context Contract only after GF1/GF2 governance
+is accepted through Decisions 0007/0008, the accepted GF3 governance is
+satisfied, and the proposed [GF4-DP-01 H01 package](GF4_DP_01_REVIEW_PACKAGE.md)
+has an explicit disposition. If H01 is accepted, its controlled study must
+establish:
 
 - versioned region layers/crosswalks with source and terms provenance;
 - explicit supported/unsupported regions for each permitted variable/source role;
@@ -280,9 +284,9 @@ the data-bearing GF4-DP-01 disposition (if proposed) has established:
   endpoint, inputs, independent validation, uncertainty, grid/schema, and
   physics/statistics baseline.
 
-Decision 0006's synthetic GF4-A rehearsal provides none of the data-bearing
-evidence above. GF5 is a handoff gate, not a hazard-model or
-multi-peril-dependence acceptance.
+Decision 0006's synthetic GF4-A rehearsal and Decision 0009's documents-only
+H01 preparation provide none of the data-bearing evidence above. GF5 is a
+handoff gate, not a hazard-model or multi-peril-dependence acceptance.
 The existing later integration decision remains the place for any generative
 cross-peril dependence/UQ proposal after compatible, validated peril catalogs
 exist.

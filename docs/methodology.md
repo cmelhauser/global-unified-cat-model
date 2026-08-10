@@ -38,10 +38,12 @@ event definition, dependence distribution, or ML model.
 
 ## Global Foundation before regional/peril models
 
-Accepted GF0 establishes this all-peril sequence. GF3 descriptive governance
-is accepted by Decision 0005; GF1/GF2 remain proposed, GF4-A is an accepted
-synthetic/no-primary-data rehearsal, data-bearing GF4-DP-01 remains requested,
-and GF5 is the deferred evidence handoff:
+Accepted GF0 establishes this all-peril sequence. GF1/GF2 governance is
+accepted by Decisions 0007/0008, GF3 descriptive governance is accepted by
+Decision 0005, GF4-A is an accepted synthetic/no-primary-data rehearsal, and
+Decision 0009 authorizes documents-only preparation of the proposed
+[GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md). The data-bearing
+study remains unaccepted, and GF5 is the deferred evidence handoff:
 
     shared physical-context and variable semantics
       -> comparative reanalysis/source-role evidence
@@ -88,10 +90,13 @@ grid, cache, or peril model.
 
 1. Apply the accepted Global Foundation charter after the Phase 1 evidence
    gate; TC's D1 is a retained peril-local branch, not a global prerequisite.
-2. Establish a source-agnostic, all-peril variable ontology, comparative source roles, and
-   dependence/regionalization protocol before resuming the pilot endpoint.
-3. If separately approved, conduct a controlled, manifested, chunked global
-   research study and review the all-peril Global Context Contract.
+2. Apply the accepted source-agnostic, all-peril variable ontology, comparative
+   source-role governance, and dependence/regionalization protocol before
+   resuming the pilot endpoint; this does not select a source, terms outcome,
+   or data request.
+3. Review the proposed H01 package; only if it is separately accepted may it
+   conduct its controlled, manifested, chunked global research study and inform
+   a review of the all-peril Global Context Contract.
 4. Record each later peril-local intent and one-sentence hazard output, spatial/temporal support,
    exclusions, historical period, and conditioning/stationarity boundary.
 5. Approve the minimum provenance/support contract, exact source roles,

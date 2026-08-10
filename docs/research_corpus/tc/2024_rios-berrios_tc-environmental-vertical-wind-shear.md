@@ -4,10 +4,10 @@
 
 **Peril:** tropical cyclone (TC)
 
-**GUCM-H decision supported:** proposed GF1 all-peril variable and
-physical-hypothesis matrix. This card supplies a source-agnostic TC
-environmental-conditioning boundary; it does not select a TC source, feature,
-method, target, or validation route.
+**GUCM-H decision supported:** accepted [GF1](../../decisions/0007-gf1-global-variable-governance.md)
+all-peril variable and physical-hypothesis governance. This card supplies a
+source-agnostic TC environmental-conditioning boundary; it does not select a TC
+source, feature, method, target, or validation route.
 
 ## Citation and access
 
@@ -40,7 +40,7 @@ primary gridded input or data-access approval.
   temperature, and coupled inner-core processes. Therefore, a single global
   scalar shear relationship is not an adequate universal TC hypothesis.
 
-## GF1-safe proposed use
+## GF1-governed proposed use
 
 This evidence supports documenting an **environmental-circulation hypothesis
 family** for basin-, season-, and lifecycle-aware TC research. A later record
@@ -91,6 +91,9 @@ hazard truth, a final TC-wind target, an independent validator, or a substitute
 for a separate track-to-wind footprint hypothesis.
 
 No source, variable list, grid, cache, feature derivation, model, correlation
-claim, or data retrieval is adopted by this card. GF1 remains documentation
-and evidence work; GF2/GF3, any separately accepted data-bearing GF4-DP study, GF5, and a
-compatible TC-local decision package remain required before implementation.
+claim, or data retrieval is adopted by this card. GF1 governance is accepted,
+but it remains source-agnostic and non-authorizing; GF2 governance is also
+accepted, but no product, source role, terms conclusion, or retrieval is
+accepted. GF3, a separately accepted data-bearing GF4-DP study (the H01 review
+package is proposed/unaccepted), GF5, and a compatible TC-local decision
+package remain required before implementation.

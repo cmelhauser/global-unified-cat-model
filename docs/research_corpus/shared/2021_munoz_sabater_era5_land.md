@@ -49,12 +49,12 @@ observations influence it indirectly through ERA5 forcing. It is therefore not
 independent from ERA5, including when comparing soil-moisture, snow, runoff, or
 land-surface quantities.
 
-Any future GF2 evidence package must retain the ERA5 parent collection and
-final/preliminary vintage, ERA5-Land collection/version, variable semantics,
-land/ocean mask, temporal accumulation convention, transformation, and
-checksum. A model using ERA5 or ERA5-Land cannot claim either product as
-independent validation; independent station, satellite, or regional reference
-data require a separate lineage review.
+Any future source-role proposal applying GF2 governance must retain the ERA5
+parent collection and final/preliminary vintage, ERA5-Land collection/version,
+variable semantics, land/ocean mask, temporal accumulation convention,
+transformation, and checksum. A model using ERA5 or ERA5-Land cannot claim
+either product as independent validation; independent station, satellite, or
+regional reference data require a separate lineage review.
 
 ## Limitations and uncertainty
 
@@ -68,8 +68,9 @@ observations, regional stratification, and cross-product sensitivity checks.
 
 ## GUCM-H decision supported
 
-Supports **proposed GF2**, the shared global-substrate source-role, provenance,
-and validation-boundary decision. GF2 is not accepted. This evidence supports
-deciding whether ERA5-Land is eligible only as a conditional land diagnostic;
-it does not authorize data access, a cache, a grid, a schema, or any peril
-method.
+Supports accepted [GF2 governance](../../decisions/0008-gf2-global-source-role-governance.md)
+for shared global-substrate source roles, provenance, and validation boundaries.
+That governance does not select ERA5-Land or accept its terms, access route,
+source role, or retrieval. This evidence supports only a later eligibility and
+lineage decision about whether ERA5-Land is a conditional land diagnostic; it
+does not authorize data access, a cache, a grid, a schema, or any peril method.

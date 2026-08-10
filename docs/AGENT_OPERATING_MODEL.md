@@ -46,11 +46,12 @@ regionalization/teleconnections. A second review wave audits terms/lineage,
 validation/leakage, and scientific overclaiming. Only the integrator updates
 the Global Foundation plan, methodology, indexes, data inventory, decision
 records, and the [all-peril dependency map](PERIL_DEPENDENCY_MAP.md). GF0 is
-accepted; GF3 governance is accepted through Decision 0005 and Decision 0006
-permits only a synthetic/no-primary-data GF4-A rehearsal. GF1/GF2 remain owner
-choices, and data-bearing GF4-DP-01 remains blocked. This wave produces no
-source selection, data retrieval, grid, cache, code, or generative dependence
-model.
+accepted; GF1/GF2 governance is accepted through Decisions 0007/0008; GF3
+governance is accepted through Decision 0005; and Decision 0006 permits only a
+synthetic/no-primary-data GF4-A rehearsal. Decision 0009 authorizes documents-
+only preparation of proposed H01. This wave produces no source selection,
+terms conclusion, data retrieval, grid, cache, code, numerical result, or
+generative dependence model.
 
 **Wave 1 — evidence (6–8 agents):** six peril corpus lanes, one shared
 multi-peril/dependence lane, and one data-access lane. The single writer merges
@@ -75,8 +76,9 @@ exercise only demonstrably synthetic, no-primary-data fixtures, manifest
 fields, chunk/tile budgets, split/purge handling, multiplicity controls, and
 sparse-safety checks. No
 source, credentials, primary data, cache, numerical result, shared contract,
-or peril model is allowed. A later data-bearing GF4-DP wave needs GF1/GF2
-resolution and its own accepted exact package.
+or peril model is allowed. A later data-bearing GF4-DP wave needs a separate
+acceptance of its exact proposed package; H01 preparation under Decision 0009
+does not provide that acceptance.
 
 ## Agent task template
 

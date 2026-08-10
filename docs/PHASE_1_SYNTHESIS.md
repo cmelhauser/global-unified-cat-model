@@ -1,8 +1,8 @@
 # Phase 1 initial evidence synthesis
 
-Status: evidence gate, TC-local intent, all-peril GF0/GF3, and synthetic GF4-A
-accepted; GF1/GF2, data-bearing GF4-DP-01, and GF5 pause all regional/peril
-D2--D7 packages
+Status: evidence gate, TC-local intent, all-peril GF0/GF1/GF2/GF3, and
+synthetic GF4-A accepted; GF4-DP-01 review-package preparation authorized;
+proposed H01 study and deferred GF5 pause all regional/peril D2--D7 packages
 Evidence date: 2026-08-09
 Status refreshed: 2026-08-10
 AI contributor: theonlymuffinbot
@@ -62,13 +62,16 @@ data register links each research lead or screen-out finding to its evidence.
    accepted: shared variables, source roles, dependence research, and
    regionalization precede all regional/peril pilot design.
 4. [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md)
-   accepts descriptive GF3 governance, and [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md)
-   accepts only a synthetic/no-primary-data rehearsal; neither selects data or
-   advances a peril package.
-5. Resolve GF1/GF2, then decide whether the exact data-bearing GF4-DP-01 study
-   is warranted and complete GF5 before resolving product-level terms/access
-   and source roles, validation/UQ/baseline, then compatible grid/schema/
-   manifest decisions for a peril-local package before any fitting or download.
+   accepts descriptive GF3 governance; [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md)
+   accepts only a synthetic/no-primary-data rehearsal; and [Decisions 0007](decisions/0007-gf1-global-variable-governance.md)
+   and [0008](decisions/0008-gf2-global-source-role-governance.md) accept GF1/GF2
+   governance only. None selects data or advances a peril package.
+5. [Decision 0009](decisions/0009-gf4dp01-package-preparation-authorization.md)
+   authorizes preparation only of the proposed [H01 review package](GF4_DP_01_REVIEW_PACKAGE.md).
+   Obtain its separate disposition and complete GF5 before resolving product-
+   level terms/access and source roles, validation/UQ/baseline, then compatible
+   grid/schema/manifest decisions for a peril-local package before any fitting
+   or download.
 6. Use [the decision register](DECISION_REGISTER.md),
    [Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md), and
    [pilot package](PILOT_DECISION_PACKAGE.md) as the authoritative sequence.

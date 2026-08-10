@@ -1,16 +1,20 @@
 # Reanalysis and global-source selection protocol
 
-Status: proposed; no source selected
+Status: accepted governance — [Decision 0008](decisions/0008-gf2-global-source-role-governance.md); no source, source role, terms conclusion, or retrieval accepted
 Date: 2026-08-10
-Decision supported: GF2
+Governance authority: GF2, accepted by Decision 0008
 
 ## Core rule
 
-Select source roles, not one universal “best” reanalysis. Every proposed
-source remains a research lead through GF2. Only an accepted **data-bearing**
-GF4-DP study package, or an accepted GF5-linked peril D4 package, may name an
-exact version, terms conclusion, role, and provenance policy before use.
-Decision 0006's synthetic GF4-A rehearsal cannot promote a source.
+Select source roles, not one universal “best” reanalysis. Decision 0008 accepts
+the source-admission governance in this protocol; it does not advance any
+product beyond a research lead or accept a source role, terms conclusion,
+credential, request, or retrieval. Only a separately accepted **data-bearing**
+GF4-DP study package, or an accepted GF5-linked peril D4 package, may authorize
+an exact version, terms conclusion, role, and provenance policy for use.
+Decision 0006's synthetic GF4-A rehearsal cannot promote a source. Decision
+0009 permits review-package preparation only for the proposed/unaccepted
+[GF4-DP-01 H01 package](GF4_DP_01_REVIEW_PACKAGE.md).
 
 The permitted role is assessed separately for each in-scope peril using the
 [all-peril dependency map](PERIL_DEPENDENCY_MAP.md). A source that is suitable
@@ -28,7 +32,8 @@ another.
 
 ## Comparative scorecard
 
-The GF2 audit must compare each exact product/version by:
+The source-role audit required by accepted GF2 governance must compare each
+exact product/version by:
 
 - public access, reuse terms, authentication, attribution, and redistribution
   constraints;
@@ -48,7 +53,8 @@ The GF2 audit must compare each exact product/version by:
 
 Independence is a verdict about a proposed pair and claim, not an attribute
 inferred from different provider names, grids, or product names. Before a
-source can progress beyond a research lead, the GF2 register records:
+source can progress beyond a research lead, the source-role register required
+by GF2 governance records:
 
 | Field | Required audit content |
 |---|---|
@@ -60,7 +66,7 @@ source can progress beyond a research lead, the GF2 register records:
 | Lineage DAG | Upstream observations, assimilation, forcing, gauge adjustment, calibration, static masks, transforms, and algorithm release; every arrow is versioned and time-bounded |
 | Pairwise independence | `dependent`, `unproven`, or `conditionally viable`; name the overlap route and required holdout, exclusion, or other remedy |
 | Provenance plan | Request/query, checksum, raw-retention locator outside git, and transform/config/code/environment identifiers |
-| GF2 status | Research lead, audited lead, terms pending, or screened out; name the later gate required before a proposal |
+| Source status under GF2 governance | Research lead, audited lead, terms pending, or screened out; name the later gate required before a proposal |
 
 Known lineage warnings already require at least the following graph entries:
 
@@ -102,12 +108,14 @@ its source identifier, exact product/collection/run, final/preliminary state,
 retrieval time, source time coverage, as-of cutoff, checksums, quality masks,
 transform version, code/environment lock, and parent lineage.
 
-## GF2 exit evidence
+## Evidence required for a later source-role proposal
 
-GF2 is ready for owner review only when its role matrix identifies a candidate
-reference layer, at least one sensitivity path or documented reason it is
-infeasible, specialist/observation boundaries, every known dependency arrow,
-a pairwise-independence verdict for each proposed input/validation or
-sensitivity comparison, the applicable peril-dependency boundaries, and the
-evidence needed before data retrieval. It must not choose a production grid or
-declare any source accepted.
+Decision 0008 has accepted GF2 governance, not a source-selection outcome. A
+later source-role proposal is ready for owner review only when its role matrix
+identifies a candidate reference layer, at least one sensitivity path or
+documented reason it is infeasible, specialist/observation boundaries, every
+known dependency arrow, a pairwise-independence verdict for each proposed
+input/validation or sensitivity comparison, the applicable peril-dependency
+boundaries, and the evidence needed before data retrieval. It must not choose a
+production grid or declare any source accepted. The current H01 review package
+is proposed/unaccepted, so it does not supply that authorization.

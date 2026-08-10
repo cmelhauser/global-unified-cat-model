@@ -5,6 +5,14 @@ the authoritative planning index; it is not approval to download or use a
 product. The initial leads in this document are research findings, not
 accepted sources or retrieval authorizations.
 
+[Decision 0007](decisions/0007-gf1-global-variable-governance.md) accepts GF1
+variable-governance controls and [Decision 0008](decisions/0008-gf2-global-source-role-governance.md)
+accepts GF2 source-role, terms, and lineage governance. Neither decision
+accepts a variable, product, source role, terms conclusion, credential, or
+retrieval. [Decision 0009](decisions/0009-gf4dp01-package-preparation-authorization.md)
+permits preparation only of the [proposed/unaccepted GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md);
+it does not authorize its data-bearing study or alter any inventory entry.
+
 ## Data-admission state machine
 
 Use these states consistently. A method/evidence card may use the word
@@ -15,7 +23,7 @@ state.
 |---|---|---|
 | Research lead | A source/product has been identified and cited | Read public landing pages, terms, and metadata only |
 | Audited lead / terms pending | Product-level coverage, access, lineage, and known gaps are recorded, but terms or role remain unresolved | Update the audit; no credentials acceptance, retrieval, cache, or artifact |
-| Proposed data candidate | A data-bearing GF4-DP research or GF5-linked D4 peril decision names an exact version and intended role, pending owner acceptance | Review the proposal and provenance only |
+| Proposed data candidate | A future data-bearing GF4-DP research or GF5-linked D4 peril decision names an exact version and intended role, pending owner acceptance | Review the proposal and provenance only |
 | Accepted source / retrieval authorized | An accepted data-bearing GF4-DP package permits only its exact research study; an accepted GF5 plus compatible D2--D7 package permits the named peril role | Perform only the approved, manifested retrieval and use |
 | Screened out / deprecated | Terms, lineage, quality, or supersession makes a source ineligible for the named role | Do not retrieve or use; retain the rationale |
 
@@ -34,7 +42,7 @@ authorize any entry.
 | Coverage | Native spatial/temporal coverage, cadence, latency, and record period |
 | Role | Primary hazard input, calibration, independent validation, or context only |
 | Controls | Checksums/version pinning, known gaps, and data-retention expectation |
-| Decision | Linked data-bearing GF4-DP research or GF5-linked D4 peril proposal and compatible accepted package; state transitions recorded |
+| Decision | Linked future data-bearing GF4-DP research or GF5-linked D4 peril proposal and compatible accepted package; state transitions recorded |
 
 ## Explicitly excluded
 
@@ -45,8 +53,9 @@ exposure inventories.
 
 The links below lead to the source cards that contain citations, scope,
 validation implications, and known limitations. A lead does not authorize
-retrieval or imply a final role. An accepted data-bearing GF4-DP proposal can
-permit only its declared global research use. A regional/peril use requires the GF5 handoff,
+retrieval or imply a final role. Only an accepted data-bearing GF4-DP study
+package can permit its declared global research use; the current H01 package is
+proposed/unaccepted. A regional/peril use requires the GF5 handoff,
 a peril-specific D4 proposal, and a compatible accepted D2--D7 package before
 a lead becomes an accepted source/retrieval authorization.
 `Screened out` products are not eligible for implementation unless a compatible
