@@ -6,9 +6,9 @@ can safely happen next, and where an agent must stop. It is intentionally
 tool-neutral; repository instructions take precedence over a client's default
 behavior.
 
-Review baseline: `56c8aeaf013897d40e40ccdb1e647b58c12db882` on `v0.0.1`.
-Always trust `git status --short --branch` over this snapshot when beginning a
-new task.
+Review baseline: the GF1--GF3 package is an in-flight documentation
+integration on `v0.0.1`; always trust `git status --short --branch` and the
+current decision register over a static snapshot when beginning a new task.
 
 ## Read this first
 
@@ -36,7 +36,7 @@ new task.
 | Version / branch | `0.0.1` / `v0.0.1` |
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0 accepted for an all-peril Global Foundation research/design gate |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
-| Immediate objective | Complete the all-peril GF1--GF3 variable, source-role, dependence, and regionalization package; every D2 is paused; do not implement |
+| Immediate objective | Obtain an owner accept/revise/defer response to the all-peril GF1--GF3 package; every D2 is paused; do not implement |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -53,7 +53,7 @@ remain behind the research and decision gates.
 | Decision 0002 / D1-TC | Accepted, TC-only | Retained TC local-wind design intent; it is not a prerequisite for other perils or Global Foundation work. |
 | Decision 0003 / TC D2--D7 | Proposed and paused | Preserve its evidence/no-go findings; do not resume it before GF5. |
 | Decision 0004 / GF0 | Accepted for all six perils | Governs current work: global variables, source roles, dependence research, and regionalization come first. |
-| GF1--GF3 | Research/design in preparation | The active objective; there is deliberately no standalone acceptance record yet. |
+| GF1--GF3 | Proposed; owner-review package ready | Review [GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md); there is deliberately no accepted decision record yet. |
 | GF4 | Optional, separately accepted study | May authorize only the exact manifested global study named in that decision. |
 | GF5 + peril-local D2--D7 | Deferred | Required together before any peril data retrieval, cache, grid, schema, or science implementation. |
 
@@ -77,18 +77,20 @@ dependence model.
 - Do not commit secrets, credentials, downloaded source data, or generated
   artifacts. Use environment variables for credentials.
 
-## Do next — one GF1--GF3 owner-review package
+## Do next — obtain the GF1--GF3 owner response
 
-The next scientific deliverable is **not** a model or a data download. Prepare
-one all-peril owner-review package from the existing corpus, protocols, data
-audits, and [peril dependency map](PERIL_DEPENDENCY_MAP.md):
+The next scientific action is **not** a model or a data download. Present the
+prepared [all-peril owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md)
+and record only an explicit owner response. The package was integrated from
+the existing corpus, protocols, data audits, and
+[peril dependency map](PERIL_DEPENDENCY_MAP.md):
 
 | Workstream | Required deliverable | Must not do |
 |---|---|---|
 | GF1 | Source-agnostic variable/physical-hypothesis matrix for all six perils: role, support, lag/window, confounders, leakage boundary, and prohibited role | Select a product, feature list, predictor, grid, or peril method |
 | GF2 | Comparative role/terms/vintage/lineage audit for candidate reanalysis, specialist, and observation families | Promote a source, accept terms/credentials, retrieve data, or claim independence by provider name alone |
 | GF3 | Descriptive dependence and regionalization protocol: named mechanisms, anomaly/trend controls, blocked tests, tail diagnostics, uncertainty, and regional crosswalk candidates | Produce a raw global correlation matrix, causal claim, copula, joint generator, or peril model |
-| Integrator | Merge evidence into the shared Global Foundation documents and prepare the owner-review decision package | Let parallel researchers edit shared plans, indexes, decision records, or methodology |
+| Integrator | Record an owner response, then prepare the next bounded decision record or evidence correction | Let parallel researchers edit shared plans, indexes, decision records, or methodology |
 
 ### Traffic light
 
@@ -99,6 +101,10 @@ audits, and [peril dependency map](PERIL_DEPENDENCY_MAP.md):
 GF4 is the narrow exception for its exact controlled global study. Peril work
 still requires an accepted GF5 Global Context Contract **and** a compatible,
 accepted peril-local D2--D7 package.
+
+The [GF4 controlled-study request](GF4_CONTROLLED_STUDY_PACKAGE.md) is ready
+for review. It separates a no-primary-data rehearsal from a data-bearing study
+that remains blocked; agents must not infer data access from the request.
 
 ## Repository map and ownership
 
@@ -136,7 +142,7 @@ updates the literature review and data inventory, prepares options in
 `docs/decisions/`, and requests the owner's decision. Stop there; do not begin
 implementation on an assumed approval.
 
-### Active Global Foundation packages
+### Global Foundation evidence packages — complete; owner response pending
 
 The owner accepted a large-scale-first sequence for every in-scope peril in
 [Decision 0004](decisions/0004-global-foundation-resequencing.md). These remain
@@ -145,17 +151,18 @@ begin a controlled global numerical study:
 
 | ID | Task | Allowed write scope | Required result |
 |---|---|---|---|
-| GF1-E | Global variable/driver evidence | Exclusive shared corpus cards or memo | Physical hypothesis, role, support, lags, confounders, and leakage boundary |
-| GF2-E | Reanalysis/specialist source audit | Isolated audit memo or exclusive card | Terms, vintage, lineage, source role, uncertainty, and validation limits |
-| GF3-E | Dependence methods/regionalization evidence | Exclusive shared corpus cards or memo | Anomaly/trend, blocking, tail, multiplicity, nonstationarity, and regional transfer controls |
-| GF-peril | All-peril dependency integration | Exclusive [PERIL_DEPENDENCY_MAP.md](PERIL_DEPENDENCY_MAP.md) or memo | Shared context, regionalization, validation, and conditional cross-peril boundaries for all six perils |
-| GF-review | Independent foundation review | Findings only | No universal truth/correlation/cause claim; no hidden grid/data authorization |
+| GF1-E | Global variable/driver evidence | Complete; correction-only corpus card or memo | Physical hypothesis, role, support, lags, confounders, and leakage boundary |
+| GF2-E | Reanalysis/specialist source audit | Complete; correction-only audit memo or exclusive card | Terms, vintage, lineage, source role, uncertainty, and validation limits |
+| GF3-E | Dependence methods/regionalization evidence | Complete; correction-only corpus card or memo | Anomaly/trend, blocking, tail, multiplicity, nonstationarity, and regional transfer controls |
+| GF-peril | All-peril dependency integration | Complete; corrections need integrator assignment | Shared context, regionalization, validation, and conditional cross-peril boundaries for all six perils |
+| GF-review | Independent foundation review | Findings only | Verify no universal truth/correlation/cause claim or hidden grid/data authorization before an owner response |
 
 The integrator alone updates the Global Foundation plans, data indexes,
-methodology, decision register, and owner prompt. These are documentation and
-evidence tasks only; a future GF4 authorization is required only for a limited,
-manifested global research study, not for continued GF1--GF3/GF5 design work.
-It is not a production cache or hazard implementation.
+methodology, decision register, and owner prompt. The review package is now
+[GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md).
+Corrections remain documentation/evidence tasks only; a future GF4
+authorization is required only for a limited, manifested global research study,
+not for GF1--GF3 review. It is not a production cache or hazard implementation.
 
 ## Client-specific operating notes
 
@@ -297,6 +304,7 @@ accepted (0002 is TC-local only). [Decision 0004](decisions/0004-global-foundati
 the accepted all-peril Global Foundation charter. Every regional/peril package,
 including [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md),
 remains non-authorizing and paused until the Global Foundation handoff; neither
-record authorizes science implementation. The immediate safe goal is the
-single GF1--GF3 owner-review package described above, followed by an owner
-decision on the optional GF4 study and the GF5 handoff.
+record authorizes science implementation. The immediate safe goal is an
+explicit owner response to the single GF1--GF3 owner-review package described
+above, followed by an owner decision on the optional GF4 study and the GF5
+handoff.

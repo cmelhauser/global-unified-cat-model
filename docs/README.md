@@ -2,16 +2,18 @@
 
 Active branch: **`v0.0.1`**. AI collaborator: **theonlymuffinbot**.
 
-**Current decision state:** GF0 is accepted for every in-scope peril. GF1--GF3
-are in preparation; GF4 can authorize only a separately accepted controlled
-study; GF5 is the shared handoff that gates every later peril-local D2--D7
-package. No reanalysis product, data source, grid, schema, or peril
-implementation is selected.
+**Current decision state:** GF0 is accepted for every in-scope peril. The
+GF1--GF3 owner-review package is ready but unaccepted; GF4 can authorize only
+a separately accepted controlled study; GF5 is the shared handoff that gates
+every later peril-local D2--D7 package. No reanalysis product, data source,
+grid, schema, or peril implementation is selected.
 
 | Doc | Role |
 |-----|------|
 | [PLAN.md](PLAN.md) | Master build plan (start here for strategy) |
 | [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md) | Accepted all-peril GF0 sequencing; GF1--GF3 research/design gates and agent waves before regional/peril decisions |
+| [GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Proposed owner choices for GF1 variables, GF2 source roles, GF3 descriptive dependence, and GF4 disposition |
+| [GF4_CONTROLLED_STUDY_PACKAGE.md](GF4_CONTROLLED_STUDY_PACKAGE.md) | Requested no-data rehearsal and data-bearing study requirements; no GF4 data authorization yet |
 | [GLOBAL_VARIABLE_ONTOLOGY.md](GLOBAL_VARIABLE_ONTOLOGY.md) | GF1 research/design draft: physical-variable roles and admission controls; no product selection |
 | [REANALYSIS_SELECTION_PROTOCOL.md](REANALYSIS_SELECTION_PROTOCOL.md) | GF2 research/design draft: layered reanalysis, specialist, and observation role-selection protocol; no product selection |
 | [GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) | GF3 research/design draft: association, tail, blocking, and nonstationarity safeguards |

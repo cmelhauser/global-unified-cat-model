@@ -221,14 +221,16 @@ the separation of ordinary association from causation are set out in the
 ## Global-to-regional analysis safeguards
 
 Before GF4 could authorize any controlled research analysis, each candidate
-relationship in this map needs a pre-registered hypothesis record: event or
-variable, physical mechanism, support, expected lag/sign, confounders, region,
-season/regime, source lineage, and intended decision use. Global association
-work must use native-support-aware crosswalks, seasonal and trend-aware
-diagnostics, complete-event/time/space blocks, multiplicity controls, and
-source/era/regional stability checks. Anomaly, detrending, scaling, imputation,
-feature-selection, and regionalization rules must be estimated within the
-permitted development chronology, not with future/final-holdout information
+relationship in this map needs a pre-registered `GF3-H-ID` and estimand record:
+event or variable, mechanism class, support, expected lag/sign, confounders,
+region, season/regime, source-lineage and pairwise-independence verdict,
+crosswalk-ledger version, null/comparator, hypothesis family, and intended
+decision use. Global association work must use native-support-aware crosswalks,
+seasonal and trend-aware diagnostics, complete-event/time/space blocks,
+purged/embargoed evaluation, multiplicity controls, and source/era/regional
+stability checks. Anomaly, detrending, scaling, imputation, feature-selection,
+and regionalization rules must be estimated within the permitted development
+chronology, not with future/final-holdout information
 ([preprocessing evidence](research_corpus/shared/2026_furtado_compound-event-statistical-significance.md)).
 It must not materialize dense global event cubes.
 
@@ -259,7 +261,8 @@ Before a later D2--D7 or D9 package can rely on this map, it must document:
    precondition, within-peril structure, or proposed cross-peril mechanism;
 5. source, calibration, and independent-validation lineage verdicts;
 6. support alignment, blocking, stability, tail/co-occurrence diagnostics,
-   uncertainty, and unsupported-region fallback; and
+   uncertainty, effective support, multiplicity family, result classification,
+   and unsupported-region fallback; and
 7. a statement that no generative multi-peril dependence distribution has been
    selected unless a later dedicated decision explicitly accepts one.
 

@@ -37,6 +37,40 @@ and validation boundary that every future ontology entry must reference.
 | Climate modes/regimes | ENSO, MJO, NAO, IOD, monsoon or circulation-regime descriptors | Weekly to seasonal | Pre-registered shared-context labels and stratification | A mode is a hypothesis-specific covariate, not a universal causal lever |
 | Static descriptors | Topography, land/sea/ice mask, catchment, biome, coastline class | Versioned/static | Regionalization and support masks | They do not define a production grid or enter a generic correlation matrix |
 
+## GF1 all-peril physical-hypothesis matrix
+
+This matrix is the required source-agnostic consolidation for owner review. It
+does not choose a product, feature list, grid, or peril method. The more
+detailed endpoint, regionalization, and validation boundaries remain in the
+[all-peril dependency map](PERIL_DEPENDENCY_MAP.md).
+
+| Peril | Candidate physical hypothesis and permitted role | Support and temporal orientation to pre-register | Confounders and required strata | Leakage boundary and prohibited role |
+|---|---|---|---|---|
+| Tropical cyclone | Circulation, thermodynamic, and ocean-state fields may describe basin- and lifecycle-specific environmental conditioning or diagnostics. | Basin, season, and storm-relative support; distinguish pre-genesis, evolution, and contemporaneous explanatory windows. | Basin, season/regime, lifecycle stage, location/land interaction, and observing/agency era; distinguish mediators such as track or intensity from exogenous context. | Never use reanalysis as resolved inner-core wind/radius truth or independent validation. No future storm position, intensity, track, or post-event field may enter an earlier reference-time claim. |
+| Severe convection/hail | Thermodynamic, moisture, shear, and profile context may support a convective-environment hypothesis or diagnostic. | Profile/storm-environment support with a declared pre-convective or event-relative window. | Diurnal and seasonal cycle, terrain, convective regime/storm mode, size threshold, and radar/report/satellite regime. | Never equate favourable environment with observed hail, or treat radar, reports, satellite retrievals, and model diagnostics as interchangeable labels or independent validation. No post-storm proxy may enter same-event conditioning. |
+| Flood | Atmospheric and water-energy fields may support rainfall-event hypotheses; land state and catchment/network descriptors may support runoff/discharge hypotheses. | Upstream/catchment and event/antecedent-accumulation support; routing and accumulation windows are pathway-specific. | Riverine, pluvial, coastal, and TC-rainfall pathway; routing, snow/soil state, terrain/drainage, regulation, urbanisation, and cloud/observation regime. | Rainfall is not inundation; discharge is not extent or depth. Do not use later event precipitation, downstream response, or a fitted hydrological product as independent validation of itself. |
+| Wildfire | Fire-weather fields may describe conducive conditions; water and land state may be slower fuel-moisture preconditions. | Separate short weather windows from antecedent fuel/soil-water windows; retain event, biome, and seasonal support. | Biome/fuel/land cover, season, ignition/suppression context, sensor/collection era, and event segmentation. | Fire danger is not ignition, spread, perimeter, or burned area. Active-fire and burned-area observations cannot become same-event drivers or independent validation when lineage overlaps. |
+| Drought | Water-balance, thermodynamic, land-state, snow/runoff, and climate-regime fields may support a named meteorological, agricultural, or hydrological drought-state hypothesis. | Declare drought type and accumulation window; no universal duration or index. | Hydroclimatic regime, snow/groundwater/irrigation or management context, baseline period, and observation/station support. | No single index silently defines all drought types. Derived reanalysis indices cannot independently validate parent fields; baseline, fitting, and trend treatment exclude final holdouts. |
+| Coastal inundation | Relative/mean sea level, tide, surge/residual, wave/setup, and atmospheric/ocean context may support a component-resolved extreme-water-level hypothesis. | Coastal segment, vertical datum, tide/storm/wave timing, and long-term relative-sea-level context remain separate. | Tide/storm/wave regime, vertical land motion/datum, morphology/bathymetry, river interaction, and station/source support. | Water level is not inundation extent or depth; do not merge TC wind, coastal water level, and flood outputs. Reanalysis-forced or calibrated water-level products are not automatically independent validation. |
+
+### Mandatory leakage registry
+
+Every matrix entry must also record:
+
+1. the reference-time or as-of availability cutoff, including whether the
+   proposed claim is retrospective or operational;
+2. complete storm, fire, drought-episode, catchment, and spatial-block
+   integrity;
+3. a response/target-proxy verdict: a candidate driver cannot be an undeclared
+   consequence or same-event proxy of the target;
+4. a source-lineage verdict covering common assimilation, gauges, satellites,
+   forcing, calibration, and transforms;
+5. development-only fitting for anomaly baselines, detrending, imputation,
+   scaling, regionalization, and feature selection; and
+6. the native-support and crosswalk boundary: resampling cannot manufacture
+   event-scale information or turn missing observation coverage into zero
+   hazard.
+
 ## Required field record
 
 Every proposed variable/source pair must record:
@@ -55,6 +89,8 @@ Every proposed variable/source pair must record:
    transformation.
 7. Validation split, alternate-source sensitivity test, provenance fields, and
    retirement/supersession policy.
+8. Reference-time cutoff, response/proxy verdict, complete-event/block rule,
+   and development-versus-final-holdout boundary.
 
 ## Variable admission gates
 
@@ -63,10 +99,12 @@ A variable may progress only as follows:
     research hypothesis
       -> ontology complete
       -> GF2 source-role/lineage audit
-      -> GF3 protocol and blocked validation
+      -> GF3 protocol and pre-registered blocked-validation design
       -> optional GF4 controlled study or its documented disposition
       -> GF5 context-contract inclusion
       -> named later peril decision
 
 No ontology entry alone authorizes download, regridding, derived fields,
-storage, model fitting, or a causal/correlation claim.
+storage, model fitting, or a causal/correlation claim. Execution of a
+blocked-validation design requires an accepted GF4 study or a later accepted
+peril-local package.

@@ -32,7 +32,10 @@ peril: common variables, comparative reanalysis roles, descriptive dependence
 research, and regionalization. This prevents any peril model from being
 designed around unexamined global assumptions; see the
 [Global Foundation plan](docs/GLOBAL_FOUNDATION_PLAN.md) and
-[all-peril dependency map](docs/PERIL_DEPENDENCY_MAP.md).
+[all-peril dependency map](docs/PERIL_DEPENDENCY_MAP.md). The resulting
+[GF1--GF3 owner-review package](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) is
+ready for an explicit accept/revise/defer response; it remains non-authorizing
+until that outcome is recorded.
 
 ---
 
@@ -92,6 +95,8 @@ python3 run_pipeline.py --dry-run
 |-----|---------|
 | [`docs/PLAN.md`](docs/PLAN.md) | Master plan — research corpus → algorithms → pipeline → validation |
 | [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | Accepted all-peril GF0 sequencing; GF1--GF3 research/design gates and parallel agent waves |
+| [`docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md`](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Proposed owner choices for shared variables, source roles, descriptive dependence, and GF4 disposition |
+| [`docs/GF4_CONTROLLED_STUDY_PACKAGE.md`](docs/GF4_CONTROLLED_STUDY_PACKAGE.md) | Requested GF4 no-data rehearsal and data-bearing study requirements; no data authorization |
 | [`docs/GLOBAL_VARIABLE_ONTOLOGY.md`](docs/GLOBAL_VARIABLE_ONTOLOGY.md) | Proposed source-agnostic common-variable roles and admission rules |
 | [`docs/REANALYSIS_SELECTION_PROTOCOL.md`](docs/REANALYSIS_SELECTION_PROTOCOL.md) | Proposed layered reanalysis/source-role comparison protocol |
 | [`docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md`](docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) | Proposed global association/dependence research safeguards |

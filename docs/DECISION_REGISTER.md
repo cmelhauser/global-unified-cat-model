@@ -1,7 +1,7 @@
 # Owner decision register
 
-Status: D0/D1/GF0 accepted; all-peril GF1--GF3 research/design active; regional
-and peril D2--D7 packages paused; not implementation-ready
+Status: D0/D1/GF0 accepted; GF1--GF3 owner-review package ready but unaccepted;
+regional and peril D2--D7 packages paused; not implementation-ready
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -50,10 +50,10 @@ Contract plus a collectively accepted peril-local package through D7.
 | D0 | Evidence gate and pilot-decision path | **Accepted 2026-08-10** | [Decision 0001](decisions/0001-phase-1-evidence-gate.md) accepted | Confirms evidence is sufficient to draft a bounded pilot package; it does not select a peril, data, grid, schema, or method |
 | D1 | Bounded peril-local intent | **Accepted for TC only, 2026-08-10** | [Decision 0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md): global retrospective TC local-wind-footprint design intent | It is one TC branch, not a prerequisite for GF0--GF5 or other perils; it does not approve a final physical endpoint, data, grid, schema, method, or implementation |
 | GF0 | Global Foundation charter and all-peril re-sequencing | **Accepted 2026-08-10** | [Decision 0004](decisions/0004-global-foundation-resequencing.md) accepted | Applies shared global variables, comparative source roles, dependence research, and regionalization to every current in-scope peril; still no source/model/data authorization |
-| GF1 | Global variable ontology | **Proposed; all-peril package in preparation** | Review source-agnostic variables, roles, physical hypotheses, support, and leakage rules across every peril | [Variable ontology](GLOBAL_VARIABLE_ONTOLOGY.md) and [peril dependency map](PERIL_DEPENDENCY_MAP.md); no source, grid, cache, or feature list is selected |
-| GF2 | Comparative reanalysis/source-role policy | **Proposed; all-peril package in preparation** | Review reference, sensitivity, specialist, observation roles, provenance, terms, and lineage boundaries across every peril | [Selection protocol](REANALYSIS_SELECTION_PROTOCOL.md); no product is accepted |
-| GF3 | Global dependence and regionalization protocol | **Proposed; all-peril package in preparation** | Review hypothesis, anomaly/trend, blocked validation, tail, UQ, regionalization, and cross-peril boundaries | [Dependence protocol](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md), [regionalization framework](REGIONALIZATION_FRAMEWORK.md), and [peril dependency map](PERIL_DEPENDENCY_MAP.md); no correlation model is selected |
-| GF4 | Controlled global research-data package | **Blocked pending GF1--GF3 and separate owner acceptance** | Authorize or decline a limited, manifested, chunked/tiled descriptive study | [Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md); not a production cache, grid, schema, or peril stage |
+| GF1 | Global variable ontology | **Proposed; owner-review package ready** | Accept, revise, or defer source-agnostic variables, roles, physical hypotheses, support, and leakage rules across every peril | [Owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md), [variable ontology](GLOBAL_VARIABLE_ONTOLOGY.md), and [peril dependency map](PERIL_DEPENDENCY_MAP.md); no source, grid, cache, or feature list is selected |
+| GF2 | Comparative reanalysis/source-role policy | **Proposed; owner-review package ready** | Accept, revise, or defer reference, sensitivity, specialist, observation roles, provenance, terms, and lineage boundaries across every peril | [Owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md) and [selection protocol](REANALYSIS_SELECTION_PROTOCOL.md); no product is accepted |
+| GF3 | Global dependence and regionalization protocol | **Proposed; owner-review package ready** | Accept, revise, or defer hypothesis, anomaly/trend, blocked validation, tail, UQ, regionalization, and cross-peril boundaries | [Owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md), [dependence protocol](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md), [regionalization framework](REGIONALIZATION_FRAMEWORK.md), and [peril dependency map](PERIL_DEPENDENCY_MAP.md); no correlation model is selected |
+| GF4 | Controlled global research-study package | **Requested; data-bearing study blocked pending GF1--GF3 and separate owner acceptance** | Review the [GF4 controlled-study package](GF4_CONTROLLED_STUDY_PACKAGE.md); authorize or decline only a limited, manifested, chunked/tiled descriptive study | Not a production cache, grid, schema, peril stage, or GF5 handoff |
 | GF5 | Global Context Contract/evidence handoff | **Deferred pending GF1--GF3 and GF4 disposition** | Approve shared semantics/evidence limits for later regional/peril packages | [Context contract](GLOBAL_CONTEXT_CONTRACT.md); does not approve a hazard method or generative dependence model |
 | D2 | Peril hazard endpoint | **Paused pending all-peril GF5** | Resume the TC choice or draft another peril endpoint only after the foundation handoff and that peril's D1-equivalent intent | [Peril decision package](PILOT_DECISION_PACKAGE.md) and [peril dependency map](PERIL_DEPENDENCY_MAP.md); [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md) is the TC-only instance; no method or product may define an endpoint by convenience |
 | D3 | Peril provenance and support contract | **Paused pending GF5/peril D2** | Review the peril-local semantic/provenance contract after shared and endpoint support are selected | [Peril decision package](PILOT_DECISION_PACKAGE.md) and [peril dependency map](PERIL_DEPENDENCY_MAP.md); no numeric grid or schema writer is approved here |
@@ -75,8 +75,10 @@ remain blocked rather than assumed.
 D0: accepted 2026-08-10
 D1 (TC branch): accepted — tropical cyclone; local maximum-wind footprint; global TC basins; retrospective; design draft only
 GF0: accepted — Global Foundation applies to all in-scope perils
-GF1--GF3: prepare/review one all-peril variable, source-role, dependence, and regionalization package | revise scope
-GF4: authorize controlled research-data package later | decline/defer
+GF1: accept | revise | defer — all-peril variable/physical-hypothesis governance
+GF2: accept | revise | defer — layered source-role, terms, vintage, and lineage governance
+GF3: accept | revise | defer — descriptive dependence/regionalization governance
+GF4: request a controlled-study package later | decline/defer
 D2: every regional/peril endpoint decision paused until GF5
 D8: decline for pilot | evaluate ML only after validated baseline  # optional
 ```
@@ -84,7 +86,8 @@ D8: decline for pilot | evaluate ML only after validated baseline  # optional
 ## Current recommendation
 
 D0 and GF0 are accepted; D1 is separately accepted for the TC branch only.
-Complete the **all-peril GF1--GF3 package** next. Decision 0003 remains
-transparent and non-authorizing, but its TC D2 choice—and every other
-regional/peril D2 package—remains paused until the Global Context
+The **all-peril GF1--GF3 owner-review package is ready**; its three outcomes
+and a separate GF4 disposition must be recorded before preparing GF5. Decision
+0003 remains transparent and non-authorizing, but its TC D2 choice—and every
+other regional/peril D2 package—remains paused until the Global Context
 Contract/evidence handoff is complete.

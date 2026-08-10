@@ -104,6 +104,19 @@ record at least:
 This is a documentation contract only. It does not create a machine-readable
 schema or set a production output grid.
 
+### Crosswalk ledger and operator order
+
+Every relationship needs role-separated layers for its process unit,
+conditioning stratum, spatial holdout, observation-support regime, and
+reporting geography. One region set may serve more than one role only when the
+role-specific justification and resulting leakage risk are explicit.
+
+Record the ordered ledger from native source support through temporal
+aggregation and quality control, spatial intersection/weighting, and regional
+summary. These operations need not commute. A future study must preserve the
+ledger version, assess plausible boundary/crosswalk perturbations, and state
+whether a changed layer alters the estimand, support, or only the report.
+
 ## Versioning and change control
 
 Regionalization is a structural modelling choice and must be reproducible.
@@ -168,6 +181,12 @@ meaningful holdouts:
 | Source independence | Hold out source families or records that share observations, calibration, transformations, or event use with model inputs |
 | Regional heterogeneity | Report performance and coverage by every layer that materially changes the target, observation process, or transfer claim |
 | Unsupported areas | Report abstention or unsupported status; never encode absent observations or outside-support areas as zero hazard |
+
+Temporal blocking must include a declared purge/embargo at least as long as the
+relevant lag, accumulation, declustering, and parent-event window. Fit
+regionalization, transforms, and related preprocessing only in the development
+chronology; assess crosswalk-version and boundary perturbations as structural
+sensitivities.
 
 Peril-specific evidence reinforces these requirements. Coastal regional-frequency
 work calls for complete station, time, storm, and regional holdouts and an
@@ -247,8 +266,9 @@ cross-peril dependence distribution.
 
 ### GF5 — proposed global-foundation handoff gate
 
-GF5 may accept a reusable Global Context Contract only after GF1--GF3 evidence
-and, if separately authorized, any GF4 numerical research have established:
+GF5 may accept a reusable Global Context Contract only after accepted or
+otherwise resolved GF1--GF3 decision records and, if separately authorized,
+any GF4 numerical research have established:
 
 - versioned region layers/crosswalks with source and terms provenance;
 - explicit supported/unsupported regions for each permitted variable/source role;

@@ -8,6 +8,14 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Completed the research-only GF1--GF3 owner-review package: an all-peril
+  physical-hypothesis/leakage matrix, source-vintage/lineage and
+  pairwise-independence controls, descriptive dependence/regionalization
+  safeguards, and six newly indexed evidence cards. No source, method, grid,
+  cache, or numerical study was accepted.
+- Added the requested GF4 controlled-study package, separating a synthetic
+  no-primary-data rehearsal from a future data-bearing descriptive study whose
+  terms, source, lineage, estimand, and reproducibility gates remain open.
 - Accepted GF0 as an all-peril Global Foundation charter, clarified that the
   retained TC intent is one peril-local branch rather than a global gate, and
   added the research-only all-peril dependency map. GF1--GF3 preparation

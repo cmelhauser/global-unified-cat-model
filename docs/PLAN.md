@@ -35,9 +35,9 @@ repository alone.
 
 **Status:** complete for the initial, recency, targeted TC-pilot, and Global
 Foundation evidence passes; D0/D1/GF0 are accepted. The all-peril GF1--GF3
-research/design package precedes every paused regional/peril D2--D7 package,
-whose support, terms, independent-validation, and complete-baseline decisions
-remain open.
+owner-review package is ready but remains unaccepted and precedes every paused
+regional/peril D2--D7 package, whose support, terms, independent-validation,
+and complete-baseline decisions remain open.
 
 Run the parallel evidence wave described in the agent operating model.
 
@@ -61,10 +61,11 @@ they can become accepted sources/retrieval authorizations.
 
 ### 1A. Global Foundation — required before regional/peril pilot design
 
-**Status:** GF0 accepted, research-only all-peril workstream. The accepted
-global retrospective TC intent remains valid but is paused before its D2
-endpoint choice. Common global variables, reanalysis roles, dependence
-research, and regionalization now come first for every in-scope peril.
+**Status:** GF0 accepted; the research-only all-peril GF1--GF3 owner-review
+package is ready but unaccepted. The accepted global retrospective TC intent
+remains valid but is paused before its D2 endpoint choice. Common global
+variables, reanalysis roles, dependence research, and regionalization now come
+first for every in-scope peril.
 
 Complete the Global Foundation sequence in
 [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md):
@@ -77,19 +78,24 @@ Complete the Global Foundation sequence in
    It must distinguish shared drivers, event footprints, cross-peril mechanisms,
    serial clustering, and cross-region concurrence; it must not create a
    universal correlation matrix or a generative dependence model.
-4. If the owner later accepts it, prepare a controlled GF4
-   research-data/manifest package for chunked/tiled analysis. This is separate
-   from a production cache or peril implementation.
+4. The [requested GF4 package](GF4_CONTROLLED_STUDY_PACKAGE.md) separates a
+   no-primary-data protocol rehearsal from a future data-bearing,
+   chunked/tiled study. Only a separate owner acceptance or decline of the
+   exact package records the GF4 disposition. This is separate from a
+   production cache or peril implementation.
 5. Review a versioned Global Context Contract (GF5) that later peril-local
    packages may reference.
 
 **Exit evidence:** accepted GF0 charter; source-agnostic all-peril variable
 ontology; comparative reanalysis/source-role audit; dependence/regionalization
-protocol with blocked-validation and uncertainty controls; a linked
-all-peril dependency map; and a documented boundary between descriptive global
-research and later generative multi-peril/UQ work. No primary data, grid,
-cache, schema, or science-stage work is authorized until the appropriate GF
-decision accepts it.
+protocol with blocked-validation and uncertainty controls; a linked all-peril
+dependency map; and a documented boundary between descriptive global research
+and later generative multi-peril/UQ work. These artifacts are now assembled in
+[the GF1--GF3 owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md). No
+output grid, cache, schema, or science-stage work is authorized by GF1--GF3.
+Primary data remain blocked unless a later accepted GF4 package permits its
+exact controlled study; peril implementation still requires the GF5 handoff and
+a compatible accepted D2--D7 package.
 
 ### 1B. Pilot decision package — required before implementation
 
@@ -223,7 +229,8 @@ and handoff model.
 
 ## Immediate next action
 
-D0/D1/GF0 are accepted. Complete the all-peril GF1--GF3 design package before
-any TC or other peril D2 choice. Do not add a reanalysis download stage, grid
-selection, production cache, or peril implementation until the relevant GF
-package and later compatible D2--D7 package are accepted.
+D0/D1/GF0 are accepted. Obtain an explicit owner response to the all-peril
+[GF1--GF3 review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md) before any TC or
+other peril D2 choice. Do not add a reanalysis download stage, grid selection,
+production cache, or peril implementation until the relevant GF package and
+later compatible D2--D7 package are accepted.

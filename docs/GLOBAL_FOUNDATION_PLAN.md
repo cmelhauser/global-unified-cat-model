@@ -1,6 +1,6 @@
 # Global Foundation plan
 
-Status: GF0 accepted; GF1--GF3 research/design workstream active
+Status: GF0 accepted; GF1--GF3 owner-review package ready; no acceptance yet
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -39,9 +39,9 @@ not select a copula, covariance model, or joint event generator.
 | ID | Work package | Required result | Does not authorize |
 |---|---|---|---|
 | GF0 | Charter | Purpose, historical boundary, all-peril scope, exclusions, and this decision order | Data retrieval, a model, a grid, or an implementation stage |
-| GF1 | Variable ontology | Source-agnostic dynamic/static/mode variable matrix with physical rationale, support, roles, perils, lags, and leakage rules | A selected data product, feature cache, or universal predictor list |
-| GF2 | Reanalysis/source comparison | Role-specific comparison and provenance policy for reference, sensitivity, specialist, and observation layers | A reanalysis as universal truth or independent validation |
-| GF3 | Dependence and regionalization protocol | Pre-registered unit of analysis, anomaly/trend/season treatment, hypotheses, blocking, tail metrics, regionalization, and UQ | A raw global correlation matrix, causal claim, or generative dependence distribution |
+| GF1 | Variable ontology | Source-agnostic all-peril physical-hypothesis matrix, physical rationale, support, roles, confounders, and leakage/prohibited-role rules | A selected data product, feature cache, or universal predictor list |
+| GF2 | Reanalysis/source comparison | Role-specific comparison and provenance policy with exact vintage, lineage-DAG, terms, and pairwise-independence fields for reference, sensitivity, specialist, and observation layers | A reanalysis as universal truth or independent validation |
+| GF3 | Dependence and regionalization protocol | Pre-registered `GF3-H-ID` estimands, anomaly/trend/season treatment, blocking/purge, tail and multiplicity safeguards, regional crosswalk ledger, and UQ | A raw global correlation matrix, causal claim, or generative dependence distribution |
 | GF4 | Controlled research-analysis package | Accepted source terms/lineage, manifests, chunked/tiled analysis plan, and retention policy | Production cache, science stages, or a numeric output grid |
 | GF5 | Global Context Contract | Versioned handoff of accepted shared semantics and evidence limits to later peril-local packages | Peril method selection or an all-peril correlation claim |
 
@@ -82,7 +82,7 @@ and the [literature index](literature_review.md).
 |---|---|---|---|
 | A: evidence | Variable/driver ontology; reanalysis comparison; dependence methods; regionalization/teleconnections | Plan, methodology, indexes, decision records | Evidence cards/audit memos complete |
 | B: design review | Terms/lineage; validation/leakage; independent science review | Data inventory, Global Foundation documents | GF1--GF3 owner-review package ready |
-| C: controlled study | Chunked-analysis feasibility; statistical protocol; reproducibility review | Config, schemas, pipeline, shared code | GF4 accepted or declined |
+| C: GF4 proposal | Chunked-analysis feasibility; statistical protocol; reproducibility review | Global Foundation documents and proposed decision package only | Exact GF4 package accepted or declined; no config, schema, pipeline, or shared-code edit |
 | D: scale-in | Peril model, validation, contract/docs owners | Shared constants/schemas/orchestrator | Compatible D2--D7 package accepted |
 
 Every agent has exclusive file ownership. The integrator is the sole writer for
@@ -92,10 +92,14 @@ schemas, CI, and dependencies.
 ## Current state and next work
 
 GF0 is accepted through [Decision 0004](decisions/0004-global-foundation-resequencing.md).
-The next work is to complete a single all-peril GF1--GF3 package: variable
-ontology entries and physical hypotheses, source-role/lineage comparison, and
-the dependence/regionalization protocol. A controlled numerical correlation
-study remains a later, separately approved GF4 decision.
+The all-peril GF1--GF3 package is now ready for owner review in
+[GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md): it
+contains the source-agnostic variable/physical-hypothesis matrix,
+source-role/lineage comparison controls, and dependence/regionalization
+protocol. The next action is to accept, revise, or defer GF1, GF2, and GF3,
+then review the separately requested
+[GF4 controlled-study package](GF4_CONTROLLED_STUDY_PACKAGE.md). A controlled
+numerical correlation study remains a later, separately approved GF4 decision.
 
 Every later regional/peril package must use the
 [PERIL_DEPENDENCY_MAP.md](PERIL_DEPENDENCY_MAP.md) to state which shared

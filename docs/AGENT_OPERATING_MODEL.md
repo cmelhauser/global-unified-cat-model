@@ -45,8 +45,9 @@ regionalization/teleconnections. A second review wave audits terms/lineage,
 validation/leakage, and scientific overclaiming. Only the integrator updates
 the Global Foundation plan, methodology, indexes, data inventory, decision
 records, and the [all-peril dependency map](PERIL_DEPENDENCY_MAP.md). GF0 is
-accepted; GF1--GF3 remain research/design work. This wave produces no source
-selection, data retrieval, grid, cache, code, or generative dependence model.
+accepted; the GF1--GF3 package is ready for owner review but remains
+non-authorizing. This wave produces no source selection, data retrieval, grid,
+cache, code, or generative dependence model.
 
 **Wave 1 — evidence (6–8 agents):** six peril corpus lanes, one shared
 multi-peril/dependence lane, and one data-access lane. The single writer merges

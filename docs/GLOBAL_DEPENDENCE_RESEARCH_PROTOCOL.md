@@ -16,13 +16,22 @@ Every hypothesis must start from an allowed interface in the
 conditional-independence and endpoint/interface exclusions apply unless a
 later dedicated decision supersedes them.
 
-## Required hypothesis record
+## Required hypothesis and estimand record
 
-Before analysis, each tested relationship records its named variables or event
-systems, physical mechanism, temporal/spatial support, expected lag/sign,
-confounders, region(s), season/regime, source lineage, and intended decision
-use. Exploratory screens must be labelled exploratory and cannot promote a
-driver without a later confirmatory blocked test.
+Before analysis, every relationship receives a stable `GF3-H-ID`. It records
+an estimand rather than only a narrative hypothesis:
+
+| Field | Required content |
+|---|---|
+| Mechanism and interface | Named mechanism class, peril/interface, endpoint or event system, and excluded neighbouring-peril components |
+| Support and timing | Analysis unit, native support, temporal anchor, expected lag/sign, accumulation/declustering window, and crosswalk version |
+| Conditioning and lineage | Confounders/conditioning set, season/regime, source-lineage and pairwise-independence verdict, and response/proxy boundary |
+| Comparator | Null or baseline, association measure(s), threshold/tail diagnostic boundary, and hypothesis family for multiplicity control |
+| Evaluation | Outer holdout, inner development/tuning split, purge/embargo length, effective-block support, and planned uncertainty method |
+| Result classification | `unsupported`, `exploratory`, or `replicated descriptive`; no classification establishes causation or a generative edge |
+
+Exploratory screens may rank questions but cannot promote a driver without a
+later confirmatory blocked replication and lineage review.
 
 ## Analysis sequence
 
@@ -43,9 +52,46 @@ driver without a later confirmatory blocked test.
 6. Keep correlation separate from causation. A causal/discovery analysis, if
    later useful, is a physically constrained hypothesis screen with its
    assumptions documented.
-7. Move any persistent relationship into a hierarchical global-to-region
-   baseline. Do not impose one global response coefficient or a high-dimensional
-   generic copula.
+7. Only a later accepted GF5/peril-local package may consider a persistent,
+   replicated descriptive relationship for a hierarchical global-to-region
+   baseline. Do not impose one global response coefficient or a
+   high-dimensional generic copula.
+
+## Transform and nonstationarity controls
+
+Treat raw, seasonally adjusted, detrended/trend-sensitive, and
+climate-regime-conditioned diagnostics as different estimands. Fit climatology,
+detrending, scaling, imputation, regionalization, and selection rules only
+inside the development chronology. Report instability separately in margins or
+trends, residual dependence, observation/support and source-vintage eras, and
+regional membership/crosswalk versions. If a result is unstable, stratify it,
+leave it diagnostic-only, or report it as unsupported; do not silently pool it
+into a global estimate.
+
+## Nested and purged blocked evaluation
+
+Use outer chronological, observing-era, climate-regime, and coherent-region
+holdouts with inner development/tuning splits. Keep all records from a complete
+parent event and its cross-peril window in one fold. The declared temporal
+purge/embargo must be at least as long as the relevant lag, accumulation,
+declustering, and parent-event window. Report effective block/sample support,
+not only grid-cell counts.
+
+## Association, tail, multiplicity, and result ladder
+
+For a support-aligned question, report a diagnostic ladder rather than one
+correlation: continuous/rank or conditional association; finite-threshold or
+conditional co-exceedance; and tail diagnostics only with threshold
+sensitivity, marginal diagnostics, block-resampling uncertainty, and adequate
+effective support. An unsupported tail estimate is `insufficient evidence`,
+not zero dependence.
+
+Define multiplicity families before analysis, for example by mechanism/interface
+× measure × lag/window × crosswalk/stratum. Use a field-significance or
+false-discovery-rate approach whose assumptions are stated and calibrated with a
+spatial-temporal-dependence-preserving null or resampling scheme. A held-out
+blocked replication and lineage review are required before the status can be
+`replicated descriptive`.
 
 ## Dependence categories and default treatment
 
@@ -73,3 +119,6 @@ a diagnostic only.
 - No selection of variables only because their correlation is high.
 - No universal copula, joint event generator, or ML dependence model under GF3.
 - No primary-data retrieval, feature cache, grid, schema, or peril-stage code.
+- No causal orientation inferred from lagged or conditional association alone.
+- No pooling of insufficient tail samples or historical results into a
+  future-regime claim without an explicit, supported extrapolation decision.

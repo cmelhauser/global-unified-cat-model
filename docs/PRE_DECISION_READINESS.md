@@ -1,7 +1,8 @@
 # Pre-decision readiness review
 
-Status: D0/D1-TC/GF0 accepted; all-peril GF1--GF3, GF4 disposition, and GF5;
-regional/peril D2--D7 paused; not implementation-ready
+Status: D0/D1-TC/GF0 accepted; GF1--GF3 owner-review package ready but
+unaccepted; GF4 disposition and GF5 remain pending; regional/peril D2--D7
+paused; not implementation-ready
 Audit date: 2026-08-09
 Status refreshed: 2026-08-10
 AI contributor: theonlymuffinbot
@@ -9,7 +10,7 @@ AI contributor: theonlymuffinbot
 ## Outcome
 
 No additional broad evidence pass was required before D1. The corpus now
-contains 49 indexed cards across all in-scope perils, shared methodology, and
+contains 55 indexed cards across all in-scope perils, shared methodology, and
 governance; targeted TC work and the Global Foundation pass added conditional
 validation/source-role/dependence evidence without selecting a method or data
 product. The audit found no silent method adoption, no accepted primary data
@@ -33,9 +34,10 @@ correct boundary, not a defect to bypass.
 ## Remaining, deliberately conditional work
 
 1. The owner selected a bounded TC pilot intent in [Decision 0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md); it is a TC-only branch. All regional/peril D2 packages are paused pending the Global Foundation handoff.
-2. GF0 is accepted; complete the all-peril source-agnostic variables,
+2. GF0 is accepted; the all-peril source-agnostic variables,
    reanalysis/source-role, dependence, and regionalization research/design
-   package before returning to any pilot endpoint.
+   package is ready for [owner review](GLOBAL_FOUNDATION_OWNER_REVIEW.md)
+   before returning to any pilot endpoint.
 3. Re-check live product terms and access when GF4 or a GF5-linked D4 names an
    exact version; public display today is not a continuing licence.
 4. Define the independent validation route at the native support of the pilot
@@ -48,10 +50,10 @@ correct boundary, not a defect to bypass.
 
 ## Go/no-go rule
 
-**Go for GF1--GF3 design:** evidence, audit, and the accepted all-peril
-foundation charter are complete enough to continue without data or code.
-[Decision 0004](decisions/0004-global-foundation-resequencing.md) records the
-accepted scope and boundary.
+**Go for GF1--GF3 owner review:** evidence, audit, and the accepted all-peril
+foundation charter are complete enough to request an explicit owner response
+without data or code. [Decision 0004](decisions/0004-global-foundation-resequencing.md)
+records the accepted scope and boundary.
 
 **No-go for implementation:** any missing required GF5/D2--D7 field,
 unresolved licence, non-independent claimed validation, missing sparse/contract
