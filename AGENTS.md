@@ -51,16 +51,22 @@ stages are implemented.
 |-- AGENTS.md
 |-- docs/PLAN.md
 |-- docs/ai_instructions.md
+|-- docs/AGENT_HANDOFF.md          # start here for live decision state
+|-- docs/DECISION_REGISTER.md
+|-- docs/decisions/0001..0010.md   # accepted / paused owner records
+|-- docs/GF4_DP_01_REVIEW_PACKAGE.md
+|-- docs/GF4_DP_01_EXECUTION_MANIFEST.md   # next bounded task; incomplete
+|-- docs/GF4_DP_01_H01_ACCESS_AUDIT.md
+|-- docs/GF4_DP_01_H01_LINEAGE_AUDIT.md
+|-- docs/GF4_DP_01_H01_EXECUTION_DESIGN.md
+|-- docs/GLOBAL_FOUNDATION_PLAN.md
+|-- docs/PERIL_DEPENDENCY_MAP.md
 |-- docs/GIT_REMOTES.md
 |-- docs/literature_review.md
 |-- docs/methodology.md
 |-- docs/research_corpus/
-|-- docs/decisions/
-|-- docs/DECISION_REGISTER.md
 |-- docs/ARCHITECTURE.md
-|-- docs/PERIL_DEPENDENCY_MAP.md
 |-- docs/AGENT_OPERATING_MODEL.md
-|-- docs/AGENT_HANDOFF.md
 |-- schemas/
 |-- scripts/_config.py
 |-- scripts/_logging.py

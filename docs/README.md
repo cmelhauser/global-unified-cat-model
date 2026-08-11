@@ -3,8 +3,8 @@
 Active branch: **`v0.0.1`**. AI collaborator: **theonlymuffinbot**.
 
 **Current decision state:** D0/D1/GF0/GF1/GF2/GF3 and synthetic GF4-A are
-accepted. Decisions 0007 and 0008 accept GF1/GF2 governance only. Decision
-0010 accepts the GF4-DP-01-H01 research design with a hard pre-execution hold;
+accepted. Decisions 0007 and 0008 accept GF1/GF2 governance only. Decision 0010
+accepts the GF4-DP-01-H01 research design with a hard pre-execution hold;
 candidate sources have proposed H01-scoped roles only, not global source or
 product acceptance. No provider terms or credentials are accepted, and no data
 retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local

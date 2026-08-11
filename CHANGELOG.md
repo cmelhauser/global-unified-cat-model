@@ -8,6 +8,10 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Locked agent-context docs to the live Decision 0001--0010 / H01 state:
+  expanded `AGENTS.md` layout for H01 artifacts and tightened
+  `scripts/check_policy_consistency.py` so CI fails if those decision records
+  or agent-facing Decision 0010 / execution-manifest phrases drift.
 - Prepared documentation-only H01 execution-manifest evidence: official
   candidate-source access/terms findings, category-level lineage restrictions,
   and a proposed support/split/UQ/reproducibility design lock. The canonical

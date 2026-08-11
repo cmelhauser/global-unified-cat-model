@@ -367,7 +367,7 @@ and recency passes are complete, and
 [0005](decisions/0005-gf3-descriptive-dependence-governance.md),
 [0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md),
 [0007](decisions/0007-gf1-global-variable-governance.md),
-[0008](decisions/0008-gf2-global-source-role-governance.md), and
+[0008](decisions/0008-gf2-global-source-role-governance.md),
 [0009](decisions/0009-gf4dp01-package-preparation-authorization.md), and
 [0010](decisions/0010-gf4dp01-h01-design-acceptance.md) are accepted within
 their stated limits. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
