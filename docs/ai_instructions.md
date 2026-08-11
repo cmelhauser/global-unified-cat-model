@@ -16,6 +16,9 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    `docs/decisions/0010-gf4dp01-h01-design-acceptance.md`,
    `docs/GF4_DP_01_REVIEW_PACKAGE.md`,
    `docs/GF4_DP_01_EXECUTION_MANIFEST.md`,
+   `docs/GF4_DP_01_H01_ACCESS_AUDIT.md`,
+   `docs/GF4_DP_01_H01_LINEAGE_AUDIT.md`,
+   `docs/GF4_DP_01_H01_EXECUTION_DESIGN.md`,
    `docs/DECISION_REGISTER.md`, and `docs/PLAN.md` before implementing.
    Decision 0004 governs all-peril sequencing; Decision 0005 accepts GF3
    governance and Decision 0006 permits only the synthetic/no-primary-data
@@ -25,7 +28,8 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    sources retain H01-scoped proposed roles only. Decision 0003 is a paused
    TC-only branch. When Global Foundation work is active, also read
    `docs/GLOBAL_FOUNDATION_PLAN.md`, `docs/GF4_DP_01_REVIEW_PACKAGE.md`,
-   `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, and
+   `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, its three companion audit/lock
+   documents, and
    `docs/PERIL_DEPENDENCY_MAP.md`.
 2. Prefer research-corpus-backed methods; cite sources.
 3. Keep sparse event representation; import constants from `scripts/_config.py`.
@@ -45,7 +49,9 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    credentials, retrieve data, create a cache, analyze data, claim a scientific
    result, advance GF5, or begin peril-local D2--D7 work. The only next task is
    to complete and obtain owner approval for
-   `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, then stop. A peril science stage,
+   `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, using its documentation-only access,
+   lineage, and design-lock evidence, then stop. Those records do not accept
+   provider terms, credentials, assets, retention, or execution. A peril science stage,
    primary input, grid choice, schema, or methodology claim still requires an
    accepted GF5 handoff plus a compatible accepted D2--D7 peril-local package.
    This applies to every in-scope peril; each package must declare which

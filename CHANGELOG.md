@@ -8,6 +8,12 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Prepared documentation-only H01 execution-manifest evidence: official
+  candidate-source access/terms findings, category-level lineage restrictions,
+  and a proposed support/split/UQ/reproducibility design lock. The canonical
+  manifest is now evidence-backed but incomplete. No provider terms,
+  credentials, data access, cache, analysis, scientific result, GF5, or
+  peril-local authorization changed.
 - Accepted GF1 physical-variable/leakage governance (Decision 0007) and GF2
   source-role, terms, vintage, and lineage governance (Decision 0008) only.
   Decision 0009 authorized H01 review-package preparation, and Decision 0010

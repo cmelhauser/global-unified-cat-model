@@ -89,6 +89,13 @@ Before the owner can authorize H01 execution, its dated
 [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must contain all of the
 following.
 
+The [H01 access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
+[lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md), and
+[pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) are
+documentation-only inputs to that incomplete manifest. They do not settle
+provider terms, credentials, exact assets, retention, execution, or any GF5
+dependency.
+
 ### 1. Scientific estimand and scope
 
 - One stable `GF3-H-ID` with a named physical mechanism/interface; either a
