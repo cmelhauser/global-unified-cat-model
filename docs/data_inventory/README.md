@@ -34,9 +34,10 @@ Use `proposed data candidate` only in a D4 peril package or a future
 data-bearing GF4-DP research decision draft. H01's accepted design does not
 promote any record: its three scope-limited candidates remain unselected until
 the owner approves the [execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md).
-Only that manifest can authorize H01's exact, bounded retrieval; it cannot
+Only a separate, explicit owner acceptance of that manifest can authorize H01's
+exact, bounded retrieval and manifested descriptive analysis/results. It cannot
 authorize a peril cache, grid, schema, validation claim, science stage, data
-analysis, or result. An accepted **GF5 plus compatible D2--D7** package is
+reuse, GF5, or any peril-local work. An accepted **GF5 plus compatible D2--D7** package is
 required before a source can be used in a regional/peril implementation.
 `screened out` must state the incompatibility and a possible remedy, if any.
 

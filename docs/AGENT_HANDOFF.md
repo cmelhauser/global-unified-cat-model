@@ -12,6 +12,11 @@ research design with a hard pre-execution hold. Its candidate sources have
 H01-scoped proposed roles only, not global source acceptance; no provider
 terms, credentials, retrieval, cache, analysis, scientific result, GF5, or
 peril-local D2--D7 work is authorized.
+The [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
+[lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md), and
+[pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) are
+documentation-only evidence for completing the manifest; they do not resolve
+terms, assets, retention, execution, or any later gate.
 Always trust `git status --short --branch` and the current decision register
 over a static snapshot when beginning a new task.
 
@@ -27,14 +32,18 @@ over a static snapshot when beginning a new task.
    [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md),
    [the accepted H01 research design](GF4_DP_01_REVIEW_PACKAGE.md),
    [the H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md),
+   [the H01 access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
+   [the H01 lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md),
+   [the H01 pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md),
    `docs/DECISION_REGISTER.md`, and `docs/PLAN.md` in that order.
    Decision 0004 governs all-peril Global Foundation sequencing; 0005 accepts
    GF3 governance and 0006 is limited to synthetic/no-primary-data GF4-A.
    Decisions 0007 and 0008 accept governance only; 0009 permits preparation of
    H01 review documents, while 0010 accepts H01's research design subject to a
    hard pre-execution hold. Candidate sources retain H01-scoped proposed roles
-   only. Complete and obtain owner approval for the execution manifest, then
-   stop; do not infer execution authority. Read
+   only. Use the three documentation-only companion records to complete and
+   obtain owner approval for the execution manifest, then stop; do not infer
+   execution authority. Read
    [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md) only when
    working on the retained TC branch; it is paused and not the current work
    authorization.
@@ -55,7 +64,7 @@ over a static snapshot when beginning a new task.
 | Version / branch | `0.0.1` / `v0.0.1` |
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A remains a synthetic, no-data rehearsal |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
-| Immediate objective | Complete and obtain owner approval for the H01 execution manifest, then stop; do not execute H01 and keep every D2 paused |
+| Immediate objective | Complete the evidence-backed H01 execution manifest and obtain owner approval, then stop; do not execute H01 and keep every D2 paused |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -78,7 +87,7 @@ remain behind the research and decision gates.
 | GF2 | Accepted governance | [Decision 0008](decisions/0008-gf2-global-source-role-governance.md) accepts source-role, terms, vintage, and lineage guardrails only; it selects and accepts nothing. |
 | GF3 | Accepted governance | [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md) permits no source, data, code, numerical result, or method selection. |
 | GF4-A | Accepted, scope-limited | [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) permits synthetic/no-primary-data process checks only. |
-| GF4-DP-01 | H01 research design accepted; hard pre-execution hold | [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the [H01 design](GF4_DP_01_REVIEW_PACKAGE.md), not execution. Candidate source roles are proposed within H01 only; no provider terms or credentials are accepted. Complete and obtain owner approval for the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), then stop. |
+| GF4-DP-01 | H01 research design accepted; hard pre-execution hold | [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the [H01 design](GF4_DP_01_REVIEW_PACKAGE.md), not execution. Candidate source roles are proposed within H01 only; no provider terms or credentials are accepted. The [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) records support—but do not complete—the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Obtain owner approval, then stop. |
 | GF5 + peril-local D2--D7 | Deferred | Required together before any peril data retrieval, cache, grid, schema, or science implementation. |
 
 No record globally selects a reanalysis, data source or product, feature list,
@@ -112,7 +121,10 @@ governance is already accepted, and [Decision 0010](decisions/0010-gf4dp01-h01-d
 accepts the [GF4-DP-01-H01 research design](GF4_DP_01_REVIEW_PACKAGE.md) with
 a hard pre-execution hold. The sole next bounded task is to complete and obtain
 owner approval for [the execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md),
-using the existing corpus, public metadata, protocols, data audits, and
+using the existing corpus, public metadata, protocols, data audits,
+[access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
+[lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md),
+[pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), and the
 [peril dependency map](PERIL_DEPENDENCY_MAP.md), then stop. It does not accept
 any provider terms or credentials, authorize data retrieval or analysis, or
 turn an H01-scoped candidate source role into global source acceptance.
@@ -123,7 +135,7 @@ turn an H01-scoped candidate source role into global source acceptance.
 | GF2 | Apply accepted source-role, terms, vintage, lineage, and independence guardrails to future proposals | Promote a source, accept terms/credentials, retrieve data, or claim independence by provider name alone |
 | GF3 | Accepted governance: apply its named mechanisms, anomaly/trend controls, blocked tests, tail diagnostics, uncertainty, and regional crosswalk rules only in a later authorized study | Produce a raw global correlation matrix, causal claim, copula, joint generator, or peril model |
 | GF4-A | Synthetic process rehearsal: test only demonstrably synthetic, no-primary-data fixtures/inputs, manifests, chunk/tile budget logic, split/purge handling, multiplicity workflow, and no-dense safeguards | Retrieve or analyze primary data; select/promote sources; create a cache/grid/schema/pipeline; claim a scientific result; advance GF5 or a peril package |
-| GF4-DP-01 | Complete or correct the H01 execution manifest and obtain explicit owner approval, then stop | Accept provider terms/credentials; retrieve/analyze data; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
+| GF4-DP-01 | Complete or correct the evidence-backed H01 execution manifest using the three companion audits/lock, obtain explicit owner approval, then stop | Treat the companion records as terms/asset/execution approval; accept provider terms/credentials; retrieve/analyze data; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
 | Integrator | Maintain the accepted decision, H01 design, and execution manifest; record its owner disposition, then stop | Let parallel researchers edit shared plans, indexes, decision records, or methodology |
 
 ### Traffic light
@@ -139,10 +151,11 @@ task in this sequence; record it and stop. Peril work still requires an
 accepted GF5 Global Context Contract **and** a compatible, accepted peril-local
 D2--D7 package.
 
-The [GF4 controlled-study package](GF4_CONTROLLED_STUDY_PACKAGE.md) and
-[accepted H01 research design](GF4_DP_01_REVIEW_PACKAGE.md) distinguish the
-accepted GF4-A rehearsal and H01 design from data-bearing execution; agents
-must not infer data access from either. The
+The [GF4 controlled-study package](GF4_CONTROLLED_STUDY_PACKAGE.md),
+[accepted H01 research design](GF4_DP_01_REVIEW_PACKAGE.md), and its three
+companion audit/lock records distinguish the accepted GF4-A rehearsal and H01
+design from data-bearing execution; agents
+must not infer data access from any of them. The
 [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) is a hold-control
 document, not execution authority.
 
@@ -191,8 +204,8 @@ only a synthetic, no-primary-data GF4-A rehearsal. Decision 0010 accepts the
 [H01 research design](GF4_DP_01_REVIEW_PACKAGE.md) with a hard pre-execution
 hold. Its candidate source roles are H01-scoped and proposed only; no provider
 terms or credentials are accepted. The only remaining bounded documentation
-task is to complete and obtain owner approval for the execution manifest, then
-stop:
+task is to complete the evidence-backed manifest using the companion audit/lock
+records and obtain owner approval, then stop:
 
 | ID | Task | Allowed write scope | Required result |
 |---|---|---|---|
@@ -200,7 +213,7 @@ stop:
 | GF2-E | Reanalysis/specialist source audit | Complete; correction-only audit memo or exclusive card | Terms, vintage, lineage, source role, uncertainty, and validation limits |
 | GF3-E | Dependence methods/regionalization evidence | Complete; governed by Decision 0005 | Anomaly/trend, blocking, tail, multiplicity, nonstationarity, and regional transfer controls |
 | GF4-A | Synthetic rehearsal | Authorized by Decision 0006 | Control/reproducibility memo; no scientific result or data access |
-| GF4-DP-01 | Accepted H01 research design; hard pre-execution hold | Complete/correct [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) and obtain owner approval | Record owner approval, then stop; no data retrieval, cache, analysis, scientific result, GF5, or peril work |
+| GF4-DP-01 | Accepted H01 research design; hard pre-execution hold | Complete/correct the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) using [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) evidence, then obtain owner approval | Record owner approval, then stop; no data retrieval, cache, analysis, scientific result, GF5, or peril work |
 | GF-peril | All-peril dependency integration | Complete; corrections need integrator assignment | Shared context, regionalization, validation, and conditional cross-peril boundaries for all six perils |
 | GF-review | Independent foundation review | Findings only | Verify no universal truth/correlation/cause claim or hidden grid/data authorization before an owner response |
 
@@ -359,5 +372,9 @@ and recency passes are complete, and
 [0010](decisions/0010-gf4dp01-h01-design-acceptance.md) are accepted within
 their stated limits. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
 remains paused/non-authorizing. The immediate safe goal is to complete and
-obtain owner approval for [the H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md),
-then stop. H01 execution, GF5, and peril-local D2--D7 work remain out of scope.
+obtain owner approval for the evidence-backed
+[H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), using its
+[access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
+[lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md), and
+[pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), then stop.
+H01 execution, GF5, and peril-local D2--D7 work remain out of scope.

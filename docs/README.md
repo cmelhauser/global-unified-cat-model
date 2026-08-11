@@ -11,13 +11,21 @@ retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local
 D2--D7 work is authorized. The next task is to complete and obtain owner
 approval for the execution manifest, then stop.
 
+Three documentation-only H01 companion records now supply access, lineage, and
+design-lock evidence for that manifest. They do not resolve provider terms,
+credentials, retention, exact asset/request identity, execution, or any later
+gate.
+
 | Doc | Role |
 |-----|------|
 | [PLAN.md](PLAN.md) | Master build plan (start here for strategy) |
 | [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md) | GF0 sequence; accepted GF1/GF2/GF3 governance and GF4-A; H01 design is under a pre-execution hold |
 | [GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the H01 design decision |
 | [GF4_DP_01_REVIEW_PACKAGE.md](GF4_DP_01_REVIEW_PACKAGE.md) | Accepted H01 research design; candidate sources retain H01-scoped proposed roles only |
-| [GF4_DP_01_EXECUTION_MANIFEST.md](GF4_DP_01_EXECUTION_MANIFEST.md) | Required manifest: complete and obtain owner approval before stopping at the pre-execution hold |
+| [GF4_DP_01_EXECUTION_MANIFEST.md](GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete required manifest: obtain owner approval before stopping at the pre-execution hold |
+| [GF4_DP_01_H01_ACCESS_AUDIT.md](GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; no terms, account, retrieval, or retention decision |
+| [GF4_DP_01_H01_LINEAGE_AUDIT.md](GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance and pairwise-restriction evidence; no validation or execution conclusion |
+| [GF4_DP_01_H01_EXECUTION_DESIGN.md](GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |
 | [GF4_CONTROLLED_STUDY_PACKAGE.md](GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted GF4-A synthetic scope and data-bearing GF4-DP-01 acceptance requirements |
 | [GLOBAL_VARIABLE_ONTOLOGY.md](GLOBAL_VARIABLE_ONTOLOGY.md) | Accepted GF1 source-agnostic physical-variable governance; no variable/product/method selection |
 | [REANALYSIS_SELECTION_PROTOCOL.md](REANALYSIS_SELECTION_PROTOCOL.md) | Accepted GF2 source-role, terms, vintage, and lineage governance; no source selection |

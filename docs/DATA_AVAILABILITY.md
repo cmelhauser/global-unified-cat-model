@@ -17,7 +17,16 @@ monthly pressure-level means, and MERRA-2 `M2IMNPASM_5.12.4`. They remain
 unselected research/audited leads, not globally accepted sources. An
 owner-approved [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must
 settle terms, credentials, access, requests, checksums, and retention before
-any retrieval; it does not authorize analysis or scientific results.
+any retrieval. The current draft/design authorizes neither retrieval nor
+analysis/results. A later separate, explicit owner acceptance would authorize
+only the exact manifested, non-production H01 retrieval, analysis, and
+descriptive results—not GF5, data reuse, a peril cache/grid/schema, or
+peril-local work. The
+[H01 access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
+[lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md), and
+[pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) are
+documentation-only evidence for that manifest and do not change any admission
+state.
 
 ## Data-admission state machine
 
@@ -90,9 +99,9 @@ analysis/results. The following are the only H01-scoped candidate design roles:
 
 | Exact product | H01-scoped candidate design role | Non-adoption and execution boundary |
 |---|---|---|
-| NOAA OISST v2.1, DOI [10.25921/RE9P-PT57](https://doi.org/10.25921/RE9P-PT57) | Monthly SST-anomaly context/diagnostic | Not SST truth, a TC target, independent validation, or a globally selected source; the owner-approved [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must resolve terms, access, request, checksum, and retention before retrieval. |
-| ERA5 monthly pressure levels `reanalysis-era5-pressure-levels-monthly-means`, DOI [10.24381/cds.6860a573](https://doi.org/10.24381/cds.6860a573) | Monthly 200–850-hPa wind-difference reference context path | Not local wind truth, independent validation, a production backbone, or a globally selected source; H01 does not use the separate hourly single-levels product, and the same owner-approved execution-manifest gate applies. |
-| MERRA-2 `M2IMNPASM_5.12.4`, DOI [10.5067/2E096JV59PK7](https://doi.org/10.5067/2E096JV59PK7) | Monthly 200–850-hPa wind-difference structural-sensitivity path | Not independent truth/validation or a globally selected source; the same owner-approved execution-manifest gate applies. |
+| NOAA OISST v2.1, DOI [10.25921/RE9P-PT57](https://doi.org/10.25921/RE9P-PT57) | Monthly SST-anomaly context/diagnostic | Not SST truth, a TC target, independent validation, or a globally selected source; [access](GF4_DP_01_H01_ACCESS_AUDIT.md) and [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md) evidence remains non-authorizing, and the owner-approved [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must resolve terms, access, request, checksum, and retention before retrieval. |
+| ERA5 monthly pressure levels `reanalysis-era5-pressure-levels-monthly-means`, DOI [10.24381/cds.6860a573](https://doi.org/10.24381/cds.6860a573) | Monthly 200–850-hPa wind-difference reference context path | Not local wind truth, independent validation, a production backbone, or a globally selected source; H01 does not use the separate hourly single-levels product. Its [access](GF4_DP_01_H01_ACCESS_AUDIT.md) and [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md) evidence does not settle account/terms or final-vintage rules; the same owner-approved execution-manifest gate applies. |
+| MERRA-2 `M2IMNPASM_5.12.4`, DOI [10.5067/2E096JV59PK7](https://doi.org/10.5067/2E096JV59PK7) | Monthly 200–850-hPa wind-difference structural-sensitivity path | Not independent truth/validation or a globally selected source. Its [access](GF4_DP_01_H01_ACCESS_AUDIT.md) and [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md) evidence preserves sensitivity-only and reprocessing/terms controls; the same owner-approved execution-manifest gate applies. |
 
 No H01 data have been retrieved or analyzed, and no H01 result exists.
 

@@ -46,8 +46,12 @@ within that design only; this is not a global source or product acceptance. No
 provider terms or credentials are accepted, and no data retrieval, cache,
 analysis, scientific result, GF5 handoff, or peril-local D2--D7 work is
 authorized. The sole next bounded task is to complete and obtain owner approval
-for the [H01 execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md), then
-stop.
+for the [H01 execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md), using
+its documentation-only [access audit](docs/GF4_DP_01_H01_ACCESS_AUDIT.md),
+[lineage audit](docs/GF4_DP_01_H01_LINEAGE_AUDIT.md), and
+[pre-execution design lock](docs/GF4_DP_01_H01_EXECUTION_DESIGN.md), then stop.
+Those companion records do not accept terms, credentials, assets, retention, or
+execution.
 
 ---
 
@@ -109,7 +113,10 @@ python3 run_pipeline.py --dry-run
 | [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | All-peril GF0 sequence, accepted GF1/GF2/GF3 governance and GF4-A controls, and the H01 pre-execution hold |
 | [`docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md`](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the H01 design decision |
 | [`docs/GF4_DP_01_REVIEW_PACKAGE.md`](docs/GF4_DP_01_REVIEW_PACKAGE.md) | Accepted H01 research design; candidate sources have H01-scoped proposed roles only |
-| [`docs/GF4_DP_01_EXECUTION_MANIFEST.md`](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | Required pre-execution manifest: complete and obtain owner approval, then stop |
+| [`docs/GF4_DP_01_EXECUTION_MANIFEST.md`](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete pre-execution manifest: complete and obtain owner approval, then stop |
+| [`docs/GF4_DP_01_H01_ACCESS_AUDIT.md`](docs/GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; no terms, account, retrieval, or retention decision |
+| [`docs/GF4_DP_01_H01_LINEAGE_AUDIT.md`](docs/GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance/pairwise-restriction evidence; no validation or execution conclusion |
+| [`docs/GF4_DP_01_H01_EXECUTION_DESIGN.md`](docs/GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |
 | [`docs/GF4_CONTROLLED_STUDY_PACKAGE.md`](docs/GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted synthetic GF4-A scope and data-bearing GF4-DP-01 acceptance requirements |
 | [`docs/GLOBAL_VARIABLE_ONTOLOGY.md`](docs/GLOBAL_VARIABLE_ONTOLOGY.md) | Accepted source-agnostic GF1 governance; no variable, product, or method selection |
 | [`docs/REANALYSIS_SELECTION_PROTOCOL.md`](docs/REANALYSIS_SELECTION_PROTOCOL.md) | Accepted GF2 source-role governance; no source, terms, or validation selection |
