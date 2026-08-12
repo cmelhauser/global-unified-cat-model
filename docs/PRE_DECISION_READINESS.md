@@ -4,8 +4,10 @@ Status: D0/D1-TC/GF0/GF1/GF2/GF3 and synthetic GF4-A accepted; the
 [GF4-A control record](GF4_A_SYNTHETIC_REHEARSAL.md) passed; H01 research design
 accepted with a hard pre-execution hold; GF5 deferred; regional/peril D2--D7
 paused; not implementation-ready
-Audit date: 2026-08-09
-Status refreshed: 2026-08-10
+Evidence audit date: 2026-08-09
+Documentation/handoff review: 2026-08-12; see
+[DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md). No decision or
+authorization changed.
 AI contributor: theonlymuffinbot
 
 ## Outcome

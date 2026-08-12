@@ -17,6 +17,10 @@ no exposure, vulnerability, or financial loss.
 > [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and
 > [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md).
 
+Documentation and handoffs were consistency-reviewed on 2026-08-12; see the
+[review record](docs/DOCUMENTATION_REVIEW.md). That review did not change any
+H01 or scientific authorization.
+
 ## Project status
 
 The initial evidence and research-lead discovery inventory, including a
@@ -136,6 +140,7 @@ the platform boundary, and how to create a new lock.
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
 | [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
 | [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Canonical current-state handoff for Cursor, Claude, Codex, ChatGPT, and human collaborators |
+| [`docs/DOCUMENTATION_REVIEW.md`](docs/DOCUMENTATION_REVIEW.md) | Latest documentation/handoff consistency review and intentionally open owner gates |
 | [`docs/ENVIRONMENT_LOCK.md`](docs/ENVIRONMENT_LOCK.md) | Immutable macOS ARM64 development environment, validation record, and new-lock protocol |
 | [`AGENTS.md`](AGENTS.md) | Rules for humans + theonlymuffinbot |
 | [`docs/ai_instructions.md`](docs/ai_instructions.md) | Always / never for agents |

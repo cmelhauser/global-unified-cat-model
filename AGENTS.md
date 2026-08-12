@@ -8,7 +8,10 @@ pseudonym **theonlymuffinbot**. Scientific direction and accountability remain
 with Christopher Melhauser. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
-Last updated: 2026-08-11 (D1 TC intent retained; GF0/GF3, synthetic-only
+Last reviewed: 2026-08-12 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)
+passed; no decision gate changed).
+
+Last state update: 2026-08-11 (D1 TC intent retained; GF0/GF3, synthetic-only
 GF4-A, and GF1/GF2 governance accepted; the [GF4-A control rehearsal](docs/GF4_A_SYNTHETIC_REHEARSAL.md)
 passed without data. Decision 0010 accepts the GF4-DP-01 H01 research design
 with a hard pre-execution hold. Candidate sources have H01-scoped proposed
@@ -56,6 +59,7 @@ stages are implemented.
 |-- docs/PLAN.md
 |-- docs/ai_instructions.md
 |-- docs/AGENT_HANDOFF.md          # start here for live decision state
+|-- docs/DOCUMENTATION_REVIEW.md   # current documentation / handoff verification record
 |-- docs/ENVIRONMENT_LOCK.md       # immutable development-lock scope and update protocol
 |-- docs/DECISION_REGISTER.md
 |-- docs/decisions/0001..0011.md   # accepted / paused owner records
@@ -90,6 +94,7 @@ stages are implemented.
 ## Default workflow for theonlymuffinbot
 
 1. Read `README.md` → this file → `docs/AGENT_HANDOFF.md` → accepted
+   `docs/DOCUMENTATION_REVIEW.md` →
    `docs/decisions/0004-global-foundation-resequencing.md` →
    `docs/decisions/0005-gf3-descriptive-dependence-governance.md` →
    `docs/decisions/0006-gf4a-synthetic-protocol-rehearsal.md` →

@@ -8,6 +8,9 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Added
 
+- Added a dated repository documentation/handoff review record, corrected the
+  stale CI environment comment, and linked the review through agent entry
+  points. No owner decision or H01 execution authority changed.
 - Added an immutable, strict-conda-forge macOS ARM64 development environment
   lock (Python 3.12.13 and exact package MD5 artifacts), its integrity/update
   protocol, and cross-client setup guidance. This engineering control does not

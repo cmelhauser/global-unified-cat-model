@@ -62,6 +62,7 @@ gate.
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Target repository and contract architecture |
 | [AGENT_OPERATING_MODEL.md](AGENT_OPERATING_MODEL.md) | Parallel-agent work model and integration rules |
 | [AGENT_HANDOFF.md](AGENT_HANDOFF.md) | Canonical pickup guide for Cursor, Claude, Codex, ChatGPT, and human collaborators |
+| [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md) | Latest documentation/handoff consistency review and intentionally open owner gates |
 | [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md) | Immutable macOS ARM64 development environment, integrity check, and new-lock protocol |
 | [ai_instructions.md](ai_instructions.md) | Always / never for agents |
 | [GIT_REMOTES.md](GIT_REMOTES.md) | Origin-only remotes |

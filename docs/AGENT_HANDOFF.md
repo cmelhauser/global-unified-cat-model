@@ -27,6 +27,9 @@ acceptance.
 A dated macOS ARM64 [development environment lock](ENVIRONMENT_LOCK.md) is
 available. It is an engineering reproducibility control only and does not
 complete the H01 manifest or change the pre-execution hold.
+This handoff and its linked live-state documents were consistency-reviewed on
+2026-08-12; see [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md). The review
+does not remove any owner gate.
 Always trust `git status --short --branch` and the current decision register
 over a static snapshot when beginning a new task.
 
@@ -48,6 +51,7 @@ over a static snapshot when beginning a new task.
    [the H01 lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md),
    [the H01 pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md),
    [the development environment lock](ENVIRONMENT_LOCK.md),
+   [the latest documentation review](DOCUMENTATION_REVIEW.md),
    `docs/DECISION_REGISTER.md`, and `docs/PLAN.md` in that order.
    Decision 0004 governs all-peril Global Foundation sequencing; 0005 accepts
    GF3 governance and 0006 is limited to synthetic/no-primary-data GF4-A.

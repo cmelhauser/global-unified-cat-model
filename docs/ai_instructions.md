@@ -22,6 +22,7 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    `docs/GF4_DP_01_H01_LINEAGE_AUDIT.md`,
    `docs/GF4_DP_01_H01_EXECUTION_DESIGN.md`,
    `docs/ENVIRONMENT_LOCK.md`,
+   `docs/DOCUMENTATION_REVIEW.md`,
    `docs/DECISION_REGISTER.md`, and `docs/PLAN.md` before implementing.
    Decision 0004 governs all-peril sequencing; Decision 0005 accepts GF3
    governance and Decision 0006 permits only the synthetic/no-primary-data
