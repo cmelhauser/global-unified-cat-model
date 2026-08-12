@@ -24,6 +24,9 @@ terms, assets, retention, execution, or any later gate.
 The [owner pre-execution review package](GF4_DP_01_H01_OWNER_REVIEW.md)
 consolidates recorded and remaining owner choices, but is not an execution
 acceptance.
+A dated macOS ARM64 [development environment lock](ENVIRONMENT_LOCK.md) is
+available. It is an engineering reproducibility control only and does not
+complete the H01 manifest or change the pre-execution hold.
 Always trust `git status --short --branch` and the current decision register
 over a static snapshot when beginning a new task.
 
@@ -44,6 +47,7 @@ over a static snapshot when beginning a new task.
    [the H01 access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
    [the H01 lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md),
    [the H01 pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md),
+   [the development environment lock](ENVIRONMENT_LOCK.md),
    `docs/DECISION_REGISTER.md`, and `docs/PLAN.md` in that order.
    Decision 0004 governs all-peril Global Foundation sequencing; 0005 accepts
    GF3 governance and 0006 is limited to synthetic/no-primary-data GF4-A.
@@ -74,6 +78,7 @@ over a static snapshot when beginning a new task.
 | Version / branch | `0.0.1` / `v0.0.1` |
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
+| Development environment | Immutable macOS ARM64 Conda lock available; verify its hash before use and do not mistake it for H01 approval |
 | Immediate objective | Christopher records the limited Earthdata account/terms evidence permitted by Decision 0011; then complete the evidence-backed H01 execution manifest and obtain owner approval, then stop; do not execute H01 and keep every D2 paused |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
@@ -97,7 +102,7 @@ remain behind the research and decision gates.
 | GF2 | Accepted governance | [Decision 0008](decisions/0008-gf2-global-source-role-governance.md) accepts source-role, terms, vintage, and lineage guardrails only; it selects and accepts nothing. |
 | GF3 | Accepted governance | [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md) permits no source, data, code, numerical result, or method selection. |
 | GF4-A | Accepted, scope-limited; control record passed | [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) permits synthetic/no-primary-data process checks only. The [GF4-A synthetic rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md) passed its fixed control checks and provides no data or science authority. |
-| GF4-DP-01 | H01 research design accepted; hard pre-execution hold | [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the [H01 design](GF4_DP_01_REVIEW_PACKAGE.md), not execution. Candidate source roles are proposed within H01 only; H01-only OISST/ERA5 owner terms decisions are recorded and [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) permits only the owner's Earthdata account/terms review. The [owner review](GF4_DP_01_H01_OWNER_REVIEW.md), [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) records support—but do not complete—the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Obtain owner approval, then stop. |
+| GF4-DP-01 | H01 research design accepted; hard pre-execution hold | [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the [H01 design](GF4_DP_01_REVIEW_PACKAGE.md), not execution. Candidate source roles are proposed within H01 only; H01-only OISST/ERA5 owner terms decisions are recorded and [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) permits only the owner's Earthdata account/terms review. The [owner review](GF4_DP_01_H01_OWNER_REVIEW.md), [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), and [dated development lock](ENVIRONMENT_LOCK.md) support—but do not complete—the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Obtain owner approval, then stop. |
 | GF5 + peril-local D2--D7 | Deferred | Required together before any peril data retrieval, cache, grid, schema, or science implementation. |
 
 No record globally selects a reanalysis, data source or product, feature list,

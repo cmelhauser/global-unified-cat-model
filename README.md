@@ -103,12 +103,16 @@ global-unified-cat-model/
 ## Quick start
 
 ```bash
-micromamba create -f environment.yml
+micromamba create --name gucm --file environment/osx-arm64-explicit.lock
 micromamba activate gucm
-pip install -e ".[aws,dev]"
+python -m pip install --no-build-isolation --no-deps -e ".[aws,dev]"
 ./scripts/quality_gate.sh
 python3 run_pipeline.py --dry-run
 ```
+
+The checked-in lock is for macOS ARM64. See
+[`docs/ENVIRONMENT_LOCK.md`](docs/ENVIRONMENT_LOCK.md) for package integrity,
+the platform boundary, and how to create a new lock.
 
 ## Documentation
 
@@ -132,6 +136,7 @@ python3 run_pipeline.py --dry-run
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
 | [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
 | [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Canonical current-state handoff for Cursor, Claude, Codex, ChatGPT, and human collaborators |
+| [`docs/ENVIRONMENT_LOCK.md`](docs/ENVIRONMENT_LOCK.md) | Immutable macOS ARM64 development environment, validation record, and new-lock protocol |
 | [`AGENTS.md`](AGENTS.md) | Rules for humans + theonlymuffinbot |
 | [`docs/ai_instructions.md`](docs/ai_instructions.md) | Always / never for agents |
 | [`docs/GIT_REMOTES.md`](docs/GIT_REMOTES.md) | Origin-only git policy |

@@ -81,7 +81,7 @@ plus a collectively accepted peril-local package through D7.
 | D8 | ML eligibility | **Optional; after validated D7 baseline results** | Approve or decline an ML comparison after the untouched final evaluation demonstrates the baseline result | Requires baseline comparison, tolerance, OOD detector, and fallback |
 | D9 | Peril scale-out | **Deferred** | Approve each next peril separately after its GF5-linked evidence/data/validation package is ready | [Plan](PLAN.md) and [peril dependency map](PERIL_DEPENDENCY_MAP.md); no blanket multi-peril method approval |
 | D10 | Multi-peril integration and UQ | **Deferred** | Approve ClimateState/dependence and outer-loop UQ only after compatible peril catalogs exist | Shared conditioning must be explicit; no post-hoc unsupported dependence claims |
-| D11 | Operational release | **Deferred** | Approve operational data, retention, cloud parity, environment lock, release scope, and review criteria | Requires reproducible validation and maintainer sign-off |
+| D11 | Operational release | **Deferred** | Approve operational data, retention, cloud parity, production/release environment policy, release scope, and review criteria | Requires reproducible validation and maintainer sign-off; the checked-in development lock is not this release decision |
 
 ## Decision prompt response template
 

@@ -8,6 +8,10 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Added
 
+- Added an immutable, strict-conda-forge macOS ARM64 development environment
+  lock (Python 3.12.13 and exact package MD5 artifacts), its integrity/update
+  protocol, and cross-client setup guidance. This engineering control does not
+  authorize H01 data access or execution.
 - Added and passed the standalone [Decision 0006 GF4-A synthetic control
   rehearsal](docs/GF4_A_SYNTHETIC_REHEARSAL.md): fully synthetic in-memory
   declaration, tile-budget, complete-event split, purge, multiplicity, and

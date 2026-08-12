@@ -64,7 +64,7 @@ authorize H01 execution and do not replace an independent review.
 | Reporting and support | Six initial basins plus separate South Atlantic and Mediterranean; named local seas/sub-basins only when pre-registered with a documented geometry and support, otherwise named unsupported/excluded; source-native summaries, no regridding/imputation/pooling. | Draft and independently review the exact WGS84 basin/ocean-mask ledger. |
 | Time, transforms, and diagnostics | E1 1982--1996 development; T1 1997--2010 and T2 2011--2024 outer holdouts; three-month minimum purge; UTC DJF/MAM/JJA/SON strata; approved transform and same-month diagnostic families. | Attach exact implementation identifiers and quality rules. |
 | UQ and stability | 90% coverage; FDR `q=0.05`; yearly-block resampling; at least 12 eligible season-years and 10 effective blocks; approved result classes and `0.20` temporal/`0.15` source/crosswalk correlation tolerances; fractional-overlap, centroid, and full-cell crosswalk variants. | The [synthetic rehearsal evidence](GF4_A_SYNTHETIC_REHEARSAL.md) is recorded; attach exact methods and calculations before execution. |
-| Resources and environment | 250 GiB external-storage envelope, one worker, 2 GiB memory ceiling, daily OISST/monthly reanalysis slices; latest-at-lock then immutable Micromamba/Conda policy. | The synthetic control passed; create a dated environment lock before execution. |
+| Resources and environment | 250 GiB external-storage envelope, one worker, 2 GiB memory ceiling, daily OISST/monthly reanalysis slices; latest-at-lock then immutable Micromamba/Conda policy; dated macOS ARM64 [development lock](ENVIRONMENT_LOCK.md). | Bind the lock hash, exact code revision, seed scope, and configuration digest in the completed H01 manifest. |
 | Independent review | Reviewer pending. | A named independent reviewer and completed review are required before an execution decision. |
 
 ## Execution-manifest completion ledger
@@ -79,7 +79,7 @@ authorize H01 execution and do not replace an independent review.
 | Lineage and independence | OISST-to-ERA5 and OISST-to-MERRA-2 are `unproven`; ERA5-to-MERRA-2 is structural sensitivity only. | Versioned source-to-output DAG, input/observation caveats, crosswalk/mask and transform lineage, with the restrictions preserved. | Open — record and independent review required |
 | Basin, mask, and support ledger | Required ledger fields and operator order are specified; no geometry, ocean mask, CRS/convention, source-support row, or permitted-use conclusion has been selected. | Immutable basin × ocean-mask × source-support ledger, including seasons, weights, sea-ice/error and coverage rule, crosswalk perturbations, and provenance/terms review. | Open — scientific/support decision required |
 | Blocked design and uncertainty | Forward E1/E2/E3 chronology, proposed T1/T2 folds, minimum three-month purge, transform and result-class limits are documented as proposed locks. | Exact inner split, climate-regime handling, effective-block rule, coverage criterion, resampling method, multiplicity procedure/control level, and inspectable stability/abstention thresholds. | Open — pre-registration required |
-| Reproducibility, retention, and resources | Required fields and no-dense constraints are documented; owner retention/resource decisions and the [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md) are present. No dated environment lock or reviewer is present. | Immutable environment reference, code revision/seed scope, external retention/deletion locations and access controls, checksum algorithm, resource ceilings, and named independent reviewer. | Open — owner and reviewer action required |
+| Reproducibility, retention, and resources | Required fields and no-dense constraints are documented; owner retention/resource decisions, the [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md), and a dated macOS ARM64 [development lock](ENVIRONMENT_LOCK.md) are present. | Bind the lock hash to an exact code revision/seed scope and configuration digest; complete external retention/deletion checks, checksum algorithm, resource ceilings, and named independent reviewer. | Open — owner and reviewer action required |
 
 ## Required owner choices before an execution decision can be requested
 
@@ -102,9 +102,9 @@ in the execution manifest with its evidence URL/version and review date.
    block-resampling/multiplicity method and level, and numerical stability and
    abstention tolerances. The design lock intentionally does not invent these
    values.
-5. **Operational controls and reviewer.** Approve resource ceilings, the
-   immutable environment-lock method, cleanup/resume behavior, the allowed
-   synthetic GF4-A rehearsal record, and an independent reviewer who will
+5. **Operational controls and reviewer.** Confirm the dated environment lock
+   or approve a replacement manifest revision; complete cleanup/resume
+   behavior, the allowed synthetic GF4-A rehearsal record, and an independent reviewer who will
    review the complete manifest without accepting provider terms on the
    owner's behalf.
 
@@ -113,8 +113,8 @@ in the execution manifest with its evidence URL/version and review date.
 **Current outcome: revise / no-go for H01 execution.** The package records many
 owner choices, but it remains incomplete: Christopher must record the narrow
 Decision 0011 Earthdata account/terms evidence; the exact WGS84 basin/ocean-mask
-ledger, quality semantics, implementation identifiers, environment lock, and
-independent review remain required. The [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md)
+ledger, quality semantics, H01 implementation identifiers and environment
+binding, and independent review remain required. The [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md)
 is complete but supplies no execution authority. It deliberately
 does not ask the owner to accept an incomplete manifest.
 

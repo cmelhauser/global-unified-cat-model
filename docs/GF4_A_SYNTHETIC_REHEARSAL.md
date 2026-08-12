@@ -61,7 +61,10 @@ commit that carries this record.
 This pass validates only synthetic process controls. It does not demonstrate
 that an H01 data-bearing workload fits the 2 GiB ceiling, select an H01 source,
 accept a provider term, settle the exact WGS84 basin/ocean-mask ledger, create
-an environment lock, name an independent reviewer, or authorize H01 execution.
+or bind an environment lock to an H01 manifest, name an independent reviewer,
+or authorize H01 execution. The separate dated development lock is documented
+in [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md); it remains only one input to a
+future completed H01 manifest.
 
 The immediate H01 owner-only action remains the narrow Earthdata account/terms
 review permitted by [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md).

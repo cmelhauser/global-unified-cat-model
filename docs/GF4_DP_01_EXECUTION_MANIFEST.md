@@ -119,8 +119,9 @@ review.
 The [pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) also
 specifies the required manifest evidence for requests/checksums, out-of-Git
 retention, environment locking, resource bounds, synthetic controls, and
-independent review. It does not create any of those artifacts or complete the
-checks below.
+independent review. A dated [development environment lock](ENVIRONMENT_LOCK.md)
+now exists, but it does not create the remaining H01-specific records or
+complete the checks below.
 
 - [ ] Manifest/request payloads, checksums, code revision, environment lock,
   deterministic seed scope, and output hashes are specified.
@@ -147,10 +148,11 @@ checks below.
 - Environment policy: at each manifest revision, resolve the then-current
   latest compatible Micromamba, Python, and required libraries; verify the
   synthetic rehearsal; then pin the dated, platform-specific lock immutably.
+  The current macOS ARM64 reference is [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md).
   An upgrade requires a new reviewed manifest revision.
 - The synthetic-only [GF4-A rehearsal](GF4_A_SYNTHETIC_REHEARSAL.md) passed
-  under Decision 0006. It validates only process controls; the dated
-  environment lock and independent reviewer remain pending.
+  under Decision 0006. It validates only process controls; its H01-manifest
+  binding, code revision/seed scope, and independent reviewer remain pending.
 
 ## 5. Owner execution decision
 

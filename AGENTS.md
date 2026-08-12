@@ -13,9 +13,10 @@ GF4-A, and GF1/GF2 governance accepted; the [GF4-A control rehearsal](docs/GF4_A
 passed without data. Decision 0010 accepts the GF4-DP-01 H01 research design
 with a hard pre-execution hold. Candidate sources have H01-scoped proposed
 roles only. Decision 0011 accepts only Christopher Melhauser's Earthdata
-account/terms review. An evidence-backed H01 manifest draft and owner-review
-package are available, but data access, retention, execution, GF5, and D2--D7
-remain blocked.)
+account/terms review. A dated macOS ARM64 development environment lock is
+available, but it is not an H01 execution decision. An evidence-backed H01
+manifest draft and owner-review package are available, while data access,
+execution, GF5, and D2--D7 remain blocked.)
 
 ## What this project is
 
@@ -28,7 +29,7 @@ stages are implemented.
 - Active branch: **`v0.0.1`**
 - Output: gridded multi-peril hazard (eventual); not financial loss
 - Pipeline: research-first bootstrap; stages TBD from PLAN
-- Python: 3.10+
+- Python: 3.10+ (current immutable macOS ARM64 development lock: Python 3.12.13)
 
 ## Non-negotiable rules
 
@@ -46,6 +47,7 @@ stages are implemented.
 | 10 | Update tests + docs in the same change. Sync `AGENTS.md` / `docs/ai_instructions.md`. |
 | 11 | Research corpus first: do not invent shared/global or peril science without citing corpus entries in `docs/literature_review.md` / `docs/research_corpus/`. |
 | 12 | Physics → statistics → ML. ML requires baseline, OOS validation, tolerance, OOD detector, fallback. |
+| 13 | For macOS ARM64 reproducibility, use `environment/osx-arm64-explicit.lock`; changes require the documented new-lock protocol and full quality gate. |
 
 ## Repository layout
 
@@ -54,6 +56,7 @@ stages are implemented.
 |-- docs/PLAN.md
 |-- docs/ai_instructions.md
 |-- docs/AGENT_HANDOFF.md          # start here for live decision state
+|-- docs/ENVIRONMENT_LOCK.md       # immutable development-lock scope and update protocol
 |-- docs/DECISION_REGISTER.md
 |-- docs/decisions/0001..0011.md   # accepted / paused owner records
 |-- docs/GF4_DP_01_REVIEW_PACKAGE.md
@@ -71,6 +74,8 @@ stages are implemented.
 |-- docs/ARCHITECTURE.md
 |-- docs/AGENT_OPERATING_MODEL.md
 |-- schemas/
+|-- environment/osx-arm64-explicit.lock
+|-- environment.yml                # reviewable solver specification, not a lock
 |-- scripts/_config.py
 |-- scripts/_logging.py
 |-- scripts/_io.py

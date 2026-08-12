@@ -1,15 +1,13 @@
-# Conda environment for GUCM-H v0.0.1
-# Create: micromamba create -f environment.yml
-# Activate: micromamba activate gucm
-# Then: pip install -e ".[dev]"
+# Development specification for GUCM-H v0.0.1.
+# Resolve with current Micromamba, then use the immutable platform lock named
+# in docs/ENVIRONMENT_LOCK.md for reproducible macOS ARM64 setup.
 
 name: gucm
 channels:
   - conda-forge
-  - defaults
 
 dependencies:
-  - python=3.11
+  - python=3.12
   - numpy>=1.24
   - pandas>=1.5
   - scipy>=1.9
@@ -20,6 +18,8 @@ dependencies:
   - pip
   - pytest>=7.0
   - pytest-cov>=4.0
+  - pytest-timeout>=2.3
   - ruff>=0.4
   - mypy>=1.0
   - pre-commit>=3.0
+  - boto3>=1.26

@@ -38,8 +38,11 @@ held because:
 2. The accepted `GF3-H-ID` design in H01 still lacks the execution-manifest
    lock for its exact estimand fields, support/crosswalk, holdouts, purge, and
    result boundary.
-3. No accepted manifest, retention location, resource envelope, reproducibility lock,
-   or independent-review plan exists for a data-bearing study.
+3. No accepted H01 execution manifest or independent-review plan exists for a
+   data-bearing study. The owner-recorded retention/resource envelope and the
+   dated macOS ARM64 [development environment lock](ENVIRONMENT_LOCK.md) are
+   available, but exact manifest binding, source/request evidence, code
+   revision, and reviewer acceptance remain open.
 
 Those are intentional gates, not omissions to bypass.
 

@@ -21,6 +21,7 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    `docs/GF4_DP_01_H01_ACCESS_AUDIT.md`,
    `docs/GF4_DP_01_H01_LINEAGE_AUDIT.md`,
    `docs/GF4_DP_01_H01_EXECUTION_DESIGN.md`,
+   `docs/ENVIRONMENT_LOCK.md`,
    `docs/DECISION_REGISTER.md`, and `docs/PLAN.md` before implementing.
    Decision 0004 governs all-peril sequencing; Decision 0005 accepts GF3
    governance and Decision 0006 permits only the synthetic/no-primary-data
@@ -38,7 +39,9 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
 2. Prefer research-corpus-backed methods; cite sources.
 3. Keep sparse event representation; import constants from `scripts/_config.py`.
 4. Add tests + docs with every behavior change.
-5. Run `./scripts/quality_gate.sh` before every commit.
+5. Run `./scripts/quality_gate.sh` before every commit. For a macOS ARM64
+   setup, reproduce the checked-in explicit environment lock; do not replace
+   it with a live solve or edit its package/checksum lines.
 6. Keep 100% coverage on `scripts`+`run_pipeline` and `gucm_aws`+`run_pipeline_aws`.
 7. Push only to `origin`; target `v0.0.1` for ongoing work and `main` only
    when stabilizing a release, as specified in `CONTRIBUTING.md`.
@@ -56,7 +59,8 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    must not perform it or use its credentials. The next task is
    to complete and obtain owner approval for
    `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, using its documentation-only owner-review,
-   access, lineage, and design-lock evidence, then stop. The companion audit/lock
+   access, lineage, design-lock, and development-environment evidence, then
+   stop. The companion audit/lock
    records do not accept provider terms, credentials, assets, retention, or
    execution; the owner-review ledger records choices but does not authorize
    execution. A peril science stage,
