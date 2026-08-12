@@ -24,7 +24,8 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    `docs/DECISION_REGISTER.md`, and `docs/PLAN.md` before implementing.
    Decision 0004 governs all-peril sequencing; Decision 0005 accepts GF3
    governance and Decision 0006 permits only the synthetic/no-primary-data
-   GF4-A rehearsal. Decisions 0007 and 0008 accept GF1/GF2 governance only;
+   GF4-A rehearsal; its [passed control record](GF4_A_SYNTHETIC_REHEARSAL.md)
+   supplies no H01 execution authority. Decisions 0007 and 0008 accept GF1/GF2 governance only;
    Decision 0009 permits H01 review-package preparation and Decision 0010
    accepts the H01 research design with a hard pre-execution hold. Decision
    0011 permits only the owner's Earthdata account/terms review. Candidate

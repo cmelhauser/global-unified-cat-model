@@ -1,8 +1,8 @@
 # Global Foundation evidence synthesis
 
 Status: GF0/GF1/GF2/GF3 governance and GF4-A synthetic rehearsal accepted;
-H01 research design accepted with a hard pre-execution hold; no method or
-global source selected
+[GF4-A control record](GF4_A_SYNTHETIC_REHEARSAL.md) passed; H01 research design
+accepted with a hard pre-execution hold; no method or global source selected
 Date: 2026-08-10
 
 ## Bottom line

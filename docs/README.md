@@ -3,7 +3,8 @@
 Active branch: **`v0.0.1`**. AI collaborator: **theonlymuffinbot**.
 
 **Current decision state:** D0/D1/GF0/GF1/GF2/GF3 and synthetic GF4-A are
-accepted. Decisions 0007 and 0008 accept GF1/GF2 governance only. Decision 0010
+accepted; the [GF4-A synthetic control record](GF4_A_SYNTHETIC_REHEARSAL.md)
+has passed without data. Decisions 0007 and 0008 accept GF1/GF2 governance only. Decision 0010
 accepts the GF4-DP-01-H01 research design with a hard pre-execution hold;
 candidate sources have proposed H01-scoped roles only, not global source or
 product acceptance. Owner H01-only terms decisions for OISST/ERA5 are recorded,
@@ -29,6 +30,7 @@ gate.
 | [GF4_DP_01_H01_ACCESS_AUDIT.md](GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [GF4_DP_01_H01_LINEAGE_AUDIT.md](GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance and pairwise-restriction evidence; no validation or execution conclusion |
 | [GF4_DP_01_H01_EXECUTION_DESIGN.md](GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |
+| [GF4_A_SYNTHETIC_REHEARSAL.md](GF4_A_SYNTHETIC_REHEARSAL.md) | Passed Decision 0006 synthetic-only control record; no data or H01 execution authority |
 | [GF4_CONTROLLED_STUDY_PACKAGE.md](GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted GF4-A synthetic scope and data-bearing GF4-DP-01 acceptance requirements |
 | [GLOBAL_VARIABLE_ONTOLOGY.md](GLOBAL_VARIABLE_ONTOLOGY.md) | Accepted GF1 source-agnostic physical-variable governance; no variable/product/method selection |
 | [REANALYSIS_SELECTION_PROTOCOL.md](REANALYSIS_SELECTION_PROTOCOL.md) | Accepted GF2 source-role, terms, vintage, and lineage governance; no source selection |

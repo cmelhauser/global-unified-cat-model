@@ -35,7 +35,8 @@ repository alone.
 
 **Status:** complete for the initial, recency, targeted TC-pilot, and Global
 Foundation evidence passes; D0/D1/GF0/GF1/GF2/GF3 are accepted, as is the
-narrow synthetic/no-primary-data GF4-A rehearsal. Decision 0010 accepts the
+narrow synthetic/no-primary-data GF4-A rehearsal, whose
+[control record has passed](GF4_A_SYNTHETIC_REHEARSAL.md). Decision 0010 accepts the
 GF4-DP-01 H01 research design with a hard pre-execution hold pending a separate
 completed, explicitly owner-approved execution manifest. It precedes GF5 and
 every paused regional/peril D2--D7 package, whose support, terms,
@@ -64,7 +65,8 @@ they can become accepted sources/retrieval authorizations.
 ### 1A. Global Foundation — required before regional/peril pilot design
 
 **Status:** GF0/GF1/GF2/GF3 governance is accepted, and Decision 0006 accepts
-only a synthetic/no-primary-data GF4-A rehearsal. Decision 0010 accepts the
+only a synthetic/no-primary-data GF4-A rehearsal; its
+[control record has passed](GF4_A_SYNTHETIC_REHEARSAL.md). Decision 0010 accepts the
 [GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) as a research
 design, with a hard pre-execution hold pending a separate completed, explicitly
 owner-approved [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Candidate
@@ -88,15 +90,18 @@ Complete the Global Foundation sequence in
    It must distinguish shared drivers, event footprints, cross-peril mechanisms,
    serial clustering, and cross-region concurrence; it must not create a
    universal correlation matrix or a generative dependence model.
-4. The [GF4 package](GF4_CONTROLLED_STUDY_PACKAGE.md) separates the accepted
-   synthetic/no-primary-data GF4-A rehearsal from the H01 research design
+4. The [GF4 package](GF4_CONTROLLED_STUDY_PACKAGE.md) and [passed GF4-A control
+   record](GF4_A_SYNTHETIC_REHEARSAL.md) separate the accepted synthetic/no-primary-data
+   rehearsal from the H01 research design
    accepted by [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md).
    The design has a hard pre-execution hold: a separate
    [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must be completed and
    explicitly owner-approved before any study may be considered for execution.
    Neither GF4-A nor H01 design acceptance authorizes provider terms,
    credentials, requests, retrieval, cache, analysis/results, a global source
-   product, grid, schema, pipeline, GF5, or peril implementation.
+   product, grid, schema, pipeline, GF5, or peril implementation. Decision
+   0011 separately permits only Christopher Melhauser's Earthdata
+   account/terms review, not a data action.
 5. Review a versioned Global Context Contract (GF5) that later peril-local
    packages may reference.
 
@@ -225,8 +230,8 @@ The canonical dependency order is maintained in
 2. Accepted Global Foundation charter (GF0), all-peril variable governance
    (GF1), source-role governance (GF2), and dependence/regionalization
    governance (GF3).
-3. Run only the accepted synthetic GF4-A rehearsal and retain the H01 design
-   under its hard pre-execution hold. Complete and explicitly owner-approve its
+3. Retain the passed [synthetic GF4-A control record](GF4_A_SYNTHETIC_REHEARSAL.md)
+   and the H01 design under its hard pre-execution hold. Complete and explicitly owner-approve its
    separate execution manifest before any H01 study can be considered for
    execution; only later study evidence and independent review can inform the
    Global Context Contract/evidence handoff (GF5).
@@ -251,12 +256,14 @@ and handoff model.
 
 ## Immediate next action
 
-D0/D1/GF0/GF1/GF2/GF3 and synthetic GF4-A are accepted. The
+D0/D1/GF0/GF1/GF2/GF3 and synthetic GF4-A are accepted; the GF4-A
+[control record has passed](GF4_A_SYNTHETIC_REHEARSAL.md). The
 [GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) is accepted as a
 research design by [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md),
 but is under a hard pre-execution hold pending a separate completed,
 explicitly owner-approved
-[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Do not accept provider
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Apart from the owner-only
+Earthdata account/terms review permitted by Decision 0011, do not accept provider
 terms or credentials, issue requests, retrieve data, create a cache, analyze
 data, publish results, select a global product, add a reanalysis download
 stage, select a grid, define a schema/pipeline, begin GF5, or implement a peril

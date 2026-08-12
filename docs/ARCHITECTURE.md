@@ -16,11 +16,13 @@ global-unified-cat-model/
 |-- scripts/
 |   |-- _config.py                  # sole physical/grid constant registry
 |   |-- _io.py, _logging.py         # shared engineering services
+|   |-- gf4a_synthetic_rehearsal.py # Decision 0006-only, pure in-memory control checks
 |   |-- stages/                     # only approved, numbered pipeline stages
 |   |-- perils/<peril>/             # peril-local implementation after approval
 |   `-- diagnostics/                # validation and audit outputs
 |-- tests/
 |   |-- test_substrate.py           # root-level pure, offline substrate tests
+|   |-- test_gf4a_synthetic_rehearsal.py # GF4-A synthetic control invariants
 |   |-- contracts/                  # schema, sparse, manifest invariants
 |   `-- integration/                # opt-in public-data smoke tests
 |-- aws/                            # cloud adapter; no scientific logic
@@ -84,8 +86,10 @@ source-role and lineage boundary, native-support/analysis crosswalk rules,
 blocked validation and uncertainty plan, and the distinction between
 descriptive association and a future generative dependence model. The
 [all-peril dependency map](PERIL_DEPENDENCY_MAP.md) supplies the required
-peril/interface exclusions. GF0/GF1/GF2/GF3 and synthetic GF4-A authorize
-neither data retrieval nor code. [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
+peril/interface exclusions. GF0/GF1/GF2/GF3 authorize neither data retrieval
+nor code. Decision 0006 authorizes only the separate synthetic-only
+[GF4-A control rehearsal](GF4_A_SYNTHETIC_REHEARSAL.md), not data-bearing or
+pipeline code. [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
 accepts the H01 research design only, with a hard pre-execution hold pending a
 separate completed, owner-approved
 [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). H01 candidate sources

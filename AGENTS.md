@@ -9,12 +9,13 @@ with Christopher Melhauser. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
 Last updated: 2026-08-11 (D1 TC intent retained; GF0/GF3, synthetic-only
-GF4-A, and GF1/GF2 governance accepted; Decision 0010 accepts the GF4-DP-01
-H01 research design with a hard pre-execution hold. Candidate sources have
-H01-scoped proposed roles only. Decision 0011 accepts only Christopher
-Melhauser's Earthdata account/terms review. An evidence-backed H01 manifest
-draft and owner-review package are available, but data access, retention,
-execution, GF5, and D2--D7 remain blocked.)
+GF4-A, and GF1/GF2 governance accepted; the [GF4-A control rehearsal](docs/GF4_A_SYNTHETIC_REHEARSAL.md)
+passed without data. Decision 0010 accepts the GF4-DP-01 H01 research design
+with a hard pre-execution hold. Candidate sources have H01-scoped proposed
+roles only. Decision 0011 accepts only Christopher Melhauser's Earthdata
+account/terms review. An evidence-backed H01 manifest draft and owner-review
+package are available, but data access, retention, execution, GF5, and D2--D7
+remain blocked.)
 
 ## What this project is
 
@@ -100,7 +101,9 @@ stages are implemented.
    `docs/GF4_DP_01_H01_EXECUTION_DESIGN.md` →
    `docs/DECISION_REGISTER.md` → `docs/PLAN.md` → relevant docs. Decision
    0004 governs all-peril sequencing; Decision 0005 accepts GF3 governance and
-   Decision 0006 permits only synthetic/no-primary-data GF4-A checks.
+   Decision 0006 permits only synthetic/no-primary-data GF4-A checks; its
+   completed [control rehearsal record](docs/GF4_A_SYNTHETIC_REHEARSAL.md)
+   supplies no H01 execution authority.
    Decisions 0007 and 0008 accept governance only; Decision 0009 permits
    review-package preparation; Decision 0010 accepts H01's research design
    only, subject to a hard pre-execution hold. Decision 0011 permits only the
@@ -129,7 +132,8 @@ bounded deliverable and exclusive file ownership. Keep a single writer for
 shared contracts, constants, plans, methodology, data indexes, CI, and package
 configuration. Research agents collect comparable evidence. GF0 applies to
 every in-scope peril. GF1, GF2, and GF3 governance are accepted, while Decision
-0006 authorizes only a synthetic/no-primary-data rehearsal. Decision 0010
+0006 authorizes only a synthetic/no-primary-data rehearsal, whose completed
+control record supplies no H01 execution authority. Decision 0010
 accepts the H01 research design with a hard pre-execution hold; its candidate
 source roles are proposed within H01 only and are not a global source or product
 acceptance. Decision 0011 permits only the owner's Earthdata account/terms

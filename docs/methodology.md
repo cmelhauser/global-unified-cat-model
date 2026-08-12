@@ -40,7 +40,8 @@ event definition, dependence distribution, or ML model.
 
 Accepted GF0 establishes this all-peril sequence. GF1/GF2 governance is
 accepted by Decisions 0007/0008, GF3 descriptive governance is accepted by
-Decision 0005, GF4-A is an accepted synthetic/no-primary-data rehearsal, and
+Decision 0005, GF4-A is an accepted synthetic/no-primary-data rehearsal whose
+[control record has passed](GF4_A_SYNTHETIC_REHEARSAL.md), and
 [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the
 [GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) as a research
 design with a hard pre-execution hold. Its candidate sources are H01-scoped

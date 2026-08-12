@@ -47,6 +47,7 @@ REQUIRED_FILES = (
     "docs/GLOBAL_FOUNDATION_PLAN.md",
     "docs/PERIL_DEPENDENCY_MAP.md",
     "docs/GF4_DP_01_REVIEW_PACKAGE.md",
+    "docs/GF4_A_SYNTHETIC_REHEARSAL.md",
     "docs/GF4_DP_01_EXECUTION_MANIFEST.md",
     "docs/GF4_DP_01_H01_OWNER_REVIEW.md",
     "docs/GF4_DP_01_H01_ACCESS_AUDIT.md",
@@ -54,6 +55,7 @@ REQUIRED_FILES = (
     "docs/GF4_DP_01_H01_EXECUTION_DESIGN.md",
     "schemas/README.md",
     "scripts/_config.py",
+    "scripts/gf4a_synthetic_rehearsal.py",
     "run_pipeline.py",
 )
 
@@ -84,8 +86,10 @@ REQUIRED_PHRASES = (
     ("docs/AGENT_OPERATING_MODEL.md", "single-writer"),
     ("docs/AGENT_HANDOFF.md", "Definition of ready"),
     ("docs/AGENT_HANDOFF.md", "Decision 0010"),
+    ("docs/AGENT_HANDOFF.md", "GF4-A synthetic rehearsal record"),
     ("docs/AGENT_HANDOFF.md", "GF4_DP_01_EXECUTION_MANIFEST.md"),
     ("docs/GF4_DP_01_H01_OWNER_REVIEW.md", "owner pre-execution review package"),
+    ("docs/GF4_A_SYNTHETIC_REHEARSAL.md", "Status: passed"),
     ("docs/ai_instructions.md", "hard pre-execution hold"),
     ("docs/ai_instructions.md", "GF4_DP_01_EXECUTION_MANIFEST.md"),
     ("docs/README.md", "Decision 0010"),

@@ -1,7 +1,8 @@
 # Global Foundation GF1--GF3 governance record and GF4 review route
 
-Status: GF1/GF2/GF3 governance accepted; GF4-A accepted; H01 research design
-accepted with a hard pre-execution hold
+Status: GF1/GF2/GF3 governance accepted; GF4-A accepted and its
+[synthetic control record](GF4_A_SYNTHETIC_REHEARSAL.md) passed; H01 research
+design accepted with a hard pre-execution hold
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -18,8 +19,9 @@ peril endpoint, method, validation route, or generative multi-peril model.
 
 Decision 0005 accepts GF3 research governance, Decisions 0007 and 0008 accept
 GF1/GF2 governance, and Decision 0006 accepts only the synthetic/no-primary-
-data GF4-A rehearsal. Decision 0009 authorized preparation of the exact H01
-review package, and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
+data GF4-A rehearsal, whose [control record](GF4_A_SYNTHETIC_REHEARSAL.md) has
+passed. Decision 0009 authorized preparation of the exact H01 review package,
+and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
 accepts its research design only. It imposes a hard pre-execution hold: the
 next owner gate is a separate completed, explicitly owner-approved
 [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), not study execution.
@@ -33,7 +35,8 @@ boundary by Decision 0010, but not as execution authorization. Its candidate
 sources have H01-scoped design roles only; none is selected globally. Neither
 Decision 0006 nor 0010 authorizes provider terms, credentials, requests,
 retrieval, cache creation, data analysis/results, a grid, schema, pipeline, or
-peril work.
+peril work. Decision 0011 separately permits only Christopher Melhauser's
+Earthdata account/terms review, not a data action.
 
 ## Evidence and artifacts reviewed
 
@@ -132,7 +135,7 @@ Reply with the following, changing only the choice and any requested revision:
 GF1: accepted — Decision 0007; governance only, no variable/source/product selection
 GF2: accepted — Decision 0008; governance only, no source role, terms, or data acceptance
 GF3: accepted — Decision 0005; descriptive, regionalized, non-causal governance only
-GF4-A: accepted — Decision 0006; synthetic/no-primary-data rehearsal only
+GF4-A: accepted — Decision 0006; [synthetic control record passed](GF4_A_SYNTHETIC_REHEARSAL.md); no data-bearing authority
 GF4-DP-01-H01: research design accepted — Decision 0010; hard pre-execution hold pending a completed, explicitly owner-approved execution manifest
 ```
 
@@ -150,8 +153,9 @@ a global product, or begin grid/schema/pipeline/peril work.
 
 Until a separate H01 execution manifest is both complete and explicitly
 owner-approved, do not accept credentials or terms, issue requests, retrieve
-primary data, create artifacts/caches, or perform analysis. Decision 0006
-permits only synthetic/no-primary-data checks. H01 design acceptance does not
+primary data, create artifacts/caches, or perform analysis, except for the
+owner-only Earthdata account/terms review under Decision 0011. Decision 0006
+permits only its completed synthetic/no-primary-data control record. H01 design acceptance does not
 authorize an output grid, schema, pipeline, peril method, GF5, or peril science
 implementation. Those actions remain blocked until accepted GF5 plus a
 compatible peril-local D2--D7 package. This package is research governance,

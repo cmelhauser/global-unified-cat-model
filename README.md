@@ -35,7 +35,9 @@ designed around unexamined global assumptions; see the
 [all-peril dependency map](docs/PERIL_DEPENDENCY_MAP.md). The resulting
 [GF3 governance](docs/decisions/0005-gf3-descriptive-dependence-governance.md)
 is accepted and [Decision 0006](docs/decisions/0006-gf4a-synthetic-protocol-rehearsal.md)
-authorizes a synthetic, no-primary-data protocol rehearsal only.
+authorizes a synthetic, no-primary-data protocol rehearsal only. Its
+[passed control record](docs/GF4_A_SYNTHETIC_REHEARSAL.md) documents no-dense,
+split/purge, multiplicity, and resource-declaration checks without data.
 [Decision 0007](docs/decisions/0007-gf1-global-variable-governance.md) and
 [Decision 0008](docs/decisions/0008-gf2-global-source-role-governance.md)
 accept GF1 and GF2 **governance only**. [Decision 0009](docs/decisions/0009-gf4dp01-package-preparation-authorization.md)
@@ -120,6 +122,7 @@ python3 run_pipeline.py --dry-run
 | [`docs/GF4_DP_01_H01_ACCESS_AUDIT.md`](docs/GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [`docs/GF4_DP_01_H01_LINEAGE_AUDIT.md`](docs/GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance/pairwise-restriction evidence; no validation or execution conclusion |
 | [`docs/GF4_DP_01_H01_EXECUTION_DESIGN.md`](docs/GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |
+| [`docs/GF4_A_SYNTHETIC_REHEARSAL.md`](docs/GF4_A_SYNTHETIC_REHEARSAL.md) | Passed Decision 0006 synthetic-only control record; no data or H01 execution authority |
 | [`docs/GF4_CONTROLLED_STUDY_PACKAGE.md`](docs/GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted synthetic GF4-A scope and data-bearing GF4-DP-01 acceptance requirements |
 | [`docs/GLOBAL_VARIABLE_ONTOLOGY.md`](docs/GLOBAL_VARIABLE_ONTOLOGY.md) | Accepted source-agnostic GF1 governance; no variable, product, or method selection |
 | [`docs/REANALYSIS_SELECTION_PROTOCOL.md`](docs/REANALYSIS_SELECTION_PROTOCOL.md) | Accepted GF2 source-role governance; no source, terms, or validation selection |

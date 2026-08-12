@@ -1,7 +1,8 @@
 # GF4-DP-01 H01 execution manifest — required pre-execution template
 
 Status: evidence-backed draft with an owner pre-execution review package; not
-complete or owner-approved; no provider access, retrieval, or analysis is
+complete or owner-approved. Decision 0011 permits only the owner's Earthdata
+account/terms review; no provider data access, retrieval, or analysis is
 authorized
 Date: 2026-08-10
 Owner: Christopher Melhauser
@@ -17,7 +18,8 @@ manifest is the only documentation artifact that could support a later request
 for data-bearing execution. Its supporting evidence has been prepared, but its
 owner decisions and required execution controls remain incomplete. Completing
 a draft does not authorize a provider account, terms acceptance, credentials,
-request, download, cache, analysis, result, GF5, grid, schema, or peril work.
+request, download, cache, analysis, result, GF5, grid, schema, or peril work,
+apart from the owner-only Earthdata account/terms action in Decision 0011.
 
 Do not replace the placeholders below with assumptions. Cite the official
 source/terms artifact, record the reviewer and date, and stop at any unresolved
@@ -126,7 +128,9 @@ checks below.
   controls, deletion schedule, and no-credential repository policy are set.
 - [ ] Chunk/tile dimensions, peak memory, intermediate footprint,
   interruption/resume, and cleanup policy are bounded.
-- [ ] A synthetic sparse-safety rehearsal passed without a dense global cube.
+- [x] A synthetic sparse-safety rehearsal passed without a dense global cube:
+  [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md). This is a process
+  control only and supplies no H01 data-bearing authority.
 - [ ] An independent reproducibility reviewer is named and accepts the review
   plan.
 
@@ -144,8 +148,9 @@ checks below.
   latest compatible Micromamba, Python, and required libraries; verify the
   synthetic rehearsal; then pin the dated, platform-specific lock immutably.
   An upgrade requires a new reviewed manifest revision.
-- GF4-A synthetic rehearsal is owner-approved under Decision 0006 but has not
-  yet been implemented or passed. The independent reviewer remains pending.
+- The synthetic-only [GF4-A rehearsal](GF4_A_SYNTHETIC_REHEARSAL.md) passed
+  under Decision 0006. It validates only process controls; the dated
+  environment lock and independent reviewer remain pending.
 
 ## 5. Owner execution decision
 

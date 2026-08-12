@@ -7,7 +7,9 @@ intentionally tool-neutral; repository instructions take precedence over a
 client's default behavior.
 
 Review baseline: GF1/GF2/GF3 governance and the narrowly synthetic GF4-A
-rehearsal are accepted on `v0.0.1`. Decision 0010 accepts the GF4-DP-01-H01
+rehearsal are accepted on `v0.0.1`; the
+[GF4-A synthetic rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md) has passed
+its control-only checks. Decision 0010 accepts the GF4-DP-01-H01
 research design with a hard pre-execution hold. Its candidate sources have
 H01-scoped proposed roles only, not global source acceptance. H01-only owner
 terms decisions for OISST and ERA5 are recorded, and Decision 0011 permits
@@ -70,7 +72,7 @@ over a static snapshot when beginning a new task.
 | Item | Current state |
 |---|---|
 | Version / branch | `0.0.1` / `v0.0.1` |
-| Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A remains a synthetic, no-data rehearsal |
+| Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Immediate objective | Christopher records the limited Earthdata account/terms evidence permitted by Decision 0011; then complete the evidence-backed H01 execution manifest and obtain owner approval, then stop; do not execute H01 and keep every D2 paused |
 | AI credit | `theonlymuffinbot` |
@@ -94,7 +96,7 @@ remain behind the research and decision gates.
 | GF1 | Accepted governance | [Decision 0007](decisions/0007-gf1-global-variable-governance.md) accepts source-agnostic physical-variable and leakage guardrails only; it selects nothing. |
 | GF2 | Accepted governance | [Decision 0008](decisions/0008-gf2-global-source-role-governance.md) accepts source-role, terms, vintage, and lineage guardrails only; it selects and accepts nothing. |
 | GF3 | Accepted governance | [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md) permits no source, data, code, numerical result, or method selection. |
-| GF4-A | Accepted, scope-limited | [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) permits synthetic/no-primary-data process checks only. |
+| GF4-A | Accepted, scope-limited; control record passed | [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) permits synthetic/no-primary-data process checks only. The [GF4-A synthetic rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md) passed its fixed control checks and provides no data or science authority. |
 | GF4-DP-01 | H01 research design accepted; hard pre-execution hold | [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the [H01 design](GF4_DP_01_REVIEW_PACKAGE.md), not execution. Candidate source roles are proposed within H01 only; H01-only OISST/ERA5 owner terms decisions are recorded and [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) permits only the owner's Earthdata account/terms review. The [owner review](GF4_DP_01_H01_OWNER_REVIEW.md), [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) records support—but do not complete—the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Obtain owner approval, then stop. |
 | GF5 + peril-local D2--D7 | Deferred | Required together before any peril data retrieval, cache, grid, schema, or science implementation. |
 
@@ -148,7 +150,7 @@ H01-scoped candidate source role into global source acceptance.
 | GF1 | Apply accepted source-agnostic physical-hypothesis, support, leakage, and prohibited-role guardrails to future proposals | Select a variable/product, feature list, predictor, grid, or peril method |
 | GF2 | Apply accepted source-role, terms, vintage, lineage, and independence guardrails to future proposals | Promote a source, accept terms/credentials outside the narrow Decision 0011 action, retrieve data, or claim independence by provider name alone |
 | GF3 | Accepted governance: apply its named mechanisms, anomaly/trend controls, blocked tests, tail diagnostics, uncertainty, and regional crosswalk rules only in a later authorized study | Produce a raw global correlation matrix, causal claim, copula, joint generator, or peril model |
-| GF4-A | Synthetic process rehearsal: test only demonstrably synthetic, no-primary-data fixtures/inputs, manifests, chunk/tile budget logic, split/purge handling, multiplicity workflow, and no-dense safeguards | Retrieve or analyze primary data; select/promote sources; create a cache/grid/schema/pipeline; claim a scientific result; advance GF5 or a peril package |
+| GF4-A | [Passed synthetic control record](GF4_A_SYNTHETIC_REHEARSAL.md): demonstrably synthetic, no-primary-data manifest, chunk/tile budget, split/purge, multiplicity, resume, and no-dense checks | Retrieve or analyze primary data; select/promote sources; create a cache/grid/schema/pipeline; claim a scientific result; advance GF5 or a peril package |
 | GF4-DP-01 | Record only the Decision 0011 Earthdata account/terms evidence, then complete or correct the evidence-backed H01 execution manifest using the three companion audits/lock and obtain explicit owner approval | Treat the companion records as asset/execution approval; accept provider terms/credentials outside the narrow Decision 0011 action; retrieve/analyze data; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
 | Integrator | Maintain the accepted decision, H01 design, and execution manifest; record its owner disposition, then stop | Let parallel researchers edit shared plans, indexes, decision records, or methodology |
 
@@ -226,7 +228,7 @@ records and obtain owner approval, then stop:
 | GF1-E | Global variable/driver evidence | Complete; correction-only corpus card or memo | Physical hypothesis, role, support, lags, confounders, and leakage boundary |
 | GF2-E | Reanalysis/specialist source audit | Complete; correction-only audit memo or exclusive card | Terms, vintage, lineage, source role, uncertainty, and validation limits |
 | GF3-E | Dependence methods/regionalization evidence | Complete; governed by Decision 0005 | Anomaly/trend, blocking, tail, multiplicity, nonstationarity, and regional transfer controls |
-| GF4-A | Synthetic rehearsal | Authorized by Decision 0006 | Control/reproducibility memo; no scientific result or data access |
+| GF4-A | Synthetic rehearsal | [Passed control record](GF4_A_SYNTHETIC_REHEARSAL.md) under Decision 0006 | No scientific result or data access |
 | GF4-DP-01 | Accepted H01 research design; hard pre-execution hold | Complete/correct the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) using [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) evidence, then obtain owner approval | Record owner approval, then stop; no data retrieval, cache, analysis, scientific result, GF5, or peril work |
 | GF-peril | All-peril dependency integration | Complete; corrections need integrator assignment | Shared context, regionalization, validation, and conditional cross-peril boundaries for all six perils |
 | GF-review | Independent foundation review | Findings only | Verify no universal truth/correlation/cause claim or hidden grid/data authorization before an owner response |
@@ -396,7 +398,8 @@ and recency passes are complete, and
 [0009](decisions/0009-gf4dp01-package-preparation-authorization.md), and
 [0010](decisions/0010-gf4dp01-h01-design-acceptance.md), and
 [0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) are accepted
-within their stated limits. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
+within their stated limits. The [GF4-A synthetic rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md)
+has passed only its synthetic process controls. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
 remains paused/non-authorizing. The immediate safe goal is for Christopher to
 record the narrow Decision 0011 Earthdata account/terms evidence, then complete
 and obtain owner approval for the evidence-backed

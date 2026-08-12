@@ -1,8 +1,9 @@
 # Pre-decision readiness review
 
-Status: D0/D1-TC/GF0/GF1/GF2/GF3 and synthetic GF4-A accepted; H01 research
-design accepted with a hard pre-execution hold; GF5 deferred; regional/peril
-D2--D7 paused; not implementation-ready
+Status: D0/D1-TC/GF0/GF1/GF2/GF3 and synthetic GF4-A accepted; the
+[GF4-A control record](GF4_A_SYNTHETIC_REHEARSAL.md) passed; H01 research design
+accepted with a hard pre-execution hold; GF5 deferred; regional/peril D2--D7
+paused; not implementation-ready
 Audit date: 2026-08-09
 Status refreshed: 2026-08-10
 AI contributor: theonlymuffinbot
@@ -24,9 +25,9 @@ correct boundary, not a defect to bypass.
 
 | Area | Result | Required next action |
 |---|---|---|
-| Decision order | D0, TC-local D1, GF0/GF1/GF2/GF3, synthetic GF4-A, and the H01 research design (Decision 0010) are accepted; H01 has a hard pre-execution hold, and GF5 precedes every paused D2--D11 peril path | Complete and explicitly owner-approve the separate H01 execution manifest before any study may be considered for execution; later GF5 hands shared context to peril packages |
+| Decision order | D0, TC-local D1, GF0/GF1/GF2/GF3, synthetic GF4-A, and the H01 research design (Decision 0010) are accepted; the [GF4-A control record](GF4_A_SYNTHETIC_REHEARSAL.md) passed, H01 has a hard pre-execution hold, and GF5 precedes every paused D2--D11 peril path | Complete and explicitly owner-approve the separate H01 execution manifest before any study may be considered for execution; later GF5 hands shared context to peril packages |
 | Data status | Research lead, audited lead, proposed candidate, accepted source, and screen-out now have distinct meanings; H01 candidate sources have study-scoped design roles only | A later approved execution manifest may address only H01's exact study; a GF5-linked D4 assigns exact peril roles and authorizes nothing outside its accepted scope |
-| Authorization | D0 only authorizes decision drafting; GF4-A only authorizes synthetic process checks; H01 design acceptance does not lift the pre-execution hold | Do not accept terms or credentials, issue requests, retrieve data, cache, analyze, report results, select a global product, or begin GF5/D2--D7 until applicable later gates are satisfied |
+| Authorization | D0 only authorizes decision drafting; GF4-A only authorizes synthetic process checks; H01 design acceptance does not lift the pre-execution hold | Apart from Christopher Melhauser's owner-only Decision 0011 Earthdata account/terms review, do not accept terms or credentials, issue requests, retrieve data, cache, analyze, report results, select a global product, or begin GF5/D2--D7 until applicable later gates are satisfied |
 | Contracts | Sparse/event/manifest invariants, high-occupancy behavior, and contract-test expectations are explicit | Resolve them in D6 for the chosen pilot |
 | Validation/UQ | Lineage map, pre-registration, operational/as-of comparison, tolerance, and fallback are required artifacts | Complete D3--D5 with the baseline plan |
 | Parallel work | Researchers submit isolated memos; the integrator owns shared indexes and decision records | Use the updated operating model for any pilot-design wave |

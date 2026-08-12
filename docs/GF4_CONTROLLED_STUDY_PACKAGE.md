@@ -1,7 +1,8 @@
 # GF4 controlled-study package request and review
 
-Status: GF4-A accepted by Decision 0006; H01 study design accepted by Decision
-0010; H01 execution held pending a separate execution-manifest acceptance
+Status: GF4-A accepted by Decision 0006 and its synthetic control rehearsal
+passed; H01 study design accepted by Decision 0010; H01 execution held pending
+a separate execution-manifest acceptance
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -21,7 +22,7 @@ This document records two deliberately separate lanes:
 
 | Lane | Status | What it can authorize | What it cannot authorize |
 |---|---|---|---|
-| GF4-A — synthetic protocol/reproducibility rehearsal | **Accepted by Decision 0006** | Synthetic/no-primary-data checks of manifest completeness, chunk/tile resource logic, blocked/purged split handling, multiplicity workflow, and no-dense-allocation safeguards | A scientific result, source promotion, terms or credential acceptance, data retrieval, cache, grid, schema, peril method, or GF5 evidence |
+| GF4-A — synthetic protocol/reproducibility rehearsal | **Accepted by Decision 0006; [control record passed](GF4_A_SYNTHETIC_REHEARSAL.md)** | Synthetic/no-primary-data checks of manifest completeness, chunk/tile resource logic, blocked/purged split handling, multiplicity workflow, and no-dense-allocation safeguards | A scientific result, source promotion, terms or credential acceptance, data retrieval, cache, grid, schema, peril method, or GF5 evidence |
 | GF4-DP-01 — data-bearing descriptive pilot | [H01 study design](GF4_DP_01_REVIEW_PACKAGE.md) accepted with a **hard pre-execution hold** | Decision 0010 fixes the H01 design only; nothing data-bearing until the owner accepts the completed [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) | Any primary-data retrieval, numerical analysis, source/terms conclusion, or scientific result |
 
 An acceptance of GF4-A does not resolve the data-bearing GF4-DP-01 gate.
@@ -77,6 +78,13 @@ estimate, report, or imply any physical relationship.
 Stop and return a no-go result if a rehearsal would require real data, a source
 choice, dense allocation, an undeclared manifest field, a post-boundary input,
 or a scientific interpretation.
+
+### Completion record
+
+The synthetic-only [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md)
+passed its fixed declaration, tiled-resource, split/purge, multiplicity, and
+resume controls on 2026-08-11. It records no scientific, source, account, or
+H01 execution result and does not alter the data-bearing GF4-DP-01 gate.
 
 ## GF4-DP-01 — required execution manifest
 
@@ -150,9 +158,10 @@ validation, or a production input.
 
 1. GF1 and GF2 governance are accepted in Decisions 0007 and 0008; neither
    record selects a variable, source, role, terms conclusion, or data access.
-2. GF4-A is accepted by Decision 0006. Decision 0009 authorized review-package
-   preparation, and Decision 0010 accepts the H01 study design only; neither
-   authorizes data access or execution.
+2. GF4-A is accepted by Decision 0006 and its [synthetic control record](GF4_A_SYNTHETIC_REHEARSAL.md)
+   passed. Decision 0009 authorized review-package preparation, and Decision
+   0010 accepts the H01 study design only; none authorizes data access or
+   execution.
 3. Complete and obtain an explicit accept, revise, or decline decision for the
    [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md); do not infer that
    the accepted design approves terms, source access, retrieval, or outputs.

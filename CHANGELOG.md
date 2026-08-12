@@ -6,6 +6,14 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Added
+
+- Added and passed the standalone [Decision 0006 GF4-A synthetic control
+  rehearsal](docs/GF4_A_SYNTHETIC_REHEARSAL.md): fully synthetic in-memory
+  declaration, tile-budget, complete-event split, purge, multiplicity, and
+  resume checks with 100% test coverage. It creates no data, cache, schema,
+  pipeline stage, scientific result, or H01 execution authority.
+
 ### Changed
 
 - Recorded the owner-approved H01 terms intent, retention, regionalization,
@@ -15,27 +23,28 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - Prepared an H01 owner pre-execution review package that consolidates the
   evidence-backed manifest state, refreshed official-source references, and
   the explicit owner choices still needed before an execution decision can be
-  requested. It accepts no provider terms, account, data access, retention, or
-  H01 execution.
-- Locked agent-context docs to the live Decision 0001--0010 / H01 state:
+  requested. It records scoped owner choices but does not authorize a data
+  action or H01 execution.
+- Locked agent-context docs to the live Decision 0001--0011 / H01 state:
   expanded `AGENTS.md` layout for H01 artifacts and tightened
   `scripts/check_policy_consistency.py` so CI fails if those decision records
   or agent-facing Decision 0010 / execution-manifest phrases drift.
 - Prepared documentation-only H01 execution-manifest evidence: official
   candidate-source access/terms findings, category-level lineage restrictions,
   and a proposed support/split/UQ/reproducibility design lock. The canonical
-  manifest is now evidence-backed but incomplete. No provider terms,
-  credentials, data access, cache, analysis, scientific result, GF5, or
-  peril-local authorization changed.
+  manifest is now evidence-backed but incomplete. Before subsequent owner
+  terms records, no provider terms, credentials, data access, cache, analysis,
+  scientific result, GF5, or peril-local authorization changed.
 - Accepted GF1 physical-variable/leakage governance (Decision 0007) and GF2
   source-role, terms, vintage, and lineage governance (Decision 0008) only.
   Decision 0009 authorized H01 review-package preparation, and Decision 0010
   accepts the GF4-DP-01-H01 research design with a hard pre-execution hold.
   Candidate sources have proposed roles within H01 only; no source or product
-  is globally accepted. No provider terms or credentials are accepted, and no
-  data retrieval, cache, analysis, scientific result, GF5 handoff, or
-  peril-local D2--D7 work is authorized. The next task is to complete and
-  obtain owner approval for the execution manifest, then stop.
+  is globally accepted. The later owner H01-only terms records and Decision
+  0011's narrow Earthdata account/terms exception do not authorize data
+  retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local
+  D2--D7 work. The next task is to complete and obtain owner approval for the
+  execution manifest, then stop.
 - Completed a final repository-readiness audit: reconciled GF4-A versus
   data-bearing GF4-DP wording, indexed current OISST/ESA CCI/SMAP GF2 research
   leads with official-source/terms caveats, and refreshed the pre-commit hook

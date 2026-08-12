@@ -376,8 +376,9 @@ owner record explicitly delegates that authority.
 - [ ] Manifest/request digests, checksum algorithm, environment lock, code
   revision, seed scope, output hashes, retention/deletion locations, and
   resource ceilings are complete and reviewable outside Git.
-- [ ] The synthetic GF4-A rehearsal record demonstrates the no-dense and
-  blocked-split controls using only demonstrably synthetic inputs.
+- [x] The [synthetic GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md)
+  demonstrates the no-dense and blocked-split controls using only demonstrably
+  synthetic inputs. It is not H01 execution evidence.
 - [ ] No credential, raw data, cache, data-derived artifact, production grid,
   schema, pipeline stage, or H01 data-bearing/peril code is present or implied
   by the manifest. Any separate synthetic GF4-A code remains bounded by
@@ -397,9 +398,10 @@ Until that explicit acceptance exists, stop H01 at documentary review. Do not
 accept provider terms or credentials, issue an H01 request, retrieve or retain
 H01 data, write H01 data-bearing code, materialize an H01 cache/artifact,
 calculate an H01 diagnostic, publish an H01 result, advance GF5, define a grid
-or schema, or begin regional/peril D2–D7 work. The separate GF4-A rehearsal may
-use demonstrably synthetic fixtures/code only under Decision 0006; it does not
-execute H01. Even a later execution-manifest acceptance would authorize only
+or schema, or begin regional/peril D2–D7 work. Decision 0011 separately permits
+only Christopher Melhauser's Earthdata account/terms review. The separate GF4-A
+rehearsal may use demonstrably synthetic fixtures/code only under Decision 0006;
+it does not execute H01. Even a later execution-manifest acceptance would authorize only
 the manifested non-production H01 study; it would not authorize a Global
 Context Contract, hazard implementation, or data reuse.
 
