@@ -1,7 +1,10 @@
 # GF4-DP-01 H01 candidate-source access audit
 
-- Status: evidence-only, pre-execution access/terms audit; **no provider terms
-  accepted and no data accessed**
+- Status: evidence-only, pre-execution access/terms audit; **as of this
+  2026-08-10 evidence snapshot, no provider terms were accepted and no data
+  was accessed**. Later [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md)
+  permits only the owner's Earthdata account/terms review; it does not change
+  this audit or authorize a data action.
 - Date: 2026-08-10
 - Owner: Christopher Melhauser
 - AI contributor: theonlymuffinbot
@@ -24,10 +27,12 @@ cache, analysis, or scientific result was created or retrieved for this audit.
 Viewing public landing pages and terms documents did not create a terms
 acceptance. The exact asset sets below consequently remain `unresolved`.
 
-**Definitive boundary:** do not use this document to register, sign in, click
-an acceptance control, submit a request, enumerate/download/stream an asset,
-or store a provider response. Those steps require a completed execution
-manifest and a separate explicit owner acceptance of that exact manifest.
+**Definitive boundary:** do not use this document to submit a request,
+enumerate/download/stream an asset, or store a provider response. Decision 0011
+separately permits Christopher Melhauser alone to register/sign in and accept
+the Earthdata account terms for the stated recordkeeping purpose. Everything
+else still requires a completed execution manifest and a separate explicit
+owner acceptance of that exact manifest.
 
 ## How to read the findings
 

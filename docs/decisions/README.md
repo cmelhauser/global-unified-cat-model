@@ -69,10 +69,11 @@ GF1/GF2 governance only; Decision 0005 accepts GF3 governance; Decision 0006
 accepts only the non-data GF4-A rehearsal; Decision 0009 authorized package
 preparation; and Decision 0010 accepts the
 [GF4-DP-01 H01 study design](../GF4_DP_01_REVIEW_PACKAGE.md) with a hard
-pre-execution hold. No provider terms, credentials, retrieval, analysis, or
-scientific result is accepted until the separate
+pre-execution hold. H01-only owner terms decisions for OISST and ERA5 are
+recorded. Decision 0011 accepts only the named owner's Earthdata account and
+terms review; it does not authorize a data action. No data retrieval, cache,
+analysis, or scientific result is accepted until the separate
 [H01 execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md) is completed and
-accepted. Decision 0011 accepts only the named owner's Earthdata account and
-terms review; it does not authorize a data action. Decision 0002 remains the
+accepted. Decision 0002 remains the
 TC-only D1 intent; Decision 0003 remains a paused TC D2--D7 proposal. Use the
 [decision register](../DECISION_REGISTER.md) for the current order.

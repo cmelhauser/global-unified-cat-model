@@ -9,8 +9,9 @@ candidate sources have proposed H01-scoped roles only, not global source or
 product acceptance. Owner H01-only terms decisions for OISST/ERA5 are recorded,
 and Decision 0011 permits only the owner's Earthdata account/terms review; no
 data retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local
-D2--D7 work is authorized. The next task is to complete and obtain owner
-approval for the execution manifest, then stop.
+D2--D7 work is authorized. Christopher's immediate owner-only action is to
+record the limited Decision 0011 Earthdata account/terms evidence; then complete
+and obtain owner approval for the execution manifest, then stop.
 
 Three documentation-only H01 companion records now supply access, lineage, and
 design-lock evidence for that manifest. They do not resolve provider terms,
@@ -23,9 +24,9 @@ gate.
 | [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md) | GF0 sequence; accepted GF1/GF2/GF3 governance and GF4-A; H01 design is under a pre-execution hold |
 | [GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the H01 design decision |
 | [GF4_DP_01_REVIEW_PACKAGE.md](GF4_DP_01_REVIEW_PACKAGE.md) | Accepted H01 research design; candidate sources retain H01-scoped proposed roles only |
-| [GF4_DP_01_EXECUTION_MANIFEST.md](GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete required manifest: obtain owner approval before stopping at the pre-execution hold |
-| [GF4_DP_01_H01_OWNER_REVIEW.md](GF4_DP_01_H01_OWNER_REVIEW.md) | Owner-decision ledger for completing the manifest; it does not accept terms or authorize execution |
-| [GF4_DP_01_H01_ACCESS_AUDIT.md](GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; no terms, account, retrieval, or retention decision |
+| [GF4_DP_01_EXECUTION_MANIFEST.md](GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete required manifest: first record the limited Decision 0011 account/terms evidence, then obtain owner approval before stopping at the pre-execution hold |
+| [GF4_DP_01_H01_OWNER_REVIEW.md](GF4_DP_01_H01_OWNER_REVIEW.md) | Owner-decision ledger for completing the manifest; records scoped choices but never authorizes execution |
+| [GF4_DP_01_H01_ACCESS_AUDIT.md](GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [GF4_DP_01_H01_LINEAGE_AUDIT.md](GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance and pairwise-restriction evidence; no validation or execution conclusion |
 | [GF4_DP_01_H01_EXECUTION_DESIGN.md](GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |
 | [GF4_CONTROLLED_STUDY_PACKAGE.md](GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted GF4-A synthetic scope and data-bearing GF4-DP-01 acceptance requirements |
@@ -58,7 +59,7 @@ gate.
 | [UNCERTAINTY_TAXONOMY.md](UNCERTAINTY_TAXONOMY.md) | Required uncertainty categories for later decisions and reports |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Target repository and contract architecture |
 | [AGENT_OPERATING_MODEL.md](AGENT_OPERATING_MODEL.md) | Parallel-agent work model and integration rules |
-| [AGENT_HANDOFF.md](AGENT_HANDOFF.md) | Canonical pickup guide for Cursor, Claude, ChatGPT, and human collaborators |
+| [AGENT_HANDOFF.md](AGENT_HANDOFF.md) | Canonical pickup guide for Cursor, Claude, Codex, ChatGPT, and human collaborators |
 | [ai_instructions.md](ai_instructions.md) | Always / never for agents |
 | [GIT_REMOTES.md](GIT_REMOTES.md) | Origin-only remotes |
 | [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) | Public data-lead inventory and admission state machine |

@@ -49,13 +49,16 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    `GF3-H01-ocean-atmosphere-sst-wind-difference-context-v0.1`, but imposes a
    hard pre-execution hold. Its candidate sources are H01-scoped proposed roles,
    not a global source or product acceptance. Do not accept provider terms or
-   credentials except as separately authorized by Decision 0011, retrieve data,
-   create a cache, analyze data, claim a scientific result, advance GF5, or
-   begin peril-local D2--D7 work. The only next task is
+   credentials, retrieve data, create a cache, analyze data, claim a scientific
+   result, advance GF5, or begin peril-local D2--D7 work. Decision 0011 permits
+   only Christopher Melhauser's personal Earthdata account/terms review; an AI
+   must not perform it or use its credentials. The next task is
    to complete and obtain owner approval for
    `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, using its documentation-only owner-review,
-   access, lineage, and design-lock evidence, then stop. Those records do not
-   accept provider terms, credentials, assets, retention, or execution. A peril science stage,
+   access, lineage, and design-lock evidence, then stop. The companion audit/lock
+   records do not accept provider terms, credentials, assets, retention, or
+   execution; the owner-review ledger records choices but does not authorize
+   execution. A peril science stage,
    primary input, grid choice, schema, or methodology claim still requires an
    accepted GF5 handoff plus a compatible accepted D2--D7 peril-local package.
    This applies to every in-scope peril; each package must declare which

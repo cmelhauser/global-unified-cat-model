@@ -105,11 +105,12 @@ stages are implemented.
    review-package preparation; Decision 0010 accepts H01's research design
    only, subject to a hard pre-execution hold. Decision 0011 permits only the
    owner's Earthdata account/terms review, not a data action. Candidate sources retain
-   H01-scoped proposed roles and are not globally accepted. Use the owner-review
-   package to obtain owner decisions, then complete and obtain owner approval
-   for the execution manifest; do not infer execution authority. The companion
-   audits/lock and owner-review documents do not accept terms, credentials,
-   assets, retention, or execution. Decision 0003 is a paused TC-only branch.
+   H01-scoped proposed roles and are not globally accepted. The owner-review
+   package records scoped owner decisions and remaining evidence actions; use it
+   to complete and obtain owner approval for the execution manifest, but do not
+   infer execution authority. The companion audits/lock records do not accept
+   terms, credentials, assets, retention, or execution; the owner-review ledger
+   itself never authorizes execution. Decision 0003 is a paused TC-only branch.
    Before proposing any
    GF4-DP review or regional/peril work, also read
    `docs/GLOBAL_FOUNDATION_PLAN.md`, `docs/GF4_DP_01_REVIEW_PACKAGE.md`,

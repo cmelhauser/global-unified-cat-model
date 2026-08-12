@@ -110,11 +110,14 @@ in the execution manifest with its evidence URL/version and review date.
 
 ## Review outcome and safe route to a buildable study
 
-**Current outcome: revise / no-go for H01 execution.** The package completes
-the documentation organization, but the five owner choices above are still
-open. It deliberately does not ask the owner to accept an incomplete manifest.
+**Current outcome: revise / no-go for H01 execution.** The package records many
+owner choices, but it remains incomplete: Christopher must record the narrow
+Decision 0011 Earthdata account/terms evidence; the exact WGS84 basin/ocean-mask
+ledger, quality semantics, implementation identifiers, environment lock,
+GF4-A rehearsal record, and independent review remain required. It deliberately
+does not ask the owner to accept an incomplete manifest.
 
-Once those choices have been documented, the remaining sequence is:
+Once those evidence records have been documented, the remaining sequence is:
 
 1. attach the exact source/request, lineage, ledger, statistical, retention,
    environment, resource, and GF4-A rehearsal records to the manifest;

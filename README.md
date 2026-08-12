@@ -42,16 +42,19 @@ accept GF1 and GF2 **governance only**. [Decision 0009](docs/decisions/0009-gf4d
 authorized review-package preparation. [Decision 0010](docs/decisions/0010-gf4dp01-h01-design-acceptance.md)
 accepts the [GF4-DP-01-H01 research design](docs/GF4_DP_01_REVIEW_PACKAGE.md)
 with a hard pre-execution hold. H01 candidate sources have proposed roles
-within that design only; this is not a global source or product acceptance. No
-provider terms or credentials are accepted, and no data retrieval, cache,
-analysis, scientific result, GF5 handoff, or peril-local D2--D7 work is
-authorized. The sole next bounded task is to complete and obtain owner approval
-for the [H01 execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md), using
-its documentation-only [access audit](docs/GF4_DP_01_H01_ACCESS_AUDIT.md),
+within that design only; this is not a global source or product acceptance.
+H01-only owner terms decisions for OISST and ERA5 are recorded, while
+[Decision 0011](docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md)
+permits only Christopher Melhauser's personal Earthdata account/terms review.
+No data retrieval, cache, analysis, scientific result, GF5 handoff, or
+peril-local D2--D7 work is authorized. The immediate action is to record the
+limited Decision 0011 account/terms evidence in the
+[H01 execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md), without a data
+action; then complete and obtain owner approval for that manifest using its
+documentation-only [owner review](docs/GF4_DP_01_H01_OWNER_REVIEW.md),
+[access audit](docs/GF4_DP_01_H01_ACCESS_AUDIT.md),
 [lineage audit](docs/GF4_DP_01_H01_LINEAGE_AUDIT.md), and
 [pre-execution design lock](docs/GF4_DP_01_H01_EXECUTION_DESIGN.md), then stop.
-Those companion records do not accept terms, credentials, assets, retention, or
-execution.
 
 ---
 
@@ -113,8 +116,8 @@ python3 run_pipeline.py --dry-run
 | [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | All-peril GF0 sequence, accepted GF1/GF2/GF3 governance and GF4-A controls, and the H01 pre-execution hold |
 | [`docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md`](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the H01 design decision |
 | [`docs/GF4_DP_01_REVIEW_PACKAGE.md`](docs/GF4_DP_01_REVIEW_PACKAGE.md) | Accepted H01 research design; candidate sources have H01-scoped proposed roles only |
-| [`docs/GF4_DP_01_EXECUTION_MANIFEST.md`](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete pre-execution manifest: complete and obtain owner approval, then stop |
-| [`docs/GF4_DP_01_H01_ACCESS_AUDIT.md`](docs/GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; no terms, account, retrieval, or retention decision |
+| [`docs/GF4_DP_01_EXECUTION_MANIFEST.md`](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete pre-execution manifest: first record the limited Decision 0011 account/terms evidence, then complete and obtain owner approval |
+| [`docs/GF4_DP_01_H01_ACCESS_AUDIT.md`](docs/GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [`docs/GF4_DP_01_H01_LINEAGE_AUDIT.md`](docs/GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance/pairwise-restriction evidence; no validation or execution conclusion |
 | [`docs/GF4_DP_01_H01_EXECUTION_DESIGN.md`](docs/GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |
 | [`docs/GF4_CONTROLLED_STUDY_PACKAGE.md`](docs/GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted synthetic GF4-A scope and data-bearing GF4-DP-01 acceptance requirements |
@@ -125,7 +128,7 @@ python3 run_pipeline.py --dry-run
 | [`docs/PERIL_DEPENDENCY_MAP.md`](docs/PERIL_DEPENDENCY_MAP.md) | Shared-context, regionalization, validation, and cross-peril boundaries for every in-scope peril |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
 | [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
-| [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Canonical current-state handoff for Cursor, Claude, ChatGPT, and human collaborators |
+| [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Canonical current-state handoff for Cursor, Claude, Codex, ChatGPT, and human collaborators |
 | [`AGENTS.md`](AGENTS.md) | Rules for humans + theonlymuffinbot |
 | [`docs/ai_instructions.md`](docs/ai_instructions.md) | Always / never for agents |
 | [`docs/GIT_REMOTES.md`](docs/GIT_REMOTES.md) | Origin-only git policy |
@@ -137,6 +140,7 @@ python3 run_pipeline.py --dry-run
 | [`docs/decisions/0008-gf2-global-source-role-governance.md`](docs/decisions/0008-gf2-global-source-role-governance.md) | Accepted GF2 source-role, terms, and lineage governance only |
 | [`docs/decisions/0009-gf4dp01-package-preparation-authorization.md`](docs/decisions/0009-gf4dp01-package-preparation-authorization.md) | Scope-limited authorization to prepare the proposed GF4-DP-01 review package only |
 | [`docs/decisions/0010-gf4dp01-h01-design-acceptance.md`](docs/decisions/0010-gf4dp01-h01-design-acceptance.md) | Accepted H01 research design with a hard pre-execution hold; no execution authority |
+| [`docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md`](docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md) | Accepted owner-only Earthdata account/terms review exception; no data action |
 | [`docs/PRE_DECISION_READINESS.md`](docs/PRE_DECISION_READINESS.md) | Final readiness audit and no-go boundaries |
 | [`docs/PILOT_DECISION_PACKAGE.md`](docs/PILOT_DECISION_PACKAGE.md) | Required D2--D7 peril-local decision template |
 | [`docs/methodology.md`](docs/methodology.md) | Corpus- and decision-backed methods (currently intentionally unselected) |

@@ -1,10 +1,10 @@
-# Agent handoff — Cursor, Claude, and ChatGPT (GUCM-H v0.0.1)
+# Agent handoff — Cursor, Claude, Codex, and ChatGPT (GUCM-H v0.0.1)
 
-This is the canonical, tracked handoff for a new Cursor, Claude, ChatGPT, or
-human collaborator. It explains the project, the current decision state, what
-can safely happen next, and where an agent must stop. It is intentionally
-tool-neutral; repository instructions take precedence over a client's default
-behavior.
+This is the canonical, tracked handoff for a new Cursor, Claude, Codex,
+ChatGPT, or human collaborator. It explains the project, the current decision
+state, what can safely happen next, and where an agent must stop. It is
+intentionally tool-neutral; repository instructions take precedence over a
+client's default behavior.
 
 Review baseline: GF1/GF2/GF3 governance and the narrowly synthetic GF4-A
 rehearsal are accepted on `v0.0.1`. Decision 0010 accepts the GF4-DP-01-H01
@@ -72,7 +72,7 @@ over a static snapshot when beginning a new task.
 | Version / branch | `0.0.1` / `v0.0.1` |
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A remains a synthetic, no-data rehearsal |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
-| Immediate objective | Complete the evidence-backed H01 execution manifest and obtain owner approval, then stop; do not execute H01 and keep every D2 paused |
+| Immediate objective | Christopher records the limited Earthdata account/terms evidence permitted by Decision 0011; then complete the evidence-backed H01 execution manifest and obtain owner approval, then stop; do not execute H01 and keep every D2 paused |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -123,14 +123,18 @@ GF4-A nor H01 design acceptance changes that state.
 - Do not commit secrets, credentials, downloaded source data, or generated
   artifacts. Use environment variables for credentials.
 
-## Do next — complete and owner-approve the H01 execution manifest, then stop
+## Do next — record Decision 0011 evidence, then complete and owner-approve the H01 execution manifest
 
 The next scientific action is **not** a model or a data download. GF1/GF2
 governance is already accepted, and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
 accepts the [GF4-DP-01-H01 research design](GF4_DP_01_REVIEW_PACKAGE.md) with
-a hard pre-execution hold. The sole next bounded task is to complete and obtain
-owner approval for [the execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md),
-using the existing corpus, public metadata, protocols, data audits,
+a hard pre-execution hold. The immediate owner-only action is the narrow
+Decision 0011 Earthdata account/terms review. It must record the named holder,
+then-current terms evidence, review/acceptance date, attribution, and stated
+restrictions in [the execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md),
+without requesting, browsing, enumerating, downloading, or otherwise accessing
+data assets. After that evidence is recorded, complete and obtain owner approval
+for the execution manifest using the existing corpus, public metadata, protocols, data audits,
 [owner review](GF4_DP_01_H01_OWNER_REVIEW.md),
 [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
 [lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md),
@@ -145,7 +149,7 @@ H01-scoped candidate source role into global source acceptance.
 | GF2 | Apply accepted source-role, terms, vintage, lineage, and independence guardrails to future proposals | Promote a source, accept terms/credentials outside the narrow Decision 0011 action, retrieve data, or claim independence by provider name alone |
 | GF3 | Accepted governance: apply its named mechanisms, anomaly/trend controls, blocked tests, tail diagnostics, uncertainty, and regional crosswalk rules only in a later authorized study | Produce a raw global correlation matrix, causal claim, copula, joint generator, or peril model |
 | GF4-A | Synthetic process rehearsal: test only demonstrably synthetic, no-primary-data fixtures/inputs, manifests, chunk/tile budget logic, split/purge handling, multiplicity workflow, and no-dense safeguards | Retrieve or analyze primary data; select/promote sources; create a cache/grid/schema/pipeline; claim a scientific result; advance GF5 or a peril package |
-| GF4-DP-01 | Complete or correct the evidence-backed H01 execution manifest using the three companion audits/lock, obtain explicit owner approval, then stop | Treat the companion records as asset/execution approval; accept provider terms/credentials outside the narrow Decision 0011 action; retrieve/analyze data; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
+| GF4-DP-01 | Record only the Decision 0011 Earthdata account/terms evidence, then complete or correct the evidence-backed H01 execution manifest using the three companion audits/lock and obtain explicit owner approval | Treat the companion records as asset/execution approval; accept provider terms/credentials outside the narrow Decision 0011 action; retrieve/analyze data; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
 | Integrator | Maintain the accepted decision, H01 design, and execution manifest; record its owner disposition, then stop | Let parallel researchers edit shared plans, indexes, decision records, or methodology |
 
 ### Traffic light
@@ -258,6 +262,17 @@ These notes do not replace the common rules above.
 - If the environment does not provide a writable worktree, shell, or git
   authority, return scoped findings or a proposed patch and state that no
   execution, test, commit, or push occurred.
+
+### Codex
+
+- Read `AGENTS.md` and this handoff before acting, and treat the current
+  decision register and `git status --short --branch` as authoritative over
+  conversation history or a stale task summary.
+- Use repository-local instructions and the full quality gate before every
+  commit. Do not create a data action, account action, or remote side effect
+  unless the owner has explicitly authorized that exact action; Decision 0011
+  is limited to Christopher Melhauser's personal Earthdata account/terms
+  review.
 
 ### ChatGPT
 
@@ -379,10 +394,12 @@ and recency passes are complete, and
 [0007](decisions/0007-gf1-global-variable-governance.md),
 [0008](decisions/0008-gf2-global-source-role-governance.md),
 [0009](decisions/0009-gf4dp01-package-preparation-authorization.md), and
-[0010](decisions/0010-gf4dp01-h01-design-acceptance.md) are accepted within
-their stated limits. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
-remains paused/non-authorizing. The immediate safe goal is to complete and
-obtain owner approval for the evidence-backed
+[0010](decisions/0010-gf4dp01-h01-design-acceptance.md), and
+[0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) are accepted
+within their stated limits. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
+remains paused/non-authorizing. The immediate safe goal is for Christopher to
+record the narrow Decision 0011 Earthdata account/terms evidence, then complete
+and obtain owner approval for the evidence-backed
 [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), using its
 [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
 [lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md), and
