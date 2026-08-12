@@ -14,27 +14,35 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    `docs/decisions/0008-gf2-global-source-role-governance.md`,
    `docs/decisions/0009-gf4dp01-package-preparation-authorization.md`,
    `docs/decisions/0010-gf4dp01-h01-design-acceptance.md`,
+   `docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md`,
    `docs/GF4_DP_01_REVIEW_PACKAGE.md`,
    `docs/GF4_DP_01_EXECUTION_MANIFEST.md`,
+   `docs/GF4_DP_01_H01_OWNER_REVIEW.md`,
    `docs/GF4_DP_01_H01_ACCESS_AUDIT.md`,
    `docs/GF4_DP_01_H01_LINEAGE_AUDIT.md`,
    `docs/GF4_DP_01_H01_EXECUTION_DESIGN.md`,
+   `docs/ENVIRONMENT_LOCK.md`,
+   `docs/DOCUMENTATION_REVIEW.md`,
    `docs/DECISION_REGISTER.md`, and `docs/PLAN.md` before implementing.
    Decision 0004 governs all-peril sequencing; Decision 0005 accepts GF3
    governance and Decision 0006 permits only the synthetic/no-primary-data
-   GF4-A rehearsal. Decisions 0007 and 0008 accept GF1/GF2 governance only;
+   GF4-A rehearsal; its [passed control record](GF4_A_SYNTHETIC_REHEARSAL.md)
+   supplies no H01 execution authority. Decisions 0007 and 0008 accept GF1/GF2 governance only;
    Decision 0009 permits H01 review-package preparation and Decision 0010
-   accepts the H01 research design with a hard pre-execution hold. Candidate
+   accepts the H01 research design with a hard pre-execution hold. Decision
+   0011 permits only the owner's Earthdata account/terms review. Candidate
    sources retain H01-scoped proposed roles only. Decision 0003 is a paused
    TC-only branch. When Global Foundation work is active, also read
    `docs/GLOBAL_FOUNDATION_PLAN.md`, `docs/GF4_DP_01_REVIEW_PACKAGE.md`,
-   `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, its three companion audit/lock
-   documents, and
+   `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, its owner-review package and three
+   companion audit/lock documents, and
    `docs/PERIL_DEPENDENCY_MAP.md`.
 2. Prefer research-corpus-backed methods; cite sources.
 3. Keep sparse event representation; import constants from `scripts/_config.py`.
 4. Add tests + docs with every behavior change.
-5. Run `./scripts/quality_gate.sh` before every commit.
+5. Run `./scripts/quality_gate.sh` before every commit. For a macOS ARM64
+   setup, reproduce the checked-in explicit environment lock; do not replace
+   it with a live solve or edit its package/checksum lines.
 6. Keep 100% coverage on `scripts`+`run_pipeline` and `gucm_aws`+`run_pipeline_aws`.
 7. Push only to `origin`; target `v0.0.1` for ongoing work and `main` only
    when stabilizing a release, as specified in `CONTRIBUTING.md`.
@@ -47,11 +55,16 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    hard pre-execution hold. Its candidate sources are H01-scoped proposed roles,
    not a global source or product acceptance. Do not accept provider terms or
    credentials, retrieve data, create a cache, analyze data, claim a scientific
-   result, advance GF5, or begin peril-local D2--D7 work. The only next task is
+   result, advance GF5, or begin peril-local D2--D7 work. Decision 0011 permits
+   only Christopher Melhauser's personal Earthdata account/terms review; an AI
+   must not perform it or use its credentials. The next task is
    to complete and obtain owner approval for
-   `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, using its documentation-only access,
-   lineage, and design-lock evidence, then stop. Those records do not accept
-   provider terms, credentials, assets, retention, or execution. A peril science stage,
+   `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, using its documentation-only owner-review,
+   access, lineage, design-lock, and development-environment evidence, then
+   stop. The companion audit/lock
+   records do not accept provider terms, credentials, assets, retention, or
+   execution; the owner-review ledger records choices but does not authorize
+   execution. A peril science stage,
    primary input, grid choice, schema, or methodology claim still requires an
    accepted GF5 handoff plus a compatible accepted D2--D7 peril-local package.
    This applies to every in-scope peril; each package must declare which

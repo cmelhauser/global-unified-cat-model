@@ -1,8 +1,9 @@
 # Phase 1 initial evidence synthesis
 
 Status: evidence gate, TC-local intent, all-peril GF0/GF1/GF2/GF3, and
-synthetic GF4-A accepted; H01 research design accepted with a hard
-pre-execution hold; deferred GF5 pauses all regional/peril D2--D7 packages
+synthetic GF4-A accepted; its [control record](GF4_A_SYNTHETIC_REHEARSAL.md)
+passed; H01 research design accepted with a hard pre-execution hold; deferred
+GF5 pauses all regional/peril D2--D7 packages
 Evidence date: 2026-08-09
 Status refreshed: 2026-08-10
 AI contributor: theonlymuffinbot
@@ -63,7 +64,8 @@ data register links each research lead or screen-out finding to its evidence.
    regionalization precede all regional/peril pilot design.
 4. [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md)
    accepts descriptive GF3 governance; [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md)
-   accepts only a synthetic/no-primary-data rehearsal; and [Decisions 0007](decisions/0007-gf1-global-variable-governance.md)
+   accepts only a synthetic/no-primary-data rehearsal whose
+   [control record has passed](GF4_A_SYNTHETIC_REHEARSAL.md); and [Decisions 0007](decisions/0007-gf1-global-variable-governance.md)
    and [0008](decisions/0008-gf2-global-source-role-governance.md) accept GF1/GF2
    governance only. None selects data or advances a peril package.
 5. [Decision 0009](decisions/0009-gf4dp01-package-preparation-authorization.md)
@@ -72,10 +74,11 @@ data register links each research lead or screen-out finding to its evidence.
    accepts its research design with a hard pre-execution hold. Complete and
    explicitly owner-approve its separate
    [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) before any study may
-   be considered for execution. No provider terms, credentials, requests,
-   retrieval, cache, analysis/results, global source/product selection, GF5,
-   grid/schema/pipeline, or peril D2--D7 decision is authorized by design
-   acceptance.
+   be considered for execution. Apart from the owner-only Earthdata
+   account/terms review permitted by Decision 0011, no provider terms,
+   credentials, requests, retrieval, cache, analysis/results, global
+   source/product selection, GF5, grid/schema/pipeline, or peril D2--D7
+   decision is authorized by design acceptance.
 6. Use [the decision register](DECISION_REGISTER.md),
    [Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md), and
    [pilot package](PILOT_DECISION_PACKAGE.md) as the authoritative sequence.

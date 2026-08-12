@@ -117,5 +117,7 @@ product or source-role selection, and imposes a hard pre-execution hold pending
 a separate completed, explicitly owner-approved
 [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). No provider terms,
 credentials, requests, retrieval, cache, analysis/result, grid, schema,
-pipeline, GF5, or peril package is authorized. Decision 0006's synthetic GF4-A
-rehearsal does not execute a scientific blocked-validation design.
+pipeline, GF5, or peril package is authorized, apart from the owner-only
+Earthdata account/terms action in Decision 0011. Decision 0006's
+[GF4-A synthetic rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md) passed
+process controls only and does not execute a scientific blocked-validation design.

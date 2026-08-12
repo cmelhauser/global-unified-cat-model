@@ -82,7 +82,7 @@ The canonical path is:
 
     D0 evidence gate
       -> GF0, accepted GF1/GF2 shared-variable/source-role governance, and accepted GF3 governance
-      -> accepted synthetic GF4-A; H01 design accepted under Decision 0010 with a hard pre-execution hold
+      -> accepted synthetic GF4-A ([control record passed](GF4_A_SYNTHETIC_REHEARSAL.md)); H01 design accepted under Decision 0010 with a hard pre-execution hold
       -> separate H01 execution manifest completed and explicitly owner-approved
       -> any later H01 execution, results, and independent review, then GF5 handoff
       -> one peril-local intent

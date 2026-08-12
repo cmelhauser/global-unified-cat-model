@@ -79,7 +79,7 @@ review, but only the integrator changes shared files.
 peril. Do not run two changes that edit the same shared schema, grid registry,
 or orchestrator concurrently.
 
-**Wave GF4-A — synthetic rehearsal (accepted):** an analysis-feasibility
+**Wave GF4-A — synthetic rehearsal (accepted; [control record passed](GF4_A_SYNTHETIC_REHEARSAL.md)):** an analysis-feasibility
 owner, statistical-protocol owner, and independent reproducibility reviewer may
 exercise only demonstrably synthetic, no-primary-data fixtures, manifest
 fields, chunk/tile budgets, split/purge handling, multiplicity controls, and

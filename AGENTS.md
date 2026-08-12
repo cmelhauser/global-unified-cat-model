@@ -8,12 +8,18 @@ pseudonym **theonlymuffinbot**. Scientific direction and accountability remain
 with Christopher Melhauser. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
-Last updated: 2026-08-10 (D1 TC intent retained; GF0/GF3, synthetic-only
-GF4-A, and GF1/GF2 governance accepted; Decision 0010 accepts the GF4-DP-01
-H01 research design with a hard pre-execution hold. Candidate sources have
-H01-scoped proposed roles only. An evidence-backed H01 manifest draft is
-available, but terms, access, retention, execution, GF5, and D2--D7 remain
-blocked.)
+Last reviewed: 2026-08-12 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)
+passed; no decision gate changed).
+
+Last state update: 2026-08-11 (D1 TC intent retained; GF0/GF3, synthetic-only
+GF4-A, and GF1/GF2 governance accepted; the [GF4-A control rehearsal](docs/GF4_A_SYNTHETIC_REHEARSAL.md)
+passed without data. Decision 0010 accepts the GF4-DP-01 H01 research design
+with a hard pre-execution hold. Candidate sources have H01-scoped proposed
+roles only. Decision 0011 accepts only Christopher Melhauser's Earthdata
+account/terms review. A dated macOS ARM64 development environment lock is
+available, but it is not an H01 execution decision. An evidence-backed H01
+manifest draft and owner-review package are available, while data access,
+execution, GF5, and D2--D7 remain blocked.)
 
 ## What this project is
 
@@ -26,7 +32,7 @@ stages are implemented.
 - Active branch: **`v0.0.1`**
 - Output: gridded multi-peril hazard (eventual); not financial loss
 - Pipeline: research-first bootstrap; stages TBD from PLAN
-- Python: 3.10+
+- Python: 3.10+ (current immutable macOS ARM64 development lock: Python 3.12.13)
 
 ## Non-negotiable rules
 
@@ -44,6 +50,7 @@ stages are implemented.
 | 10 | Update tests + docs in the same change. Sync `AGENTS.md` / `docs/ai_instructions.md`. |
 | 11 | Research corpus first: do not invent shared/global or peril science without citing corpus entries in `docs/literature_review.md` / `docs/research_corpus/`. |
 | 12 | Physics → statistics → ML. ML requires baseline, OOS validation, tolerance, OOD detector, fallback. |
+| 13 | For macOS ARM64 reproducibility, use `environment/osx-arm64-explicit.lock`; changes require the documented new-lock protocol and full quality gate. |
 
 ## Repository layout
 
@@ -51,17 +58,28 @@ stages are implemented.
 |-- AGENTS.md
 |-- docs/PLAN.md
 |-- docs/ai_instructions.md
+|-- docs/AGENT_HANDOFF.md          # start here for live decision state
+|-- docs/DOCUMENTATION_REVIEW.md   # current documentation / handoff verification record
+|-- docs/ENVIRONMENT_LOCK.md       # immutable development-lock scope and update protocol
+|-- docs/DECISION_REGISTER.md
+|-- docs/decisions/0001..0011.md   # accepted / paused owner records
+|-- docs/GF4_DP_01_REVIEW_PACKAGE.md
+|-- docs/GF4_DP_01_EXECUTION_MANIFEST.md   # next bounded task; incomplete
+|-- docs/GF4_DP_01_H01_OWNER_REVIEW.md
+|-- docs/GF4_DP_01_H01_ACCESS_AUDIT.md
+|-- docs/GF4_DP_01_H01_LINEAGE_AUDIT.md
+|-- docs/GF4_DP_01_H01_EXECUTION_DESIGN.md
+|-- docs/GLOBAL_FOUNDATION_PLAN.md
+|-- docs/PERIL_DEPENDENCY_MAP.md
 |-- docs/GIT_REMOTES.md
 |-- docs/literature_review.md
 |-- docs/methodology.md
 |-- docs/research_corpus/
-|-- docs/decisions/
-|-- docs/DECISION_REGISTER.md
 |-- docs/ARCHITECTURE.md
-|-- docs/PERIL_DEPENDENCY_MAP.md
 |-- docs/AGENT_OPERATING_MODEL.md
-|-- docs/AGENT_HANDOFF.md
 |-- schemas/
+|-- environment/osx-arm64-explicit.lock
+|-- environment.yml                # reviewable solver specification, not a lock
 |-- scripts/_config.py
 |-- scripts/_logging.py
 |-- scripts/_io.py
@@ -76,6 +94,7 @@ stages are implemented.
 ## Default workflow for theonlymuffinbot
 
 1. Read `README.md` → this file → `docs/AGENT_HANDOFF.md` → accepted
+   `docs/DOCUMENTATION_REVIEW.md` →
    `docs/decisions/0004-global-foundation-resequencing.md` →
    `docs/decisions/0005-gf3-descriptive-dependence-governance.md` →
    `docs/decisions/0006-gf4a-synthetic-protocol-rehearsal.md` →
@@ -83,22 +102,29 @@ stages are implemented.
    `docs/decisions/0008-gf2-global-source-role-governance.md` →
    `docs/decisions/0009-gf4dp01-package-preparation-authorization.md` →
    `docs/decisions/0010-gf4dp01-h01-design-acceptance.md` →
+   `docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md` →
    `docs/GF4_DP_01_REVIEW_PACKAGE.md` →
    `docs/GF4_DP_01_EXECUTION_MANIFEST.md` →
+   `docs/GF4_DP_01_H01_OWNER_REVIEW.md` →
    `docs/GF4_DP_01_H01_ACCESS_AUDIT.md` →
    `docs/GF4_DP_01_H01_LINEAGE_AUDIT.md` →
    `docs/GF4_DP_01_H01_EXECUTION_DESIGN.md` →
    `docs/DECISION_REGISTER.md` → `docs/PLAN.md` → relevant docs. Decision
    0004 governs all-peril sequencing; Decision 0005 accepts GF3 governance and
-   Decision 0006 permits only synthetic/no-primary-data GF4-A checks.
+   Decision 0006 permits only synthetic/no-primary-data GF4-A checks; its
+   completed [control rehearsal record](docs/GF4_A_SYNTHETIC_REHEARSAL.md)
+   supplies no H01 execution authority.
    Decisions 0007 and 0008 accept governance only; Decision 0009 permits
    review-package preparation; Decision 0010 accepts H01's research design
-   only, subject to a hard pre-execution hold. Candidate sources retain
-   H01-scoped proposed roles and are not globally accepted. Complete and obtain
-   owner approval for the execution manifest, then stop; do not infer execution
-   authority. The three companion audits/lock document evidence only and do not
-   accept terms, credentials, assets, retention, or execution. Decision 0003
-   is a paused TC-only branch. Before proposing any
+   only, subject to a hard pre-execution hold. Decision 0011 permits only the
+   owner's Earthdata account/terms review, not a data action. Candidate sources retain
+   H01-scoped proposed roles and are not globally accepted. The owner-review
+   package records scoped owner decisions and remaining evidence actions; use it
+   to complete and obtain owner approval for the execution manifest, but do not
+   infer execution authority. The companion audits/lock records do not accept
+   terms, credentials, assets, retention, or execution; the owner-review ledger
+   itself never authorizes execution. Decision 0003 is a paused TC-only branch.
+   Before proposing any
    GF4-DP review or regional/peril work, also read
    `docs/GLOBAL_FOUNDATION_PLAN.md`, `docs/GF4_DP_01_REVIEW_PACKAGE.md`,
    `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, `docs/PERIL_DEPENDENCY_MAP.md`, and,
@@ -116,14 +142,15 @@ bounded deliverable and exclusive file ownership. Keep a single writer for
 shared contracts, constants, plans, methodology, data indexes, CI, and package
 configuration. Research agents collect comparable evidence. GF0 applies to
 every in-scope peril. GF1, GF2, and GF3 governance are accepted, while Decision
-0006 authorizes only a synthetic/no-primary-data rehearsal. Decision 0010
+0006 authorizes only a synthetic/no-primary-data rehearsal, whose completed
+control record supplies no H01 execution authority. Decision 0010
 accepts the H01 research design with a hard pre-execution hold; its candidate
 source roles are proposed within H01 only and are not a global source or product
-acceptance. No provider terms or credentials are accepted, and no data
-retrieval, cache, analysis, scientific result, GF5 handoff, or peril D2--D7 work
-is authorized. The next bounded task is to complete and obtain owner approval
+acceptance. Decision 0011 permits only the owner's Earthdata account/terms
+review. No data retrieval, cache, analysis, scientific result, GF5 handoff, or
+peril D2--D7 work is authorized. The next bounded task is to complete and obtain owner approval
 for `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, using its companion access/lineage/
-design-lock documents only as evidence, then stop. Every later regional or
+design-lock and owner-review documents only as evidence, then stop. Every later regional or
 peril package must declare its applicable Global Context Contract and
 dependency-map boundaries. Only GF5 plus a compatible accepted D2--D7 package
 authorizes a peril science implementation.

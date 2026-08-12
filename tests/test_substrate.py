@@ -96,6 +96,15 @@ def test_policy_consistency():
     assert policy_main() == 0
 
 
+def test_environment_lock_is_explicit_and_documented():
+    root = Path(__file__).resolve().parents[1]
+    lock = root / "environment" / "osx-arm64-explicit.lock"
+    documentation = root / "docs" / "ENVIRONMENT_LOCK.md"
+
+    assert lock.read_text(encoding="utf-8").splitlines()[5] == "@EXPLICIT"
+    assert "Lock-file SHA-256" in documentation.read_text(encoding="utf-8")
+
+
 def test_policy_skips_generated_tree_markdown(tmp_path: Path):
     """Ignore broken links under data/, logs/, and .venv (CI has no .venv)."""
     for dirname in ("data", "logs", ".venv"):
