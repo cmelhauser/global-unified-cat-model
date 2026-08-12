@@ -9,16 +9,18 @@ behavior.
 Review baseline: GF1/GF2/GF3 governance and the narrowly synthetic GF4-A
 rehearsal are accepted on `v0.0.1`. Decision 0010 accepts the GF4-DP-01-H01
 research design with a hard pre-execution hold. Its candidate sources have
-H01-scoped proposed roles only, not global source acceptance; no provider
-terms, credentials, retrieval, cache, analysis, scientific result, GF5, or
-peril-local D2--D7 work is authorized.
+H01-scoped proposed roles only, not global source acceptance. H01-only owner
+terms decisions for OISST and ERA5 are recorded, and Decision 0011 permits
+only Christopher Melhauser's Earthdata account/terms review. No data request,
+retrieval, cache, analysis, scientific result, GF5, or peril-local D2--D7 work
+is authorized.
 The [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
 [lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md), and
 [pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) are
 documentation-only evidence for completing the manifest; they do not resolve
 terms, assets, retention, execution, or any later gate.
 The [owner pre-execution review package](GF4_DP_01_H01_OWNER_REVIEW.md)
-consolidates the remaining owner choices, but is not a terms or execution
+consolidates recorded and remaining owner choices, but is not an execution
 acceptance.
 Always trust `git status --short --branch` and the current decision register
 over a static snapshot when beginning a new task.
@@ -33,6 +35,7 @@ over a static snapshot when beginning a new task.
    [Decision 0008](decisions/0008-gf2-global-source-role-governance.md),
    [Decision 0009](decisions/0009-gf4dp01-package-preparation-authorization.md),
    [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md),
+   [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md),
    [the accepted H01 research design](GF4_DP_01_REVIEW_PACKAGE.md),
    [the H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md),
    [the H01 owner pre-execution review package](GF4_DP_01_H01_OWNER_REVIEW.md),
@@ -44,10 +47,11 @@ over a static snapshot when beginning a new task.
    GF3 governance and 0006 is limited to synthetic/no-primary-data GF4-A.
    Decisions 0007 and 0008 accept governance only; 0009 permits preparation of
    H01 review documents, while 0010 accepts H01's research design subject to a
-   hard pre-execution hold. Candidate sources retain H01-scoped proposed roles
-   only. Use the three documentation-only companion records to complete and
-   obtain owner approval for the execution manifest, then stop; do not infer
-   execution authority. Read
+   hard pre-execution hold. Decision 0011 is limited to the owner's Earthdata
+   account/terms review and is not a data action. Candidate sources retain
+   H01-scoped proposed roles only. Use the three documentation-only companion
+   records to complete and obtain owner approval for the execution manifest,
+   then stop; do not infer execution authority. Read
    [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md) only when
    working on the retained TC branch; it is paused and not the current work
    authorization.
@@ -91,16 +95,17 @@ remain behind the research and decision gates.
 | GF2 | Accepted governance | [Decision 0008](decisions/0008-gf2-global-source-role-governance.md) accepts source-role, terms, vintage, and lineage guardrails only; it selects and accepts nothing. |
 | GF3 | Accepted governance | [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md) permits no source, data, code, numerical result, or method selection. |
 | GF4-A | Accepted, scope-limited | [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) permits synthetic/no-primary-data process checks only. |
-| GF4-DP-01 | H01 research design accepted; hard pre-execution hold | [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the [H01 design](GF4_DP_01_REVIEW_PACKAGE.md), not execution. Candidate source roles are proposed within H01 only; no provider terms or credentials are accepted. The [owner review](GF4_DP_01_H01_OWNER_REVIEW.md), [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) records support—but do not complete—the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Obtain owner approval, then stop. |
+| GF4-DP-01 | H01 research design accepted; hard pre-execution hold | [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the [H01 design](GF4_DP_01_REVIEW_PACKAGE.md), not execution. Candidate source roles are proposed within H01 only; H01-only OISST/ERA5 owner terms decisions are recorded and [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) permits only the owner's Earthdata account/terms review. The [owner review](GF4_DP_01_H01_OWNER_REVIEW.md), [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) records support—but do not complete—the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Obtain owner approval, then stop. |
 | GF5 + peril-local D2--D7 | Deferred | Required together before any peril data retrieval, cache, grid, schema, or science implementation. |
 
 No record globally selects a reanalysis, data source or product, feature list,
 grid, hazard endpoint, validation route, regional model, or cross-peril
 generative dependence model. H01 has candidate source roles in its accepted
-research design, but those roles are proposed and H01-scoped only. No provider
-terms or credentials are accepted, and no data retrieval, cache, analysis,
-scientific result, GF5 handoff, or peril-local D2--D7 work is authorized.
-Neither GF4-A nor H01 design acceptance changes that state.
+research design, but those roles are proposed and H01-scoped only. The recorded
+H01-only OISST/ERA5 owner terms decisions and Decision 0011's narrowly scoped
+Earthdata account/terms review do not authorize data retrieval, cache,
+analysis, scientific result, GF5 handoff, or peril-local D2--D7 work. Neither
+GF4-A nor H01 design acceptance changes that state.
 
 ## Non-negotiable scope
 
@@ -130,24 +135,24 @@ using the existing corpus, public metadata, protocols, data audits,
 [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
 [lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md),
 [pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), and the
-[peril dependency map](PERIL_DEPENDENCY_MAP.md), then stop. It does not accept
-any provider terms or credentials, authorize data retrieval or analysis, or
-turn an H01-scoped candidate source role into global source acceptance.
+[peril dependency map](PERIL_DEPENDENCY_MAP.md), then stop. It records scoped
+owner choices but does not authorize data retrieval or analysis, or turn an
+H01-scoped candidate source role into global source acceptance.
 
 | Workstream | Required deliverable | Must not do |
 |---|---|---|
 | GF1 | Apply accepted source-agnostic physical-hypothesis, support, leakage, and prohibited-role guardrails to future proposals | Select a variable/product, feature list, predictor, grid, or peril method |
-| GF2 | Apply accepted source-role, terms, vintage, lineage, and independence guardrails to future proposals | Promote a source, accept terms/credentials, retrieve data, or claim independence by provider name alone |
+| GF2 | Apply accepted source-role, terms, vintage, lineage, and independence guardrails to future proposals | Promote a source, accept terms/credentials outside the narrow Decision 0011 action, retrieve data, or claim independence by provider name alone |
 | GF3 | Accepted governance: apply its named mechanisms, anomaly/trend controls, blocked tests, tail diagnostics, uncertainty, and regional crosswalk rules only in a later authorized study | Produce a raw global correlation matrix, causal claim, copula, joint generator, or peril model |
 | GF4-A | Synthetic process rehearsal: test only demonstrably synthetic, no-primary-data fixtures/inputs, manifests, chunk/tile budget logic, split/purge handling, multiplicity workflow, and no-dense safeguards | Retrieve or analyze primary data; select/promote sources; create a cache/grid/schema/pipeline; claim a scientific result; advance GF5 or a peril package |
-| GF4-DP-01 | Complete or correct the evidence-backed H01 execution manifest using the three companion audits/lock, obtain explicit owner approval, then stop | Treat the companion records as terms/asset/execution approval; accept provider terms/credentials; retrieve/analyze data; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
+| GF4-DP-01 | Complete or correct the evidence-backed H01 execution manifest using the three companion audits/lock, obtain explicit owner approval, then stop | Treat the companion records as asset/execution approval; accept provider terms/credentials outside the narrow Decision 0011 action; retrieve/analyze data; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
 | Integrator | Maintain the accepted decision, H01 design, and execution manifest; record its owner disposition, then stop | Let parallel researchers edit shared plans, indexes, decision records, or methodology |
 
 ### Traffic light
 
 | Allowed now | Stop and request an owner/integrator decision |
 |---|---|
-| Read public papers, provider landing pages, terms, and metadata; complete/correct the H01 execution manifest for owner approval; add a scoped corpus card or isolated audit memo; perform only the synthetic GF4-A checks stated in Decision 0006 | Provider credentials/terms acceptance; primary-data retrieval or analysis; cache or artifact creation; numerical grid; schema writer; peril code; source/method/validation selection; GF4-DP execution; GF5 or peril-local D2--D7 work; publication or push without authority |
+| Read public papers, provider landing pages, terms, and metadata; complete/correct the H01 execution manifest for owner approval; add a scoped corpus card or isolated audit memo; perform only the synthetic GF4-A checks stated in Decision 0006; Christopher may perform only the Decision 0011 Earthdata account/terms review | Provider credentials/terms acceptance outside Decision 0011; primary-data retrieval or analysis; cache or artifact creation; numerical grid; schema writer; peril code; source/method/validation selection; GF4-DP execution; GF5 or peril-local D2--D7 work; publication or push without authority |
 
 GF4-A is the narrow exception for synthetic controls only. Decision 0010
 accepts H01's research design but leaves a hard pre-execution hold. Completing

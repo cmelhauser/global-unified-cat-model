@@ -61,6 +61,7 @@ REQUIRED_PHRASES = (
     ("AGENTS.md", "theonlymuffinbot"),
     ("AGENTS.md", "origin"),
     ("AGENTS.md", "Decision 0010"),
+    ("AGENTS.md", "Decision 0011"),
     ("AGENTS.md", "hard pre-execution hold"),
     ("AGENTS.md", "GF4_DP_01_EXECUTION_MANIFEST.md"),
     ("docs/GIT_REMOTES.md", "cmelhauser/global-unified-cat-model"),
@@ -89,7 +90,7 @@ REQUIRED_PHRASES = (
     ("docs/ai_instructions.md", "GF4_DP_01_EXECUTION_MANIFEST.md"),
     ("docs/README.md", "Decision 0010"),
     ("docs/decisions/README.md", "0010 — GF4-DP-01 H01"),
-    ("docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md", "Status: proposed"),
+    ("docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md", "Status: accepted"),
     ("scripts/_config.py", 'MODEL_VERSION = "0.0.1"'),
 )
 

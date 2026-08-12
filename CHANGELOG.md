@@ -10,8 +10,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 - Recorded the owner-approved H01 terms intent, retention, regionalization,
   statistical, resource, and environment choices in the execution-manifest
-  evidence. Added proposed Decision 0011 for a narrow Earthdata account/terms
-  review only; it is not accepted and cannot authorize a data action.
+  evidence. Decision 0011 accepts a narrow Earthdata account/terms review
+  only; it cannot authorize a data action.
 - Prepared an H01 owner pre-execution review package that consolidates the
   evidence-backed manifest state, refreshed official-source references, and
   the explicit owner choices still needed before an execution decision can be

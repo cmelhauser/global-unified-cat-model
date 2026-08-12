@@ -14,6 +14,7 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    `docs/decisions/0008-gf2-global-source-role-governance.md`,
    `docs/decisions/0009-gf4dp01-package-preparation-authorization.md`,
    `docs/decisions/0010-gf4dp01-h01-design-acceptance.md`,
+   `docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md`,
    `docs/GF4_DP_01_REVIEW_PACKAGE.md`,
    `docs/GF4_DP_01_EXECUTION_MANIFEST.md`,
    `docs/GF4_DP_01_H01_OWNER_REVIEW.md`,
@@ -25,7 +26,8 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    governance and Decision 0006 permits only the synthetic/no-primary-data
    GF4-A rehearsal. Decisions 0007 and 0008 accept GF1/GF2 governance only;
    Decision 0009 permits H01 review-package preparation and Decision 0010
-   accepts the H01 research design with a hard pre-execution hold. Candidate
+   accepts the H01 research design with a hard pre-execution hold. Decision
+   0011 permits only the owner's Earthdata account/terms review. Candidate
    sources retain H01-scoped proposed roles only. Decision 0003 is a paused
    TC-only branch. When Global Foundation work is active, also read
    `docs/GLOBAL_FOUNDATION_PLAN.md`, `docs/GF4_DP_01_REVIEW_PACKAGE.md`,
@@ -47,8 +49,9 @@ Scientific accountability: Christopher Melhauser. Sole remote: `origin`
    `GF3-H01-ocean-atmosphere-sst-wind-difference-context-v0.1`, but imposes a
    hard pre-execution hold. Its candidate sources are H01-scoped proposed roles,
    not a global source or product acceptance. Do not accept provider terms or
-   credentials, retrieve data, create a cache, analyze data, claim a scientific
-   result, advance GF5, or begin peril-local D2--D7 work. The only next task is
+   credentials except as separately authorized by Decision 0011, retrieve data,
+   create a cache, analyze data, claim a scientific result, advance GF5, or
+   begin peril-local D2--D7 work. The only next task is
    to complete and obtain owner approval for
    `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, using its documentation-only owner-review,
    access, lineage, and design-lock evidence, then stop. Those records do not

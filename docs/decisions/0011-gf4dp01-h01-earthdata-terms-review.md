@@ -1,12 +1,13 @@
 # 0011 — GF4-DP-01 H01 Earthdata account and terms-review exception
 
-Status: proposed
+Status: accepted, scope-limited
 Date: 2026-08-11
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Prerequisites: Decision 0010 accepted
-Evidence snapshot: pending while proposed
-Acceptance: pending
+Evidence snapshot: `c9145ae`
+Acceptance: 2026-08-11 — Christopher Melhauser, explicit `Decision 0011:
+accept exact Earthdata account and terms-review exception` response in this task
 
 ## Context and corpus evidence
 
@@ -35,8 +36,8 @@ support, method, or execution hold.
 
 ## Proposed decision and rationale
 
-**Option A is proposed.** If and only if Christopher Melhauser explicitly
-accepts this record, he may personally create or use one Earthdata Login and
+**Option A is accepted.** Christopher Melhauser may personally create or use
+one Earthdata Login and
 review/accept only the then-current account terms required for it. The account
 must be in Christopher Melhauser's name and used only to document the future
 H01 MERRA-2 terms/access conclusion.
@@ -49,7 +50,7 @@ manifest decision.
 
 ## Validation and uncertainty consequences
 
-This proposed administrative action creates no data, analysis, association,
+This accepted administrative action creates no data, analysis, association,
 validation, or uncertainty result. It does not change the H01 restrictions:
 OISST-to-MERRA-2 independence remains `unproven`; ERA5-to-MERRA-2 remains
 structural sensitivity only; and no agreement can be called validation or
@@ -57,7 +58,7 @@ truth.
 
 ## Data licence/access consequences
 
-If accepted, this record authorizes only these owner-performed actions:
+This record authorizes only these owner-performed actions:
 
 1. create or use the named Earthdata Login and review/accept its then-current
    account terms; and
@@ -74,7 +75,7 @@ redistribution intent, stop and return the manifest to the owner as `revise`.
 
 ## Implementation boundary
 
-This proposed record authorizes no code, synthetic fixture, data-bearing
+This accepted record authorizes no code, synthetic fixture, data-bearing
 implementation, source request, cache, grid, schema, pipeline, GF5 handoff,
 or peril-local D2--D7 work. Its acceptance would be a narrow exception to the
 account/terms-review portion of Decision 0010's hold only. All other Decision
@@ -82,8 +83,6 @@ account/terms-review portion of Decision 0010's hold only. All other Decision
 reviewed execution manifest and a separate explicit owner acceptance before
 any data-bearing action.
 
-The owner may respond:
-
-```text
-Decision 0011: accept exact Earthdata account and terms-review exception | revise <named fields> | decline
-```
+Any changed scope requires a new decision record. The Earthdata account/terms
+record must be attached to the H01 execution manifest before its separate,
+complete-manifest acceptance can be requested.

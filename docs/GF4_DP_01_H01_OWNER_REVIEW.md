@@ -1,8 +1,9 @@
 # GF4-DP-01 H01 owner pre-execution review package
 
 Status: documentation-only decision aid; execution manifest remains incomplete
-and unapproved; no provider terms, credentials, request, retrieval, or analysis
-is authorized
+and unapproved; no data request, retrieval, cache, or analysis is authorized.
+Decision 0011 separately permits only the owner's Earthdata account/terms
+review.
 Date: 2026-08-11
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -13,9 +14,11 @@ Required decision artifact: [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFES
 
 This package turns the existing H01 access, lineage, and design evidence into
 one owner-review ledger. It is intended to make an eventual execution decision
-auditable, not to obtain one by implication. It neither accepts any provider
-terms nor supplies a credential, asset list, retention location, crosswalk,
-numeric threshold, or reviewer that has not actually been decided.
+auditable, not to obtain one by implication. It records owner terms decisions
+where supplied, but does not provide a credential or authorize an asset list,
+request, retrieval, cache, analysis, or execution. It does not infer a
+retention location, crosswalk, numeric threshold, or reviewer that has not
+actually been decided.
 
 Decision 0010 fixes only the context-only H01 design. The prospective study
 remains limited to 1982-01 through 2024-12 monthly OISST SST anomalies and
@@ -56,7 +59,7 @@ authorize H01 execution and do not replace an independent review.
 | Terms decision-maker | Christopher Melhauser for OISST, ERA5, and MERRA-2. | Do not delegate or accept a provider term without a dated manifest record. |
 | OISST | Approved for H01-only use, private five-year retention, no redistribution, and required attribution. | Exact asset list, production-state/as-of rule, citation/access date, and checksums remain required. |
 | ERA5 | Christopher Melhauser's existing CDS account is approved for H01-only use under the reviewed current terms, private five-year retention, no redistribution, and required attribution. | Exact current licence/attribution artifact, final-vintage rule, request, response, and checksums remain required. |
-| MERRA-2 | Retain the H01 structural-sensitivity role. Earthdata account creation is deferred. | Proposed [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) is required before account/terms review; it is not yet accepted and grants no authority. |
+| MERRA-2 | Retain the H01 structural-sensitivity role. | [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) accepts Christopher Melhauser's Earthdata account/terms review only. Account evidence remains required; no data action is authorized. |
 | Retention | `/Volumes/WD/gucm-h01/`; Christopher Melhauser only; encrypted volume and local-account permissions; raw and derived artifacts retained five years after independent review; no distribution outside the approved location. | Confirm the path and protection at execution time; record deletion confirmation when the period ends. |
 | Reporting and support | Six initial basins plus separate South Atlantic and Mediterranean; named local seas/sub-basins only when pre-registered with a documented geometry and support, otherwise named unsupported/excluded; source-native summaries, no regridding/imputation/pooling. | Draft and independently review the exact WGS84 basin/ocean-mask ledger. |
 | Time, transforms, and diagnostics | E1 1982--1996 development; T1 1997--2010 and T2 2011--2024 outer holdouts; three-month minimum purge; UTC DJF/MAM/JJA/SON strata; approved transform and same-month diagnostic families. | Attach exact implementation identifiers and quality rules. |
@@ -72,7 +75,7 @@ authorize H01 execution and do not replace an independent review.
 | Manifest section | Current evidence-backed state | What must be supplied before owner execution review | Status |
 |---|---|---|---|
 | Design identity and result boundary | H01 ID, monthly 1982--2024 interval, source-native support, vector definition, descriptive-only result classes, and exclusions are fixed. | Copy the design unchanged and identify the exact document revisions/digests. | Fixed design / manifest record still required |
-| Source, terms, access, and assets | Candidate collections, roles, terms URLs, and broad required fields are documented. No provider terms/account/credential has been accepted and no asset/request set exists. | Exact then-current terms/attribution artifacts and review date; named holder/access route; explicit permitted-use, retention, derivative/distribution decision; exact pre-submission request or asset listing; response IDs and SHA-256 plan. | Open — owner action required |
+| Source, terms, access, and assets | Candidate collections, roles, terms URLs, and broad required fields are documented. H01-only OISST/ERA5 owner terms decisions are recorded; Decision 0011 permits only the owner to record Earthdata account/terms evidence. No asset/request set exists. | Exact then-current terms/attribution artifacts and review date; named holder/access route; explicit permitted-use, retention, derivative/distribution decision; exact pre-submission request or asset listing; response IDs and SHA-256 plan. | Open — owner action required |
 | Lineage and independence | OISST-to-ERA5 and OISST-to-MERRA-2 are `unproven`; ERA5-to-MERRA-2 is structural sensitivity only. | Versioned source-to-output DAG, input/observation caveats, crosswalk/mask and transform lineage, with the restrictions preserved. | Open — record and independent review required |
 | Basin, mask, and support ledger | Required ledger fields and operator order are specified; no geometry, ocean mask, CRS/convention, source-support row, or permitted-use conclusion has been selected. | Immutable basin × ocean-mask × source-support ledger, including seasons, weights, sea-ice/error and coverage rule, crosswalk perturbations, and provenance/terms review. | Open — scientific/support decision required |
 | Blocked design and uncertainty | Forward E1/E2/E3 chronology, proposed T1/T2 folds, minimum three-month purge, transform and result-class limits are documented as proposed locks. | Exact inner split, climate-regime handling, effective-block rule, coverage criterion, resampling method, multiplicity procedure/control level, and inspectable stability/abstention thresholds. | Open — pre-registration required |

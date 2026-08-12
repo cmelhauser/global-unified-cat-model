@@ -6,8 +6,9 @@ Active branch: **`v0.0.1`**. AI collaborator: **theonlymuffinbot**.
 accepted. Decisions 0007 and 0008 accept GF1/GF2 governance only. Decision 0010
 accepts the GF4-DP-01-H01 research design with a hard pre-execution hold;
 candidate sources have proposed H01-scoped roles only, not global source or
-product acceptance. No provider terms or credentials are accepted, and no data
-retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local
+product acceptance. Owner H01-only terms decisions for OISST/ERA5 are recorded,
+and Decision 0011 permits only the owner's Earthdata account/terms review; no
+data retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local
 D2--D7 work is authorized. The next task is to complete and obtain owner
 approval for the execution manifest, then stop.
 
@@ -49,6 +50,7 @@ gate.
 | [decisions/0008-gf2-global-source-role-governance.md](decisions/0008-gf2-global-source-role-governance.md) | Accepted GF2 source-role, terms, and lineage governance only |
 | [decisions/0009-gf4dp01-package-preparation-authorization.md](decisions/0009-gf4dp01-package-preparation-authorization.md) | Scope-limited authorization to prepare the proposed GF4-DP-01 review package only |
 | [decisions/0010-gf4dp01-h01-design-acceptance.md](decisions/0010-gf4dp01-h01-design-acceptance.md) | Accepted H01 research design with a hard pre-execution hold; no execution authority |
+| [decisions/0011-gf4dp01-h01-earthdata-terms-review.md](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) | Accepted owner-only Earthdata account/terms review exception; no data action |
 | [EVIDENCE_SEARCH_MANIFEST.md](EVIDENCE_SEARCH_MANIFEST.md) | Search cutoff, screening rules, completed lanes, and known gaps |
 | [PILOT_PERIL_COMPARISON.md](PILOT_PERIL_COMPARISON.md) | Evidence-readiness comparison; TC selected for design only |
 | [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md) | Repeatable corpus discovery, screening, and quality protocol |

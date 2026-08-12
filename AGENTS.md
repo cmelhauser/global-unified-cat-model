@@ -11,9 +11,10 @@ with Christopher Melhauser. The sole code remote is `origin` →
 Last updated: 2026-08-11 (D1 TC intent retained; GF0/GF3, synthetic-only
 GF4-A, and GF1/GF2 governance accepted; Decision 0010 accepts the GF4-DP-01
 H01 research design with a hard pre-execution hold. Candidate sources have
-H01-scoped proposed roles only. An evidence-backed H01 manifest draft and
-owner-review package are available, but terms, access, retention, execution,
-GF5, and D2--D7 remain blocked.)
+H01-scoped proposed roles only. Decision 0011 accepts only Christopher
+Melhauser's Earthdata account/terms review. An evidence-backed H01 manifest
+draft and owner-review package are available, but data access, retention,
+execution, GF5, and D2--D7 remain blocked.)
 
 ## What this project is
 
@@ -53,7 +54,7 @@ stages are implemented.
 |-- docs/ai_instructions.md
 |-- docs/AGENT_HANDOFF.md          # start here for live decision state
 |-- docs/DECISION_REGISTER.md
-|-- docs/decisions/0001..0010.md   # accepted / paused owner records
+|-- docs/decisions/0001..0011.md   # accepted / paused owner records
 |-- docs/GF4_DP_01_REVIEW_PACKAGE.md
 |-- docs/GF4_DP_01_EXECUTION_MANIFEST.md   # next bounded task; incomplete
 |-- docs/GF4_DP_01_H01_OWNER_REVIEW.md
@@ -90,6 +91,7 @@ stages are implemented.
    `docs/decisions/0008-gf2-global-source-role-governance.md` →
    `docs/decisions/0009-gf4dp01-package-preparation-authorization.md` →
    `docs/decisions/0010-gf4dp01-h01-design-acceptance.md` →
+   `docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md` →
    `docs/GF4_DP_01_REVIEW_PACKAGE.md` →
    `docs/GF4_DP_01_EXECUTION_MANIFEST.md` →
    `docs/GF4_DP_01_H01_OWNER_REVIEW.md` →
@@ -101,7 +103,8 @@ stages are implemented.
    Decision 0006 permits only synthetic/no-primary-data GF4-A checks.
    Decisions 0007 and 0008 accept governance only; Decision 0009 permits
    review-package preparation; Decision 0010 accepts H01's research design
-   only, subject to a hard pre-execution hold. Candidate sources retain
+   only, subject to a hard pre-execution hold. Decision 0011 permits only the
+   owner's Earthdata account/terms review, not a data action. Candidate sources retain
    H01-scoped proposed roles and are not globally accepted. Use the owner-review
    package to obtain owner decisions, then complete and obtain owner approval
    for the execution manifest; do not infer execution authority. The companion
@@ -128,9 +131,9 @@ every in-scope peril. GF1, GF2, and GF3 governance are accepted, while Decision
 0006 authorizes only a synthetic/no-primary-data rehearsal. Decision 0010
 accepts the H01 research design with a hard pre-execution hold; its candidate
 source roles are proposed within H01 only and are not a global source or product
-acceptance. No provider terms or credentials are accepted, and no data
-retrieval, cache, analysis, scientific result, GF5 handoff, or peril D2--D7 work
-is authorized. The next bounded task is to complete and obtain owner approval
+acceptance. Decision 0011 permits only the owner's Earthdata account/terms
+review. No data retrieval, cache, analysis, scientific result, GF5 handoff, or
+peril D2--D7 work is authorized. The next bounded task is to complete and obtain owner approval
 for `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, using its companion access/lineage/
 design-lock and owner-review documents only as evidence, then stop. Every later regional or
 peril package must declare its applicable Global Context Contract and
