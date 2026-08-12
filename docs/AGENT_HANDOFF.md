@@ -17,6 +17,9 @@ The [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
 [pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) are
 documentation-only evidence for completing the manifest; they do not resolve
 terms, assets, retention, execution, or any later gate.
+The [owner pre-execution review package](GF4_DP_01_H01_OWNER_REVIEW.md)
+consolidates the remaining owner choices, but is not a terms or execution
+acceptance.
 Always trust `git status --short --branch` and the current decision register
 over a static snapshot when beginning a new task.
 
@@ -32,6 +35,7 @@ over a static snapshot when beginning a new task.
    [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md),
    [the accepted H01 research design](GF4_DP_01_REVIEW_PACKAGE.md),
    [the H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md),
+   [the H01 owner pre-execution review package](GF4_DP_01_H01_OWNER_REVIEW.md),
    [the H01 access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
    [the H01 lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md),
    [the H01 pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md),
@@ -87,7 +91,7 @@ remain behind the research and decision gates.
 | GF2 | Accepted governance | [Decision 0008](decisions/0008-gf2-global-source-role-governance.md) accepts source-role, terms, vintage, and lineage guardrails only; it selects and accepts nothing. |
 | GF3 | Accepted governance | [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md) permits no source, data, code, numerical result, or method selection. |
 | GF4-A | Accepted, scope-limited | [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) permits synthetic/no-primary-data process checks only. |
-| GF4-DP-01 | H01 research design accepted; hard pre-execution hold | [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the [H01 design](GF4_DP_01_REVIEW_PACKAGE.md), not execution. Candidate source roles are proposed within H01 only; no provider terms or credentials are accepted. The [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) records support—but do not complete—the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Obtain owner approval, then stop. |
+| GF4-DP-01 | H01 research design accepted; hard pre-execution hold | [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the [H01 design](GF4_DP_01_REVIEW_PACKAGE.md), not execution. Candidate source roles are proposed within H01 only; no provider terms or credentials are accepted. The [owner review](GF4_DP_01_H01_OWNER_REVIEW.md), [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) records support—but do not complete—the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Obtain owner approval, then stop. |
 | GF5 + peril-local D2--D7 | Deferred | Required together before any peril data retrieval, cache, grid, schema, or science implementation. |
 
 No record globally selects a reanalysis, data source or product, feature list,
@@ -122,6 +126,7 @@ accepts the [GF4-DP-01-H01 research design](GF4_DP_01_REVIEW_PACKAGE.md) with
 a hard pre-execution hold. The sole next bounded task is to complete and obtain
 owner approval for [the execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md),
 using the existing corpus, public metadata, protocols, data audits,
+[owner review](GF4_DP_01_H01_OWNER_REVIEW.md),
 [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
 [lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md),
 [pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), and the

@@ -1,12 +1,14 @@
 # GF4-DP-01 H01 execution manifest — required pre-execution template
 
-Status: evidence-backed draft; not complete or owner-approved; no provider
-access, retrieval, or analysis is authorized
+Status: evidence-backed draft with an owner pre-execution review package; not
+complete or owner-approved; no provider access, retrieval, or analysis is
+authorized
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Authority: [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
 Related design: [GF4-DP-01 H01 package](GF4_DP_01_REVIEW_PACKAGE.md)
+Owner review: [H01 owner pre-execution review package](GF4_DP_01_H01_OWNER_REVIEW.md)
 
 ## Purpose and hard boundary
 
@@ -39,6 +41,9 @@ separate accept/revise/decline decision:
   crosswalk, support, blocked-evaluation, uncertainty, reproducibility, and
   independent-review controls. It deliberately leaves owner choices and exact
   execution values unresolved.
+- [Owner pre-execution review package](GF4_DP_01_H01_OWNER_REVIEW.md): a
+  consolidated ledger of the evidence-backed state and owner decisions still
+  required. It does not complete a field or request an execution acceptance.
 
 No completed evidence memo authorizes a data request. The owner must review
 and approve the exact source, terms, access, retention, lineage, support,
@@ -48,9 +53,9 @@ reproducibility, and resource fields in this manifest before H01 can execute.
 
 | H01 role | Candidate collection/release and still-required asset/request | Final-vintage/as-of rule | Terms URL/version/date and attribution | Permitted-use, retention, derivative/distribution conclusion | Owner-authorized terms decision | Status |
 |---|---|---|---|---|---|---|
-| OISST v2.1 SST context/diagnostic | NOAA/NCEI *NOAA 0.25-degree Daily OISST, Version 2.1* (DOI `10.25921/RE9P-PT57`); future manifest must name the exact daily `sst`, error, and sea-ice assets/variables, production branch, request/listing rule, and asset identifiers for 1982-01-01 through 2024-12-31. See the [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md). | Frozen H01 study period only; exact v2.1/v2.1a/v2.1b applicability, official page snapshot, asset listing, and checksum/as-of rule remain required. | Official [metadata/use constraints](https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc%3AC01606/html) and [CDR use agreement](https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Sea_Surface_Temperature_Optimum_Interpolation/UseAgreement_01B-09.pdf) reviewed 2026-08-10; exact attribution record remains required. | `unresolved` — public discoverability and the cited agreement are not a project use, retention, derivative, or distribution conclusion. | Not requested; Christopher Melhauser only unless a later owner record delegates. | Candidate identity audited; terms, asset, retention, and access decision unresolved. |
-| ERA5 final reference context | CDS `reanalysis-era5-pressure-levels-monthly-means` (DOI `10.24381/cds.6860a573`); future manifest must name the exact final-monthly request/payload, `u_component_of_wind`/`v_component_of_wind`, 200/850-hPa fields, delivery options, and response assets for 1982-01 through 2024-12. See the [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md). | Final-only design rule; record exact final/ERA5T/`expver` evidence, CDS page snapshot, as-of cutoff, request payload, and checksums before execution. | Official [dataset](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels-monthly-means) and [CDS Terms of Use](https://cds.climate.copernicus.eu/disclaimer-privacy) reviewed 2026-08-10; exact current terms version, named account holder, and attribution remain required. | `unresolved` — displayed licence text and catalogue access do not authorize account use, retention, derivative work, or redistribution for H01. | Not requested; Christopher Melhauser only unless a later owner record delegates. | Candidate identity audited; account/terms, final-vintage, request, retention, and access decision unresolved. |
-| MERRA-2 structural sensitivity | NASA GES DISC `M2IMNPASM_5.12.4`, *MERRA-2 instM_3d_asm_Np*, Version 5.12.4 (DOI `10.5067/2E096JV59PK7`); future manifest must name exact monthly `U`/`V` 200/850-hPa assets, file semantics, reprocessing state, and asset identifiers for 1982-01 through 2024-12. See the [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md). | Frozen H01 study period only; record collection/file-specification snapshot, reprocessing/service-change status, filename/date-stream rule, and checksums before execution. | Official [collection](https://disc.gsfc.nasa.gov/datasets/M2IMNPASM_5.12.4/summary), [NASA data-use policy](https://www.earthdata.nasa.gov/engage/open-data-services-software/data-use-policy), and [Earthdata Login documentation](https://urs.earthdata.nasa.gov/documentation/what_do_i_need_to_know) reviewed 2026-08-10; collection-specific terms, attribution, and account record remain required. | `unresolved` — NASA open-data material does not itself decide exact collection/account, retention, derivative, or distribution conditions for H01. | Not requested; Christopher Melhauser only unless a later owner record delegates. | Candidate identity audited; account/terms, exact file/reprocessing, retention, and access decision unresolved. |
+| OISST v2.1 SST context/diagnostic | NOAA/NCEI *NOAA 0.25-degree Daily OISST, Version 2.1* (DOI `10.25921/RE9P-PT57`); intended future scope is global daily `sst`, error, and sea-ice fields for 1982-01-01 through 2024-12-31, retained in provider-native NetCDF only. Exact assets, production branch, listing rule, and identifiers remain required. See the [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md). | Frozen H01 study period only; exact v2.1/v2.1a/v2.1b applicability, official page snapshot, asset listing, and checksum/as-of rule remain required. | Official [metadata/use constraints](https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc%3AC01606/html) and [CDR use agreement](https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Sea_Surface_Temperature_Optimum_Interpolation/UseAgreement_01B-09.pdf) reviewed by owner 2026-08-11; exact attribution record remains required. | Owner decision 2026-08-11: H01-only use, private five-year retention, no redistribution, and required attribution. Exact asset/retention record remains required. | Christopher Melhauser. | Terms intent recorded; exact asset, production-state, attribution, retention evidence, and access record unresolved. |
+| ERA5 final reference context | CDS `reanalysis-era5-pressure-levels-monthly-means` (DOI `10.24381/cds.6860a573); intended future scope is global final monthly `u_component_of_wind`/`v_component_of_wind` at 200/850 hPa for 1982-01 through 2024-12, retained in provider-native GRIB only. Exact final-monthly request/payload and response assets remain required. See the [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md). | Final-only design rule; record exact final/ERA5T/`expver` evidence, CDS page snapshot, as-of cutoff, request payload, and checksums before execution. | Official [dataset](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels-monthly-means) and [CDS Terms of Use](https://cds.climate.copernicus.eu/disclaimer-privacy) reviewed by owner 2026-08-11; exact current licence/attribution artifact remains required. | Owner decision 2026-08-11: H01-only use under the reviewed current terms, private five-year retention, no redistribution, and required attribution. | Christopher Melhauser, existing CDS account. | Terms intent and named holder recorded; exact licence/attribution evidence, final-vintage rule, request, response, checksum, and retention record unresolved. |
+| MERRA-2 structural sensitivity | NASA GES DISC `M2IMNPASM_5.12.4`, *MERRA-2 instM_3d_asm_Np*, Version 5.12.4 (DOI `10.5067/2E096JV59PK7`); intended future scope is global monthly `U`/`V` at 200/850 hPa for 1982-01 through 2024-12, retained in provider-native NetCDF only. Exact assets/file semantics/reprocessing state remain required. See the [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md). | Frozen H01 study period only; record collection/file-specification snapshot, reprocessing/service-change status, filename/date-stream rule, and checksums before execution. | Official [collection](https://disc.gsfc.nasa.gov/datasets/M2IMNPASM_5.12.4/summary), [NASA data-use policy](https://www.earthdata.nasa.gov/engage/open-data-services-software/data-use-policy), and [Earthdata Login documentation](https://urs.earthdata.nasa.gov/documentation/what_do_i_need_to_know) reviewed 2026-08-10; collection-specific terms, attribution, and account record remain required. | `unresolved` — retain the structural-sensitivity role. Proposed [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) would permit owner account/terms review only if separately accepted. | Christopher Melhauser; Earthdata account not yet created. | Account/terms, exact file/reprocessing, permitted use, retention, and access decision unresolved. |
 
 ## 2. Provenance and lineage
 
@@ -78,9 +83,34 @@ exact manifest values are supplied, independently reviewed, and accepted.
   climate-regime treatment, and effective-block threshold are fixed.
 - [ ] Seasonal/anomaly/trend policy, diagnostic family, null/comparator,
   multiplicity control, resampling, production-era sensitivity, and abstention
-  rule are fixed.
+rule are fixed.
 - [ ] The result boundary remains descriptive/context-only and excludes peril
   endpoints, prediction, causation, validation, and generation.
+
+### Owner-recorded pre-registration values
+
+The following are recorded in the [owner review package](GF4_DP_01_H01_OWNER_REVIEW.md)
+and must be copied into the exact ledger/method records before execution:
+
+- reporting scope: six core basins plus separate South Atlantic and
+  Mediterranean; other named local seas/sub-basins require documented geometry
+  and support or are named unsupported/excluded;
+- source-native support only; no regridding, imputation, or pooling; 90% valid
+  fractional-ocean-area threshold for every region × source path × month;
+- UTC `DJF`, `MAM`, `JJA`, and `SON` strata; E1 1982--1996 development, T1
+  1997--2010, T2 2011--2024, and a minimum three-month purge/embargo;
+- raw, development-only season-adjusted, and development-only linearly
+  detrended transform family; same-month Pearson primary, Spearman robustness,
+  and magnitude secondary diagnostic;
+- FDR `q=0.05`; complete 12-month calendar-year block resampling; at least 12
+  eligible season-years and 10 effective blocks; `0.20` temporal and `0.15`
+  source/crosswalk correlation tolerances; and
+- fractional-overlap baseline plus centroid and full-cell-containment
+  crosswalk sensitivities.
+
+Those choices do not replace the still-required exact WGS84 basin/ocean-mask
+ledger, quality/sea-ice field semantics, method identifiers, and independent
+review.
 
 ## 4. Reproducibility, retention, and resource lock
 
@@ -99,6 +129,23 @@ checks below.
 - [ ] A synthetic sparse-safety rehearsal passed without a dense global cube.
 - [ ] An independent reproducibility reviewer is named and accepts the review
   plan.
+
+### Owner-recorded operational values
+
+- Approved retention location: `/Volumes/WD/gucm-h01/`; Christopher Melhauser
+  only; encrypted volume and local-account permissions; retain raw and derived
+  artifacts for five years after independent review; no distribution outside
+  the approved location.
+- Proposed execution envelope: 250 GiB external-storage cap, one worker,
+  2 GiB memory ceiling, one UTC day at a time for OISST, one monthly slice at a
+  time for ERA5/MERRA-2, and a 10 GiB intermediate-footprint ceiling. Any
+  breach is a stop, not an automatic enlargement.
+- Environment policy: at each manifest revision, resolve the then-current
+  latest compatible Micromamba, Python, and required libraries; verify the
+  synthetic rehearsal; then pin the dated, platform-specific lock immutably.
+  An upgrade requires a new reviewed manifest revision.
+- GF4-A synthetic rehearsal is owner-approved under Decision 0006 but has not
+  yet been implemented or passed. The independent reviewer remains pending.
 
 ## 5. Owner execution decision
 

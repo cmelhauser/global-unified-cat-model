@@ -8,12 +8,12 @@ pseudonym **theonlymuffinbot**. Scientific direction and accountability remain
 with Christopher Melhauser. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
-Last updated: 2026-08-10 (D1 TC intent retained; GF0/GF3, synthetic-only
+Last updated: 2026-08-11 (D1 TC intent retained; GF0/GF3, synthetic-only
 GF4-A, and GF1/GF2 governance accepted; Decision 0010 accepts the GF4-DP-01
 H01 research design with a hard pre-execution hold. Candidate sources have
-H01-scoped proposed roles only. An evidence-backed H01 manifest draft is
-available, but terms, access, retention, execution, GF5, and D2--D7 remain
-blocked.)
+H01-scoped proposed roles only. An evidence-backed H01 manifest draft and
+owner-review package are available, but terms, access, retention, execution,
+GF5, and D2--D7 remain blocked.)
 
 ## What this project is
 
@@ -56,6 +56,7 @@ stages are implemented.
 |-- docs/decisions/0001..0010.md   # accepted / paused owner records
 |-- docs/GF4_DP_01_REVIEW_PACKAGE.md
 |-- docs/GF4_DP_01_EXECUTION_MANIFEST.md   # next bounded task; incomplete
+|-- docs/GF4_DP_01_H01_OWNER_REVIEW.md
 |-- docs/GF4_DP_01_H01_ACCESS_AUDIT.md
 |-- docs/GF4_DP_01_H01_LINEAGE_AUDIT.md
 |-- docs/GF4_DP_01_H01_EXECUTION_DESIGN.md
@@ -91,6 +92,7 @@ stages are implemented.
    `docs/decisions/0010-gf4dp01-h01-design-acceptance.md` →
    `docs/GF4_DP_01_REVIEW_PACKAGE.md` →
    `docs/GF4_DP_01_EXECUTION_MANIFEST.md` →
+   `docs/GF4_DP_01_H01_OWNER_REVIEW.md` →
    `docs/GF4_DP_01_H01_ACCESS_AUDIT.md` →
    `docs/GF4_DP_01_H01_LINEAGE_AUDIT.md` →
    `docs/GF4_DP_01_H01_EXECUTION_DESIGN.md` →
@@ -100,11 +102,12 @@ stages are implemented.
    Decisions 0007 and 0008 accept governance only; Decision 0009 permits
    review-package preparation; Decision 0010 accepts H01's research design
    only, subject to a hard pre-execution hold. Candidate sources retain
-   H01-scoped proposed roles and are not globally accepted. Complete and obtain
-   owner approval for the execution manifest, then stop; do not infer execution
-   authority. The three companion audits/lock document evidence only and do not
-   accept terms, credentials, assets, retention, or execution. Decision 0003
-   is a paused TC-only branch. Before proposing any
+   H01-scoped proposed roles and are not globally accepted. Use the owner-review
+   package to obtain owner decisions, then complete and obtain owner approval
+   for the execution manifest; do not infer execution authority. The companion
+   audits/lock and owner-review documents do not accept terms, credentials,
+   assets, retention, or execution. Decision 0003 is a paused TC-only branch.
+   Before proposing any
    GF4-DP review or regional/peril work, also read
    `docs/GLOBAL_FOUNDATION_PLAN.md`, `docs/GF4_DP_01_REVIEW_PACKAGE.md`,
    `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, `docs/PERIL_DEPENDENCY_MAP.md`, and,
@@ -129,7 +132,7 @@ acceptance. No provider terms or credentials are accepted, and no data
 retrieval, cache, analysis, scientific result, GF5 handoff, or peril D2--D7 work
 is authorized. The next bounded task is to complete and obtain owner approval
 for `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, using its companion access/lineage/
-design-lock documents only as evidence, then stop. Every later regional or
+design-lock and owner-review documents only as evidence, then stop. Every later regional or
 peril package must declare its applicable Global Context Contract and
 dependency-map boundaries. Only GF5 plus a compatible accepted D2--D7 package
 authorizes a peril science implementation.

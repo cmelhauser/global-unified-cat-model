@@ -8,6 +8,15 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Recorded the owner-approved H01 terms intent, retention, regionalization,
+  statistical, resource, and environment choices in the execution-manifest
+  evidence. Added proposed Decision 0011 for a narrow Earthdata account/terms
+  review only; it is not accepted and cannot authorize a data action.
+- Prepared an H01 owner pre-execution review package that consolidates the
+  evidence-backed manifest state, refreshed official-source references, and
+  the explicit owner choices still needed before an execution decision can be
+  requested. It accepts no provider terms, account, data access, retention, or
+  H01 execution.
 - Locked agent-context docs to the live Decision 0001--0010 / H01 state:
   expanded `AGENTS.md` layout for H01 artifacts and tightened
   `scripts/check_policy_consistency.py` so CI fails if those decision records
