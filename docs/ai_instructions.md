@@ -1,7 +1,9 @@
 # AI Instructions — GUCM-H v0.0.1
 
-**AI collaborator identity:** Credit all AI work as **theonlymuffinbot**.
-Scientific accountability: Christopher Melhauser. Sole remote: `origin`
+**Project identities:** Credit scientific direction and accountability to
+**Christopher Melhauser**. Credit all AI work as **theonlymuffinbot**.
+Christopher Melhauser is the sole copyright and legal rights holder;
+theonlymuffinbot has no legal claim. Sole remote: `origin`
 (`cmelhauser/global-unified-cat-model`). See `docs/GIT_REMOTES.md`.
 
 ## Always do

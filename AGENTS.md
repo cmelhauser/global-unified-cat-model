@@ -3,9 +3,10 @@
 For AI agents and developers. Read this before touching code, docs, pipeline
 state, or git.
 
-**AI collaborator identity:** All AI collaboration is credited under the
-pseudonym **theonlymuffinbot**. Scientific direction and accountability remain
-with Christopher Melhauser. The sole code remote is `origin` →
+**Project identities:** Scientific direction and accountability remain with
+**Christopher Melhauser**. All AI collaboration is credited under the
+pseudonym **theonlymuffinbot**. Christopher Melhauser is the sole copyright and
+legal rights holder; theonlymuffinbot has no legal claim. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
 Last reviewed: 2026-08-12 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)

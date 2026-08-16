@@ -12,6 +12,7 @@
 
 ## Checklist
 
+- [ ] Contributor and AI-collaboration attribution is accurate; see [`AUTHORS.md`](../AUTHORS.md)
 - [ ] `./scripts/quality_gate.sh` passed (same steps as GitHub Actions CI)
 - [ ] Docs/agent files synchronized (`AGENTS.md`, `docs/ai_instructions.md`, …)
 - [ ] Did **not** use `--no-verify`

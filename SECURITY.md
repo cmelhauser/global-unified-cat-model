@@ -15,7 +15,12 @@ Primary surfaces:
 - **Serialized artifacts** — do not load untrusted pickle/joblib.
 - **Dependencies** — prefer pinned, reproducible environments.
 
-Email: **christopher.melhauser@gmail.com**
+Project owner: **Christopher Melhauser** — **christopher.melhauser@gmail.com**
+
+AI collaborator identity: **theonlymuffinbot** — **theonlymuffinbot@outlook.com**
+
+Email: **christopher.melhauser@gmail.com**. For attribution or AI-collaboration
+questions, email **theonlymuffinbot@outlook.com**.
 
 Include description, reproduction steps, impact, and optional fix. Response
 within 5 business days. Do not open a public GitHub issue for security bugs.

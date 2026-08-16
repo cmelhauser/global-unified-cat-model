@@ -2,8 +2,10 @@
   "title": "Global Unified Catastrophe Hazard Model (GUCM-H)",
   "version": "0.0.1",
   "creators": [
-    {"name": "Melhauser, Christopher", "orcid": "0009-0000-4234-5419"},
-    {"name": "theonlymuffinbot", "affiliation": "AI collaborator pseudonym"}
+    {"name": "Melhauser, Christopher", "orcid": "0009-0000-4234-5419", "email": "christopher.melhauser@gmail.com"}
+  ],
+  "contributors": [
+    {"name": "theonlymuffinbot", "type": "Other", "affiliation": "AI collaborator pseudonym", "email": "theonlymuffinbot@outlook.com"}
   ],
   "keywords": [
     "catastrophe model",

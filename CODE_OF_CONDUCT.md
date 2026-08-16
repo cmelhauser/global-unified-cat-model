@@ -49,7 +49,9 @@ an individual is officially representing the community in public spaces.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the project maintainer at christopher.melhauser@gmail.com. All
+reported to the project maintainer, Christopher Melhauser, at
+christopher.melhauser@gmail.com. Attribution and AI-collaboration questions
+may also be sent to theonlymuffinbot at theonlymuffinbot@outlook.com. All
 complaints will be reviewed and investigated promptly and fairly.
 
 ## Attribution

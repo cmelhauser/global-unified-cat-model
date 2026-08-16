@@ -1,7 +1,18 @@
 ## Contributing to GUCM-H
 
-Active development branch: **`v0.0.1`**. AI collaborator: **theonlymuffinbot**.
-Sole remote: `origin` → `cmelhauser/global-unified-cat-model`.
+Active development branch: **`v0.0.1`**. Project owner and scientific
+accountability: **Christopher Melhauser**. AI collaborator:
+**theonlymuffinbot**. Sole remote: `origin` →
+`cmelhauser/global-unified-cat-model`.
+
+Contributions and AI-assisted work are attributed to the identity that
+performed them: Christopher Melhauser for owner/scientific work and
+theonlymuffinbot for AI collaboration. Christopher Melhauser alone holds
+copyright and legal rights; theonlymuffinbot receives attribution only. See
+[`AUTHORS.md`](AUTHORS.md).
+
+Contact: Christopher Melhauser (`christopher.melhauser@gmail.com`) or
+theonlymuffinbot (`theonlymuffinbot@outlook.com`).
 
 ### Branch workflow
 
