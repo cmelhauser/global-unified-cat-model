@@ -5,8 +5,9 @@ state, or git.
 
 **Project identities:** Scientific direction and accountability remain with
 **Christopher Melhauser**. All AI collaboration is credited under the
-pseudonym **theonlymuffinbot**. Christopher Melhauser is the sole copyright and
-legal rights holder; theonlymuffinbot has no legal claim. The sole code remote is `origin` →
+pseudonym **theonlymuffinbot**. The original repository code and documentation
+are dedicated to the public domain under The Unlicense; courtesy credit is
+requested but not legally required. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
 Last reviewed: 2026-08-12 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)

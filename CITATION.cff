@@ -16,7 +16,7 @@ authors:
     email: christopher.melhauser@gmail.com
   - name: "theonlymuffinbot"
     email: theonlymuffinbot@outlook.com
-license: MIT
+license: Unlicense
 repository-code: "https://github.com/cmelhauser/global-unified-cat-model"
 keywords:
   - catastrophe model
