@@ -5,6 +5,11 @@ retains scientific authority for scope, methods, citations, release, and
 credentials. This model is designed for parallel investigation with controlled
 integration, not parallel editing of the same scientific decision.
 
+Theonlymuffinbot is a composite collaboration identity spanning Anthropic
+Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. Use the
+[manuscript attribution statement](MANUSCRIPT_ATTRIBUTION.md) when documenting
+AI-assisted publications or reports.
+
 ## Work lanes
 
 | Lane | Parallel work | Shared write boundary | Completion evidence |

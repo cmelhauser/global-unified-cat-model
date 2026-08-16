@@ -88,6 +88,11 @@ over a static snapshot when beginning a new task.
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
 
+For manuscript and report attribution, `theonlymuffinbot` means the composite
+AI collaboration spanning Anthropic Claude Opus 5, OpenAI GPT-5.6 Terra and
+Sol, and xAI Grok 4.5 models. Use the [reusable attribution statement](MANUSCRIPT_ATTRIBUTION.md);
+Christopher Melhauser remains the scientific/accountability identity.
+
 The repository provides a quality gate and CI workflow, but a historical green
 result is not evidence for the current SHA. Verify the current branch's local
 gate and CI status before relying on it. Neither result authorizes choosing a

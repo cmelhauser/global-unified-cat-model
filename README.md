@@ -12,6 +12,10 @@ no exposure, vulnerability, or financial loss.
 **Project owner:** Christopher Melhauser · **AI collaborator:**
 theonlymuffinbot
 
+`theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
+Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
+publication wording, see [`docs/MANUSCRIPT_ATTRIBUTION.md`](docs/MANUSCRIPT_ATTRIBUTION.md).
+
 > The v0.0.1 baseline is research-first: it starts from a curated corpus and
 > decision plan before pipeline science lands.
 > See [`docs/PLAN.md`](docs/PLAN.md),

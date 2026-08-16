@@ -10,6 +10,11 @@ are dedicated to the public domain under The Unlicense; courtesy credit is
 requested but not legally required. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
+`theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
+Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
+manuscripts and reports, use `docs/MANUSCRIPT_ATTRIBUTION.md`. Christopher
+Melhauser remains the scientific/accountability identity.
+
 Last reviewed: 2026-08-12 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)
 passed; no decision gate changed).
 

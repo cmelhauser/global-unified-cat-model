@@ -6,6 +6,11 @@ Original repository code and documentation are dedicated to the public domain
 under The Unlicense; courtesy credit is requested but not legally required. Sole remote: `origin`
 (`cmelhauser/global-unified-cat-model`). See `docs/GIT_REMOTES.md`.
 
+`theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
+Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. Use
+`docs/MANUSCRIPT_ATTRIBUTION.md` for publication wording; do not describe the
+AI systems as holding scientific authority, copyright, or legal rights.
+
 ## Always do
 
 1. Read `README.md`, `AGENTS.md`, `docs/AGENT_HANDOFF.md`, accepted

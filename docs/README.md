@@ -22,6 +22,7 @@ gate.
 | Doc | Role |
 |-----|------|
 | [PLAN.md](PLAN.md) | Master build plan (start here for strategy) |
+| [MANUSCRIPT_ATTRIBUTION.md](MANUSCRIPT_ATTRIBUTION.md) | Reusable manuscript/report attribution and composite AI model-provenance statement |
 | [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md) | GF0 sequence; accepted GF1/GF2/GF3 governance and GF4-A; H01 design is under a pre-execution hold |
 | [GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the H01 design decision |
 | [GF4_DP_01_REVIEW_PACKAGE.md](GF4_DP_01_REVIEW_PACKAGE.md) | Accepted H01 research design; candidate sources retain H01-scoped proposed roles only |
