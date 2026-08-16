@@ -2,8 +2,8 @@
 
 **Project identities:** Credit scientific direction and accountability to
 **Christopher Melhauser**. Credit all AI work as **theonlymuffinbot**.
-Christopher Melhauser is the sole copyright and legal rights holder;
-theonlymuffinbot has no legal claim. Sole remote: `origin`
+Original repository code and documentation are dedicated to the public domain
+under The Unlicense; courtesy credit is requested but not legally required. Sole remote: `origin`
 (`cmelhauser/global-unified-cat-model`). See `docs/GIT_REMOTES.md`.
 
 ## Always do
