@@ -9,7 +9,8 @@ An open, AI-first, research-driven **global multi-peril catastrophe hazard modul
 built only from free public NWP/reanalysis and observational data. Hazard-only —
 no exposure, vulnerability, or financial loss.
 
-**Active development branch:** `v0.0.1` · **AI collaborator:** `theonlymuffinbot`
+**Project owner:** Christopher Melhauser · **AI collaborator:**
+theonlymuffinbot
 
 > The v0.0.1 baseline is research-first: it starts from a curated corpus and
 > decision plan before pipeline science lands.
@@ -161,4 +162,7 @@ the platform boundary, and how to create a new lock.
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 Christopher Melhauser and theonlymuffinbot.
+MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 Christopher Melhauser.
+theonlymuffinbot is credited for AI collaboration only and has no legal claim
+to the repository. See [`AUTHORS.md`](AUTHORS.md) for contribution and
+attribution guidance.
