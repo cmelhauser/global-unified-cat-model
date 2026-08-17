@@ -98,7 +98,7 @@ warn_unused_ignores = true
 
 [tool.coverage.run]
 source = ["scripts", "run_pipeline"]
-branch = false
+branch = true
 
 [tool.coverage.report]
 fail_under = 100
