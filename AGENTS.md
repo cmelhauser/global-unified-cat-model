@@ -54,7 +54,7 @@ stages are implemented.
 | 6 | Sole remote: **`origin`** (`cmelhauser/global-unified-cat-model`). See `docs/GIT_REMOTES.md`. |
 | 7 | Credit AI work as **theonlymuffinbot**. |
 | 8 | Before every commit: `./scripts/quality_gate.sh`. No `--no-verify` unless user orders it. |
-| 9 | Keep **100%** statement coverage on `scripts/` + `run_pipeline.py` and on `gucm_aws` + `run_pipeline_aws.py`, and keep `mypy` clean on both. |
+| 9 | Keep **100%** statement *and branch* coverage on `scripts/` + `run_pipeline.py` and on `gucm_aws` + `run_pipeline_aws.py`, and keep `mypy` clean on both. |
 | 10 | Update tests + docs in the same change. Sync `AGENTS.md` / `docs/ai_instructions.md`. |
 | 11 | Research corpus first: do not invent shared/global or peril science without citing corpus entries in `docs/literature_review.md` / `docs/research_corpus/`. |
 | 12 | Physics → statistics → ML. ML requires baseline, OOS validation, tolerance, OOD detector, fallback. |

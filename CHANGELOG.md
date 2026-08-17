@@ -32,6 +32,12 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Strengthened the coverage gate from statement-only to statement *and* branch
+  coverage on both suites, and added the test for the one conditional path this
+  exposed (release-metadata checks were skipped without failing when the
+  packaged version was unparseable). Both suites remain at 100%.
+- Restricted the CI workflow's `GITHUB_TOKEN` to `contents: read`; the workflow
+  only reads the checkout and publishes nothing.
 - Enforced the previously declared but unexecuted static type check: fixed a
   latent `mypy` error in `scripts/gf4a_synthetic_rehearsal.py`, added `mypy` to
   `./scripts/quality_gate.sh` and CI, and pinned `mypy==2.3.0` to the version

@@ -29,8 +29,8 @@ theonlymuffinbot (`theonlymuffinbot@outlook.com`).
 ```
 
 That script mirrors GitHub Actions CI: policy/docs consistency, syntax check,
-ruff lint/format, mypy static type check, 100% coverage on the substrate + AWS
-stub, and dry-runs.
+ruff lint/format, mypy static type check, 100% statement and branch coverage on
+the substrate + AWS stub, and dry-runs.
 Do not use `--no-verify` unless the maintainer explicitly orders it.
 
 For an additional local guard after installing the development dependencies, run
@@ -41,7 +41,7 @@ the full quality gate before a commit.
 
 - Target `v0.0.1` for ongoing work (or `main` when stabilizing a release)
 - Sync `AGENTS.md` / `docs/ai_instructions.md` / touched docs
-- Keep 100% coverage gates
+- Keep the 100% statement and branch coverage gates
 - No paywalled data, vulnerability/loss modules, or seismic perils
 
 See `docs/PLAN.md` for scientific sequencing (research corpus before stages).

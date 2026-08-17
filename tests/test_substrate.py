@@ -189,6 +189,18 @@ def test_policy_detects_release_metadata_version_drift(tmp_path: Path):
     assert collect_release_metadata_version_errors(tmp_path, "0.0.1") == []
 
 
+def test_policy_reports_version_mismatch_when_pyproject_version_is_unreadable(tmp_path: Path):
+    """An unparseable packaged version must fail loudly, not skip the release checks."""
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts/_config.py").write_text('MODEL_VERSION = "0.0.1"\n', encoding="utf-8")
+    (tmp_path / "pyproject.toml").write_text('[project]\nname = "x"\n', encoding="utf-8")
+    (tmp_path / "CITATION.cff").write_text("version: 9.9.9\n", encoding="utf-8")
+
+    errors = collect_errors(tmp_path)
+    assert "MODEL_VERSION and pyproject.toml version must match" in errors
+    assert not any("version must match pyproject.toml version" in e for e in errors)
+
+
 def test_build_parser():
     p = run_pipeline.build_parser()
     ns = p.parse_args(["--dry-run", "--from", "0"])

@@ -3,6 +3,10 @@ name: CI
 # Research-first substrate (v0.0.1): docs/policy + thin Python bootstrap.
 # Keep this workflow aligned with ./scripts/quality_gate.sh.
 
+# CI only reads the checkout; it publishes nothing and needs no write scope.
+permissions:
+  contents: read
+
 on:
   push:
     branches:
