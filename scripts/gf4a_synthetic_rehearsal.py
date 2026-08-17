@@ -204,11 +204,10 @@ def validate_control_record(record: Mapping[str, object]) -> None:
         raise ValueError(f"synthetic control record is missing: {', '.join(missing)}")
     if record["synthetic_only"] is not True or record["no_dense_allocation"] is not True:
         raise ValueError("control record must explicitly prohibit non-synthetic or dense work")
-    if any(
-        not isinstance(record[field], str) or not record[field].startswith("synthetic-")
-        for field in REQUIRED_CONTEXT_FIELD_GROUPS
-    ):
-        raise ValueError("context field groups must be explicitly synthetic")
+    for field in REQUIRED_CONTEXT_FIELD_GROUPS:
+        value = record[field]
+        if not isinstance(value, str) or not value.startswith("synthetic-"):
+            raise ValueError("context field groups must be explicitly synthetic")
 
 
 def control_digest(record: Mapping[str, object]) -> str:

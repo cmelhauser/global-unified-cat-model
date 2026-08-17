@@ -10,6 +10,7 @@ from scripts.check_policy_consistency import (
     collect_corpus_index_errors,
     collect_errors,
     collect_local_markdown_link_errors,
+    collect_release_metadata_version_errors,
 )
 from scripts.check_policy_consistency import main as policy_main
 
@@ -170,6 +171,22 @@ def test_policy_detects_problems(tmp_path: Path):
     errs = collect_errors(tmp_path)
     assert any("missing required phrase" in e for e in errs)
     assert any("must match" in e for e in errs)
+
+
+def test_policy_detects_release_metadata_version_drift(tmp_path: Path):
+    """Citation and archive metadata must not drift from the packaged version."""
+    assert collect_release_metadata_version_errors(tmp_path, "0.0.1") == []
+
+    (tmp_path / "CITATION.cff").write_text("version: 9.9.9\n", encoding="utf-8")
+    (tmp_path / ".zenodo.json").write_text('{"version": "9.9.9"}\n', encoding="utf-8")
+    assert collect_release_metadata_version_errors(tmp_path, "0.0.1") == [
+        "CITATION.cff: version must match pyproject.toml version '0.0.1'",
+        ".zenodo.json: version must match pyproject.toml version '0.0.1'",
+    ]
+
+    (tmp_path / "CITATION.cff").write_text("version: 0.0.1\n", encoding="utf-8")
+    (tmp_path / ".zenodo.json").write_text('{"version": "0.0.1"}\n', encoding="utf-8")
+    assert collect_release_metadata_version_errors(tmp_path, "0.0.1") == []
 
 
 def test_build_parser():

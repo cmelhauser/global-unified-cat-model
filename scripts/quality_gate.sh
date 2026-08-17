@@ -39,24 +39,28 @@ if [[ "${QUALITY_GATE_FORCE:-}" != "1" && -f "$STAMP_FILE" ]]; then
 fi
 
 echo "════════════════════════════════════════════════════════════"
-echo " Quality gate (mirrors CI) — policy, lint, coverage, dry-run"
+echo " Quality gate (mirrors CI) — policy, lint, types, coverage, dry-run"
 echo "════════════════════════════════════════════════════════════"
 
 echo ""
-echo "[1/7] Policy / documentation consistency"
+echo "[1/8] Policy / documentation consistency"
 "$PYTHON" scripts/check_policy_consistency.py
 
 echo ""
-echo "[2/7] Syntax check (compileall)"
+echo "[2/8] Syntax check (compileall)"
 "$PYTHON" -m compileall -q run_pipeline.py scripts aws/run_pipeline_aws.py aws/gucm_aws
 
 echo ""
-echo "[3/7] Ruff lint and format"
+echo "[3/8] Ruff lint and format"
 "$PYTHON" -m ruff check .
 "$PYTHON" -m ruff format --check .
 
 echo ""
-echo "[4/7] Unit tests + 100% coverage (scripts + run_pipeline)"
+echo "[4/8] Static type check (mypy)"
+"$PYTHON" -m mypy run_pipeline.py scripts aws/run_pipeline_aws.py aws/gucm_aws
+
+echo ""
+echo "[5/8] Unit tests + 100% coverage (scripts + run_pipeline)"
 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
   "$PYTHON" -m pytest -q tests -p pytest_cov \
   -m "not integration and not regression and not slow" \
@@ -65,7 +69,7 @@ OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
   --cov-fail-under=100
 
 echo ""
-echo "[5/7] AWS adapter tests + 100% coverage"
+echo "[6/8] AWS adapter tests + 100% coverage"
 PYTHONPATH=aws OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
   "$PYTHON" -m pytest -q aws/tests -m 'not localstack' \
   -p pytest_cov \
@@ -74,11 +78,11 @@ PYTHONPATH=aws OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
   --cov-fail-under=100
 
 echo ""
-echo "[6/7] Pipeline dry-run"
+echo "[7/8] Pipeline dry-run"
 "$PYTHON" run_pipeline.py --dry-run
 
 echo ""
-echo "[7/7] AWS adapter dry-run"
+echo "[8/8] AWS adapter dry-run"
 PYTHONPATH=aws "$PYTHON" aws/run_pipeline_aws.py --dry-run
 
 current_stamp > "$STAMP_FILE"

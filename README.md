@@ -22,7 +22,8 @@ publication wording, see [`docs/MANUSCRIPT_ATTRIBUTION.md`](docs/MANUSCRIPT_ATTR
 > [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and
 > [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md).
 
-Documentation and handoffs were consistency-reviewed on 2026-08-12; see the
+Documentation, handoffs, licensing, and release metadata were
+consistency-reviewed on 2026-08-17; see the
 [review record](docs/DOCUMENTATION_REVIEW.md). That review did not change any
 H01 or scientific authorization.
 

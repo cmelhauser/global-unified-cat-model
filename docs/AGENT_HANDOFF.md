@@ -28,7 +28,7 @@ A dated macOS ARM64 [development environment lock](ENVIRONMENT_LOCK.md) is
 available. It is an engineering reproducibility control only and does not
 complete the H01 manifest or change the pre-execution hold.
 This handoff and its linked live-state documents were consistency-reviewed on
-2026-08-12; see [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md). The review
+2026-08-17; see [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md). The review
 does not remove any owner gate.
 Always trust `git status --short --branch` and the current decision register
 over a static snapshot when beginning a new task.

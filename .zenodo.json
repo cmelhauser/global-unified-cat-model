@@ -1,6 +1,8 @@
 {
   "title": "Global Unified Catastrophe Hazard Model (GUCM-H)",
   "version": "0.0.1",
+  "description": "An open, AI-first global multi-peril catastrophe hazard module built from free public NWP/reanalysis and observational data. Hazard-only; research-corpus-led.",
+  "notes": "theonlymuffinbot is a composite AI collaboration identity spanning Anthropic Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models; see docs/MANUSCRIPT_ATTRIBUTION.md. Scientific direction and accountability remain with Christopher Melhauser.",
   "creators": [
     {"name": "Melhauser, Christopher", "orcid": "0009-0000-4234-5419", "email": "christopher.melhauser@gmail.com"}
   ],

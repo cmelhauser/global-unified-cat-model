@@ -15,8 +15,9 @@ Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
 manuscripts and reports, use `docs/MANUSCRIPT_ATTRIBUTION.md`. Christopher
 Melhauser remains the scientific/accountability identity.
 
-Last reviewed: 2026-08-12 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)
-passed; no decision gate changed).
+Last reviewed: 2026-08-17 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)
+passed; changelog, licensing/attribution guards, release metadata, and the
+static type check were corrected; no decision gate changed).
 
 Last state update: 2026-08-11 (D1 TC intent retained; GF0/GF3, synthetic-only
 GF4-A, and GF1/GF2 governance accepted; the [GF4-A control rehearsal](docs/GF4_A_SYNTHETIC_REHEARSAL.md)
@@ -53,7 +54,7 @@ stages are implemented.
 | 6 | Sole remote: **`origin`** (`cmelhauser/global-unified-cat-model`). See `docs/GIT_REMOTES.md`. |
 | 7 | Credit AI work as **theonlymuffinbot**. |
 | 8 | Before every commit: `./scripts/quality_gate.sh`. No `--no-verify` unless user orders it. |
-| 9 | Keep **100%** statement coverage on `scripts/` + `run_pipeline.py` and on `gucm_aws` + `run_pipeline_aws.py`. |
+| 9 | Keep **100%** statement coverage on `scripts/` + `run_pipeline.py` and on `gucm_aws` + `run_pipeline_aws.py`, and keep `mypy` clean on both. |
 | 10 | Update tests + docs in the same change. Sync `AGENTS.md` / `docs/ai_instructions.md`. |
 | 11 | Research corpus first: do not invent shared/global or peril science without citing corpus entries in `docs/literature_review.md` / `docs/research_corpus/`. |
 | 12 | Physics → statistics → ML. ML requires baseline, OOS validation, tolerance, OOD detector, fallback. |
@@ -63,6 +64,12 @@ stages are implemented.
 
 ```text
 |-- AGENTS.md
+|-- LICENSE                        # The Unlicense public-domain dedication
+|-- AUTHORS.md                     # courtesy credit; not a legal condition of reuse
+|-- CITATION.cff                   # citation metadata (version tracks pyproject.toml)
+|-- .zenodo.json                   # archive metadata (version tracks pyproject.toml)
+|-- CHANGELOG.md
+|-- docs/MANUSCRIPT_ATTRIBUTION.md # reusable AI model-provenance statement
 |-- docs/PLAN.md
 |-- docs/ai_instructions.md
 |-- docs/AGENT_HANDOFF.md          # start here for live decision state

@@ -3,20 +3,21 @@
 Review status: passed — documentation and handoff consistency only; no
 scientific or data-execution gate changed
 
-Reviewed: 2026-08-12
+Reviewed: 2026-08-17 (supersedes the 2026-08-12 review)
 
 AI contributor: theonlymuffinbot
 
-Reviewed published baseline: `07b017f6920c11513e84faca32e986f175f1bc1a`
+Reviewed published baseline: `33e36988ea3f9cdf05cbb2d9c1cc269338de574a`
 
 ## Scope
 
 This review checked the tracked README, agent instructions, handoffs, decision
-register, H01 execution documents, reproducibility notes, and CI comments
-against the accepted Decision 0001--0011 state and the current repository
-contents. It verifies documentation integrity and navigation; it does not
-re-review provider terms, create an Earthdata account, inspect an account,
-request or retrieve data, or make a scientific conclusion.
+register, H01 execution documents, reproducibility notes, licensing and
+attribution records, release metadata, and CI/quality-gate definitions against
+the accepted Decision 0001--0011 state and the current repository contents. It
+verifies documentation integrity and navigation; it does not re-review provider
+terms, create an Earthdata account, inspect an account, request or retrieve
+data, or make a scientific conclusion.
 
 ## Verified current state
 
@@ -26,15 +27,35 @@ request or retrieve data, or make a scientific conclusion.
 | H01 non-actions | No H01 data retrieval, cache, analysis, result, GF5 handoff, or peril-local D2--D7 work is authorized. |
 | Owner-only action | Decision 0011 permits only Christopher Melhauser's Earthdata account/terms review. Its evidence remains required before the execution manifest can be completed. |
 | Reproducibility | The immutable macOS ARM64 development environment lock is present and documented; it is not an H01 execution approval or a completed manifest binding. |
-| Repository integrity | Local Markdown links, required policy files/phrases, and corpus indexing passed the repository check; `git fsck --no-dangling` passed. |
-| Remote and CI | `origin` is the sole fetch/push remote. The baseline commit's [CI run](https://github.com/cmelhauser/global-unified-cat-model/actions/runs/31553570718) completed successfully on 2026-08-12. |
+| Licensing and attribution | The Unlicense public-domain dedication, the courtesy-credit record, and the composite AI model-provenance statement agree across `LICENSE`, `AUTHORS.md`, `CITATION.cff`, `.zenodo.json`, `docs/MANUSCRIPT_ATTRIBUTION.md`, and every agent entry point. |
+| Environment lock | `environment/osx-arm64-explicit.lock` still hashes to the SHA-256 recorded in `docs/ENVIRONMENT_LOCK.md`, and its Python, scientific, runtime, and development versions match that table. |
+| Repository integrity | Local Markdown links, required policy files/phrases, corpus indexing, and release-metadata versions passed the repository check; the working tree is clean and build artifacts remain ignored. |
+| Remote and CI | `origin` is the sole fetch/push remote. `main` and `v0.0.1` are identical at the reviewed baseline. The baseline commit's [CI run](https://github.com/cmelhauser/global-unified-cat-model/actions/runs/31971624654) completed successfully on 2026-08-16. |
 
-## Correction made by this review
+## Corrections made by this review
 
-The CI workflow comment still called Python 3.11 the Conda default. The
-checked-in macOS ARM64 lock uses Python 3.12.13, so the comment now describes
-the supported 3.10--3.12 CI matrix and separately identifies the lock target.
-No runtime CI matrix, dependency, policy gate, or scientific scope changed.
+1. The changelog did not record the 2026-08-16 public-domain dedication,
+   courtesy-credit record, or composite AI model-provenance work. Those entries
+   are now present.
+2. `mypy` was a declared development dependency with a `[tool.mypy]`
+   configuration, but neither CI nor `./scripts/quality_gate.sh` ran it, and it
+   failed on `scripts/gf4a_synthetic_rehearsal.py`. The type error is fixed, the
+   check now runs in both places, and `mypy` is pinned to the `2.3.0` recorded
+   in the development lock. Runtime behavior is unchanged and coverage remains
+   at 100%.
+3. `.zenodo.json` carried neither the abstract nor the AI model-provenance note
+   already published in `CITATION.cff`. Both are now recorded, and
+   `scripts/check_policy_consistency.py` fails if the citation or archive
+   version drifts from `pyproject.toml`.
+4. The licensing, attribution, and provenance files were unguarded by the
+   policy check and could drift silently. They are now required files with
+   required phrases.
+5. The prior review date was still advertised as current in `AGENTS.md`,
+   `README.md`, and `docs/AGENT_HANDOFF.md` after later documentation commits.
+   Those pointers now reference this review.
+
+No owner decision, H01 authorization, provider-terms conclusion, data action,
+scientific scope, CI Python matrix, or runtime dependency changed.
 
 ## Verification commands
 
@@ -43,9 +64,11 @@ quality gate:
 
 ```bash
 ./.venv/bin/python scripts/check_policy_consistency.py
+shasum -a 256 environment/osx-arm64-explicit.lock
 git fsck --no-dangling
+git status --short --branch
 git remote -v
-gh run list --repo cmelhauser/global-unified-cat-model --branch v0.0.1 --limit 5
+gh run list --repo cmelhauser/global-unified-cat-model --limit 10
 ```
 
 Run `./scripts/quality_gate.sh` after any documentation change and before a
