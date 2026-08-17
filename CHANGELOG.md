@@ -8,6 +8,15 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Added
 
+- Added a public-domain dedication (The Unlicense) for the repository's original
+  code and documentation, an `AUTHORS.md` courtesy-credit record, and explicit
+  statements that upstream data licenses and source attribution requirements
+  remain in force. No decision gate or data authorization changed.
+- Added `docs/MANUSCRIPT_ATTRIBUTION.md` and recorded the composite AI model
+  provenance behind the `theonlymuffinbot` identity (Anthropic Claude Opus 5,
+  OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5) across the README, agent
+  entry points, `AUTHORS.md`, and `CITATION.cff`. Scientific direction and
+  accountability remain with Christopher Melhauser.
 - Added a dated repository documentation/handoff review record, corrected the
   stale CI environment comment, and linked the review through agent entry
   points. No owner decision or H01 execution authority changed.
@@ -23,6 +32,14 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Enforced the previously declared but unexecuted static type check: fixed a
+  latent `mypy` error in `scripts/gf4a_synthetic_rehearsal.py`, added `mypy` to
+  `./scripts/quality_gate.sh` and CI, and pinned `mypy==2.3.0` to the version
+  recorded in the macOS ARM64 development lock. No runtime behavior changed.
+- Extended `scripts/check_policy_consistency.py` to guard the licensing,
+  attribution, and AI model-provenance files, and to fail when `CITATION.cff`
+  or `.zenodo.json` versions drift from `pyproject.toml`. Added the matching
+  archive metadata (description and provenance note) to `.zenodo.json`.
 - Recorded the owner-approved H01 terms intent, retention, regionalization,
   statistical, resource, and environment choices in the execution-manifest
   evidence. Decision 0011 accepts a narrow Earthdata account/terms review

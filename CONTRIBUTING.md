@@ -29,7 +29,8 @@ theonlymuffinbot (`theonlymuffinbot@outlook.com`).
 ```
 
 That script mirrors GitHub Actions CI: policy/docs consistency, syntax check,
-ruff lint/format, 100% coverage on the substrate + AWS stub, and dry-runs.
+ruff lint/format, mypy static type check, 100% coverage on the substrate + AWS
+stub, and dry-runs.
 Do not use `--no-verify` unless the maintainer explicitly orders it.
 
 For an additional local guard after installing the development dependencies, run

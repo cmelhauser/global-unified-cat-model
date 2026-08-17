@@ -13,6 +13,14 @@ REQUIRED_FILES = (
     "AGENTS.md",
     "README.md",
     "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "AUTHORS.md",
+    "CITATION.cff",
+    "LICENSE",
+    ".zenodo.json",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md",
+    "docs/MANUSCRIPT_ATTRIBUTION.md",
     "docs/PLAN.md",
     "docs/PHASE_1_SYNTHESIS.md",
     "docs/RECENT_EVIDENCE_SYNTHESIS.md",
@@ -103,6 +111,20 @@ REQUIRED_PHRASES = (
     ("docs/decisions/README.md", "0010 — GF4-DP-01 H01"),
     ("docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md", "Status: accepted"),
     ("scripts/_config.py", 'MODEL_VERSION = "0.0.1"'),
+    # Licensing, attribution, and AI model-provenance identity must stay aligned
+    # across every public-facing entry point.
+    ("LICENSE", "public domain"),
+    ("AUTHORS.md", "theonlymuffinbot"),
+    ("AUTHORS.md", "Unlicense"),
+    ("AUTHORS.md", "docs/MANUSCRIPT_ATTRIBUTION.md"),
+    ("CITATION.cff", "docs/MANUSCRIPT_ATTRIBUTION.md"),
+    ("docs/MANUSCRIPT_ATTRIBUTION.md", "composite collaboration"),
+    ("README.md", "MANUSCRIPT_ATTRIBUTION.md"),
+    ("README.md", "The Unlicense"),
+    ("AGENTS.md", "MANUSCRIPT_ATTRIBUTION.md"),
+    ("docs/ai_instructions.md", "MANUSCRIPT_ATTRIBUTION.md"),
+    ("docs/AGENT_HANDOFF.md", "MANUSCRIPT_ATTRIBUTION.md"),
+    ("docs/README.md", "MANUSCRIPT_ATTRIBUTION.md"),
 )
 
 LOCAL_MARKDOWN_LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
@@ -142,6 +164,22 @@ def collect_corpus_index_errors(root: Path) -> list[str]:
     ]
 
 
+def collect_release_metadata_version_errors(root: Path, version: str) -> list[str]:
+    """Return citation/archive metadata whose recorded version drifts from the package."""
+    errors: list[str] = []
+    for rel, pattern in (
+        ("CITATION.cff", r'^version:\s*"?([^"\s]+)"?\s*$'),
+        (".zenodo.json", r'"version":\s*"([^"]+)"'),
+    ):
+        path = root / rel
+        if not path.is_file():
+            continue
+        found = re.search(pattern, path.read_text(encoding="utf-8"), re.M)
+        if not found or found.group(1) != version:
+            errors.append(f"{rel}: version must match pyproject.toml version {version!r}")
+    return errors
+
+
 def collect_errors(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
 
@@ -169,6 +207,8 @@ def collect_errors(root: Path = ROOT) -> list[str]:
         t = re.search(r'^version = "([^"]+)"', version_toml, re.M)
         if not m or not t or m.group(1) != t.group(1):
             errors.append("MODEL_VERSION and pyproject.toml version must match")
+        if t:
+            errors.extend(collect_release_metadata_version_errors(root, t.group(1)))
 
     return errors
 

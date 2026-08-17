@@ -57,6 +57,9 @@ jobs:
           ruff check .
           ruff format --check .
 
+      - name: Static type check
+        run: mypy run_pipeline.py scripts aws/run_pipeline_aws.py aws/gucm_aws
+
       - name: Unit tests (scripts + run_pipeline, 100% coverage)
         run: |
           pytest -q tests \

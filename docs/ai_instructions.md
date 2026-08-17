@@ -50,7 +50,8 @@ AI systems as holding scientific authority, copyright, or legal rights.
 5. Run `./scripts/quality_gate.sh` before every commit. For a macOS ARM64
    setup, reproduce the checked-in explicit environment lock; do not replace
    it with a live solve or edit its package/checksum lines.
-6. Keep 100% coverage on `scripts`+`run_pipeline` and `gucm_aws`+`run_pipeline_aws`.
+6. Keep 100% coverage on `scripts`+`run_pipeline` and `gucm_aws`+`run_pipeline_aws`,
+   and keep the `mypy` static type check clean on the same targets.
 7. Push only to `origin`; target `v0.0.1` for ongoing work and `main` only
    when stabilizing a release, as specified in `CONTRIBUTING.md`.
 8. Use `docs/AGENT_OPERATING_MODEL.md` for parallel work; preserve single-writer
