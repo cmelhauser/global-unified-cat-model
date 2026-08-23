@@ -1,6 +1,6 @@
 ## Contributing to GUCM-H
 
-Active development branch: **`v0.0.1`**. Project owner and scientific
+Active development branch: **`develop`**. Project owner and scientific
 accountability: **Christopher Melhauser**. AI collaborator:
 **theonlymuffinbot**. Sole remote: `origin` →
 `cmelhauser/global-unified-cat-model`.
@@ -18,9 +18,14 @@ theonlymuffinbot (`theonlymuffinbot@outlook.com`).
 
 | Branch | Purpose |
 |--------|---------|
-| `v0.0.1` | Active development |
-| `main` | Stable mirror |
-| `feature/*` / `fix/*` / `docs/*` / `codex/*` | Topic branches off `v0.0.1` |
+| `main` | Stable trunk and default branch; release tags are cut here |
+| `develop` | Active development |
+| `feature/*` / `fix/*` / `docs/*` / `chore/*` / `codex/*` | Topic branches off `develop` |
+
+Branch names never encode a version. Versions exist only as annotated
+`vMAJOR.MINOR.PATCH` tags on `main`. See
+[`docs/RELEASE_PROCESS.md`](docs/RELEASE_PROCESS.md) for the tag and release
+procedure and the five version sources that must move together.
 
 ### Mandatory before every commit
 
@@ -39,7 +44,7 @@ the full quality gate before a commit.
 
 ### PR checklist
 
-- Target `v0.0.1` for ongoing work (or `main` when stabilizing a release)
+- Target `develop` for ongoing work (or `main` when stabilizing a release)
 - Sync `AGENTS.md` / `docs/ai_instructions.md` / touched docs
 - Keep the 100% statement and branch coverage gates
 - No paywalled data, vulnerability/loss modules, or seismic perils

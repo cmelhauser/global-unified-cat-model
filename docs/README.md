@@ -1,6 +1,7 @@
 # Documentation index (GUCM-H v0.0.1)
 
-Active branch: **`v0.0.1`**. AI collaborator: **theonlymuffinbot**.
+Active branch: **`develop`**. AI collaborator: **theonlymuffinbot**.
+Branch, tag, and release structure: [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
 
 **Current decision state:** D0/D1/GF0/GF1/GF2/GF3 and synthetic GF4-A are
 accepted; the [GF4-A synthetic control record](GF4_A_SYNTHETIC_REHEARSAL.md)

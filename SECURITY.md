@@ -4,7 +4,7 @@
 
 | Version / branch | Supported |
 |------------------|-----------|
-| `0.0.1` / `v0.0.1` | Yes (active development) |
+| `0.0.1` (branch `develop`) | Yes (active development) |
 | `main` | Yes (stable mirror) |
 
 ## Reporting a Vulnerability
