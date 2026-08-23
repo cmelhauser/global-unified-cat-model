@@ -3,7 +3,7 @@
 Status: current immutable development reference for macOS ARM64; not an H01
 execution acceptance
 
-Date: 2026-08-11
+Date: 2026-08-22 (supersedes the 2026-08-11 lock)
 AI contributor: theonlymuffinbot
 
 ## Scope and boundary
@@ -26,12 +26,14 @@ reproduce this dated macOS ARM64 environment.
 | Resolver | Micromamba `2.9.0` |
 | Channels | `conda-forge` only, strict channel priority |
 | Platform at lock | `osx-arm64` — Darwin `25.6.0`, `arm64` |
-| Python | `3.12.13` |
+| Python | `3.12.14` |
 | Core scientific stack | NumPy `2.5.2`, pandas `3.0.5`, SciPy `1.18.0`, PyYAML `6.0.3` |
-| Runtime/support stack | requests `2.34.2`, tenacity `9.1.4`, tqdm `4.70.0`, boto3 `1.43.68` |
-| Development stack | pytest `9.1.1`, pytest-cov `7.1.0`, pytest-timeout `2.4.0`, Ruff `0.16.2`, mypy `2.3.0`, pre-commit `4.6.2` |
+| Runtime/support stack | requests `2.34.2`, tenacity `9.1.4`, tqdm `4.70.0`, boto3 `1.43.78` |
+| Development stack | pytest `9.1.1`, pytest-cov `7.1.0`, pytest-timeout `2.4.0`, Ruff `0.16.4`, mypy `2.3.1`, pre-commit `4.6.2` |
 | Artifact integrity | Every package URL in the lock carries its resolved MD5 artifact fragment. |
-| Lock-file SHA-256 | `0832f55e17a6922947dde46c28be5573c5c0f84a26a9ac6fbaa417cc42e272b0` |
+| Lock-file SHA-256 | `bb115841a9b867f6c0ddd28ddfaf8ffe427666b2a8cb38ab7ab28a14e0e08c74` |
+| Packages locked | 89, every URL carrying its resolved MD5 fragment |
+| Tool-pin alignment | `pyproject.toml` pins Ruff `0.16.4` / mypy `2.3.1` and `.pre-commit-config.yaml` pins `v0.16.4` to match this lock |
 
 All external Python dependencies are installed from the exact Conda artifacts
 in the lock. The local GUCM-H project is then installed editable without
@@ -71,6 +73,30 @@ then installed using the no-build-isolation/no-dependencies command above and
 the environment successfully imported `numpy`, `pandas`, `scipy`, `yaml`,
 `pytest`, and `boto3`. The repository quality gate is rerun for the commit
 which changes this document or the lock.
+
+### 2026-08-22 refresh verification
+
+Performed under the manifest environment policy, which requires resolving the
+then-current compatible stack, verifying the synthetic rehearsal, and re-pinning
+immutably at each manifest revision. In the refreshed `gucm` environment:
+
+- Ruff `0.16.4` reported no lint findings and 32 files already formatted.
+- mypy `2.3.1` reported no issues in 10 source files.
+- Both suites held 100% statement and branch coverage (277/86 substrate, 36/6
+  AWS adapter), and both dry-runs succeeded.
+- The [GF4-A synthetic rehearsal](GF4_A_SYNTHETIC_REHEARSAL.md) reproduced
+  control digest `c67c2b8a506fb19f35a82225ca4d54d43073e782ac8705e68eb97c624aaa3c2c`
+  **byte-identically** to the value recorded on 2026-08-11, across the Python
+  `3.12.13` to `3.12.14` change and the refreshed scientific stack. The
+  rehearsal has no stochastic component, so this is an exact-match check rather
+  than a tolerance comparison.
+- Recreating the environment from the new lock resolves all 89 packages with no
+  additional download.
+
+The superseded 2026-08-11 lock hashed to
+`0832f55e17a6922947dde46c28be5573c5c0f84a26a9ac6fbaa417cc42e272b0`. Recording it
+here keeps the prior reproducibility event auditable; it is not a fallback
+environment.
 
 ## Update protocol
 

@@ -32,6 +32,22 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Refreshed the macOS ARM64 development environment lock under the manifest
+  environment policy: Python `3.12.13` to `3.12.14`, Ruff `0.16.2` to `0.16.4`,
+  mypy `2.3.0` to `2.3.1`, boto3 `1.43.68` to `1.43.78`; 89 packages re-pinned
+  with MD5 artifact fragments; new lock SHA-256
+  `bb115841a9b867f6c0ddd28ddfaf8ffe427666b2a8cb38ab7ab28a14e0e08c74`. The
+  `pyproject.toml` and pre-commit tool pins were moved with it so the lock, the
+  local gate, and CI stay on identical tool versions. The GF4-A synthetic
+  rehearsal reproduced its control digest byte-identically across the change.
+- Drafted the documentation-only fields of the
+  [H01 execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md): the
+  instantiated lineage DAG with a per-arrow evidence register, the basin
+  x ocean-mask/crosswalk ledger scaffold, the request-payload and checksum
+  recording format, and the rehearsal code-revision/seed-scope binding. Basin
+  names, geometry, CRS, ocean mask, provider terms, and asset checksums remain
+  deliberately unresolved; no data, terms, provider, or execution authority
+  changed.
 - Strengthened the coverage gate from statement-only to statement *and* branch
   coverage on both suites, and added the test for the one conditional path this
   exposed (release-metadata checks were skipped without failing when the
