@@ -5,6 +5,10 @@ complete or owner-approved. Decision 0011 permits only the owner's Earthdata
 account/terms review; no provider data access, retrieval, or analysis is
 authorized
 Date: 2026-08-10
+Last drafted: 2026-08-22 — documentation-only completion of the lineage DAG,
+basin/ocean-mask ledger scaffold, request/checksum recording format, and
+rehearsal code-revision/seed-scope binding. No provider, terms, data, or
+execution authority changed.
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Authority: [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
@@ -72,6 +76,65 @@ following restrictions. Preserve these minimum design restrictions:
 | OISST ↔ MERRA-2 | `unproven`; never independent validation | Versioned prescribed-boundary/input and transform evidence; otherwise preserve `unproven` and make no validation claim. |
 | ERA5 final ↔ MERRA-2 | structural sensitivity only; never independent truth | Confirm final/reprocessing, support, and shared-lineage caveats; retain sensitivity-only interpretation regardless of agreement. |
 
+### Versioned lineage DAG — instantiated form
+
+Instantiated from the required form in the
+[lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md). Every angle-bracketed field is
+an unfilled evidence slot, not a value to be inferred: replace it with a cited
+publisher, exact release/version, applicability dates, source URL, reviewer, and
+review date, or leave the governing pairwise restriction in force and stop. No
+arrow below describes data that has been accessed, and no arrow may be filled
+from a shared provider, grid, citation, or product title.
+
+```text
+OISST input stream <platform/feed/version/date range>
+  + in-situ QC/bias adjustment <version>
+  + satellite processing/bias adjustment <version>
+  + Argo use <version>
+  + sea-ice input/proxy rule <version>
+  -> OISST v2.1 production branch <branch/date range>
+  -> H01 SST asset <identifier/checksum after authorized request>
+  -> H01 daily-to-monthly transform <version>
+  -> H01 basin x ocean-mask summary <crosswalk version>
+
+ERA5 observation/forecast/assimilation lineage <system/version/date range>
+  -> ERA5 final pressure-level source <final/expver evidence>
+  -> CDS monthly pressure-level delivery <request/asset identifier>
+  -> H01 U200/V200/U850/V850 difference transform <version>
+  -> H01 basin x ocean-mask summary <crosswalk version>
+
+MERRA-2 observation/GEOS/3D-Var lineage <system/version/date range>
+  + prescribed SST/sea-ice source <source/version/date range>
+  -> M2IMNPASM 5.12.4 <reprocessing/filename evidence>
+  -> H01 U200/V200/U850/V850 difference transform <version>
+  -> H01 basin x ocean-mask summary <crosswalk version>
+```
+
+#### Arrow evidence register
+
+One row per arrow above. An arrow is complete only when its publisher, exact
+cited version/page/section, applicability dates, reviewer, and review date are
+all recorded. Any `unresolved` row holds the pairwise restriction in force.
+
+| Arrow ID | Arrow | Required evidence | Reviewer / date | Status |
+|---|---|---|---|---|
+| `L-OI-01` | OISST input stream -> production branch | Platform/feed inventory, in-situ and satellite bias-adjustment versions, Argo use, sea-ice input/proxy rule, applicability dates | `unresolved` | `unresolved` |
+| `L-OI-02` | OISST production branch -> H01 SST asset | Exact v2.1/v2.1a/v2.1b branch, asset listing rule, identifiers, checksums after an authorized request | `unresolved` | `unresolved` — requires authorized request |
+| `L-OI-03` | H01 SST asset -> daily-to-monthly transform | Transform ID/version, valid-coverage rule, no-imputation confirmation | `unresolved` | `unresolved` |
+| `L-OI-04` | Daily-to-monthly transform -> basin x ocean-mask summary | Ledger ID and crosswalk version from section 3 | `unresolved` | `unresolved` — blocked on ledger |
+| `L-E5-01` | ERA5 assimilation lineage -> final pressure-level source | System/version/date range and explicit final vs. ERA5T `expver` evidence | `unresolved` | `unresolved` |
+| `L-E5-02` | Final source -> CDS monthly delivery | Exact request payload, response asset identifiers, as-of cutoff, checksums | `unresolved` | `unresolved` — requires authorized request |
+| `L-E5-03` | CDS delivery -> U/V difference transform | Transform ID/version, level-pairing rule, component-vs-magnitude role | `unresolved` | `unresolved` |
+| `L-E5-04` | Difference transform -> basin x ocean-mask summary | Ledger ID and crosswalk version from section 3 | `unresolved` | `unresolved` — blocked on ledger |
+| `L-M2-01` | MERRA-2 GEOS/3D-Var lineage -> M2IMNPASM 5.12.4 | System/version/date range, prescribed SST/sea-ice source and version, reprocessing/filename evidence | `unresolved` | `unresolved` |
+| `L-M2-02` | M2IMNPASM 5.12.4 -> U/V difference transform | Transform ID/version and level-pairing rule | `unresolved` | `unresolved` |
+| `L-M2-03` | Difference transform -> basin x ocean-mask summary | Ledger ID and crosswalk version from section 3 | `unresolved` | `unresolved` — blocked on ledger |
+
+The prescribed-SST arrow `L-M2-01` is the specific evidence path that could
+change the OISST-to-MERRA-2 verdict. Until it is filled with a cited boundary
+source and applicability dates, that pair stays `unproven` and no agreement
+between the two may be described as independent validation.
+
 ## 3. Support, design, and uncertainty lock
 
 The [pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) supplies
@@ -81,6 +144,9 @@ exact manifest values are supplied, independently reviewed, and accepted.
 
 - [ ] Versioned basin × ocean-mask/crosswalk ledger, operator order, area
   weighting, sea-ice/missingness rule, and source-native support are attached.
+  Scaffolded 2026-08-22 below with the owner-recorded values carried in; basin
+  names, geometry, CRS, ocean mask, and sea-ice/error semantics remain
+  unselected.
 - [ ] Exact development chronology, outer holdouts, inner split, purge/embargo,
   climate-regime treatment, and effective-block threshold are fixed.
 - [ ] Seasonal/anomaly/trend policy, diagnostic family, null/comparator,
@@ -114,6 +180,47 @@ Those choices do not replace the still-required exact WGS84 basin/ocean-mask
 ledger, quality/sea-ice field semantics, method identifiers, and independent
 review.
 
+### Basin x ocean-mask/crosswalk ledger — scaffold
+
+Structured from the required ledger fields in the
+[pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md). Owner values
+already recorded in the [owner review package](GF4_DP_01_H01_OWNER_REVIEW.md)
+are carried in below. No basin geometry, ocean-mask product, CRS, or common
+analysis grid is selected here: those remain open scientific/support decisions
+requiring the owner's selection and a provenance/terms review.
+
+| Field | Drafted content | Remaining requirement |
+|---|---|---|
+| Ledger identity | `H01-BASIN-MASK-LEDGER` semantic version, date, and SHA-256 digest to be assigned when the geometry and mask rows are filled | Assign on first complete draft; any geometry, mask, operator, or weight change is a new version requiring review |
+| Basin identity and role | Six reporting basins plus separate South Atlantic and Mediterranean; reporting stratum and candidate whole-basin holdout roles only | **Exact basin names, IDs, and boundary authority are unselected.** Do not infer them from a source product or TC record |
+| Season definition | UTC `DJF`, `MAM`, `JJA`, `SON`; fixed before evaluation; no data-driven grouping | Record hemisphere/calendar convention explicitly per basin |
+| Geometry reference | `unresolved` | Source, version, CRS, antimeridian/polar/coastline convention, validity interval, immutable asset reference, and provenance/terms pointer. An unresolved permitted-use conclusion blocks execution |
+| Ocean-mask identity and role | `unresolved` | Mask source/version, native support, sea/land/coastal semantics, island and marginal-cell treatment. A mask is not an observation |
+| Source-support identity | One row required per candidate path (OISST daily; ERA5 monthly 200/850 hPa; MERRA-2 monthly 200/850 hPa); source-native support only, no regridding, imputation, or pooling | Native coordinates, calendar, vertical-level pairing, units, missing/quality semantics, and coverage period per path |
+| Membership rule | Fractional-overlap baseline | Partial-cell threshold, antimeridian handling, and invalid-cell behavior. Fixed across an outer-fold comparison unless predeclared |
+| Weight and denominator rule | Area/coverage weighting on a valid-area denominator; missing, sea-ice, and outside-support values are never replaced with zero | Exact weight definition per basin x mask x path |
+| Sea-ice and error rule | `unresolved` | OISST sea-ice/error-field semantics, production-era treatment, and the resulting uncertainty/sensitivity record. Unreviewed handling blocks execution |
+| Coverage diagnostic | 90% valid fractional-ocean-area threshold per region x source path x month; a stratum below threshold is abstained, never pooled or imputed | Month-level valid area/count, weighted coverage fraction, and excluded-support reason fields |
+| Operator order | Proposed: adopt the design-lock order (steps 1-7) unchanged | **Owner confirmation required.** Adoption is part of the estimand and cannot be selected after inspection |
+| Crosswalk perturbation | Fractional-overlap baseline plus centroid and full-cell-containment sensitivities | Reporting rule for disagreement across the three variants |
+| Review record | Independent reviewer: `theonlymuffinbot`, named by owner determination 2026-08-22 | Per-section accept/revise/decline disposition and review date on the completed ledger |
+
+#### Ledger row scaffold
+
+One immutable row per basin ID x ocean-mask ID x source-support ID x
+crosswalk-version combination that could enter a reported stratum. Basin names
+are intentionally unfilled.
+
+| Ledger row ID | Basin ID | Ocean-mask ID | Source-support ID | Crosswalk version | Role | Status |
+|---|---|---|---|---|---|---|
+| `LR-01`..`LR-08` | `<basin-01>`..`<basin-08>` (six reporting basins, South Atlantic, Mediterranean) | `<mask-id/version>` | `<oisst-daily>` | `<crosswalk-vN>` | Reporting / candidate holdout | `unresolved` |
+| `LR-09`..`LR-16` | `<basin-01>`..`<basin-08>` | `<mask-id/version>` | `<era5-monthly-200/850>` | `<crosswalk-vN>` | Reporting / candidate holdout | `unresolved` |
+| `LR-17`..`LR-24` | `<basin-01>`..`<basin-08>` | `<mask-id/version>` | `<merra2-monthly-200/850>` | `<crosswalk-vN>` | Structural sensitivity only | `unresolved` |
+
+Twenty-four rows are the minimum at one crosswalk version; each additional
+predeclared crosswalk sensitivity multiplies the row count and must be
+declared before inspection, not after.
+
 ## 4. Reproducibility, retention, and resource lock
 
 The [pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) also
@@ -124,16 +231,31 @@ now exists, but it does not create the remaining H01-specific records or
 complete the checks below.
 
 - [ ] Manifest/request payloads, checksums, code revision, environment lock,
-  deterministic seed scope, and output hashes are specified.
-- [ ] Owner-approved raw and derived retention locations outside Git, access
+  deterministic seed scope, and output hashes are specified. Partially drafted
+  2026-08-22: the recording format, SHA-256 proposal, code revision, environment
+  lock, and seed scope are specified below; request payloads, asset checksums,
+  and output hashes cannot exist until an authorized request occurs.
+- [x] Owner-approved raw and derived retention locations outside Git, access
   controls, deletion schedule, and no-credential repository policy are set.
+  Verified 2026-08-22: `/Volumes/WD/gucm-h01/` exists and is empty; the volume
+  reports `FileVault: Yes` and `Owners: Enabled`; the directory is mode `700`,
+  owner `melhauserc`. Deletion schedule is five years after independent review.
+  No credential, token, raw asset, or derived artifact is present in Git.
 - [ ] Chunk/tile dimensions, peak memory, intermediate footprint,
   interruption/resume, and cleanup policy are bounded.
 - [x] A synthetic sparse-safety rehearsal passed without a dense global cube:
   [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md). This is a process
   control only and supplies no H01 data-bearing authority.
 - [ ] An independent reproducibility reviewer is named and accepts the review
-  plan.
+  plan. Named 2026-08-22 by owner determination: `theonlymuffinbot`.
+  Disclosure: the named reviewer is also the AI contributor credited with
+  authoring this manifest, the [design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md),
+  the [lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md), and the
+  [GF4-A rehearsal](GF4_A_SYNTHETIC_REHEARSAL.md) that the review covers. Readers
+  should weigh the review accordingly. Scientific direction and accountability
+  remain with Christopher Melhauser per
+  [manuscript attribution](MANUSCRIPT_ATTRIBUTION.md). Acceptance of the review
+  plan is not yet recorded.
 
 ### Owner-recorded operational values
 
@@ -153,6 +275,59 @@ complete the checks below.
 - The synthetic-only [GF4-A rehearsal](GF4_A_SYNTHETIC_REHEARSAL.md) passed
   under Decision 0006. It validates only process controls; its H01-manifest
   binding, code revision/seed scope, and independent reviewer remain pending.
+
+### Request-payload and checksum recording format
+
+Proposed integrity algorithm: **SHA-256**, matching the
+[environment lock](ENVIRONMENT_LOCK.md). The design lock requires an *approved*
+algorithm rather than an assumed one, so this selection needs the owner's
+confirmation in the execution decision; nothing below records or implies that a
+checksum already exists.
+
+Every future request and every future asset gets one record, written to the
+approved retention location outside Git. Raw assets, credentials, tokens, and
+data-derived artifacts never enter the repository.
+
+| Record field | Content | Rule |
+|---|---|---|
+| `record_id` | Stable ID, one per request or asset | Immutable once written |
+| `h01_role` | OISST context/diagnostic, ERA5 final reference, or MERRA-2 structural sensitivity | Must match the section 1 register |
+| `collection_id` / `doi` | Exact collection, release, and DOI | Candidate role is not access authority |
+| `request_payload` | Verbatim request as submitted, including variables, levels, period, format, and any server-side selection | Recorded before submission; a changed payload is a new `record_id` |
+| `payload_sha256` | SHA-256 of the canonicalized request payload | Binds the record to the exact request |
+| `as_of_utc` | UTC timestamp of submission and of provider response | Supports the final-vintage/as-of rule |
+| `vintage_evidence` | Final vs. ERA5T `expver`, OISST production branch, or MERRA-2 reprocessing state | An unresolved vintage blocks execution |
+| `asset_id` / `filename` | Provider-native asset identifiers as delivered | No renaming before hashing |
+| `asset_sha256` | SHA-256 of each delivered file, unmodified | Hash the provider-native bytes before any transform |
+| `byte_size` | Exact size in bytes | Cross-check against the provider response |
+| `retention_path` | Path under the approved retention location | Never a repository path |
+| `verified_by` / `verified_at_utc` | Verifier identity and UTC verification time | Verification is a recorded act, not an assumption |
+| `disposition` | `verified`, `mismatch`, or `unresolved` | A mismatch is a stop, not a retry-and-overwrite |
+
+The same record shape applies to derived artifacts, with `derived_from` naming
+the parent `record_id` values, plus the transform ID/version and the ledger
+version that produced it. Output hashes are recorded on the same schedule.
+
+### Code-revision, environment, and seed-scope binding
+
+Evidence below is verified and reproducible now; it is a process-control record
+only and carries no H01 data-bearing authority.
+
+| Binding | Recorded value | Basis |
+|---|---|---|
+| Code revision | `b0be6485a7259cf871d833708e4f07a79dacfe3e` | Repository `HEAD` at binding time |
+| Rehearsal module | `scripts/gf4a_synthetic_rehearsal.py`, SHA-256 `d554d66b5f082550b7752207c5a650806a09572f917f12115abda6dd4c3b05da` | Hash of the exact module that produced the control digest |
+| Rehearsal control digest | `c67c2b8a506fb19f35a82225ca4d54d43073e782ac8705e68eb97c624aaa3c2c` | Recomputed and byte-identical to the value recorded in the [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md) on 2026-08-11 |
+| Environment lock | `environment/osx-arm64-explicit.lock`, SHA-256 `0832f55e17a6922947dde46c28be5573c5c0f84a26a9ac6fbaa417cc42e272b0` | Immutable explicit lock; see [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md) |
+| Deterministic seed scope | **None required.** The rehearsal has no stochastic component: no random-number generator, seed, or sampling call exists anywhere in `scripts/` or `run_pipeline.py`. Its output is a pure function of its fixed synthetic declarations | Verified by source inspection, not assumed |
+| Resource observations | 64 streamed tile bounds; 6,144-byte upper-bound arithmetic estimate against the declared 2 GiB ceiling; resume index 63; no array allocated, no checkpoint or cache written | Reproduced from the rehearsal result |
+
+Any change to the module, the lock, or the code revision invalidates this
+binding and requires a re-recorded digest set. A future H01 execution would add
+its own seed scope only if a resampling or perturbation step introduces
+stochasticity; the 12-month calendar-year block resampling and crosswalk
+sensitivities in section 3 are the paths that would require one, and each would
+need its seed and generator recorded here before execution.
 
 ## 5. Owner execution decision
 
