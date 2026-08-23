@@ -7,7 +7,7 @@ intentionally tool-neutral; repository instructions take precedence over a
 client's default behavior.
 
 Review baseline: GF1/GF2/GF3 governance and the narrowly synthetic GF4-A
-rehearsal are accepted on `v0.0.1`; the
+rehearsal are accepted on `develop`; the
 [GF4-A synthetic rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md) has passed
 its control-only checks. Decision 0010 accepts the GF4-DP-01-H01
 research design with a hard pre-execution hold. Its candidate sources have
@@ -79,7 +79,7 @@ over a static snapshot when beginning a new task.
 
 | Item | Current state |
 |---|---|
-| Version / branch | `0.0.1` / `v0.0.1` |
+| Version / branch | `0.0.1` / `develop` (releases are `vX.Y.Z` tags on `main`) |
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Development environment | Immutable macOS ARM64 Conda lock available; verify its hash before use and do not mistake it for H01 approval |
@@ -87,6 +87,7 @@ over a static snapshot when beginning a new task.
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
+| Branch / tag structure | `main` trunk, `develop` active, topic branches off `develop`; versions exist only as annotated `vX.Y.Z` tags on `main`. See [RELEASE_PROCESS.md](RELEASE_PROCESS.md) |
 
 For manuscript and report attribution, `theonlymuffinbot` means the composite
 AI collaboration spanning Anthropic Claude Opus 5, OpenAI GPT-5.6 Terra and

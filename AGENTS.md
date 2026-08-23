@@ -37,10 +37,10 @@ and observational data, with an AI-first development and operations loop
 stages are implemented.
 
 - Version: **0.0.1**
-- Active branch: **`v0.0.1`**
+- Active branch: **`develop`**; releases are tags `vX.Y.Z` on `main` (see [release process](docs/RELEASE_PROCESS.md))
 - Output: gridded multi-peril hazard (eventual); not financial loss
 - Pipeline: research-first bootstrap; stages TBD from PLAN
-- Python: 3.10+ (current immutable macOS ARM64 development lock: Python 3.12.13)
+- Python: 3.10+ (current immutable macOS ARM64 development lock: Python 3.12.14)
 
 ## Non-negotiable rules
 
@@ -86,6 +86,7 @@ stages are implemented.
 |-- docs/GLOBAL_FOUNDATION_PLAN.md
 |-- docs/PERIL_DEPENDENCY_MAP.md
 |-- docs/GIT_REMOTES.md
+|-- docs/RELEASE_PROCESS.md        # branch, tag, and release structure
 |-- docs/literature_review.md
 |-- docs/methodology.md
 |-- docs/research_corpus/

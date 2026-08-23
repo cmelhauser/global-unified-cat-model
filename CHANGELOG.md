@@ -8,6 +8,9 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Added
 
+- Added [`docs/RELEASE_PROCESS.md`](docs/RELEASE_PROCESS.md) defining the branch,
+  tag, and release structure, and enforced it in
+  `scripts/check_policy_consistency.py`.
 - Added a public-domain dedication (The Unlicense) for the repository's original
   code and documentation, an `AUTHORS.md` courtesy-credit record, and explicit
   statements that upstream data licenses and source attribution requirements
@@ -32,6 +35,16 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Replaced the version-named development branch with a version-independent one:
+  active development moved from `v0.0.1` to `develop`, leaving `main` as the
+  stable trunk and default branch. A branch named `v0.0.1` collides with the
+  release tag `v0.0.1` — with both refs present, `git rev-parse` resolves to the
+  tag while `git checkout` selects the branch, and Git only warns that the
+  refname is ambiguous. The repository consequently had zero tags and zero
+  releases. Branch names no longer encode a version; versions exist only as
+  annotated `vMAJOR.MINOR.PATCH` tags cut from `main`. CI now also runs on
+  `develop`, topic branches, and `v*` tags, and the `pyproject.toml`
+  documentation/changelog URLs point at `main` instead of a version-named branch.
 - Refreshed the macOS ARM64 development environment lock under the manifest
   environment policy: Python `3.12.13` to `3.12.14`, Ruff `0.16.2` to `0.16.4`,
   mypy `2.3.0` to `2.3.1`, boto3 `1.43.68` to `1.43.78`; 89 packages re-pinned

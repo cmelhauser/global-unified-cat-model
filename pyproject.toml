@@ -55,8 +55,8 @@ aws = [
 
 [project.urls]
 Repository = "https://github.com/cmelhauser/global-unified-cat-model"
-Documentation = "https://github.com/cmelhauser/global-unified-cat-model/tree/v0.0.1/docs"
-Changelog = "https://github.com/cmelhauser/global-unified-cat-model/blob/v0.0.1/CHANGELOG.md"
+Documentation = "https://github.com/cmelhauser/global-unified-cat-model/tree/main/docs"
+Changelog = "https://github.com/cmelhauser/global-unified-cat-model/blob/main/CHANGELOG.md"
 "Bug Tracker" = "https://github.com/cmelhauser/global-unified-cat-model/issues"
 
 [build-system]
