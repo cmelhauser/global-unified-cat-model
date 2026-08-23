@@ -30,7 +30,7 @@ data, or make a scientific conclusion.
 | Licensing and attribution | The Unlicense public-domain dedication, the courtesy-credit record, and the composite AI model-provenance statement agree across `LICENSE`, `AUTHORS.md`, `CITATION.cff`, `.zenodo.json`, `docs/MANUSCRIPT_ATTRIBUTION.md`, and every agent entry point. |
 | Environment lock | `environment/osx-arm64-explicit.lock` still hashes to the SHA-256 recorded in `docs/ENVIRONMENT_LOCK.md`, and its Python, scientific, runtime, and development versions match that table. |
 | Repository integrity | Local Markdown links, required policy files/phrases, corpus indexing, and release-metadata versions passed the repository check; the working tree is clean and build artifacts remain ignored. |
-| Remote and CI | `origin` is the sole fetch/push remote. `main` and `v0.0.1` are identical at the reviewed baseline. The baseline commit's [CI run](https://github.com/cmelhauser/global-unified-cat-model/actions/runs/31971624654) completed successfully on 2026-08-16. |
+| Remote and CI | `origin` is the sole fetch/push remote. `main` and `v0.0.1` are identical at the reviewed baseline. (The `v0.0.1` branch was retired on 2026-08-23; active development is now `develop` and `v0.0.1` is an annotated tag. See [RELEASE_PROCESS.md](RELEASE_PROCESS.md).) The baseline commit's [CI run](https://github.com/cmelhauser/global-unified-cat-model/actions/runs/31971624654) completed successfully on 2026-08-16. |
 
 ## Corrections made by this review
 
