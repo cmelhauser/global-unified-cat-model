@@ -315,10 +315,10 @@ only and carries no H01 data-bearing authority.
 
 | Binding | Recorded value | Basis |
 |---|---|---|
-| Code revision | `b0be6485a7259cf871d833708e4f07a79dacfe3e` | Repository `HEAD` at binding time |
-| Rehearsal module | `scripts/gf4a_synthetic_rehearsal.py`, SHA-256 `d554d66b5f082550b7752207c5a650806a09572f917f12115abda6dd4c3b05da` | Hash of the exact module that produced the control digest |
-| Rehearsal control digest | `c67c2b8a506fb19f35a82225ca4d54d43073e782ac8705e68eb97c624aaa3c2c` | Recomputed and byte-identical to the value recorded in the [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md) on 2026-08-11 |
-| Environment lock | `environment/osx-arm64-explicit.lock`, SHA-256 `0832f55e17a6922947dde46c28be5573c5c0f84a26a9ac6fbaa417cc42e272b0` | Immutable explicit lock; see [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md) |
+| Code revision | `5c9f1c610625c59500cc92a3a2b39645e7e438ef` | Repository `HEAD` at binding time (rebound 2026-08-24; superseded `b0be6485a7259cf871d833708e4f07a79dacfe3e` from 2026-08-11) |
+| Rehearsal module | `scripts/gf4a_synthetic_rehearsal.py`, SHA-256 `d554d66b5f082550b7752207c5a650806a09572f917f12115abda6dd4c3b05da` | Hash of the exact module that produced the control digest; unchanged since 2026-08-11 |
+| Rehearsal control digest | `c67c2b8a506fb19f35a82225ca4d54d43073e782ac8705e68eb97c624aaa3c2c` | Recomputed at code revision `5c9f1c610625c59500cc92a3a2b39645e7e438ef` on 2026-08-24 and byte-identical to the value first recorded on 2026-08-11 and reconfirmed during the 2026-08-22 [environment lock refresh](ENVIRONMENT_LOCK.md) |
+| Environment lock | `environment/osx-arm64-explicit.lock`, SHA-256 `bb115841a9b867f6c0ddd28ddfaf8ffe427666b2a8cb38ab7ab28a14e0e08c74` | Immutable explicit lock; see [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md). Rebound 2026-08-24 to the 2026-08-22 refreshed lock; superseded `0832f55e17a6922947dde46c28be5573c5c0f84a26a9ac6fbaa417cc42e272b0` from 2026-08-11 |
 | Deterministic seed scope | **None required.** The rehearsal has no stochastic component: no random-number generator, seed, or sampling call exists anywhere in `scripts/` or `run_pipeline.py`. Its output is a pure function of its fixed synthetic declarations | Verified by source inspection, not assumed |
 | Resource observations | 64 streamed tile bounds; 6,144-byte upper-bound arithmetic estimate against the declared 2 GiB ceiling; resume index 63; no array allocated, no checkpoint or cache written | Reproduced from the rehearsal result |
 

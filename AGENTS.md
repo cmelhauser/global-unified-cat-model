@@ -19,15 +19,33 @@ Last reviewed: 2026-08-17 ([documentation and handoff review](docs/DOCUMENTATION
 passed; changelog, licensing/attribution guards, release metadata, and the
 static type check were corrected; no decision gate changed).
 
-Last state update: 2026-08-11 (D1 TC intent retained; GF0/GF3, synthetic-only
+Last state update: 2026-08-24 (D1 TC intent retained; GF0/GF3, synthetic-only
 GF4-A, and GF1/GF2 governance accepted; the [GF4-A control rehearsal](docs/GF4_A_SYNTHETIC_REHEARSAL.md)
 passed without data. Decision 0010 accepts the GF4-DP-01 H01 research design
 with a hard pre-execution hold. Candidate sources have H01-scoped proposed
 roles only. Decision 0011 accepts only Christopher Melhauser's Earthdata
-account/terms review. A dated macOS ARM64 development environment lock is
-available, but it is not an H01 execution decision. An evidence-backed H01
-manifest draft and owner-review package are available, while data access,
-execution, GF5, and D2--D7 remain blocked.)
+account/terms review. The version-independent branch/tag/release structure
+(`main`/`develop`/`vMAJOR.MINOR.PATCH` tags; see
+[RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md)) is implemented, and a
+2026-08-22-refreshed macOS ARM64 development environment lock is available and
+rebound into the manifest's code-revision/lock evidence table on 2026-08-24;
+neither is an H01 execution decision. An evidence-backed H01 manifest draft and
+owner-review package are available, while data access, execution, GF5, and
+D2--D7 remain blocked. See "Open owner-only items" below.)
+
+## Open owner-only items
+
+None of the items below can be performed by an AI agent; each requires
+Christopher Melhauser's personal action. An agent may prepare supporting
+documentation but must not perform the action itself.
+
+| # | Item | Blocks |
+|---|------|--------|
+| 1 | Decide and record the next release version (five sources — `pyproject.toml`, `scripts/_config.py` `MODEL_VERSION`, `CITATION.cff`, `.zenodo.json`, `CHANGELOG.md` — must move together per [RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md)) | Next tagged release only; not H01 |
+| 2 | Create the Earthdata Login and record the Decision 0011 account/terms evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | H01 execution manifest completion |
+| 3 | Resolve the exact OISST/ERA5/MERRA-2 terms rows: asset lists, vintage state, attribution, and checksums | H01 execution manifest completion |
+| 4 | Select basin geometry, names, CRS, and ocean mask for the section 3 ledger | H01 execution manifest completion |
+| 5 | Optional: publish a GitHub release from the `v0.0.1` tag; consider branch protection on `main` | Neither blocks H01 or further development |
 
 ## What this project is
 
