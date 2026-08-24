@@ -8,6 +8,11 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Added
 
+- Added an "Open owner-only items" list to `AGENTS.md`, `README.md`, and
+  `docs/AGENT_HANDOFF.md` enumerating the five actions that remain the
+  owner's alone: the next release version decision, the Earthdata
+  account/terms review, the OISST/ERA5/MERRA-2 terms rows, basin/ocean-mask
+  selection, and the optional GitHub release/branch-protection follow-up.
 - Added [`docs/RELEASE_PROCESS.md`](docs/RELEASE_PROCESS.md) defining the branch,
   tag, and release structure, and enforced it in
   `scripts/check_policy_consistency.py`.
@@ -35,6 +40,13 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Rebound the execution manifest's code-revision, rehearsal-digest, and
+  environment-lock evidence table (`docs/GF4_DP_01_EXECUTION_MANIFEST.md`
+  section 4) to the current repository `HEAD` and the 2026-08-22-refreshed
+  lock hash; the previous binding still referenced the 2026-08-11 revision and
+  superseded lock hash. Recomputing the rehearsal at the current revision
+  reproduced the same control digest byte-identically. No H01 authorization
+  changed.
 - Replaced the version-named development branch with a version-independent one:
   active development moved from `v0.0.1` to `develop`, leaving `main` as the
   stable trunk and default branch. A branch named `v0.0.1` collides with the

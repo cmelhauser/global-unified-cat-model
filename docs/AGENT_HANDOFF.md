@@ -24,14 +24,27 @@ terms, assets, retention, execution, or any later gate.
 The [owner pre-execution review package](GF4_DP_01_H01_OWNER_REVIEW.md)
 consolidates recorded and remaining owner choices, but is not an execution
 acceptance.
-A dated macOS ARM64 [development environment lock](ENVIRONMENT_LOCK.md) is
-available. It is an engineering reproducibility control only and does not
-complete the H01 manifest or change the pre-execution hold.
+A 2026-08-22-refreshed macOS ARM64 [development environment lock](ENVIRONMENT_LOCK.md)
+is available, rebound into the manifest's code-revision/lock evidence table on
+2026-08-24. It is an engineering reproducibility control only and does not
+complete the H01 manifest or change the pre-execution hold. The
+version-independent branch/tag/release structure (`main` / `develop` /
+annotated `vMAJOR.MINOR.PATCH` tags) is implemented; see
+[RELEASE_PROCESS.md](RELEASE_PROCESS.md).
 This handoff and its linked live-state documents were consistency-reviewed on
 2026-08-17; see [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md). The review
 does not remove any owner gate.
 Always trust `git status --short --branch` and the current decision register
 over a static snapshot when beginning a new task.
+
+Five items remain owner-only and cannot be performed by an agent: (1) decide
+and record the next release version across the five sources in
+[RELEASE_PROCESS.md](RELEASE_PROCESS.md); (2) create the Earthdata Login and
+record the Decision 0011 account/terms evidence; (3) resolve the exact
+OISST/ERA5/MERRA-2 terms rows; (4) select basin geometry/names/CRS/ocean mask;
+(5) optionally publish a GitHub release from the `v0.0.1` tag and consider
+branch protection on `main`. An agent may prepare supporting documentation for
+any of these but must not perform the action itself.
 
 ## Read this first
 
@@ -82,7 +95,7 @@ over a static snapshot when beginning a new task.
 | Version / branch | `0.0.1` / `develop` (releases are `vX.Y.Z` tags on `main`) |
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
-| Development environment | Immutable macOS ARM64 Conda lock available; verify its hash before use and do not mistake it for H01 approval |
+| Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-08-22); verify its hash before use and do not mistake it for H01 approval |
 | Immediate objective | Christopher records the limited Earthdata account/terms evidence permitted by Decision 0011; then complete the evidence-backed H01 execution manifest and obtain owner approval, then stop; do not execute H01 and keep every D2 paused |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |

@@ -67,6 +67,27 @@ documentation-only [owner review](docs/GF4_DP_01_H01_OWNER_REVIEW.md),
 [access audit](docs/GF4_DP_01_H01_ACCESS_AUDIT.md),
 [lineage audit](docs/GF4_DP_01_H01_LINEAGE_AUDIT.md), and
 [pre-execution design lock](docs/GF4_DP_01_H01_EXECUTION_DESIGN.md), then stop.
+A version-independent branch/tag/release structure is implemented (`main` /
+`develop` / annotated `vMAJOR.MINOR.PATCH` tags; see
+[RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md)), and a 2026-08-22-refreshed
+macOS ARM64 [development environment lock](docs/ENVIRONMENT_LOCK.md) is
+available; neither changes H01 authorization.
+
+### Owner-only next steps
+
+These require Christopher Melhauser personally and cannot be performed by an
+AI agent:
+
+1. Decide and record the next release version across the five sources listed
+   in [RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md).
+2. Create the Earthdata Login and record the Decision 0011 account/terms
+   evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md).
+3. Resolve the exact OISST/ERA5/MERRA-2 terms rows (asset lists, vintage
+   state, attribution, checksums).
+4. Select basin geometry, names, CRS, and ocean mask for the manifest's
+   section 3 ledger.
+5. Optional: publish a GitHub release from the `v0.0.1` tag; consider branch
+   protection on `main`.
 
 ---
 
