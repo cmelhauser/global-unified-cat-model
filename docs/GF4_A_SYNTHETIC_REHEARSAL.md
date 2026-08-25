@@ -53,8 +53,14 @@ environment:
 ```
 
 Recorded execution environment: Python `3.12.13`, Darwin `25.6.0` on `arm64`,
-and Ruff `0.16.2`. The full repository quality gate must be rerun for the
-commit that carries this record.
+and Ruff `0.16.2`. That is the environment of this dated 2026-08-11 pass and is
+deliberately not updated. The control digest was later reproduced
+**byte-identically** under the refreshed Python `3.12.14` / Ruff `0.16.4` stack
+during the 2026-08-22 [environment lock refresh](ENVIRONMENT_LOCK.md), and
+again at code revision `5c9f1c610625c59500cc92a3a2b39645e7e438ef` on
+2026-08-24; the rehearsal has no stochastic component, so these are exact-match
+checks. The full repository quality gate must be rerun for the commit that
+carries this record.
 
 ## Interpretation boundary and remaining gate
 

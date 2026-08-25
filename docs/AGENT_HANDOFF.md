@@ -32,7 +32,7 @@ version-independent branch/tag/release structure (`main` / `develop` /
 annotated `vMAJOR.MINOR.PATCH` tags) is implemented; see
 [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
 This handoff and its linked live-state documents were consistency-reviewed on
-2026-08-17; see [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md). The review
+2026-08-25; see [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md). The review
 does not remove any owner gate.
 Always trust `git status --short --branch` and the current decision register
 over a static snapshot when beginning a new task.

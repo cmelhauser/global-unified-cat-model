@@ -273,8 +273,10 @@ complete the checks below.
   The current macOS ARM64 reference is [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md).
   An upgrade requires a new reviewed manifest revision.
 - The synthetic-only [GF4-A rehearsal](GF4_A_SYNTHETIC_REHEARSAL.md) passed
-  under Decision 0006. It validates only process controls; its H01-manifest
-  binding, code revision/seed scope, and independent reviewer remain pending.
+  under Decision 0006. It validates only process controls. Its H01-manifest
+  binding, code revision, and seed scope are recorded below as of 2026-08-24;
+  the independent reviewer is named but has not accepted the review plan, and
+  the configuration digest remains pending.
 
 ### Request-payload and checksum recording format
 
