@@ -15,9 +15,10 @@ Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
 manuscripts and reports, use `docs/MANUSCRIPT_ATTRIBUTION.md`. Christopher
 Melhauser remains the scientific/accountability identity.
 
-Last reviewed: 2026-08-17 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)
-passed; changelog, licensing/attribution guards, release metadata, and the
-static type check were corrected; no decision gate changed).
+Last reviewed: 2026-08-25 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)
+passed; a full 155-file Markdown freshness sweep corrected a stale CI branch
+rule, the H01 owner-review ledger, a self-contradiction in the execution
+manifest, and an incomplete repository layout; no decision gate changed).
 
 Last state update: 2026-08-24 (D1 TC intent retained; GF0/GF3, synthetic-only
 GF4-A, and GF1/GF2 governance accepted; the [GF4-A control rehearsal](docs/GF4_A_SYNTHETIC_REHEARSAL.md)
@@ -117,7 +118,10 @@ stages are implemented.
 |-- scripts/_logging.py
 |-- scripts/_io.py
 |-- scripts/check_policy_consistency.py
+|-- scripts/gf4a_synthetic_rehearsal.py  # Decision 0006 synthetic control; hash bound in the H01 manifest
+|-- scripts/setup_git_remotes.sh
 |-- scripts/quality_gate.sh
+|-- .pre-commit-config.yaml        # optional local guard; never replaces the quality gate
 |-- run_pipeline.py
 |-- tests/
 |-- aws/gucm_aws/

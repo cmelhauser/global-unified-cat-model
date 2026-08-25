@@ -40,6 +40,20 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Completed a full 155-file Markdown freshness sweep and recorded it as a new
+  dated [documentation review](docs/DOCUMENTATION_REVIEW.md) superseding the
+  2026-08-17 record. It corrected a `README.md` rule still requiring CI on the
+  retired `v*` **branch** pattern; refreshed every row of the stale
+  [H01 owner-review ledger](docs/GF4_DP_01_H01_OWNER_REVIEW.md), which still
+  showed the independent reviewer as pending and re-requested the retention
+  check and lock/code-revision binding already completed; resolved a
+  self-contradiction in [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md)
+  section 4; cross-referenced the byte-identical digest reproductions in the
+  dated [GF4-A rehearsal record](docs/GF4_A_SYNTHETIC_REHEARSAL.md); and added
+  the missing `scripts/gf4a_synthetic_rehearsal.py`,
+  `scripts/setup_git_remotes.sh`, and `.pre-commit-config.yaml` entries to the
+  `AGENTS.md` layout. No decision gate, H01 authorization, or scientific scope
+  changed.
 - Rebound the execution manifest's code-revision, rehearsal-digest, and
   environment-lock evidence table (`docs/GF4_DP_01_EXECUTION_MANIFEST.md`
   section 4) to the current repository `HEAD` and the 2026-08-22-refreshed

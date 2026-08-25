@@ -23,7 +23,7 @@ publication wording, see [`docs/MANUSCRIPT_ATTRIBUTION.md`](docs/MANUSCRIPT_ATTR
 > [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md).
 
 Documentation, handoffs, licensing, and release metadata were
-consistency-reviewed on 2026-08-17; see the
+consistency-reviewed on 2026-08-25; see the
 [review record](docs/DOCUMENTATION_REVIEW.md). That review did not change any
 H01 or scientific authorization.
 
@@ -113,7 +113,7 @@ Build, test, and validate a global catastrophe **hazard** model that:
 | 4 | Sparse `(rows, cols, vals)` event representation — never dense global cubes |
 | 5 | Sole remote is `origin` → `cmelhauser/global-unified-cat-model` |
 | 6 | All AI work credited as **theonlymuffinbot** |
-| 7 | `./scripts/quality_gate.sh` before every commit; CI green on `main` / `v*` |
+| 7 | `./scripts/quality_gate.sh` before every commit; CI green on `main` / `develop` |
 
 ## Repository layout
 
