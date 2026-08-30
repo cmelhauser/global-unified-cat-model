@@ -22,6 +22,10 @@ theonlymuffinbot (`theonlymuffinbot@outlook.com`).
 | `develop` | Active development |
 | `feature/*` / `fix/*` / `docs/*` / `chore/*` / `codex/*` | Topic branches off `develop` |
 
+GitHub Actions CI runs on pull requests to `main` and `develop`, on pushes to
+those branches, and on `v*` tags. Topic-branch pushes do not trigger a separate
+workflow; open or update a pull request to get CI feedback.
+
 Branch names never encode a version. Versions exist only as annotated
 `vMAJOR.MINOR.PATCH` tags on `main`. See
 [`docs/RELEASE_PROCESS.md`](docs/RELEASE_PROCESS.md) for the tag and release
@@ -33,9 +37,10 @@ procedure and the five version sources that must move together.
 ./scripts/quality_gate.sh
 ```
 
-That script mirrors GitHub Actions CI: policy/docs consistency, syntax check,
-ruff lint/format, mypy static type check, 100% statement and branch coverage on
-the substrate + AWS stub, and dry-runs.
+That script mirrors the GitHub Actions CI validation surface: policy/docs
+consistency, syntax check, ruff lint/format, mypy static type check, 100%
+statement and branch coverage on the substrate + AWS stub, and dry-runs. CI runs
+static checks once in a `lint` job, then a Python 3.10--3.12 test matrix.
 Do not use `--no-verify` unless the maintainer explicitly orders it.
 
 For an additional local guard after installing the development dependencies, run

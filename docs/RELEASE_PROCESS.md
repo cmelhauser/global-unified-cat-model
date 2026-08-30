@@ -34,8 +34,9 @@ Branch names now never encode a version. Versions live only in tags.
 A release-maintenance branch may be created later as `0.0.x` (no leading `v`)
 if a patch must ship without the current `develop` tip. None exists today.
 
-CI runs on `main`, `develop`, every topic branch listed above, and every `v*`
-tag.
+CI runs on pull requests to `main` and `develop`, on pushes to those branches,
+and on every `v*` tag. Topic branches (`feature/*`, `fix/*`, and the like) are
+validated through their pull requests, not separate push workflows.
 
 ## Tags
 
