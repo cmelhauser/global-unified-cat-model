@@ -88,7 +88,7 @@ REQUIRED_PHRASES = (
     ("CONTRIBUTING.md", "`develop`"),
     ("AGENTS.md", "RELEASE_PROCESS.md"),
     ("docs/AGENT_HANDOFF.md", "RELEASE_PROCESS.md"),
-    ("README.md", "v0.0.1"),
+    ("README.md", "v0.1.0"),
     ("README.md", "Decision 0010"),
     ("docs/PLAN.md", "Research gate"),
     ("docs/PLAN.md", "Decision 0010"),
@@ -120,7 +120,7 @@ REQUIRED_PHRASES = (
     ("docs/README.md", "Decision 0010"),
     ("docs/decisions/README.md", "0010 — GF4-DP-01 H01"),
     ("docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md", "Status: accepted"),
-    ("scripts/_config.py", 'MODEL_VERSION = "0.0.1"'),
+    ("scripts/_config.py", 'MODEL_VERSION = "0.1.0"'),
     # Licensing, attribution, and AI model-provenance identity must stay aligned
     # across every public-facing entry point.
     ("LICENSE", "public domain"),

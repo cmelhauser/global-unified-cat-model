@@ -1,6 +1,6 @@
-# Global Unified Catastrophe Hazard Model (GUCM-H) — v0.0.1
+# Global Unified Catastrophe Hazard Model (GUCM-H) — v0.1.0
 
-[![Version](https://img.shields.io/badge/version-v0.0.1-blue)]()
+[![Version](https://img.shields.io/badge/version-v0.1.0-blue)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)]()
 [![License](https://img.shields.io/badge/license-The%20Unlicense-green)]()
 [![CI](https://github.com/cmelhauser/global-unified-cat-model/actions/workflows/tests.yml/badge.svg)](https://github.com/cmelhauser/global-unified-cat-model/actions/workflows/tests.yml)
@@ -16,7 +16,7 @@ theonlymuffinbot
 Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
 publication wording, see [`docs/MANUSCRIPT_ATTRIBUTION.md`](docs/MANUSCRIPT_ATTRIBUTION.md).
 
-> The v0.0.1 baseline is research-first: it starts from a curated corpus and
+> The v0.1.0 baseline is research-first: it starts from a curated corpus and
 > decision plan before pipeline science lands.
 > See [`docs/PLAN.md`](docs/PLAN.md),
 > [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and
@@ -78,16 +78,21 @@ available; neither changes H01 authorization.
 These require Christopher Melhauser personally and cannot be performed by an
 AI agent:
 
-1. Decide and record the next release version across the five sources listed
-   in [RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md).
-2. Create the Earthdata Login and record the Decision 0011 account/terms
+1. Create the Earthdata Login and record the Decision 0011 account/terms
    evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md).
-3. Resolve the exact OISST/ERA5/MERRA-2 terms rows (asset lists, vintage
-   state, attribution, checksums).
-4. Select basin geometry, names, CRS, and ocean mask for the manifest's
-   section 3 ledger.
-5. Optional: publish a GitHub release from the `v0.0.1` tag; consider branch
-   protection on `main`.
+2. Resolve the exact OISST/ERA5/MERRA-2 terms rows (asset lists, vintage
+   state, attribution); checksum values follow an authorized request.
+3. Select basin names, geometry, CRS, ocean mask, and sea-ice/missingness
+   rules for the manifest's section 3 ledger.
+4. Fix the manifest's pre-registration design choices: development
+   chronology, holdouts, split, purge/embargo, and effective-block threshold;
+   seasonal/anomaly/trend policy, diagnostic family, null/comparator,
+   multiplicity control, resampling, and abstention rule.
+
+Settled 2026-09-15: release `v0.1.0` (see [release process](docs/RELEASE_PROCESS.md));
+SHA-256 as the checksum algorithm; the disclosed-conflict independent-reviewer
+arrangement; force-push and deletion protection on `main`. The repository
+remains private.
 
 ---
 

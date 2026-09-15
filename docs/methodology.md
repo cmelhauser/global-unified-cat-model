@@ -1,8 +1,8 @@
-# Methodology status and decision framework (v0.0.1)
+# Methodology status and decision framework (v0.1.0)
 
 ## Status
 
-No peril-generation methodology is accepted in v0.0.1. This document records
+No peril-generation methodology is accepted in v0.1.0. This document records
 the common constraints and cited decision paths that must be satisfied before a
 method is adopted. It deliberately does not prescribe a grid, data product,
 event definition, dependence distribution, or ML model.

@@ -6,8 +6,15 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-09-15
+
 ### Added
 
+- Recorded owner decisions of 2026-09-15 in the H01 execution manifest and
+  owner-review ledger: SHA-256 is confirmed as the checksum algorithm, and the
+  disclosed-conflict independent-reviewer arrangement is accepted as sufficient
+  independence. The reviewer's own acceptance of the review plan remains
+  pending. No data, terms, or execution authority changed.
 - Added an "Open owner-only items" list to `AGENTS.md`, `README.md`, and
   `docs/AGENT_HANDOFF.md` enumerating the five actions that remain the
   owner's alone: the next release version decision, the Earthdata
@@ -40,6 +47,16 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- Released `0.1.0`: moved all five version sources together, plus the
+  `gucm_aws` adapter version and current-version references across the docs.
+  `main` now carries GitHub branch protection blocking force-pushes and
+  deletion, documented in `docs/RELEASE_PROCESS.md`. The owner-only lists in
+  `AGENTS.md`, `README.md`, and `docs/AGENT_HANDOFF.md` now show the four
+  remaining H01 items. The repository remains private.
+- Split CI into a single lint job (policy consistency, Ruff, mypy) and a
+  Python 3.10--3.12 test matrix, adopted `uv` installs, and dropped duplicate
+  push triggers on topic branches (`5659c8d`, which landed without a changelog
+  entry).
 - Completed a full 155-file Markdown freshness sweep and recorded it as a new
   dated [documentation review](docs/DOCUMENTATION_REVIEW.md) superseding the
   2026-08-17 record. It corrected a `README.md` rule still requiring CI on the

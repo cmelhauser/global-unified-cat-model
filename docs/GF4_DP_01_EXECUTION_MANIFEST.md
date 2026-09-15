@@ -203,7 +203,7 @@ requiring the owner's selection and a provenance/terms review.
 | Coverage diagnostic | 90% valid fractional-ocean-area threshold per region x source path x month; a stratum below threshold is abstained, never pooled or imputed | Month-level valid area/count, weighted coverage fraction, and excluded-support reason fields |
 | Operator order | Proposed: adopt the design-lock order (steps 1-7) unchanged | **Owner confirmation required.** Adoption is part of the estimand and cannot be selected after inspection |
 | Crosswalk perturbation | Fractional-overlap baseline plus centroid and full-cell-containment sensitivities | Reporting rule for disagreement across the three variants |
-| Review record | Independent reviewer: `theonlymuffinbot`, named by owner determination 2026-08-22 | Per-section accept/revise/decline disposition and review date on the completed ledger |
+| Review record | Independent reviewer: `theonlymuffinbot`, named by owner determination 2026-08-22; disclosed-conflict arrangement accepted by the owner 2026-09-15 | Per-section accept/revise/decline disposition and review date on the completed ledger |
 
 #### Ledger row scaffold
 
@@ -232,9 +232,10 @@ complete the checks below.
 
 - [ ] Manifest/request payloads, checksums, code revision, environment lock,
   deterministic seed scope, and output hashes are specified. Partially drafted
-  2026-08-22: the recording format, SHA-256 proposal, code revision, environment
-  lock, and seed scope are specified below; request payloads, asset checksums,
-  and output hashes cannot exist until an authorized request occurs.
+  2026-08-22: the recording format, SHA-256 algorithm (owner-confirmed
+  2026-09-15), code revision, environment lock, and seed scope are specified
+  below; request payloads, asset checksums, and output hashes cannot exist
+  until an authorized request occurs.
 - [x] Owner-approved raw and derived retention locations outside Git, access
   controls, deletion schedule, and no-credential repository policy are set.
   Verified 2026-08-22: `/Volumes/WD/gucm-h01/` exists and is empty; the volume
@@ -254,8 +255,10 @@ complete the checks below.
   [GF4-A rehearsal](GF4_A_SYNTHETIC_REHEARSAL.md) that the review covers. Readers
   should weigh the review accordingly. Scientific direction and accountability
   remain with Christopher Melhauser per
-  [manuscript attribution](MANUSCRIPT_ATTRIBUTION.md). Acceptance of the review
-  plan is not yet recorded.
+  [manuscript attribution](MANUSCRIPT_ATTRIBUTION.md). On 2026-09-15 the owner
+  accepted this disclosed-conflict arrangement as sufficient independence for H01
+  review; that does not substitute for the reviewer's own acceptance of the
+  review plan, which is not yet recorded.
 
 ### Owner-recorded operational values
 
@@ -280,11 +283,12 @@ complete the checks below.
 
 ### Request-payload and checksum recording format
 
-Proposed integrity algorithm: **SHA-256**, matching the
+Integrity algorithm: **SHA-256**, matching the
 [environment lock](ENVIRONMENT_LOCK.md). The design lock requires an *approved*
-algorithm rather than an assumed one, so this selection needs the owner's
-confirmation in the execution decision; nothing below records or implies that a
-checksum already exists.
+algorithm rather than an assumed one; the owner confirmed SHA-256 on 2026-09-15,
+and the eventual execution decision carries that confirmation forward. This
+settles the algorithm only: nothing below records or implies that a checksum
+already exists, and no request or execution is authorized.
 
 Every future request and every future asset gets one record, written to the
 approved retention location outside Git. Raw assets, credentials, tokens, and

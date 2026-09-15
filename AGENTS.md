@@ -1,4 +1,4 @@
-# AGENTS.md — Global Unified Catastrophe Hazard Model v0.0.1
+# AGENTS.md — Global Unified Catastrophe Hazard Model v0.1.0
 
 For AI agents and developers. Read this before touching code, docs, pipeline
 state, or git.
@@ -20,7 +20,7 @@ passed; a full 155-file Markdown freshness sweep corrected a stale CI branch
 rule, the H01 owner-review ledger, a self-contradiction in the execution
 manifest, and an incomplete repository layout; no decision gate changed).
 
-Last state update: 2026-08-24 (D1 TC intent retained; GF0/GF3, synthetic-only
+Last state update: 2026-09-15 (D1 TC intent retained; GF0/GF3, synthetic-only
 GF4-A, and GF1/GF2 governance accepted; the [GF4-A control rehearsal](docs/GF4_A_SYNTHETIC_REHEARSAL.md)
 passed without data. Decision 0010 accepts the GF4-DP-01 H01 research design
 with a hard pre-execution hold. Candidate sources have H01-scoped proposed
@@ -32,7 +32,8 @@ account/terms review. The version-independent branch/tag/release structure
 rebound into the manifest's code-revision/lock evidence table on 2026-08-24;
 neither is an H01 execution decision. An evidence-backed H01 manifest draft and
 owner-review package are available, while data access, execution, GF5, and
-D2--D7 remain blocked. See "Open owner-only items" below.)
+D2--D7 remain blocked. Release `v0.1.0` (2026-09-15) is an engineering release
+and moves no research gate. See "Open owner-only items" below.)
 
 ## Open owner-only items
 
@@ -42,11 +43,12 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| 1 | Decide and record the next release version (five sources — `pyproject.toml`, `scripts/_config.py` `MODEL_VERSION`, `CITATION.cff`, `.zenodo.json`, `CHANGELOG.md` — must move together per [RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md)) | Next tagged release only; not H01 |
-| 2 | Create the Earthdata Login and record the Decision 0011 account/terms evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | H01 execution manifest completion |
-| 3 | Resolve the exact OISST/ERA5/MERRA-2 terms rows: asset lists, vintage state, attribution, and checksums | H01 execution manifest completion |
-| 4 | Select basin geometry, names, CRS, and ocean mask for the section 3 ledger | H01 execution manifest completion |
-| 5 | Optional: publish a GitHub release from the `v0.0.1` tag; consider branch protection on `main` | Neither blocks H01 or further development |
+| 1 | Create the Earthdata Login and record the Decision 0011 account/terms evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | H01 execution manifest completion |
+| 2 | Resolve the exact OISST/ERA5/MERRA-2 terms rows: asset lists, vintage state, and attribution (checksum values follow an authorized request) | H01 execution manifest completion |
+| 3 | Select basin names, geometry, CRS, ocean mask, and sea-ice/missingness rules for the section 3 ledger | H01 execution manifest completion |
+| 4 | Fix the manifest's pre-registration design choices: chronology, holdouts, split, purge/embargo, effective-block threshold; seasonal/anomaly/trend policy, diagnostic family, null/comparator, multiplicity, resampling, abstention | H01 execution manifest completion |
+
+Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 
 ## What this project is
 
@@ -55,7 +57,7 @@ and observational data, with an AI-first development and operations loop
 (theonlymuffinbot). Hazard-only. Starts from a research corpus before science
 stages are implemented.
 
-- Version: **0.0.1**
+- Version: **0.1.0** (tag `v0.1.0`)
 - Active branch: **`develop`**; releases are tags `vX.Y.Z` on `main` (see [release process](docs/RELEASE_PROCESS.md))
 - Output: gridded multi-peril hazard (eventual); not financial loss
 - Pipeline: research-first bootstrap; stages TBD from PLAN
