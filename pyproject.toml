@@ -1,6 +1,6 @@
 [project]
 name = "global-unified-cat-model"
-version = "0.0.1"
+version = "0.1.0"
 description = "Global unified multi-peril catastrophe hazard module (public data, AI-first)"
 readme = "README.md"
 license = { file = "LICENSE" }

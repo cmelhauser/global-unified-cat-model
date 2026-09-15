@@ -1,4 +1,4 @@
-# GUCM-H project plan (v0.0.1)
+# GUCM-H project plan (v0.1.0)
 
 This is the single delivery plan for the Global Unified Catastrophe Hazard Model.
 It controls sequencing; `docs/ARCHITECTURE.md` controls code and data contracts;

@@ -4,8 +4,9 @@
 
 | Version / branch | Supported |
 |------------------|-----------|
-| `0.0.1` (branch `develop`) | Yes (active development) |
-| `main` | Yes (stable mirror) |
+| `0.1.x` (tag `v0.1.0`; branch `develop`) | Yes (active development) |
+| `main` | Yes (stable trunk) |
+| `0.0.1` | No (superseded by `0.1.0`) |
 
 ## Reporting a Vulnerability
 

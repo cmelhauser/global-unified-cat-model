@@ -2,6 +2,7 @@
 
 Status: active engineering policy for GUCM-H
 Date: 2026-08-23
+Last updated: 2026-09-15 (branch protection on `main`; `v0.1.0` released)
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 
@@ -31,7 +32,13 @@ Branch names now never encode a version. Versions live only in tags.
 | `develop` | Active development. Ongoing work lands here first. | Permanent | Merged into `main` with `--no-ff`, then fast-forwarded back so both branches share a tip. |
 | `feature/*`, `fix/*`, `docs/*`, `chore/*`, `codex/*` | Short-lived topic branches | Delete after merge | Branch from `develop`; PR back into `develop`. |
 
-A release-maintenance branch may be created later as `0.0.x` (no leading `v`)
+`main` carries GitHub branch protection (enabled 2026-09-15, enforced for
+administrators) that blocks force-pushes and branch deletion. It deliberately
+requires neither pull requests nor status checks, because the promote step
+pushes a new `--no-ff` merge commit directly to `main`; CI on that merge commit
+is still confirmed before tagging (step 4 below).
+
+A release-maintenance branch may be created later as `0.1.x` (no leading `v`)
 if a patch must ship without the current `develop` tip. None exists today.
 
 CI runs on pull requests to `main` and `develop`, on pushes to those branches,
@@ -87,10 +94,11 @@ requires the merge commit's own run.
 ## Release artifacts and archiving
 
 `CITATION.cff` and `.zenodo.json` exist so a tagged version can be archived and
-cited. The repository is currently **private**, so no Zenodo deposit or public
-citation exists yet, and the recorded version is a placeholder until a release
-is actually published. Making the repository public and connecting Zenodo are
-owner decisions; neither is implied by cutting a tag.
+cited. The repository is **private** (the owner reaffirmed this on 2026-09-15),
+so GitHub releases are visible only to collaborators and no Zenodo deposit or
+public citation exists yet. Making the repository public and connecting Zenodo
+are owner decisions; neither is implied by cutting a tag or publishing a GitHub
+release.
 
 Never attach raw provider data, credentials, caches, or H01 artifacts to a
 release. Release assets are limited to source and documentation.

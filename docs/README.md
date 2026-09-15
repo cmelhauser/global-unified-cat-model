@@ -1,4 +1,4 @@
-# Documentation index (GUCM-H v0.0.1)
+# Documentation index (GUCM-H v0.1.0)
 
 Active branch: **`develop`**. AI collaborator: **theonlymuffinbot**.
 Branch, tag, and release structure: [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
