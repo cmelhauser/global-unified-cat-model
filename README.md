@@ -83,7 +83,9 @@ AI agent:
 2. Resolve the exact OISST/ERA5/MERRA-2 terms rows (asset lists, vintage
    state, attribution); checksum values follow an authorized request.
 3. Select basin names, geometry, CRS, ocean mask, and sea-ice/missingness
-   rules for the manifest's section 3 ledger.
+   rules for the manifest's section 3 ledger; the
+   [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md)
+   states the alternatives without selecting one.
 4. Fix the manifest's pre-registration design choices: development
    chronology, holdouts, split, purge/embargo, and effective-block threshold;
    seasonal/anomaly/trend policy, diagnostic family, null/comparator,

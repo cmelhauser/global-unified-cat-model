@@ -6,6 +6,16 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Added
+
+- Added [`docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md`](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md),
+  a documentation-only option set for the open H01 basin/ocean-mask support
+  decision: basin boundary authority, geometry conventions, ocean-mask
+  semantics, sea-ice and error-field handling, and operator-order confirmation.
+  It states alternatives and trade-offs, selects nothing, and changes no terms,
+  data, or execution authority. Referenced from the execution manifest, the
+  owner review ledger, and the documentation index.
+
 ## [0.1.0] - 2026-09-15
 
 ### Added

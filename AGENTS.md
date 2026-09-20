@@ -45,7 +45,7 @@ documentation but must not perform the action itself.
 |---|------|--------|
 | 1 | Create the Earthdata Login and record the Decision 0011 account/terms evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | H01 execution manifest completion |
 | 2 | Resolve the exact OISST/ERA5/MERRA-2 terms rows: asset lists, vintage state, and attribution (checksum values follow an authorized request) | H01 execution manifest completion |
-| 3 | Select basin names, geometry, CRS, ocean mask, and sea-ice/missingness rules for the section 3 ledger | H01 execution manifest completion |
+| 3 | Select basin names, geometry, CRS, ocean mask, and sea-ice/missingness rules for the section 3 ledger; alternatives are stated in the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) | H01 execution manifest completion |
 | 4 | Fix the manifest's pre-registration design choices: chronology, holdouts, split, purge/embargo, effective-block threshold; seasonal/anomaly/trend policy, diagnostic family, null/comparator, multiplicity, resampling, abstention | H01 execution manifest completion |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.

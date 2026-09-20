@@ -98,6 +98,10 @@ in the execution manifest with its evidence URL/version and review date.
 3. **Support/crosswalk authority.** Approve the exact basin geometry and ocean
    mask source, version, terms, CRS, antimeridian/coastal convention, weights,
    coverage threshold, sea-ice/error treatment, and predeclared perturbations.
+   A documentation-only
+   [basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md), drafted
+   2026-09-20, states the candidate alternatives and their trade-offs. It is a
+   decision aid only: it selects nothing and records no owner choice.
 4. **Statistical lock.** Approve the fixed inner split, effective-support rule,
    block-resampling/multiplicity method and level, and numerical stability and
    abstention tolerances. The design lock intentionally does not invent these
