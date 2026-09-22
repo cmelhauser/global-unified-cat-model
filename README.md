@@ -1,6 +1,6 @@
-# Global Unified Catastrophe Hazard Model (GUCM-H) — v0.1.0
+# Global Unified Catastrophe Hazard Model (GUCM-H) — v0.1.1
 
-[![Version](https://img.shields.io/badge/version-v0.1.0-blue)]()
+[![Version](https://img.shields.io/badge/version-v0.1.1-blue)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)]()
 [![License](https://img.shields.io/badge/license-The%20Unlicense-green)]()
 [![CI](https://github.com/cmelhauser/global-unified-cat-model/actions/workflows/tests.yml/badge.svg)](https://github.com/cmelhauser/global-unified-cat-model/actions/workflows/tests.yml)
@@ -16,7 +16,7 @@ theonlymuffinbot
 Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
 publication wording, see [`docs/MANUSCRIPT_ATTRIBUTION.md`](docs/MANUSCRIPT_ATTRIBUTION.md).
 
-> The v0.1.0 baseline is research-first: it starts from a curated corpus and
+> The v0.1.1 baseline is research-first: it starts from a curated corpus and
 > decision plan before pipeline science lands.
 > See [`docs/PLAN.md`](docs/PLAN.md),
 > [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and
@@ -83,11 +83,15 @@ AI agent:
 2. Resolve the exact OISST/ERA5/MERRA-2 terms rows (asset lists, vintage
    state, attribution); checksum values follow an authorized request.
 3. Select basin names, geometry, CRS, ocean mask, and sea-ice/missingness
-   rules for the manifest's section 3 ledger.
+   rules for the manifest's section 3 ledger; the
+   [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md)
+   states the alternatives without selecting one.
 4. Fix the manifest's pre-registration design choices: development
    chronology, holdouts, split, purge/embargo, and effective-block threshold;
    seasonal/anomaly/trend policy, diagnostic family, null/comparator,
-   multiplicity control, resampling, and abstention rule.
+   multiplicity control, resampling, and abstention rule; the
+   [pre-registration option set](docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md)
+   states the alternatives without selecting one.
 
 Settled 2026-09-15: release `v0.1.0` (see [release process](docs/RELEASE_PROCESS.md));
 SHA-256 as the checksum algorithm; the disclosed-conflict independent-reviewer

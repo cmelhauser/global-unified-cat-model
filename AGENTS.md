@@ -1,4 +1,4 @@
-# AGENTS.md — Global Unified Catastrophe Hazard Model v0.1.0
+# AGENTS.md — Global Unified Catastrophe Hazard Model v0.1.1
 
 For AI agents and developers. Read this before touching code, docs, pipeline
 state, or git.
@@ -32,8 +32,8 @@ account/terms review. The version-independent branch/tag/release structure
 rebound into the manifest's code-revision/lock evidence table on 2026-08-24;
 neither is an H01 execution decision. An evidence-backed H01 manifest draft and
 owner-review package are available, while data access, execution, GF5, and
-D2--D7 remain blocked. Release `v0.1.0` (2026-09-15) is an engineering release
-and moves no research gate. See "Open owner-only items" below.)
+D2--D7 remain blocked. Releases `v0.1.0` (2026-09-15) and `v0.1.1` (2026-09-22) are engineering
+releases and move no research gate. See "Open owner-only items" below.)
 
 ## Open owner-only items
 
@@ -45,8 +45,8 @@ documentation but must not perform the action itself.
 |---|------|--------|
 | 1 | Create the Earthdata Login and record the Decision 0011 account/terms evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | H01 execution manifest completion |
 | 2 | Resolve the exact OISST/ERA5/MERRA-2 terms rows: asset lists, vintage state, and attribution (checksum values follow an authorized request) | H01 execution manifest completion |
-| 3 | Select basin names, geometry, CRS, ocean mask, and sea-ice/missingness rules for the section 3 ledger | H01 execution manifest completion |
-| 4 | Fix the manifest's pre-registration design choices: chronology, holdouts, split, purge/embargo, effective-block threshold; seasonal/anomaly/trend policy, diagnostic family, null/comparator, multiplicity, resampling, abstention | H01 execution manifest completion |
+| 3 | Select basin names, geometry, CRS, ocean mask, and sea-ice/missingness rules for the section 3 ledger; alternatives are stated in the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) | H01 execution manifest completion |
+| 4 | Fix the manifest's pre-registration design choices: chronology, holdouts, split, purge/embargo, effective-block threshold; seasonal/anomaly/trend policy, diagnostic family, null/comparator, multiplicity, resampling, abstention; alternatives are stated in the [pre-registration option set](docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) | H01 execution manifest completion |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 
@@ -57,7 +57,7 @@ and observational data, with an AI-first development and operations loop
 (theonlymuffinbot). Hazard-only. Starts from a research corpus before science
 stages are implemented.
 
-- Version: **0.1.0** (tag `v0.1.0`)
+- Version: **0.1.1** (tag `v0.1.1`)
 - Active branch: **`develop`**; releases are tags `vX.Y.Z` on `main` (see [release process](docs/RELEASE_PROCESS.md))
 - Output: gridded multi-peril hazard (eventual); not financial loss
 - Pipeline: research-first bootstrap; stages TBD from PLAN

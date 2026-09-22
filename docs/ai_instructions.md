@@ -1,4 +1,4 @@
-# AI Instructions — GUCM-H v0.1.0
+# AI Instructions — GUCM-H v0.1.1
 
 **Project identities:** Credit scientific direction and accountability to
 **Christopher Melhauser**. Credit all AI work as **theonlymuffinbot**.

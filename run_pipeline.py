@@ -1,4 +1,4 @@
-"""GUCM-H pipeline orchestrator (v0.1.0 substrate).
+"""GUCM-H pipeline orchestrator (v0.1.1 substrate).
 
 Stages will be added from the research corpus plan. Today this entrypoint
 supports dry-run / validate scaffolding only.

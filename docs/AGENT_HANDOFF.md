@@ -1,4 +1,4 @@
-# Agent handoff — Cursor, Claude, Codex, and ChatGPT (GUCM-H v0.1.0)
+# Agent handoff — Cursor, Claude, Codex, and ChatGPT (GUCM-H v0.1.1)
 
 This is the canonical, tracked handoff for a new Cursor, Claude, Codex,
 ChatGPT, or human collaborator. It explains the project, the current decision
@@ -41,8 +41,12 @@ Four items remain owner-only and cannot be performed by an agent: (1) create
 the Earthdata Login and record the Decision 0011 account/terms evidence;
 (2) resolve the exact OISST/ERA5/MERRA-2 terms rows (asset lists, vintage
 state, attribution); (3) select basin names/geometry/CRS/ocean mask and
-sea-ice/missingness rules; (4) fix the manifest's pre-registration design
-choices. An agent may prepare supporting documentation or option sets for any
+sea-ice/missingness rules, for which the
+[basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) states the
+alternatives; (4) fix the manifest's pre-registration design
+choices, for which the
+[pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) states
+the alternatives. An agent may prepare supporting documentation or option sets for any
 of these but must not make the choice or perform the action itself. Settled
 on 2026-09-15: release `v0.1.0` (see [RELEASE_PROCESS.md](RELEASE_PROCESS.md)),
 SHA-256 as the checksum algorithm, the disclosed-conflict reviewer
@@ -94,7 +98,7 @@ arrangement, and force-push/deletion protection on `main`.
 
 | Item | Current state |
 |---|---|
-| Version / branch | `0.1.0` (tag `v0.1.0`) / `develop` (releases are `vX.Y.Z` tags on `main`) |
+| Version / branch | `0.1.1` (tag `v0.1.1`) / `develop` (releases are `vX.Y.Z` tags on `main`) |
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-08-22); verify its hash before use and do not mistake it for H01 approval |

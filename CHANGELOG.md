@@ -6,6 +6,31 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-09-22
+
+### Added
+
+- Added [`docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md`](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md),
+  a documentation-only option set for the open H01 basin/ocean-mask support
+  decision: basin boundary authority, geometry conventions, ocean-mask
+  semantics, sea-ice and error-field handling, and operator-order confirmation.
+  It states alternatives and trade-offs, selects nothing, and changes no terms,
+  data, or execution authority. Referenced from the execution manifest, the
+  owner review ledger, and the documentation index.
+- Added [`docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md`](docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md),
+  a documentation-only option set for the open H01 statistical lock: inner
+  split, season-year block unit, effective-support rule, resampling and
+  interval method, multiplicity family and procedure, climate-regime
+  treatment, and stability/result-class criteria. Its season-year counts are
+  arithmetic consequences of the frozen calendar; it performs no calculation on
+  data, selects nothing, and changes no terms, data, or execution authority.
+
+### Changed
+
+- Released `v0.1.1`, a documentation-only engineering release carrying the two
+  H01 owner option sets. No research gate moved, and no terms, data, or
+  execution authority changed.
+
 ## [0.1.0] - 2026-09-15
 
 ### Added

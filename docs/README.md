@@ -1,4 +1,4 @@
-# Documentation index (GUCM-H v0.1.0)
+# Documentation index (GUCM-H v0.1.1)
 
 Active branch: **`develop`**. AI collaborator: **theonlymuffinbot**.
 Branch, tag, and release structure: [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
@@ -15,8 +15,9 @@ D2--D7 work is authorized. Christopher's immediate owner-only action is to
 record the limited Decision 0011 Earthdata account/terms evidence; then complete
 and obtain owner approval for the execution manifest, then stop.
 
-Three documentation-only H01 companion records now supply access, lineage, and
-design-lock evidence for that manifest. They do not resolve provider terms,
+Five documentation-only H01 companion records now supply access, lineage,
+design-lock, basin-option, and pre-registration-option evidence for that
+manifest. They do not resolve provider terms,
 credentials, retention, exact asset/request identity, execution, or any later
 gate.
 
@@ -32,6 +33,8 @@ gate.
 | [GF4_DP_01_H01_ACCESS_AUDIT.md](GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [GF4_DP_01_H01_LINEAGE_AUDIT.md](GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance and pairwise-restriction evidence; no validation or execution conclusion |
 | [GF4_DP_01_H01_EXECUTION_DESIGN.md](GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |
+| [GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) | Documentation-only option set for the open basin/ocean-mask support decision; selects nothing and authorizes nothing |
+| [GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) | Documentation-only option set for the open statistical pre-registration decision; selects nothing and authorizes nothing |
 | [GF4_A_SYNTHETIC_REHEARSAL.md](GF4_A_SYNTHETIC_REHEARSAL.md) | Passed Decision 0006 synthetic-only control record; no data or H01 execution authority |
 | [GF4_CONTROLLED_STUDY_PACKAGE.md](GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted GF4-A synthetic scope and data-bearing GF4-DP-01 acceptance requirements |
 | [GLOBAL_VARIABLE_ONTOLOGY.md](GLOBAL_VARIABLE_ONTOLOGY.md) | Accepted GF1 source-agnostic physical-variable governance; no variable/product/method selection |
