@@ -6,6 +6,27 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Added
+
+- Recorded the owner's 2026-09-22 statistical pre-registration selections in
+  [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and the
+  [owner review ledger](docs/GF4_DP_01_H01_OWNER_REVIEW.md): inner split,
+  season-year block unit and complete-season eligibility, effective-support
+  rule, resampling and interval method, a 128-test primary multiplicity family
+  under Benjamini--Yekutieli at `q = 0.05`, climate regimes out of scope, and
+  the stability and result-class criteria. The selections are an owner decision
+  only; they are not independently reviewed and authorize no execution.
+
+### Changed
+
+- Recorded that the selected resampling method makes a deterministic seed scope
+  mandatory before H01 execution; the generator is recorded and the per-stratum
+  seeds are not. The synthetic GF4-A rehearsal binding is unaffected.
+- Reduced the owner-only item lists in `README.md`, `AGENTS.md`, and
+  [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) from four items to three:
+  the Earthdata account/terms evidence, the source terms rows, and the basin
+  and ocean-mask selection.
+
 ## [0.1.1] - 2026-09-22
 
 ### Added

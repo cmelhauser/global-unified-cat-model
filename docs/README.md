@@ -34,7 +34,7 @@ gate.
 | [GF4_DP_01_H01_LINEAGE_AUDIT.md](GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance and pairwise-restriction evidence; no validation or execution conclusion |
 | [GF4_DP_01_H01_EXECUTION_DESIGN.md](GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |
 | [GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) | Documentation-only option set for the open basin/ocean-mask support decision; selects nothing and authorizes nothing |
-| [GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) | Documentation-only option set for the open statistical pre-registration decision; selects nothing and authorizes nothing |
+| [GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) | Option set for the statistical pre-registration; the owner selected from it on 2026-09-22 and the values live in the manifest. Authorizes nothing |
 | [GF4_A_SYNTHETIC_REHEARSAL.md](GF4_A_SYNTHETIC_REHEARSAL.md) | Passed Decision 0006 synthetic-only control record; no data or H01 execution authority |
 | [GF4_CONTROLLED_STUDY_PACKAGE.md](GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted GF4-A synthetic scope and data-bearing GF4-DP-01 acceptance requirements |
 | [GLOBAL_VARIABLE_ONTOLOGY.md](GLOBAL_VARIABLE_ONTOLOGY.md) | Accepted GF1 source-agnostic physical-variable governance; no variable/product/method selection |

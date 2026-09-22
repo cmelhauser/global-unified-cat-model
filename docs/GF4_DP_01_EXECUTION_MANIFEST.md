@@ -148,13 +148,19 @@ exact manifest values are supplied, independently reviewed, and accepted.
   names, geometry, CRS, ocean mask, and sea-ice/error semantics remain
   unselected.
 - [ ] Exact development chronology, outer holdouts, inner split, purge/embargo,
-  climate-regime treatment, and effective-block threshold are fixed. A
-  documentation-only [option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) was
-  drafted 2026-09-22 to state the alternatives and their consequences; it
-  selects nothing.
+  climate-regime treatment, and effective-block threshold are fixed. The owner
+  selected these on 2026-09-22 from the documentation-only
+  [option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md); the exact values are
+  recorded below. The box stays open until the independent reviewer accepts
+  them.
 - [ ] Seasonal/anomaly/trend policy, diagnostic family, null/comparator,
   multiplicity control, resampling, production-era sensitivity, and abstention
-rule are fixed.
+  rule are fixed. The owner selected the multiplicity family and procedure, the
+  resampling method, and the abstention/result-class criteria on 2026-09-22;
+  they are recorded below. Production-era sensitivity still depends on the
+  unselected OISST sea-ice/error rule in the ledger scaffold, and the box stays
+  open until that is resolved and the independent reviewer accepts the whole
+  set.
 - [ ] The result boundary remains descriptive/context-only and excludes peril
   endpoints, prediction, causation, validation, and generation.
 
@@ -182,6 +188,30 @@ and must be copied into the exact ledger/method records before execution:
 Those choices do not replace the still-required exact WGS84 basin/ocean-mask
 ledger, quality/sea-ice field semantics, method identifiers, and independent
 review.
+
+### Owner-recorded statistical pre-registration (2026-09-22)
+
+Selected by the owner on 2026-09-22 from the
+[pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md),
+which states the alternatives considered for each line. These values complete
+the statistical lock as an owner decision only. They are not independently
+reviewed, they authorize no execution, and the hard pre-execution hold is
+unchanged.
+
+| ID | Selected | Exact value |
+|---|---|---|
+| P1 | `P1-a` single forward inner split | Inner fit 1982-01 -- 1989-09; inner tune 1990-04 -- 1996-12; 1989-10 -- 1989-12 purged from fitting and 1990-01 -- 1990-03 embargoed from tuning |
+| P2 | `P2-a` season-year blocks, `P2-c` complete season-years only | A `DJF` season-year is labelled by its January year and contains the preceding December; a season-year is eligible only with all three months. Eligible counts follow from the frozen calendar: `DJF` and `MAM` 13 per outer fold, `JJA` and `SON` 14 |
+| P3 | `P3-a` no autocorrelation discount | Effective blocks = eligible complete season-years after abstention; the lag-1 autocorrelation of the season-year block means is reported beside it as a diagnostic and never modifies the count or the recorded floor of 10 |
+| P4 | Proposed resampling set | Non-overlapping season-year blocks; 10 000 replicates; 95% percentile interval computed on the Fisher `z` scale and back-transformed; generator PCG64 with a per-stratum seed recorded before execution |
+| P5 | `P5-a` primary family, `P5-d` Benjamini--Yekutieli | Controlled family is basin x season x component x outer fold on the ERA5 reference path, season-adjusted transform, Pearson, baseline crosswalk: 8 x 4 x 2 x 2 = 128 tests at `q = 0.05` under Benjamini--Yekutieli. Every other axis -- MERRA-2, other transforms, Spearman, magnitude, crosswalk variants -- is reported unadjusted and labelled a predeclared sensitivity that can never upgrade a result class |
+| P6 | `P6-a` climate regimes out of scope | No regime index conditions or stratifies H01. Regime non-stationarity is recorded as a stated limitation of every result. The source list stays at three and the lineage DAG at its 11 arrows |
+| P7 | Proposed stability set | Tolerances apply to raw correlation differences, with the Fisher `z` difference reported alongside; sign agreement and interval overlap are both required. Result classes: **unsupported** when coverage is below 90%, or fewer than 12 eligible season-years, or fewer than 10 effective blocks, or a required fold is not evaluable; **exploratory** when supported and surviving Benjamini--Yekutieli control in at least one fold but a tolerance is exceeded, a sign flips, or intervals do not overlap; **replicated descriptive** only when supported in both folds with matching sign, overlapping intervals, temporal difference at most `0.20`, source and crosswalk differences at most `0.15`, and Benjamini--Yekutieli control survived in both folds |
+
+Selecting `P4` makes a deterministic seed scope mandatory before execution; see
+section 4. No basin geometry, ocean mask, sea-ice rule, or operator-order
+confirmation is selected by the table above: those remain open in the ledger
+scaffold below.
 
 ### Basin x ocean-mask/crosswalk ledger — scaffold
 
@@ -239,8 +269,10 @@ complete the checks below.
 - [ ] Manifest/request payloads, checksums, code revision, environment lock,
   deterministic seed scope, and output hashes are specified. Partially drafted
   2026-08-22: the recording format, SHA-256 algorithm (owner-confirmed
-  2026-09-15), code revision, environment lock, and seed scope are specified
-  below; request payloads, asset checksums, and output hashes cannot exist
+  2026-09-15), code revision, and environment lock are specified below. The
+  rehearsal's seed scope is recorded as none required, but the owner's
+  2026-09-22 resampling selection makes an execution seed scope mandatory and
+  it is not yet recorded; request payloads, asset checksums, and output hashes cannot exist
   until an authorized request occurs.
 - [x] Owner-approved raw and derived retention locations outside Git, access
   controls, deletion schedule, and no-credential repository policy are set.
@@ -337,9 +369,14 @@ only and carries no H01 data-bearing authority.
 Any change to the module, the lock, or the code revision invalidates this
 binding and requires a re-recorded digest set. A future H01 execution would add
 its own seed scope only if a resampling or perturbation step introduces
-stochasticity; the 12-month calendar-year block resampling and crosswalk
-sensitivities in section 3 are the paths that would require one, and each would
-need its seed and generator recorded here before execution.
+stochasticity. That condition is now met: the owner's 2026-09-22 selection of
+`P4` in section 3 fixes non-overlapping season-year block resampling with
+10 000 replicates under a PCG64 generator, so a deterministic seed scope is
+**required** before execution. The generator is recorded; the per-stratum seed
+values are not, and they cannot be treated as an execution-time choice. The
+crosswalk sensitivities remain the other path that would require one. The
+rehearsal binding above is unaffected: it remains a pure function of its fixed
+synthetic declarations with no stochastic component.
 
 ## 5. Owner execution decision
 

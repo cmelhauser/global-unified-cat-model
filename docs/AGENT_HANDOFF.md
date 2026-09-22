@@ -37,20 +37,21 @@ does not remove any owner gate.
 Always trust `git status --short --branch` and the current decision register
 over a static snapshot when beginning a new task.
 
-Four items remain owner-only and cannot be performed by an agent: (1) create
+Three items remain owner-only and cannot be performed by an agent: (1) create
 the Earthdata Login and record the Decision 0011 account/terms evidence;
 (2) resolve the exact OISST/ERA5/MERRA-2 terms rows (asset lists, vintage
 state, attribution); (3) select basin names/geometry/CRS/ocean mask and
 sea-ice/missingness rules, for which the
 [basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) states the
-alternatives; (4) fix the manifest's pre-registration design
-choices, for which the
-[pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) states
-the alternatives. An agent may prepare supporting documentation or option sets for any
+alternatives. An agent may prepare supporting documentation or option sets for any
 of these but must not make the choice or perform the action itself. Settled
 on 2026-09-15: release `v0.1.0` (see [RELEASE_PROCESS.md](RELEASE_PROCESS.md)),
 SHA-256 as the checksum algorithm, the disclosed-conflict reviewer
-arrangement, and force-push/deletion protection on `main`.
+arrangement, and force-push/deletion protection on `main`. Settled on
+2026-09-22: release `v0.1.1` and the full statistical pre-registration, from
+the [pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md),
+recorded in [manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and awaiting
+independent review.
 
 ## Read this first
 

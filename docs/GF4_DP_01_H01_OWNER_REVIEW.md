@@ -4,7 +4,7 @@ Status: documentation-only decision aid; execution manifest remains incomplete
 and unapproved; no data request, retrieval, cache, or analysis is authorized.
 Decision 0011 separately permits only the owner's Earthdata account/terms
 review.
-Date: 2026-08-11 (ledger refreshed 2026-09-15 against the current manifest state)
+Date: 2026-08-11 (ledger refreshed 2026-09-22 against the current manifest state)
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Authority: [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
@@ -67,6 +67,25 @@ authorize H01 execution and do not replace an independent review.
 | Resources and environment | 250 GiB external-storage envelope, one worker, 2 GiB memory ceiling, daily OISST/monthly reanalysis slices; latest-at-lock then immutable Micromamba/Conda policy; dated macOS ARM64 [development lock](ENVIRONMENT_LOCK.md), refreshed 2026-08-22. | The lock hash, exact code revision, and seed scope are bound in the [manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 4 as of 2026-08-24. The configuration digest remains required. |
 | Independent review | Reviewer named 2026-08-22 by owner determination: `theonlymuffinbot`. The manifest records the conflict-of-interest disclosure, since the named reviewer also authored the documents under review. On 2026-09-15 the owner accepted this disclosed-conflict arrangement as sufficient independence. | The named reviewer has not yet accepted the review plan, and no review is complete. Both remain required before an execution decision. |
 
+## Owner choices recorded on 2026-09-22
+
+The statistical lock (required owner choice 4 below) was selected in full from
+the [pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md).
+The exact values are written into
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 3. As with every other
+recorded choice, this authorizes no execution and does not replace the
+independent review.
+
+| Area | Owner-recorded decision | Remaining boundary |
+|---|---|---|
+| Inner split | `P1-a`: inner fit 1982-01 -- 1989-09, inner tune 1990-04 -- 1996-12, with the three-month purge and embargo at the inner boundary. | Attach the exact fold-specific transform objects at execution time. |
+| Block unit | `P2-a` season-year blocks with `P2-c` complete-season-year eligibility; `DJF` labelled by its January year. | The resulting 13/13/14/14 eligible counts per outer fold leave `DJF` and `MAM` one season-year above the recorded floor. |
+| Effective support | `P3-a`: effective blocks are eligible complete season-years after abstention, with no autocorrelation discount; lag-1 autocorrelation is reported as a diagnostic only. | A stratum below the recorded floor of 10 is abstained, never rescued by revisiting the rule. |
+| Resampling | Non-overlapping season-year blocks, 10 000 replicates, 95% percentile interval on the Fisher `z` scale, PCG64 generator. | Per-stratum seed values must be recorded in manifest section 4 before execution; they are not an execution-time choice. |
+| Multiplicity | `P5-a` primary family of 128 tests, `P5-d` Benjamini--Yekutieli at `q = 0.05`; all other axes reported unadjusted as predeclared sensitivities. | Adding any axis to the family after inspection requires a revised manifest and a new review. |
+| Climate regime | `P6-a`: out of scope; regime non-stationarity is a stated limitation. | A regime question remains a separate future study with its own design and source review. |
+| Stability and result classes | Raw correlation differences against the recorded `0.20` and `0.15` tolerances, Fisher `z` difference reported alongside, sign agreement and interval overlap both required; unsupported, exploratory, and replicated-descriptive criteria fixed. | No class is causal, predictive, validating, or generative; ERA5--MERRA-2 agreement remains structural sensitivity. |
+
 ## Execution-manifest completion ledger
 
 `Fixed` means fixed by Decision 0010; it is not a permission to execute.
@@ -78,7 +97,7 @@ authorize H01 execution and do not replace an independent review.
 | Source, terms, access, and assets | Candidate collections, roles, terms URLs, and broad required fields are documented. H01-only OISST/ERA5 owner terms decisions are recorded; Decision 0011 permits only the owner to record Earthdata account/terms evidence. A 13-field request-payload and checksum recording format was drafted 2026-08-22; the owner confirmed SHA-256 as the checksum algorithm on 2026-09-15. No asset/request set exists. | Exact then-current terms/attribution artifacts and review date; named holder/access route; explicit permitted-use, retention, derivative/distribution decision; exact pre-submission request or asset listing; and response IDs. | Open — owner action required |
 | Lineage and independence | OISST-to-ERA5 and OISST-to-MERRA-2 are `unproven`; ERA5-to-MERRA-2 is structural sensitivity only. The versioned DAG and its 11-row arrow evidence register were instantiated 2026-08-22 in [manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 2; every arrow is still `unresolved`. | Resolve each arrow against provider documentation, preserving the restrictions, then obtain independent review. | Open — evidence resolution and independent review required |
 | Basin, mask, and support ledger | Required ledger fields and operator order are specified, and a 24-row minimum scaffold with owner-recorded seasons, coverage threshold, crosswalk baseline/sensitivities, and no-imputation rule was drafted 2026-08-22. No geometry, basin name, ocean mask, CRS/convention, source-support row, or permitted-use conclusion has been selected. | Select the basin geometry/names/CRS and ocean mask, then complete the immutable ledger including weights, sea-ice/error rules, and provenance/terms review. | Open — scientific/support decision required |
-| Blocked design and uncertainty | Forward E1/E2/E3 chronology, proposed T1/T2 folds, minimum three-month purge, transform and result-class limits are documented as proposed locks. | Exact inner split, climate-regime handling, effective-block rule, coverage criterion, resampling method, multiplicity procedure/control level, and inspectable stability/abstention thresholds. | Open — pre-registration required |
+| Blocked design and uncertainty | Forward E1/E2/E3 chronology, T1/T2 folds, minimum three-month purge, transform and result-class limits are documented. The owner selected the remaining statistical lock on 2026-09-22: inner split, block unit and eligibility, effective-support rule, resampling and interval method, multiplicity family and procedure, climate-regime treatment, and stability/result-class criteria. The values are in [manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 3. | Independent review of the selected pre-registration; per-stratum seed values recorded in manifest section 4; production-era sensitivity, which still depends on the unselected OISST sea-ice/error rule. | Open — independent review required |
 | Reproducibility, retention, and resources | Required fields and no-dense constraints are documented; owner retention/resource decisions, the [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md), and a 2026-08-22-refreshed macOS ARM64 [development lock](ENVIRONMENT_LOCK.md) are present. The lock hash, code revision, and seed scope are bound (2026-08-24); retention was verified (2026-08-22); SHA-256 is proposed as the checksum algorithm; the reviewer is named with a disclosed conflict of interest. | Owner confirmation of the checksum algorithm; the configuration digest; reviewer acceptance of the review plan and a completed review. | Open — owner and reviewer action required |
 
 ## Required owner choices before an execution decision can be requested
@@ -102,14 +121,14 @@ in the execution manifest with its evidence URL/version and review date.
    [basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md), drafted
    2026-09-20, states the candidate alternatives and their trade-offs. It is a
    decision aid only: it selects nothing and records no owner choice.
-4. **Statistical lock.** Approve the fixed inner split, effective-support rule,
-   block-resampling/multiplicity method and level, and numerical stability and
-   abstention tolerances. The design lock intentionally does not invent these
-   values. A documentation-only
-   [pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md),
-   drafted 2026-09-22, states the candidate alternatives and their
-   consequences. It is a decision aid only: it selects nothing and records no
-   owner choice.
+4. **Statistical lock.** *Answered 2026-09-22.* The owner approved the fixed
+   inner split, effective-support rule, block-resampling and multiplicity
+   method and level, and the numerical stability and abstention tolerances,
+   selecting in full from the
+   [pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md).
+   The exact values are recorded above and in manifest section 3. Independent
+   review of those values, and the per-stratum seeds the resampling choice
+   requires, remain outstanding.
 5. **Operational controls and reviewer.** Confirm the dated environment lock
    or approve a replacement manifest revision; complete cleanup/resume
    behavior, the allowed synthetic GF4-A rehearsal record, and an independent reviewer who will
@@ -119,10 +138,11 @@ in the execution manifest with its evidence URL/version and review date.
 ## Review outcome and safe route to a buildable study
 
 **Current outcome: revise / no-go for H01 execution.** The package records many
-owner choices, but it remains incomplete: Christopher must record the narrow
-Decision 0011 Earthdata account/terms evidence; the exact WGS84 basin/ocean-mask
-ledger, quality semantics, H01 implementation identifiers and environment
-binding, and independent review remain required. The [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md)
+owner choices, and the statistical lock was completed on 2026-09-22, but it
+remains incomplete: Christopher must record the narrow Decision 0011 Earthdata
+account/terms evidence; the exact WGS84 basin/ocean-mask ledger, quality
+semantics, H01 implementation identifiers and seed scope, and independent
+review remain required. The [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md)
 is complete but supplies no execution authority. It deliberately
 does not ask the owner to accept an incomplete manifest.
 
