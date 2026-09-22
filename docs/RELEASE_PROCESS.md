@@ -2,7 +2,8 @@
 
 Status: active engineering policy for GUCM-H
 Date: 2026-08-23
-Last updated: 2026-09-15 (branch protection on `main`; `v0.1.0` released)
+Last updated: 2026-09-22 (`v0.1.1` released; branch protection on `main`
+since 2026-09-15)
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 

@@ -1,4 +1,4 @@
-# Agent handoff — Cursor, Claude, Codex, and ChatGPT (GUCM-H v0.1.0)
+# Agent handoff — Cursor, Claude, Codex, and ChatGPT (GUCM-H v0.1.1)
 
 This is the canonical, tracked handoff for a new Cursor, Claude, Codex,
 ChatGPT, or human collaborator. It explains the project, the current decision
@@ -98,7 +98,7 @@ arrangement, and force-push/deletion protection on `main`.
 
 | Item | Current state |
 |---|---|
-| Version / branch | `0.1.0` (tag `v0.1.0`) / `develop` (releases are `vX.Y.Z` tags on `main`) |
+| Version / branch | `0.1.1` (tag `v0.1.1`) / `develop` (releases are `vX.Y.Z` tags on `main`) |
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-08-22); verify its hash before use and do not mistake it for H01 approval |

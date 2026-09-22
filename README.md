@@ -1,6 +1,6 @@
-# Global Unified Catastrophe Hazard Model (GUCM-H) — v0.1.0
+# Global Unified Catastrophe Hazard Model (GUCM-H) — v0.1.1
 
-[![Version](https://img.shields.io/badge/version-v0.1.0-blue)]()
+[![Version](https://img.shields.io/badge/version-v0.1.1-blue)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)]()
 [![License](https://img.shields.io/badge/license-The%20Unlicense-green)]()
 [![CI](https://github.com/cmelhauser/global-unified-cat-model/actions/workflows/tests.yml/badge.svg)](https://github.com/cmelhauser/global-unified-cat-model/actions/workflows/tests.yml)
@@ -16,7 +16,7 @@ theonlymuffinbot
 Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
 publication wording, see [`docs/MANUSCRIPT_ATTRIBUTION.md`](docs/MANUSCRIPT_ATTRIBUTION.md).
 
-> The v0.1.0 baseline is research-first: it starts from a curated corpus and
+> The v0.1.1 baseline is research-first: it starts from a curated corpus and
 > decision plan before pipeline science lands.
 > See [`docs/PLAN.md`](docs/PLAN.md),
 > [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and

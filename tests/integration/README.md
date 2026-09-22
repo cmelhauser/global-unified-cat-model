@@ -11,4 +11,4 @@ integration runner. Follow the
 
 Before adding one, document its fixture/query, network and credential policy,
 provider terms check, cleanup/retention behavior, and explicit invocation. No
-integration runner is authorized at version 0.1.0.
+integration runner is authorized at version 0.1.1.

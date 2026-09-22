@@ -6,6 +6,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-09-22
+
 ### Added
 
 - Added [`docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md`](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md),
@@ -22,6 +24,12 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   treatment, and stability/result-class criteria. Its season-year counts are
   arithmetic consequences of the frozen calendar; it performs no calculation on
   data, selects nothing, and changes no terms, data, or execution authority.
+
+### Changed
+
+- Released `v0.1.1`, a documentation-only engineering release carrying the two
+  H01 owner option sets. No research gate moved, and no terms, data, or
+  execution authority changed.
 
 ## [0.1.0] - 2026-09-15
 
