@@ -15,6 +15,13 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   It states alternatives and trade-offs, selects nothing, and changes no terms,
   data, or execution authority. Referenced from the execution manifest, the
   owner review ledger, and the documentation index.
+- Added [`docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md`](docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md),
+  a documentation-only option set for the open H01 statistical lock: inner
+  split, season-year block unit, effective-support rule, resampling and
+  interval method, multiplicity family and procedure, climate-regime
+  treatment, and stability/result-class criteria. Its season-year counts are
+  arithmetic consequences of the frozen calendar; it performs no calculation on
+  data, selects nothing, and changes no terms, data, or execution authority.
 
 ## [0.1.0] - 2026-09-15
 

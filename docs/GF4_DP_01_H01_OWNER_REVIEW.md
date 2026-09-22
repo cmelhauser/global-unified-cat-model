@@ -105,7 +105,11 @@ in the execution manifest with its evidence URL/version and review date.
 4. **Statistical lock.** Approve the fixed inner split, effective-support rule,
    block-resampling/multiplicity method and level, and numerical stability and
    abstention tolerances. The design lock intentionally does not invent these
-   values.
+   values. A documentation-only
+   [pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md),
+   drafted 2026-09-22, states the candidate alternatives and their
+   consequences. It is a decision aid only: it selects nothing and records no
+   owner choice.
 5. **Operational controls and reviewer.** Confirm the dated environment lock
    or approve a replacement manifest revision; complete cleanup/resume
    behavior, the allowed synthetic GF4-A rehearsal record, and an independent reviewer who will

@@ -44,7 +44,9 @@ state, attribution); (3) select basin names/geometry/CRS/ocean mask and
 sea-ice/missingness rules, for which the
 [basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) states the
 alternatives; (4) fix the manifest's pre-registration design
-choices. An agent may prepare supporting documentation or option sets for any
+choices, for which the
+[pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) states
+the alternatives. An agent may prepare supporting documentation or option sets for any
 of these but must not make the choice or perform the action itself. Settled
 on 2026-09-15: release `v0.1.0` (see [RELEASE_PROCESS.md](RELEASE_PROCESS.md)),
 SHA-256 as the checksum algorithm, the disclosed-conflict reviewer

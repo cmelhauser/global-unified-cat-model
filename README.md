@@ -89,7 +89,9 @@ AI agent:
 4. Fix the manifest's pre-registration design choices: development
    chronology, holdouts, split, purge/embargo, and effective-block threshold;
    seasonal/anomaly/trend policy, diagnostic family, null/comparator,
-   multiplicity control, resampling, and abstention rule.
+   multiplicity control, resampling, and abstention rule; the
+   [pre-registration option set](docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md)
+   states the alternatives without selecting one.
 
 Settled 2026-09-15: release `v0.1.0` (see [release process](docs/RELEASE_PROCESS.md));
 SHA-256 as the checksum algorithm; the disclosed-conflict independent-reviewer

@@ -148,7 +148,10 @@ exact manifest values are supplied, independently reviewed, and accepted.
   names, geometry, CRS, ocean mask, and sea-ice/error semantics remain
   unselected.
 - [ ] Exact development chronology, outer holdouts, inner split, purge/embargo,
-  climate-regime treatment, and effective-block threshold are fixed.
+  climate-regime treatment, and effective-block threshold are fixed. A
+  documentation-only [option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) was
+  drafted 2026-09-22 to state the alternatives and their consequences; it
+  selects nothing.
 - [ ] Seasonal/anomaly/trend policy, diagnostic family, null/comparator,
   multiplicity control, resampling, production-era sensitivity, and abstention
 rule are fixed.
