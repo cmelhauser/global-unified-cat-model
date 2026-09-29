@@ -53,8 +53,8 @@ AI systems as holding scientific authority, copyright, or legal rights.
 6. Keep 100% statement and branch coverage on `scripts`+`run_pipeline` and
    `gucm_aws`+`run_pipeline_aws`, and keep the `mypy` static type check clean on
    the same targets.
-7. Push only to `origin`; target `develop` for ongoing work and `main` only
-   when stabilizing a release, as specified in `CONTRIBUTING.md`.
+7. Push only to `origin`; target `develop`. `main` changes only through the
+   promote merge in `docs/RELEASE_PROCESS.md`.
 8. Use `docs/AGENT_OPERATING_MODEL.md` for parallel work; preserve single-writer
    ownership for shared contracts, constants, indexes, CI, and dependency files.
 9. Apply the accepted GF1/GF2/GF3 governance under the accepted GF0 charter.

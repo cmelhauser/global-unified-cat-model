@@ -196,7 +196,7 @@ Procedure, at the recorded `q = 0.05`:
 
 | Option | Procedure | Trade-off |
 |---|---|---|
-| P5-d (proposed) | Benjamini--Yekutieli | Valid under arbitrary dependence, which is the honest description of 128 tests across neighbouring basins and seasons; costs power by the harmonic factor, about 5.8 at a family of 128 |
+| P5-d (proposed) | Benjamini--Yekutieli | Valid under arbitrary dependence, which is the honest description of 128 tests across neighbouring basins and seasons; costs power by the harmonic factor, about 5.4 at a family of 128 (corrected 2026-09-29 from 5.8; H₁₂₈ ≈ 5.43) |
 | P5-e | Benjamini--Hochberg | More power, but its guarantee needs independence or positive regression dependence, which is not demonstrated here and would itself need an argument the reviewer must accept |
 | P5-f | Resampling-calibrated FDR using the block-resampling null | Adapts to the actual dependence; adds a substantial machinery and calibration burden to a study whose result classes are descriptive |
 

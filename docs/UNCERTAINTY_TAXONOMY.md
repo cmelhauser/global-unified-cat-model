@@ -33,8 +33,10 @@ and [compound-event evidence](research_corpus/shared/2020_zscheischler_compound_
 
 ## Use in decisions and outputs
 
-Every decision record identifies applicable categories and whether they are
-addressed, quantified, held fixed, or deferred. Every validation report links
+Every future peril-local (D2--D7) decision record must identify the applicable
+categories and whether they are addressed, quantified, held fixed, or
+deferred. The governance records 0001--0011 carry the decision template's
+generic validation-and-uncertainty section instead. Every validation report links
 its observed discrepancies to the relevant categories. No numerical uncertainty
 distribution is assumed by this taxonomy; those require pilot-specific evidence
 and acceptance. The D5 template in

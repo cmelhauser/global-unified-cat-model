@@ -12,7 +12,9 @@ accepts its research design under a hard pre-execution hold. Only NOAA OISST
 v2.1, ERA5 monthly pressure levels, and MERRA-2 `M2IMNPASM_5.12.4` have
 H01-scoped candidate design roles; none is a globally selected or accepted
 source. The owner must approve the [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md)
-before terms, credentials, access, requests, checksums, retention, or retrieval;
+before terms, credentials, access, requests, checksums, retention, or retrieval,
+apart from the owner-only Earthdata account/terms review permitted by
+[Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md);
 the design acceptance does not authorize analysis or scientific results.
 Legacy decision identifiers retained by evidence cards are shorthand only; see
 [PERIL_DEPENDENCY_MAP.md](PERIL_DEPENDENCY_MAP.md) for the canonical all-peril

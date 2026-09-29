@@ -11,9 +11,12 @@ candidate sources have proposed H01-scoped roles only, not global source or
 product acceptance. Owner H01-only terms decisions for OISST/ERA5 are recorded,
 and Decision 0011 permits only the owner's Earthdata account/terms review; no
 data retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local
-D2--D7 work is authorized. Christopher's immediate owner-only action is to
-record the limited Decision 0011 Earthdata account/terms evidence; then complete
-and obtain owner approval for the execution manifest, then stop.
+D2--D7 work is authorized. Christopher's immediate owner-only actions are the
+Decision 0011 Earthdata account/terms evidence, the exact OISST/ERA5/MERRA-2
+terms rows, and the basin/ocean-mask selection; then complete and obtain owner
+approval for the execution manifest, then stop. The owner's 2026-09-22
+statistical pre-registration is recorded in the manifest and awaits
+independent review.
 
 Five documentation-only H01 companion records now supply access, lineage,
 design-lock, basin-option, and pre-registration-option evidence for that
@@ -67,7 +70,7 @@ gate.
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Target repository and contract architecture |
 | [AGENT_OPERATING_MODEL.md](AGENT_OPERATING_MODEL.md) | Parallel-agent work model and integration rules |
 | [AGENT_HANDOFF.md](AGENT_HANDOFF.md) | Canonical pickup guide for Cursor, Claude, Codex, ChatGPT, and human collaborators |
-| [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md) | Latest documentation/handoff consistency review and intentionally open owner gates |
+| [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md) | Latest (2026-09-29) documentation/handoff consistency review and intentionally open owner gates |
 | [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md) | Immutable macOS ARM64 development environment, integrity check, and new-lock protocol |
 | [ai_instructions.md](ai_instructions.md) | Always / never for agents |
 | [GIT_REMOTES.md](GIT_REMOTES.md) | Origin-only remotes |

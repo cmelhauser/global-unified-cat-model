@@ -22,8 +22,8 @@ publication wording, see [`docs/MANUSCRIPT_ATTRIBUTION.md`](docs/MANUSCRIPT_ATTR
 > [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and
 > [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md).
 
-Documentation, handoffs, licensing, and release metadata were
-consistency-reviewed on 2026-08-25; see the
+Documentation, handoffs, licensing, release metadata, CLI help, and code
+comments were consistency-reviewed on 2026-09-29; see the
 [review record](docs/DOCUMENTATION_REVIEW.md). That review did not change any
 H01 or scientific authorization.
 
@@ -59,14 +59,17 @@ H01-only owner terms decisions for OISST and ERA5 are recorded, while
 [Decision 0011](docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md)
 permits only Christopher Melhauser's personal Earthdata account/terms review.
 No data retrieval, cache, analysis, scientific result, GF5 handoff, or
-peril-local D2--D7 work is authorized. The immediate action is to record the
-limited Decision 0011 account/terms evidence in the
-[H01 execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md), without a data
+peril-local D2--D7 work is authorized. The immediate actions are the three
+owner-only items below, recorded in the
+[H01 execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) without a data
 action; then complete and obtain owner approval for that manifest using its
 documentation-only [owner review](docs/GF4_DP_01_H01_OWNER_REVIEW.md),
 [access audit](docs/GF4_DP_01_H01_ACCESS_AUDIT.md),
-[lineage audit](docs/GF4_DP_01_H01_LINEAGE_AUDIT.md), and
-[pre-execution design lock](docs/GF4_DP_01_H01_EXECUTION_DESIGN.md), then stop.
+[lineage audit](docs/GF4_DP_01_H01_LINEAGE_AUDIT.md),
+[pre-execution design lock](docs/GF4_DP_01_H01_EXECUTION_DESIGN.md),
+[basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md), and
+[pre-registration option set](docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md),
+then stop.
 A version-independent branch/tag/release structure is implemented (`main` /
 `develop` / annotated `vMAJOR.MINOR.PATCH` tags; see
 [RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md)), and a 2026-08-22-refreshed
@@ -88,7 +91,7 @@ AI agent:
    states the alternatives without selecting one.
 
 Settled 2026-09-15: release `v0.1.0` (see [release process](docs/RELEASE_PROCESS.md));
-SHA-256 as the checksum algorithm; the disclosed-conflict independent-reviewer
+SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer
 arrangement; force-push and deletion protection on `main`. The repository
 remains private. Settled 2026-09-22: release `v0.1.1`, and the full statistical
 pre-registration — inner split, block unit, effective-support rule, resampling,
@@ -132,7 +135,7 @@ global-unified-cat-model/
 |-- docs/                     <- methodology, corpus, operator docs
 |-- scripts/                  <- shared helpers + future numbered stages
 |-- run_pipeline.py           <- orchestrator (dry-run ready)
-|-- tests/                    <- offline unit/contract tests (100% scripts coverage)
+|-- tests/                    <- offline unit/contract tests (100% statement+branch coverage)
 |-- aws/                      <- optional cloud adapter skeleton (gucm_aws)
 |-- data/                     <- generated outputs (gitignored)
 |-- logs/                     <- run logs (gitignored)
@@ -161,10 +164,13 @@ the platform boundary, and how to create a new lock.
 | [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | All-peril GF0 sequence, accepted GF1/GF2/GF3 governance and GF4-A controls, and the H01 pre-execution hold |
 | [`docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md`](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the H01 design decision |
 | [`docs/GF4_DP_01_REVIEW_PACKAGE.md`](docs/GF4_DP_01_REVIEW_PACKAGE.md) | Accepted H01 research design; candidate sources have H01-scoped proposed roles only |
-| [`docs/GF4_DP_01_EXECUTION_MANIFEST.md`](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete pre-execution manifest: first record the limited Decision 0011 account/terms evidence, then complete and obtain owner approval |
+| [`docs/GF4_DP_01_EXECUTION_MANIFEST.md`](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete pre-execution manifest: the owner's 2026-09-22 statistical pre-registration is recorded; the three owner-only items remain, then complete and obtain owner approval |
+| [`docs/GF4_DP_01_H01_OWNER_REVIEW.md`](docs/GF4_DP_01_H01_OWNER_REVIEW.md) | Owner pre-execution review ledger: recorded owner choices and the remaining evidence actions; not an execution acceptance |
 | [`docs/GF4_DP_01_H01_ACCESS_AUDIT.md`](docs/GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [`docs/GF4_DP_01_H01_LINEAGE_AUDIT.md`](docs/GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance/pairwise-restriction evidence; no validation or execution conclusion |
 | [`docs/GF4_DP_01_H01_EXECUTION_DESIGN.md`](docs/GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |
+| [`docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md`](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) | Owner option set for the basin/ocean-mask ledger (owner choice 3); selects nothing |
+| [`docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md`](docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) | Owner option set for the statistical lock (owner choice 4); selections recorded 2026-09-22 |
 | [`docs/GF4_A_SYNTHETIC_REHEARSAL.md`](docs/GF4_A_SYNTHETIC_REHEARSAL.md) | Passed Decision 0006 synthetic-only control record; no data or H01 execution authority |
 | [`docs/GF4_CONTROLLED_STUDY_PACKAGE.md`](docs/GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted synthetic GF4-A scope and data-bearing GF4-DP-01 acceptance requirements |
 | [`docs/GLOBAL_VARIABLE_ONTOLOGY.md`](docs/GLOBAL_VARIABLE_ONTOLOGY.md) | Accepted source-agnostic GF1 governance; no variable, product, or method selection |
@@ -175,7 +181,7 @@ the platform boundary, and how to create a new lock.
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
 | [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
 | [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Canonical current-state handoff for Cursor, Claude, Codex, ChatGPT, and human collaborators |
-| [`docs/DOCUMENTATION_REVIEW.md`](docs/DOCUMENTATION_REVIEW.md) | Latest documentation/handoff consistency review and intentionally open owner gates |
+| [`docs/DOCUMENTATION_REVIEW.md`](docs/DOCUMENTATION_REVIEW.md) | Latest (2026-09-29) documentation/handoff consistency review and intentionally open owner gates |
 | [`docs/ENVIRONMENT_LOCK.md`](docs/ENVIRONMENT_LOCK.md) | Immutable macOS ARM64 development environment, validation record, and new-lock protocol |
 | [`AGENTS.md`](AGENTS.md) | Rules for humans + theonlymuffinbot |
 | [`docs/ai_instructions.md`](docs/ai_instructions.md) | Always / never for agents |

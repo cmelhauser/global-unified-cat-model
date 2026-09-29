@@ -9,7 +9,7 @@ global-unified-cat-model/
 |-- docs/
 |   |-- research_corpus/<peril>/   # evidence and method cards
 |   |-- data_inventory/            # product-level public-data audit records
-|   |-- decisions/                 # accepted decision records
+|   |-- decisions/                 # proposed/accepted/paused decision records
 |   |-- PLAN.md                    # single project delivery plan
 |   `-- ARCHITECTURE.md             # this contract-oriented map
 |-- schemas/vN/                     # versioned JSON/Parquet contract definitions
@@ -32,8 +32,8 @@ global-unified-cat-model/
 
 ## Ownership boundaries
 
-`scripts/_config.py` remains the sole location for version, grid, and physical
-constants. Shared code owns serialization, deterministic seeding, manifests,
+`scripts/_config.py` remains the sole code location for the model version and
+for grid and physical constants. Shared code owns serialization, deterministic seeding, manifests,
 and the sparse-contract validator. Peril code owns only transformations that
 are specific to its approved evidence base. AWS code may schedule or transfer
 artifacts, but must not duplicate scientific transformations.
@@ -93,9 +93,11 @@ pipeline code. [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
 accepts the H01 research design only, with a hard pre-execution hold pending a
 separate completed, owner-approved
 [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). H01 candidate sources
-have study-scoped design roles only and are not global product selections. No
-provider terms, credentials, requests, retrieval, cache, numerical analysis or
-result, grid, schema, or pipeline is authorized. A production cache, output
+have study-scoped design roles only and are not global product selections.
+Apart from the owner-only Earthdata account/terms review permitted by
+[Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md), no provider terms, credentials, requests,
+retrieval, cache, numerical analysis or result, grid, schema, or pipeline is
+authorized. A production cache, output
 grid, schema, and peril stage remain later GF5-linked/D2--D7-gated.
 
 ## Current state

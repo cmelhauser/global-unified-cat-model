@@ -22,9 +22,12 @@ analysis/results. A later separate, explicit owner acceptance would authorize
 only the exact manifested, non-production H01 retrieval, analysis, and
 descriptive results—not GF5, data reuse, a peril cache/grid/schema, or
 peril-local work. The
-[H01 access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
-[lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md), and
-[pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) are
+[H01 owner review](GF4_DP_01_H01_OWNER_REVIEW.md),
+[access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
+[lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md),
+[pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md),
+[basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md), and
+[pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) are
 documentation-only evidence for that manifest and do not change any admission
 state.
 

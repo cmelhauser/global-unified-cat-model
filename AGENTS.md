@@ -15,12 +15,12 @@ Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
 manuscripts and reports, use `docs/MANUSCRIPT_ATTRIBUTION.md`. Christopher
 Melhauser remains the scientific/accountability identity.
 
-Last reviewed: 2026-08-25 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)
-passed; a full 155-file Markdown freshness sweep corrected a stale CI branch
-rule, the H01 owner-review ledger, a self-contradiction in the execution
-manifest, and an incomplete repository layout; no decision gate changed).
+Last reviewed: 2026-09-29 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)
+passed; a sweep of all 141 tracked Markdown files, CLI help, code comments, and
+coverage aligned every next-step statement with the three owner-only items and
+fixed CLI help gaps; no decision gate changed).
 
-Last state update: 2026-09-15 (D1 TC intent retained; GF0/GF3, synthetic-only
+Last state update: 2026-09-22 (D1 TC intent retained; GF0/GF3, synthetic-only
 GF4-A, and GF1/GF2 governance accepted; the [GF4-A control rehearsal](docs/GF4_A_SYNTHETIC_REHEARSAL.md)
 passed without data. Decision 0010 accepts the GF4-DP-01 H01 research design
 with a hard pre-execution hold. Candidate sources have H01-scoped proposed
@@ -33,7 +33,9 @@ rebound into the manifest's code-revision/lock evidence table on 2026-08-24;
 neither is an H01 execution decision. An evidence-backed H01 manifest draft and
 owner-review package are available, while data access, execution, GF5, and
 D2--D7 remain blocked. Releases `v0.1.0` (2026-09-15) and `v0.1.1` (2026-09-22) are engineering
-releases and move no research gate. See "Open owner-only items" below.)
+releases and move no research gate. The owner's 2026-09-22 H01 statistical
+pre-registration is recorded in the manifest and awaits independent review; the
+basin/ocean-mask selection is still open. See "Open owner-only items" below.)
 
 ## Open owner-only items
 
@@ -105,6 +107,8 @@ stages are implemented.
 |-- docs/GF4_DP_01_H01_ACCESS_AUDIT.md
 |-- docs/GF4_DP_01_H01_LINEAGE_AUDIT.md
 |-- docs/GF4_DP_01_H01_EXECUTION_DESIGN.md
+|-- docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md      # owner option set; selects nothing
+|-- docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md   # option set; selections recorded 2026-09-22
 |-- docs/GLOBAL_FOUNDATION_PLAN.md
 |-- docs/PERIL_DEPENDENCY_MAP.md
 |-- docs/GIT_REMOTES.md
@@ -124,7 +128,7 @@ stages are implemented.
 |-- scripts/gf4a_synthetic_rehearsal.py  # Decision 0006 synthetic control; hash bound in the H01 manifest
 |-- scripts/setup_git_remotes.sh
 |-- scripts/quality_gate.sh
-|-- .pre-commit-config.yaml        # optional local guard; never replaces the quality gate
+|-- .pre-commit-config.yaml        # optional hooks; the installed set runs the full quality gate
 |-- run_pipeline.py
 |-- tests/
 |-- aws/gucm_aws/
@@ -173,7 +177,9 @@ stages are implemented.
 3. Only after the applicable decisions are accepted, implement the smallest
    vertical slice with tests + docs.
 4. Run `./scripts/quality_gate.sh` before committing.
-5. Push only to `origin`; open PRs with `--base main` when merging to stable.
+5. Push only to `origin`. Topic-branch PRs target `develop`; `develop` reaches
+   `main` only through the promote step in
+   [RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md).
 
 ## Parallel AI work
 

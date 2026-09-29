@@ -1,4 +1,4 @@
-# Proposed regionalization framework
+# Regionalization framework
 
 Status: GF1/GF2/GF3 governance accepted; H01 research design accepted with a
 hard pre-execution hold; non-authorizing

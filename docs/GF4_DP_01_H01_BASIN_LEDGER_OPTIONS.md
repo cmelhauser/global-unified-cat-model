@@ -256,9 +256,12 @@ choices, the manifest still needs:
    additional predeclared crosswalk sensitivity declared before inspection; and
 5. the independent reviewer's per-section disposition on the completed ledger.
 
-The statistical lock — required owner choice 4 — remains separate and open. The
-inner split, effective-support rule, resampling and multiplicity method, and
-stability tolerances are not addressed here.
+The statistical lock — required owner choice 4 — is separate and is not
+addressed here. It was open when this option set was drafted and was answered
+by the owner on 2026-09-22 from the
+[pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md); the
+recorded values are in [manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 3.
+Nothing in that record selects any A--E item here.
 
 ## Owner response template
 

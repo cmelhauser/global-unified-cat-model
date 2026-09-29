@@ -16,8 +16,25 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   under Benjamini--Yekutieli at `q = 0.05`, climate regimes out of scope, and
   the stability and result-class criteria. The selections are an owner decision
   only; they are not independently reviewed and authorize no execution.
+- Help text for `run_pipeline.py --from/--only`, an argument parser for
+  `scripts/check_policy_consistency.py`, and `-h`/`--help` usage for
+  `scripts/quality_gate.sh` and `scripts/setup_git_remotes.sh`, which now also
+  reject unknown arguments. Previously `setup_git_remotes.sh --help` replaced
+  the `origin` remote. New tests require help text on every Python CLI option.
 
 ### Changed
+
+- Superseded the 2026-08-25 documentation review with a 2026-09-29 review of
+  all tracked Markdown, agent files, CLI help, code comments, and coverage; see
+  [`docs/DOCUMENTATION_REVIEW.md`](docs/DOCUMENTATION_REVIEW.md) for the
+  corrections. It changes no decision or authorization.
+- Aligned every "next step" statement with the three owner-only items, and
+  aligned `AGENTS.md`, `CONTRIBUTING.md`, `docs/GIT_REMOTES.md`, and
+  `docs/ai_instructions.md` with the promote-only route to `main`.
+- Registered both H01 option sets as required files in the policy checker.
+- Corrected the Benjamini--Yekutieli harmonic factor quoted in the
+  pre-registration option set (about 5.4 at 128 tests, not 5.8); no selection
+  changes.
 
 - Recorded that the selected resampling method makes a deterministic seed scope
   mandatory before H01 execution; the generator is recorded and the per-stratum
@@ -26,6 +43,12 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) from four items to three:
   the Earthdata account/terms evidence, the source terms rows, and the basin
   and ocean-mask selection.
+
+### Removed
+
+- The unused `RNG_SEED = 42` constant in `scripts/_config.py`, so it cannot be
+  mistaken for an H01 execution seed; a dated correction is recorded in
+  manifest section 4.
 
 ## [0.1.1] - 2026-09-22
 

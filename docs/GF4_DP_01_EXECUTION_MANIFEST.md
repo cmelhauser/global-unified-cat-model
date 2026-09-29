@@ -5,10 +5,13 @@ complete or owner-approved. Decision 0011 permits only the owner's Earthdata
 account/terms review; no provider data access, retrieval, or analysis is
 authorized
 Date: 2026-08-10
-Last drafted: 2026-08-22 — documentation-only completion of the lineage DAG,
-basin/ocean-mask ledger scaffold, request/checksum recording format, and
-rehearsal code-revision/seed-scope binding. No provider, terms, data, or
-execution authority changed.
+Last revised: 2026-09-22 — owner statistical pre-registration recorded
+(section 3) and an execution seed scope made mandatory (section 4). Earlier:
+2026-09-20 basin option-set pointer; 2026-09-15 SHA-256 and the
+disclosed-conflict reviewer arrangement recorded; 2026-08-22 documentation-only
+completion of the lineage DAG, basin/ocean-mask ledger scaffold,
+request/checksum recording format, and rehearsal code-revision/seed-scope
+binding. No provider, terms, data, or execution authority changed.
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Authority: [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
@@ -179,15 +182,17 @@ and must be copied into the exact ledger/method records before execution:
 - raw, development-only season-adjusted, and development-only linearly
   detrended transform family; same-month Pearson primary, Spearman robustness,
   and magnitude secondary diagnostic;
-- FDR `q=0.05`; complete 12-month calendar-year block resampling; at least 12
+- FDR `q=0.05` (procedure fixed as Benjamini--Yekutieli by `P5-d`,
+  2026-09-22); complete 12-month calendar-year block resampling (block unit
+  fixed as the season-year by `P2-a`/`P4`, 2026-09-22); at least 12
   eligible season-years and 10 effective blocks; `0.20` temporal and `0.15`
   source/crosswalk correlation tolerances; and
 - fractional-overlap baseline plus centroid and full-cell-containment
   crosswalk sensitivities.
 
-Those choices do not replace the still-required exact WGS84 basin/ocean-mask
-ledger, quality/sea-ice field semantics, method identifiers, and independent
-review.
+Those choices do not replace the still-required exact basin/ocean-mask
+ledger (CRS per owner choice 3), quality/sea-ice field semantics, method
+identifiers, and independent review.
 
 ### Owner-recorded statistical pre-registration (2026-09-22)
 
@@ -203,10 +208,10 @@ unchanged.
 | P1 | `P1-a` single forward inner split | Inner fit 1982-01 -- 1989-09; inner tune 1990-04 -- 1996-12; 1989-10 -- 1989-12 purged from fitting and 1990-01 -- 1990-03 embargoed from tuning |
 | P2 | `P2-a` season-year blocks, `P2-c` complete season-years only | A `DJF` season-year is labelled by its January year and contains the preceding December; a season-year is eligible only with all three months. Eligible counts follow from the frozen calendar: `DJF` and `MAM` 13 per outer fold, `JJA` and `SON` 14 |
 | P3 | `P3-a` no autocorrelation discount | Effective blocks = eligible complete season-years after abstention; the lag-1 autocorrelation of the season-year block means is reported beside it as a diagnostic and never modifies the count or the recorded floor of 10 |
-| P4 | Proposed resampling set | Non-overlapping season-year blocks; 10 000 replicates; 95% percentile interval computed on the Fisher `z` scale and back-transformed; generator PCG64 with a per-stratum seed recorded before execution |
+| P4 | `P4` proposed resampling set (selected) | Non-overlapping season-year blocks; 10 000 replicates; 95% percentile interval computed on the Fisher `z` scale and back-transformed; generator PCG64 with a per-stratum seed recorded before execution |
 | P5 | `P5-a` primary family, `P5-d` Benjamini--Yekutieli | Controlled family is basin x season x component x outer fold on the ERA5 reference path, season-adjusted transform, Pearson, baseline crosswalk: 8 x 4 x 2 x 2 = 128 tests at `q = 0.05` under Benjamini--Yekutieli. Every other axis -- MERRA-2, other transforms, Spearman, magnitude, crosswalk variants -- is reported unadjusted and labelled a predeclared sensitivity that can never upgrade a result class |
 | P6 | `P6-a` climate regimes out of scope | No regime index conditions or stratifies H01. Regime non-stationarity is recorded as a stated limitation of every result. The source list stays at three and the lineage DAG at its 11 arrows |
-| P7 | Proposed stability set | Tolerances apply to raw correlation differences, with the Fisher `z` difference reported alongside; sign agreement and interval overlap are both required. Result classes: **unsupported** when coverage is below 90%, or fewer than 12 eligible season-years, or fewer than 10 effective blocks, or a required fold is not evaluable; **exploratory** when supported and surviving Benjamini--Yekutieli control in at least one fold but a tolerance is exceeded, a sign flips, or intervals do not overlap; **replicated descriptive** only when supported in both folds with matching sign, overlapping intervals, temporal difference at most `0.20`, source and crosswalk differences at most `0.15`, and Benjamini--Yekutieli control survived in both folds |
+| P7 | `P7` proposed stability set (selected) | Tolerances apply to raw correlation differences, with the Fisher `z` difference reported alongside; sign agreement and interval overlap are both required. Result classes: **unsupported** when coverage is below 90%, or fewer than 12 eligible season-years, or fewer than 10 effective blocks, or a required fold is not evaluable; **exploratory** when supported and surviving Benjamini--Yekutieli control in at least one fold but a tolerance is exceeded, a sign flips, or intervals do not overlap; **replicated descriptive** only when supported in both folds with matching sign, overlapping intervals, temporal difference at most `0.20`, source and crosswalk differences at most `0.15`, and Benjamini--Yekutieli control survived in both folds |
 
 Selecting `P4` makes a deterministic seed scope mandatory before execution; see
 section 4. No basin geometry, ocean mask, sea-ice rule, or operator-order
@@ -316,8 +321,9 @@ complete the checks below.
 - The synthetic-only [GF4-A rehearsal](GF4_A_SYNTHETIC_REHEARSAL.md) passed
   under Decision 0006. It validates only process controls. Its H01-manifest
   binding, code revision, and seed scope are recorded below as of 2026-08-24;
-  the independent reviewer is named but has not accepted the review plan, and
-  the configuration digest remains pending.
+  the independent reviewer is named but has not accepted the review plan, the
+  configuration digest remains pending, and the execution per-stratum seeds
+  required by the 2026-09-22 `P4` selection are not yet recorded.
 
 ### Request-payload and checksum recording format
 
@@ -377,6 +383,15 @@ values are not, and they cannot be treated as an execution-time choice. The
 crosswalk sensitivities remain the other path that would require one. The
 rehearsal binding above is unaffected: it remains a pure function of its fixed
 synthetic declarations with no stochastic component.
+
+Correction recorded 2026-09-29: the 2026-08-24 seed-scope row above said no
+seed existed in `scripts/`. An unused scaffold constant, `RNG_SEED = 42`, was
+present in `scripts/_config.py` from 2026-08-09. Nothing imported it and no
+generator or sampling call used it, so the rehearsal's no-stochastic-component
+finding and its control digest are unaffected. The constant was removed on
+2026-09-29 so that it cannot be mistaken for an H01 execution seed. On the
+same date the module hash, control digest, and lock hash above were re-verified
+unchanged.
 
 ## 5. Owner execution decision
 

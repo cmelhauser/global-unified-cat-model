@@ -25,8 +25,22 @@ def build_parser() -> argparse.ArgumentParser:
         "--validate", action="store_true", help="Validate substrate configuration only"
     )
     stage_selection = p.add_mutually_exclusive_group()
-    stage_selection.add_argument("--from", dest="from_stage", type=int, default=0)
-    stage_selection.add_argument("--only", dest="only_stage", type=int, default=None)
+    stage_selection.add_argument(
+        "--from",
+        dest="from_stage",
+        type=int,
+        default=0,
+        metavar="STAGE",
+        help="With --dry-run: report registered stages with id >= STAGE (default 0)",
+    )
+    stage_selection.add_argument(
+        "--only",
+        dest="only_stage",
+        type=int,
+        default=None,
+        metavar="STAGE",
+        help="With --dry-run: report only the registered stage with id STAGE",
+    )
     return p
 
 

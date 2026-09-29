@@ -19,7 +19,9 @@ do not use it to silently expand scope to the other perils.
 No primary-data retrieval, credential/terms acceptance, cache creation, schema
 writer, or science-stage code is permitted while this package is proposed.
 Those activities need an accepted GF5 Global Context Contract plus owner
-acceptance of the compatible D2--D7 package.
+acceptance of the compatible D2--D7 package. This applies to this peril
+package's sources; the H01 controlled study and the owner-only Earthdata review
+under Decision 0011 are governed separately.
 
 The current TC-specific instance is
 [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md). It is

@@ -73,7 +73,7 @@ which fails CI on drift:
 
 ## Release procedure
 
-1. Confirm `main` is green in GitHub Actions at the exact commit to be tagged.
+1. Confirm `develop` is green in GitHub Actions at its current tip.
 2. Run the full local gate: `./scripts/quality_gate.sh`.
 3. Bump all five version sources above in a single commit on `develop`.
 4. Merge `develop` into `main` with `--no-ff`; confirm CI is green on the merge
@@ -81,8 +81,8 @@ which fails CI on drift:
 5. Tag `main`:
 
    ```bash
-   git tag -a v0.0.1 -m "GUCM-H v0.0.1"
-   git push origin v0.0.1
+   git tag -a vX.Y.Z -m "GUCM-H vX.Y.Z"
+   git push origin vX.Y.Z
    ```
 
 6. Fast-forward `develop` to `main` so both branches share the tip.

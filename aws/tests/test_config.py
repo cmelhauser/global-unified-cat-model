@@ -47,3 +47,10 @@ def test_cli_requires_an_explicit_mode():
         raise AssertionError("expected SystemExit")
     except SystemExit as exc:
         assert exc.code == 2
+
+
+def test_every_cli_option_has_help_text():
+    parser = run_pipeline_aws.build_parser()
+    assert parser.description
+    for action in parser._actions:
+        assert action.help, f"{action.option_strings} has no help text"

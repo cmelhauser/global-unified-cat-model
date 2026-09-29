@@ -15,7 +15,9 @@ design under a hard pre-execution hold. Only NOAA OISST v2.1, ERA5 monthly
 pressure-level means, and MERRA-2 `M2IMNPASM_5.12.4` have H01-scoped candidate
 design roles; none is globally selected or accepted. The owner must approve the
 [H01 execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md) before any terms,
-credential, access, request, checksum, retention, or retrieval action, and the
+credential, access, request, checksum, retention, or retrieval action, apart
+from the owner-only Earthdata account/terms review permitted by
+[Decision 0011](../decisions/0011-gf4dp01-h01-earthdata-terms-review.md), and the
 design decision does not authorize analysis or results.
 
 Each record must include:
@@ -41,8 +43,12 @@ reuse, GF5, or any peril-local work. An accepted **GF5 plus compatible D2--D7** 
 required before a source can be used in a regional/peril implementation.
 `screened out` must state the incompatibility and a possible remedy, if any.
 
-Current records include the cross-peril [recency-pass product audit](recency_products.md)
-and the [Global Foundation reanalysis comparison](reanalysis_comparison.md).
+Current records are the cross-peril [recency-pass product audit](recency_products.md),
+the [Global Foundation reanalysis comparison](reanalysis_comparison.md), the
+[ERA5 hourly single-levels product record](era5_hourly_single_levels.md), and
+the peril-family public-data lead records for [TC and hail](tc_hail.md),
+[flood and coastal](flood_coastal.md), and
+[wildfire and drought](wildfire_drought.md).
 All global/peril roles remain unassigned; the comparison identifies the three
 H01-only candidates without promoting any of them to a selected or accepted
 source.

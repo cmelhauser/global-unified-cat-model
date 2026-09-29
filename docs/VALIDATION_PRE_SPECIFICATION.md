@@ -1,6 +1,7 @@
 # Validation pre-specification
 
-Status: Phase 1 design constraint — no pilot or metric selected
+Status: Phase 1 design constraint — no pilot implementation, data, or metric
+selected; TC D1 intent only (Decision 0002), with D2--D7 paused
 
 ## Canonical dependency boundary
 

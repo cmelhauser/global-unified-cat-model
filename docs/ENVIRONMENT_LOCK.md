@@ -115,5 +115,7 @@ Any update is a new reproducibility event, not an in-place refresh:
    may not silently substitute a newer lock.
 
 This development control does not settle H01 provider terms, Earthdata account
-evidence, the basin/ocean-mask ledger, the complete H01 manifest, or reviewer
-identity. Those remain independently gated.
+evidence, the basin/ocean-mask ledger, the lineage-arrow resolutions, the
+execution per-stratum seeds, the configuration digest, the complete H01
+manifest, or the independent reviewer's acceptance of the review plan. Those
+remain independently gated.

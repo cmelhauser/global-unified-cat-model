@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -64,6 +65,8 @@ REQUIRED_FILES = (
     "docs/GF4_DP_01_H01_ACCESS_AUDIT.md",
     "docs/GF4_DP_01_H01_LINEAGE_AUDIT.md",
     "docs/GF4_DP_01_H01_EXECUTION_DESIGN.md",
+    "docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md",
+    "docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md",
     "schemas/README.md",
     "scripts/_config.py",
     "scripts/gf4a_synthetic_rehearsal.py",
@@ -223,6 +226,16 @@ def collect_errors(root: Path = ROOT) -> list[str]:
     return errors
 
 
+def build_parser() -> argparse.ArgumentParser:
+    return argparse.ArgumentParser(
+        description=(
+            "Check required files and phrases, local Markdown links, research-corpus "
+            "indexing, and release-metadata versions. Prints every failure and exits 1 "
+            "if any check fails. Reads the repository only; it never writes."
+        )
+    )
+
+
 def main(root: Path = ROOT) -> int:
     errors = collect_errors(root)
     if errors:
@@ -236,4 +249,5 @@ def main(root: Path = ROOT) -> int:
 
 
 if __name__ == "__main__":
+    build_parser().parse_args()
     sys.exit(main())
