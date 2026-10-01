@@ -6,6 +6,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-10-01
+
 ### Added
 
 - Recorded the owner's 2026-09-22 statistical pre-registration selections in
@@ -64,6 +66,12 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   statement in every attribution entry point (`README.md`, `AGENTS.md`,
   `AUTHORS.md`, `CITATION.cff`, `.zenodo.json`, and the manuscript, handoff,
   operating-model, and AI-instruction docs).
+
+- Released `v0.1.2`, a documentation-and-tooling engineering release that
+  carries the owner's recorded H01 statistical pre-registration and
+  basin/ocean-mask selection, the 2026-09-29 staleness review, and the CLI-help
+  fixes. No research gate moved, and no terms, data, or execution authority
+  changed.
 
 ### Removed
 

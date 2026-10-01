@@ -38,7 +38,7 @@ and the sparse-contract validator. Peril code owns only transformations that
 are specific to its approved evidence base. AWS code may schedule or transfer
 artifacts, but must not duplicate scientific transformations.
 
-At v0.1.1, `GRID_RESOLUTION_DEG` is intentionally `None`. It becomes a numeric
+At v0.1.2, `GRID_RESOLUTION_DEG` is intentionally `None`. It becomes a numeric
 constant only after D6 in the decision register is accepted; no stage may infer
 or substitute a default grid before then.
 

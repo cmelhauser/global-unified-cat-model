@@ -1,6 +1,6 @@
 # Run notes
 
-No science pipeline run exists yet (v0.1.1 substrate only).
+No science pipeline run exists yet (v0.1.2 substrate only).
 
 Canonical bootstrap:
 

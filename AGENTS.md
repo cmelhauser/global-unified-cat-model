@@ -1,4 +1,4 @@
-# AGENTS.md — Global Unified Catastrophe Hazard Model v0.1.1
+# AGENTS.md — Global Unified Catastrophe Hazard Model v0.1.2
 
 For AI agents and developers. Read this before touching code, docs, pipeline
 state, or git.
@@ -32,7 +32,7 @@ account/terms review. The version-independent branch/tag/release structure
 rebound into the manifest's code-revision/lock evidence table on 2026-08-24;
 neither is an H01 execution decision. An evidence-backed H01 manifest draft and
 owner-review package are available, while data access, execution, GF5, and
-D2--D7 remain blocked. Releases `v0.1.0` (2026-09-15) and `v0.1.1` (2026-09-22) are engineering
+D2--D7 remain blocked. Releases `v0.1.0` (2026-09-15), `v0.1.1` (2026-09-22), and `v0.1.2` (2026-10-01) are engineering
 releases and move no research gate. The owner's 2026-09-22 H01 statistical
 pre-registration (2026-09-22) and basin/ocean-mask selection (2026-10-01) are
 recorded in the manifest and await independent review. See "Open owner-only
@@ -53,7 +53,7 @@ Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum a
 
 Settled 2026-09-22 by the owner: release `v0.1.1`; the full H01 statistical pre-registration (inner split, season-year block unit and eligibility, effective-support rule, resampling and interval method, multiplicity family and Benjamini--Yekutieli procedure, climate regimes out of scope, and the stability and result-class criteria), recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and awaiting independent review.
 
-Settled 2026-10-01 by the owner: the H01 basin/ocean-mask selection (owner choice 3), made by delegation to the AI contributor from the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3, awaiting the divide coastline check and independent review.
+Settled 2026-10-01 by the owner: release `v0.1.2`; the H01 basin/ocean-mask selection (owner choice 3), made by delegation to the AI contributor from the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3, awaiting the divide coastline check and independent review.
 
 ## What this project is
 
@@ -62,7 +62,7 @@ and observational data, with an AI-first development and operations loop
 (theonlymuffinbot). Hazard-only. Starts from a research corpus before science
 stages are implemented.
 
-- Version: **0.1.1** (tag `v0.1.1`)
+- Version: **0.1.2** (tag `v0.1.2`)
 - Active branch: **`develop`**; releases are tags `vX.Y.Z` on `main` (see [release process](docs/RELEASE_PROCESS.md))
 - Output: gridded multi-peril hazard (eventual); not financial loss
 - Pipeline: research-first bootstrap; stages TBD from PLAN

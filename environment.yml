@@ -1,4 +1,4 @@
-# Development specification for GUCM-H v0.1.1.
+# Development specification for GUCM-H v0.1.2.
 # Resolve with current Micromamba, then use the immutable platform lock named
 # in docs/ENVIRONMENT_LOCK.md for reproducible macOS ARM64 setup.
 

@@ -1,4 +1,4 @@
-# Agent handoff — Cursor, Claude, Codex, and ChatGPT (GUCM-H v0.1.1)
+# Agent handoff — Cursor, Claude, Codex, and ChatGPT (GUCM-H v0.1.2)
 
 This is the canonical, tracked handoff for a new Cursor, Claude, Codex,
 ChatGPT, or human collaborator. It explains the project, the current decision
@@ -48,7 +48,7 @@ arrangement, and force-push/deletion protection on `main`. Settled on
 2026-09-22: release `v0.1.1` and the full statistical pre-registration, from
 the [pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md),
 recorded in [manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and awaiting
-independent review. Settled on 2026-10-01: the basin/ocean-mask selection
+independent review. Settled on 2026-10-01: release `v0.1.2` and the basin/ocean-mask selection
 (owner choice 3). The owner explicitly delegated the pick to the AI
 contributor, choosing from the
 [basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md), and adopted
@@ -102,7 +102,7 @@ choices.
 
 | Item | Current state |
 |---|---|
-| Version / branch | `0.1.1` (tag `v0.1.1`) / `develop` (releases are `vX.Y.Z` tags on `main`) |
+| Version / branch | `0.1.2` (tag `v0.1.2`) / `develop` (releases are `vX.Y.Z` tags on `main`) |
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-08-22); verify its hash before use and do not mistake it for H01 approval |
