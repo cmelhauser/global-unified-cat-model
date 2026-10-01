@@ -33,8 +33,9 @@ Two consequences follow immediately and are recorded in the manifest:
    The generator is recorded; per-stratum seed values are not, and they cannot
    be chosen at run time.
 2. Production-era sensitivity still depends on the OISST sea-ice and error rule,
-   which is part of the still-open
-   [basin ledger decision](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md).
+   which is part of the
+   [basin ledger decision](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md). That rule
+   was selected on 2026-10-01 and is recorded in the manifest.
 
 The rest of this document is retained unchanged as the record of what was
 considered and why, so the reviewer can see the alternatives that were

@@ -21,6 +21,24 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   `scripts/quality_gate.sh` and `scripts/setup_git_remotes.sh`, which now also
   reject unknown arguments. Previously `setup_git_remotes.sh --help` replaced
   the `origin` remote. New tests require help text on every Python CLI option.
+- Recorded the H01 basin/ocean-mask selection (owner choice 3) in
+  [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and the
+  [owner review ledger](docs/GF4_DP_01_H01_OWNER_REVIEW.md). On 2026-10-01 the
+  owner delegated the pick to the AI contributor and adopted it:
+  - repository-declared WGS84 basins `NA`, `ENP`, `WNP`, `NI`, `SI`, `SP`,
+    `SA`, and `MED`, capped at 40° (`MED` to 46°N);
+  - marginal seas out, and `SEP` named unsupported;
+  - land-path NA/ENP and NI/WNP divides;
+  - EPSG:4326 conventions with analytic spherical cell area;
+  - per-path native validity with a cross-path coverage diagnostic;
+  - any-ice exclusion, and the error field as a diagnostic only;
+  - design-lock operator order with transforms fitted after the basin
+    summary.
+
+  The 2026-09-20 draft geometry is corrected, not adopted as written. Its
+  NA/ENP divide crossed water, `NA` and `MED` overlapped, the northern Gulf of
+  Guinea fell in no basin, and the 100°E meridian split the Gulf of Thailand.
+  The selection is not independently reviewed, and it authorizes no execution.
 
 ### Changed
 
@@ -35,14 +53,17 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - Corrected the Benjamini--Yekutieli harmonic factor quoted in the
   pre-registration option set (about 5.4 at 128 tests, not 5.8); no selection
   changes.
-
 - Recorded that the selected resampling method makes a deterministic seed scope
   mandatory before H01 execution; the generator is recorded and the per-stratum
   seeds are not. The synthetic GF4-A rehearsal binding is unaffected.
 - Reduced the owner-only item lists in `README.md`, `AGENTS.md`, and
   [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) from four items to three:
   the Earthdata account/terms evidence, the source terms rows, and the basin
-  and ocean-mask selection.
+  and ocean-mask selection. After the 2026-10-01 selection, two remain.
+- Added Claude Opus 5.5 to the composite `theonlymuffinbot` model-provenance
+  statement in every attribution entry point (`README.md`, `AGENTS.md`,
+  `AUTHORS.md`, `CITATION.cff`, `.zenodo.json`, and the manuscript, handoff,
+  operating-model, and AI-instruction docs).
 
 ### Removed
 

@@ -4,7 +4,7 @@ Status: documentation-only decision aid; execution manifest remains incomplete
 and unapproved; no data request, retrieval, cache, or analysis is authorized.
 Decision 0011 separately permits only the owner's Earthdata account/terms
 review.
-Date: 2026-08-11 (ledger refreshed 2026-09-22 against the current manifest state)
+Date: 2026-08-11 (ledger refreshed 2026-10-01 against the current manifest state)
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Authority: [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
@@ -86,6 +86,23 @@ independent review.
 | Climate regime | `P6-a`: out of scope; regime non-stationarity is a stated limitation. | A regime question remains a separate future study with its own design and source review. |
 | Stability and result classes | Raw correlation differences against the recorded `0.20` and `0.15` tolerances, Fisher `z` difference reported alongside, sign agreement and interval overlap both required; unsupported, exploratory, and replicated-descriptive criteria fixed. | No class is causal, predictive, validating, or generative; ERA5--MERRA-2 agreement remains structural sensitivity. |
 
+## Owner choice recorded on 2026-10-01
+
+Support/crosswalk authority (required owner choice 3 below). The owner asked
+the AI contributor to choose from the
+[basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and adopted
+the result. The exact selections, their rationale, the corrected geometry, and
+a note on the sharpened reviewer conflict are in
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 3.
+
+| Area | Owner-recorded decision (by delegation) | Remaining boundary |
+|---|---|---|
+| Basins and authority | `A1` repository-declared WGS84 polygons: `NA`, `ENP`, `WNP`, `NI`, `SI`, `SP`, `SA`, `MED`; 40° cap (`MED` to 46°N); marginal seas out; land-path NA/ENP and NI/WNP divides; `SEP` named unsupported. | Coastline check of the divides; the immutable vertex table and ledger digest. |
+| Conventions | EPSG:4326, `[-180, 180)` with antimeridian splits, analytic spherical cell area with R = 6 371 008.8 m, and a WGS84 ellipsoidal-area sensitivity. | None beyond review. |
+| Ocean mask | `C3` per-path native validity plus a reported cross-path valid-area spread; no spread abstention. | Cite each path's native land-sea and validity fields in the source-support rows. |
+| Sea ice and error | `D1` any-ice-any-day exclusion; `D-e1` error field as a diagnostic only; production eras listed as a stated limitation with no adjustment. | Cite the field definitions and the era structure when `L-OI-01` is resolved. |
+| Operator order | Design-lock steps 1--7 unchanged; transforms fitted after the basin-month summary (`E-a`). | Any reordering is a manifest revision. |
+
 ## Execution-manifest completion ledger
 
 `Fixed` means fixed by Decision 0010; it is not a permission to execute.
@@ -96,8 +113,8 @@ independent review.
 | Design identity and result boundary | H01 ID, monthly 1982--2024 interval, source-native support, vector definition, descriptive-only result classes, and exclusions are fixed. | Copy the design unchanged and identify the exact document revisions/digests. | Fixed design / manifest record still required |
 | Source, terms, access, and assets | Candidate collections, roles, terms URLs, and broad required fields are documented. H01-only OISST/ERA5 owner terms decisions are recorded; Decision 0011 permits only the owner to record Earthdata account/terms evidence. A 13-field request-payload and checksum recording format was drafted 2026-08-22; the owner confirmed SHA-256 as the checksum algorithm on 2026-09-15. No asset/request set exists. | Exact then-current terms/attribution artifacts and review date; named holder/access route; explicit permitted-use, retention, derivative/distribution decision; exact pre-submission request or asset listing; and response IDs. | Open — owner action required |
 | Lineage and independence | OISST-to-ERA5 and OISST-to-MERRA-2 are `unproven`; ERA5-to-MERRA-2 is structural sensitivity only. The versioned DAG and its 11-row arrow evidence register were instantiated 2026-08-22 in [manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 2; every arrow is still `unresolved`. | Resolve each arrow against provider documentation, preserving the restrictions, then obtain independent review. | Open — evidence resolution and independent review required |
-| Basin, mask, and support ledger | Required ledger fields and operator order are specified, and a 24-row minimum scaffold with owner-recorded seasons, coverage threshold, crosswalk baseline/sensitivities, and no-imputation rule was drafted 2026-08-22. No geometry, basin name, ocean mask, CRS/convention, source-support row, or permitted-use conclusion has been selected. | Select the basin geometry/names/CRS and ocean mask, then complete the immutable ledger including weights, sea-ice/error rules, and provenance/terms review. | Open — scientific/support decision required |
-| Blocked design and uncertainty | Forward E1/E2/E3 chronology, T1/T2 folds, minimum three-month purge, transform and result-class limits are documented. The owner selected the remaining statistical lock on 2026-09-22: inner split, block unit and eligibility, effective-support rule, resampling and interval method, multiplicity family and procedure, climate-regime treatment, and stability/result-class criteria. The values are in [manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 3. | Independent review of the selected pre-registration; per-stratum seed values recorded in manifest section 4; production-era sensitivity, which still depends on the unselected OISST sea-ice/error rule. | Open — independent review required |
+| Basin, mask, and support ledger | Required ledger fields are specified, and a 24-row minimum scaffold with owner-recorded seasons, coverage threshold, crosswalk baseline/sensitivities, and no-imputation rule was drafted 2026-08-22. On 2026-10-01 the owner, by delegation, selected the basin IDs and geometry, CRS and conventions, native-validity ocean-mask rule, sea-ice/error rule, and operator order. No external product is used, so no terms review is needed. | Coastline check of the land-path divides; source-support rows; the membership partial-cell rule; the immutable vertex table and ledger digest; independent review. | Open — ledger completion and independent review required |
+| Blocked design and uncertainty | Forward E1/E2/E3 chronology, T1/T2 folds, minimum three-month purge, transform and result-class limits are documented. The owner selected the remaining statistical lock on 2026-09-22: inner split, block unit and eligibility, effective-support rule, resampling and interval method, multiplicity family and procedure, climate-regime treatment, and stability/result-class criteria. The values are in [manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 3. | Independent review of the selected pre-registration; per-stratum seed values recorded in manifest section 4; production-era treatment, selected 2026-10-01, with the era structure cited when `L-OI-01` is resolved. | Open — independent review required |
 | Reproducibility, retention, and resources | Required fields and no-dense constraints are documented; owner retention/resource decisions, the [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md), and a 2026-08-22-refreshed macOS ARM64 [development lock](ENVIRONMENT_LOCK.md) are present. The lock hash, code revision, and the rehearsal's seed scope are bound (2026-08-24); retention was verified (2026-08-22); the owner confirmed SHA-256 as the checksum algorithm on 2026-09-15; the reviewer is named with a disclosed conflict of interest, accepted by the owner on 2026-09-15. | The execution per-stratum seed values (manifest section 4); the configuration digest; reviewer acceptance of the review plan and a completed review. | Open — owner and reviewer action required |
 
 ## Required owner choices before an execution decision can be requested
@@ -116,13 +133,16 @@ in the execution manifest with its evidence URL/version and review date.
    outside Git, permitted operators, deletion schedule, and whether any output
    may leave that location. A repository `data/` directory, a Git artifact, or
    an unspecified cloud location is not a sufficient retention decision.
-3. **Support/crosswalk authority.** *Open.* Approve the exact basin geometry and ocean
+3. **Support/crosswalk authority.** *Answered 2026-10-01 by delegation:* the
+   owner asked the AI contributor to choose and adopted the result; see above
+   and manifest section 3. Approve the exact basin geometry and ocean
    mask source, version, terms, CRS, antimeridian/coastal convention, weights,
    coverage threshold, sea-ice/error treatment, and predeclared perturbations.
    A documentation-only
    [basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md), drafted
    2026-09-20, states the candidate alternatives and their trade-offs. It is a
-   decision aid only: it selects nothing and records no owner choice.
+   decision aid only: it selects nothing and records no owner choice; the
+   2026-10-01 selection was made from it.
 4. **Statistical lock.** *Answered 2026-09-22.* The owner approved the fixed
    inner split, effective-support rule, block-resampling and multiplicity
    method and level, and the numerical stability and abstention tolerances,
@@ -143,11 +163,11 @@ in the execution manifest with its evidence URL/version and review date.
 ## Review outcome and safe route to a buildable study
 
 **Current outcome: revise / no-go for H01 execution.** The package records many
-owner choices, and the statistical lock was completed on 2026-09-22, but it
-remains incomplete. Three items are owner-only: the Decision 0011 Earthdata
-account/terms evidence; the exact OISST/ERA5/MERRA-2 terms rows (asset lists,
-vintage state, attribution); and the basin/ocean-mask selection (choice 3).
-The completed ledger and quality semantics, resolution of the 11 lineage
+owner choices: the statistical lock was completed on 2026-09-22 and the
+basin/ocean-mask selection on 2026-10-01. It remains incomplete. Two items are
+owner-only: the Decision 0011 Earthdata account/terms evidence, and the exact
+OISST/ERA5/MERRA-2 terms rows (asset lists, vintage state, attribution). The
+completed ledger and quality semantics, resolution of the 11 lineage
 arrows, H01 implementation identifiers, the per-stratum seeds, the
 configuration digest, independent review, and owner acceptance of the complete
 manifest also remain required. The [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md)

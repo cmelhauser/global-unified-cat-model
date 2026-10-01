@@ -11,13 +11,13 @@ requested but not legally required. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
 `theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
-Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
+Claude Opus 5 and Opus 5.5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
 manuscripts and reports, use `docs/MANUSCRIPT_ATTRIBUTION.md`. Christopher
 Melhauser remains the scientific/accountability identity.
 
 Last reviewed: 2026-09-29 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)
 passed; a sweep of all 141 tracked Markdown files, CLI help, code comments, and
-coverage aligned every next-step statement with the three owner-only items and
+coverage aligned every next-step statement with the then three owner-only items and
 fixed CLI help gaps; no decision gate changed).
 
 Last state update: 2026-09-22 (D1 TC intent retained; GF0/GF3, synthetic-only
@@ -34,8 +34,9 @@ neither is an H01 execution decision. An evidence-backed H01 manifest draft and
 owner-review package are available, while data access, execution, GF5, and
 D2--D7 remain blocked. Releases `v0.1.0` (2026-09-15) and `v0.1.1` (2026-09-22) are engineering
 releases and move no research gate. The owner's 2026-09-22 H01 statistical
-pre-registration is recorded in the manifest and awaits independent review; the
-basin/ocean-mask selection is still open. See "Open owner-only items" below.)
+pre-registration (2026-09-22) and basin/ocean-mask selection (2026-10-01) are
+recorded in the manifest and await independent review. See "Open owner-only
+items" below.)
 
 ## Open owner-only items
 
@@ -47,11 +48,12 @@ documentation but must not perform the action itself.
 |---|------|--------|
 | 1 | Create the Earthdata Login and record the Decision 0011 account/terms evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | H01 execution manifest completion |
 | 2 | Resolve the exact OISST/ERA5/MERRA-2 terms rows: asset lists, vintage state, and attribution (checksum values follow an authorized request) | H01 execution manifest completion |
-| 3 | Select basin names, geometry, CRS, ocean mask, and sea-ice/missingness rules for the section 3 ledger; alternatives are stated in the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) | H01 execution manifest completion |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 
 Settled 2026-09-22 by the owner: release `v0.1.1`; the full H01 statistical pre-registration (inner split, season-year block unit and eligibility, effective-support rule, resampling and interval method, multiplicity family and Benjamini--Yekutieli procedure, climate regimes out of scope, and the stability and result-class criteria), recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and awaiting independent review.
+
+Settled 2026-10-01 by the owner: the H01 basin/ocean-mask selection (owner choice 3), made by delegation to the AI contributor from the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3, awaiting the divide coastline check and independent review.
 
 ## What this project is
 

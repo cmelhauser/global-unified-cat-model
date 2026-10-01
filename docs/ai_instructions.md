@@ -7,7 +7,7 @@ under The Unlicense; courtesy credit is requested but not legally required. Sole
 (`cmelhauser/global-unified-cat-model`). See `docs/GIT_REMOTES.md`.
 
 `theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
-Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. Use
+Claude Opus 5 and Opus 5.5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. Use
 `docs/MANUSCRIPT_ATTRIBUTION.md` for publication wording; do not describe the
 AI systems as holding scientific authority, copyright, or legal rights.
 

@@ -1,10 +1,11 @@
 # GF4-DP-01 H01 basin × ocean-mask ledger — owner option set
 
-Status: documentation-only decision aid; nothing is selected, approved, or
-authorized. The hard pre-execution hold on H01 is unchanged; no provider terms,
-account, credential, request, retrieval, cache, code, analysis, or result is
-authorized by this document
-Date: 2026-09-20
+Status: decision aid. The owner's selection from it, made on 2026-10-01 by
+delegation, is recorded in [manifest](GF4_DP_01_EXECUTION_MANIFEST.md)
+section 3, not here. The hard pre-execution hold on H01 is unchanged; no
+provider terms, account, credential, request, retrieval, cache, code, analysis,
+or result is authorized by this document or by the selection
+Date: 2026-09-20 (selection recorded 2026-10-01)
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Authority: [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
@@ -12,6 +13,30 @@ Target artifact: [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md)
 section 3 ledger scaffold
 Governing controls: [pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md)
 section 2 and the [regionalization framework](REGIONALIZATION_FRAMEWORK.md)
+
+## Recorded outcome
+
+On 2026-10-01 the owner asked the AI contributor to choose ("Pick the best for
+you") and adopted the result as owner choice 3:
+- **A1** with a 40° cap and all four marginal seas out;
+- a land-path NA/ENP divide;
+- **`SEP`** as a named unsupported region;
+- the proposed **B** set;
+- **C3** with no spread abstention;
+- **D1** and **D-e1**;
+- design-lock steps 1--7 unchanged with **E-a**.
+
+The `A1` draft geometry below is **not adopted as written**. Checked against
+known coastlines, it had four defects, each corrected in the manifest:
+- its stepped NA/ENP divide crossed Pacific and Gulf of Mexico water;
+- its `NA` east limit left the northern Gulf of Guinea in no basin;
+- its `NA` and `MED` boxes overlapped, and the `MED` box took in part of the
+  Bay of Biscay;
+- its 100°E `NI`/`WNP` meridian put part of the Gulf of Thailand into `NI`.
+
+The selection is an owner determination by delegation. It is not independently
+reviewed, and it authorizes nothing. The rest of this document is retained
+unchanged as the record of what was considered.
 
 ## Purpose and hard boundary
 

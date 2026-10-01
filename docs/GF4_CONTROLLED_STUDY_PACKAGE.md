@@ -171,9 +171,9 @@ validation, or a production input.
    execution.
 3. Decision 0011 permits only Christopher Melhauser's Earthdata account/terms
    review. The owner recorded H01-only OISST/ERA5 terms and retention decisions
-   on 2026-08-11 and the statistical pre-registration on 2026-09-22. Three
-   owner-only items remain: the Decision 0011 evidence, the exact terms rows,
-   and the basin/ocean-mask selection.
+   on 2026-08-11, the statistical pre-registration on 2026-09-22, and the
+   basin/ocean-mask selection (by delegation) on 2026-10-01. Two owner-only
+   items remain: the Decision 0011 evidence and the exact terms rows.
 4. Complete and obtain an explicit accept, revise, or decline decision for the
    [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md); do not infer that
    the accepted design approves terms, source access, retrieval, or outputs.

@@ -11,7 +11,7 @@ The courtesy credit requested for the original work is:
 ## AI model provenance
 
 **theonlymuffinbot** is a composite collaboration identity representing AI
-outputs produced with a mix of **Anthropic Claude Opus 5**, **OpenAI GPT-5.6
+outputs produced with a mix of **Anthropic Claude Opus 5 and Opus 5.5**, **OpenAI GPT-5.6
 Terra and Sol**, and **xAI Grok 4.5** models. It does not refer to one model or
 to a legal person. Use the reusable [manuscript attribution statement](docs/MANUSCRIPT_ATTRIBUTION.md)
 for publications and reports.

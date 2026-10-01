@@ -13,7 +13,7 @@ no exposure, vulnerability, or financial loss.
 theonlymuffinbot
 
 `theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
-Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
+Claude Opus 5 and Opus 5.5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
 publication wording, see [`docs/MANUSCRIPT_ATTRIBUTION.md`](docs/MANUSCRIPT_ATTRIBUTION.md).
 
 > The v0.1.1 baseline is research-first: it starts from a curated corpus and
@@ -59,7 +59,7 @@ H01-only owner terms decisions for OISST and ERA5 are recorded, while
 [Decision 0011](docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md)
 permits only Christopher Melhauser's personal Earthdata account/terms review.
 No data retrieval, cache, analysis, scientific result, GF5 handoff, or
-peril-local D2--D7 work is authorized. The immediate actions are the three
+peril-local D2--D7 work is authorized. The immediate actions are the two
 owner-only items below, recorded in the
 [H01 execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) without a data
 action; then complete and obtain owner approval for that manifest using its
@@ -85,10 +85,6 @@ AI agent:
    evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md).
 2. Resolve the exact OISST/ERA5/MERRA-2 terms rows (asset lists, vintage
    state, attribution); checksum values follow an authorized request.
-3. Select basin names, geometry, CRS, ocean mask, and sea-ice/missingness
-   rules for the manifest's section 3 ledger; the
-   [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md)
-   states the alternatives without selecting one.
 
 Settled 2026-09-15: release `v0.1.0` (see [release process](docs/RELEASE_PROCESS.md));
 SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer
@@ -97,7 +93,10 @@ remains private. Settled 2026-09-22: release `v0.1.1`, and the full statistical
 pre-registration — inner split, block unit, effective-support rule, resampling,
 multiplicity family and procedure, climate-regime scope, and stability and
 result-class criteria — recorded in
-[manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and awaiting
+[manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3. Settled 2026-10-01:
+the basin/ocean-mask selection (owner choice 3), made by delegation from the
+[basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and
+recorded in the same section. Both are awaiting
 independent review.
 
 ---
@@ -164,12 +163,12 @@ the platform boundary, and how to create a new lock.
 | [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | All-peril GF0 sequence, accepted GF1/GF2/GF3 governance and GF4-A controls, and the H01 pre-execution hold |
 | [`docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md`](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the H01 design decision |
 | [`docs/GF4_DP_01_REVIEW_PACKAGE.md`](docs/GF4_DP_01_REVIEW_PACKAGE.md) | Accepted H01 research design; candidate sources have H01-scoped proposed roles only |
-| [`docs/GF4_DP_01_EXECUTION_MANIFEST.md`](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete pre-execution manifest: the owner's 2026-09-22 statistical pre-registration is recorded; the three owner-only items remain, then complete and obtain owner approval |
+| [`docs/GF4_DP_01_EXECUTION_MANIFEST.md`](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete pre-execution manifest: the owner's 2026-09-22 statistical pre-registration and 2026-10-01 basin/ocean-mask selection are recorded; the two owner-only items remain, then complete and obtain owner approval |
 | [`docs/GF4_DP_01_H01_OWNER_REVIEW.md`](docs/GF4_DP_01_H01_OWNER_REVIEW.md) | Owner pre-execution review ledger: recorded owner choices and the remaining evidence actions; not an execution acceptance |
 | [`docs/GF4_DP_01_H01_ACCESS_AUDIT.md`](docs/GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [`docs/GF4_DP_01_H01_LINEAGE_AUDIT.md`](docs/GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance/pairwise-restriction evidence; no validation or execution conclusion |
 | [`docs/GF4_DP_01_H01_EXECUTION_DESIGN.md`](docs/GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |
-| [`docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md`](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) | Owner option set for the basin/ocean-mask ledger (owner choice 3); selects nothing |
+| [`docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md`](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) | Owner option set for the basin/ocean-mask ledger (owner choice 3); selection recorded 2026-10-01 by delegation |
 | [`docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md`](docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) | Owner option set for the statistical lock (owner choice 4); selections recorded 2026-09-22 |
 | [`docs/GF4_A_SYNTHETIC_REHEARSAL.md`](docs/GF4_A_SYNTHETIC_REHEARSAL.md) | Passed Decision 0006 synthetic-only control record; no data or H01 execution authority |
 | [`docs/GF4_CONTROLLED_STUDY_PACKAGE.md`](docs/GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted synthetic GF4-A scope and data-bearing GF4-DP-01 acceptance requirements |

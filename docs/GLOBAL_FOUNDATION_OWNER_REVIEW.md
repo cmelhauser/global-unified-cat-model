@@ -131,7 +131,7 @@ regional partition, copula, or joint event generator. See the
 
 The owner recorded the following outcomes. The remaining owner action is to
 complete and approve the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md);
-its three open owner-only items are listed in the
+its open owner-only items are listed in the
 [agent handoff](AGENT_HANDOFF.md).
 
 ```text

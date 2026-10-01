@@ -12,10 +12,10 @@ product acceptance. Owner H01-only terms decisions for OISST/ERA5 are recorded,
 and Decision 0011 permits only the owner's Earthdata account/terms review; no
 data retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local
 D2--D7 work is authorized. Christopher's immediate owner-only actions are the
-Decision 0011 Earthdata account/terms evidence, the exact OISST/ERA5/MERRA-2
-terms rows, and the basin/ocean-mask selection; then complete and obtain owner
-approval for the execution manifest, then stop. The owner's 2026-09-22
-statistical pre-registration is recorded in the manifest and awaits
+Decision 0011 Earthdata account/terms evidence and the exact OISST/ERA5/MERRA-2
+terms rows; then complete and obtain owner approval for the execution
+manifest, then stop. The owner's 2026-09-22 statistical pre-registration and
+2026-10-01 basin/ocean-mask selection are recorded in the manifest and await
 independent review.
 
 Five documentation-only H01 companion records now supply access, lineage,
@@ -36,7 +36,7 @@ gate.
 | [GF4_DP_01_H01_ACCESS_AUDIT.md](GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [GF4_DP_01_H01_LINEAGE_AUDIT.md](GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance and pairwise-restriction evidence; no validation or execution conclusion |
 | [GF4_DP_01_H01_EXECUTION_DESIGN.md](GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |
-| [GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) | Documentation-only option set for the open basin/ocean-mask support decision; selects nothing and authorizes nothing |
+| [GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) | Documentation-only option set for the basin/ocean-mask support decision; the owner's 2026-10-01 selection from it, made by delegation, is recorded in the manifest; authorizes nothing |
 | [GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) | Option set for the statistical pre-registration; the owner selected from it on 2026-09-22 and the values live in the manifest. Authorizes nothing |
 | [GF4_A_SYNTHETIC_REHEARSAL.md](GF4_A_SYNTHETIC_REHEARSAL.md) | Passed Decision 0006 synthetic-only control record; no data or H01 execution authority |
 | [GF4_CONTROLLED_STUDY_PACKAGE.md](GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted GF4-A synthetic scope and data-bearing GF4-DP-01 acceptance requirements |
