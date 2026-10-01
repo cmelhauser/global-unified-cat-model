@@ -4,6 +4,26 @@
 # Run before every git commit. Writes .git/quality-gate.stamp on success.
 set -euo pipefail
 
+usage() {
+  cat <<'USAGE'
+Usage: scripts/quality_gate.sh [-h|--help]
+
+Runs the 8-step repository quality gate that mirrors CI: policy consistency,
+compileall, Ruff lint and format, mypy, both 100% statement+branch coverage
+suites, and both dry runs. On success it writes .git/quality-gate.stamp; a
+later run with an unchanged tree skips the checks.
+
+Environment:
+  QUALITY_GATE_FORCE=1  re-run every check even when the stamp is current
+USAGE
+}
+
+case "${1:-}" in
+  "") ;;
+  -h|--help) usage; exit 0 ;;
+  *) echo "ERROR: unexpected argument: $1" >&2; usage >&2; exit 2 ;;
+esac
+
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 cd "$ROOT"
 

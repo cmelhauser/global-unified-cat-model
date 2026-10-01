@@ -6,7 +6,7 @@ credentials. This model is designed for parallel investigation with controlled
 integration, not parallel editing of the same scientific decision.
 
 Theonlymuffinbot is a composite collaboration identity spanning Anthropic
-Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. Use the
+Claude Opus 5 and Opus 5.5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. Use the
 [manuscript attribution statement](MANUSCRIPT_ATTRIBUTION.md) when documenting
 AI-assisted publications or reports.
 
@@ -38,7 +38,9 @@ AI-assisted publications or reports.
 Read-only official landing-page, terms, and metadata citation checks may be
 recorded in a data-audit memo before data-bearing GF4-DP/D4; they are not a
 terms conclusion or access authorization. Decision 0010 accepts the H01 research
-design, but imposes a hard pre-execution hold: credentials acceptance,
+design, but imposes a hard pre-execution hold: apart from the owner-only
+Earthdata account/terms review permitted by
+[Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md), credentials acceptance,
 primary-data retrieval, cache creation, and persistent artifacts remain
 prohibited until a separate
 [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) is completed and

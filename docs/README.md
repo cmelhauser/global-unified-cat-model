@@ -1,4 +1,4 @@
-# Documentation index (GUCM-H v0.1.1)
+# Documentation index (GUCM-H v0.1.2)
 
 Active branch: **`develop`**. AI collaborator: **theonlymuffinbot**.
 Branch, tag, and release structure: [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
@@ -11,9 +11,12 @@ candidate sources have proposed H01-scoped roles only, not global source or
 product acceptance. Owner H01-only terms decisions for OISST/ERA5 are recorded,
 and Decision 0011 permits only the owner's Earthdata account/terms review; no
 data retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local
-D2--D7 work is authorized. Christopher's immediate owner-only action is to
-record the limited Decision 0011 Earthdata account/terms evidence; then complete
-and obtain owner approval for the execution manifest, then stop.
+D2--D7 work is authorized. Christopher's immediate owner-only actions are the
+Decision 0011 Earthdata account/terms evidence and the exact OISST/ERA5/MERRA-2
+terms rows; then complete and obtain owner approval for the execution
+manifest, then stop. The owner's 2026-09-22 statistical pre-registration and
+2026-10-01 basin/ocean-mask selection are recorded in the manifest and await
+independent review.
 
 Five documentation-only H01 companion records now supply access, lineage,
 design-lock, basin-option, and pre-registration-option evidence for that
@@ -33,8 +36,8 @@ gate.
 | [GF4_DP_01_H01_ACCESS_AUDIT.md](GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [GF4_DP_01_H01_LINEAGE_AUDIT.md](GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance and pairwise-restriction evidence; no validation or execution conclusion |
 | [GF4_DP_01_H01_EXECUTION_DESIGN.md](GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |
-| [GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) | Documentation-only option set for the open basin/ocean-mask support decision; selects nothing and authorizes nothing |
-| [GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) | Documentation-only option set for the open statistical pre-registration decision; selects nothing and authorizes nothing |
+| [GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) | Documentation-only option set for the basin/ocean-mask support decision; the owner's 2026-10-01 selection from it, made by delegation, is recorded in the manifest; authorizes nothing |
+| [GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) | Option set for the statistical pre-registration; the owner selected from it on 2026-09-22 and the values live in the manifest. Authorizes nothing |
 | [GF4_A_SYNTHETIC_REHEARSAL.md](GF4_A_SYNTHETIC_REHEARSAL.md) | Passed Decision 0006 synthetic-only control record; no data or H01 execution authority |
 | [GF4_CONTROLLED_STUDY_PACKAGE.md](GF4_CONTROLLED_STUDY_PACKAGE.md) | Accepted GF4-A synthetic scope and data-bearing GF4-DP-01 acceptance requirements |
 | [GLOBAL_VARIABLE_ONTOLOGY.md](GLOBAL_VARIABLE_ONTOLOGY.md) | Accepted GF1 source-agnostic physical-variable governance; no variable/product/method selection |
@@ -67,7 +70,7 @@ gate.
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Target repository and contract architecture |
 | [AGENT_OPERATING_MODEL.md](AGENT_OPERATING_MODEL.md) | Parallel-agent work model and integration rules |
 | [AGENT_HANDOFF.md](AGENT_HANDOFF.md) | Canonical pickup guide for Cursor, Claude, Codex, ChatGPT, and human collaborators |
-| [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md) | Latest documentation/handoff consistency review and intentionally open owner gates |
+| [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md) | Latest (2026-09-29) documentation/handoff consistency review and intentionally open owner gates |
 | [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md) | Immutable macOS ARM64 development environment, integrity check, and new-lock protocol |
 | [ai_instructions.md](ai_instructions.md) | Always / never for agents |
 | [GIT_REMOTES.md](GIT_REMOTES.md) | Origin-only remotes |

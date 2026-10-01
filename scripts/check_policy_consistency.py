@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -64,6 +65,8 @@ REQUIRED_FILES = (
     "docs/GF4_DP_01_H01_ACCESS_AUDIT.md",
     "docs/GF4_DP_01_H01_LINEAGE_AUDIT.md",
     "docs/GF4_DP_01_H01_EXECUTION_DESIGN.md",
+    "docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md",
+    "docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md",
     "schemas/README.md",
     "scripts/_config.py",
     "scripts/gf4a_synthetic_rehearsal.py",
@@ -88,7 +91,7 @@ REQUIRED_PHRASES = (
     ("CONTRIBUTING.md", "`develop`"),
     ("AGENTS.md", "RELEASE_PROCESS.md"),
     ("docs/AGENT_HANDOFF.md", "RELEASE_PROCESS.md"),
-    ("README.md", "v0.1.1"),
+    ("README.md", "v0.1.2"),
     ("README.md", "Decision 0010"),
     ("docs/PLAN.md", "Research gate"),
     ("docs/PLAN.md", "Decision 0010"),
@@ -120,7 +123,7 @@ REQUIRED_PHRASES = (
     ("docs/README.md", "Decision 0010"),
     ("docs/decisions/README.md", "0010 — GF4-DP-01 H01"),
     ("docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md", "Status: accepted"),
-    ("scripts/_config.py", 'MODEL_VERSION = "0.1.1"'),
+    ("scripts/_config.py", 'MODEL_VERSION = "0.1.2"'),
     # Licensing, attribution, and AI model-provenance identity must stay aligned
     # across every public-facing entry point.
     ("LICENSE", "public domain"),
@@ -223,6 +226,16 @@ def collect_errors(root: Path = ROOT) -> list[str]:
     return errors
 
 
+def build_parser() -> argparse.ArgumentParser:
+    return argparse.ArgumentParser(
+        description=(
+            "Check required files and phrases, local Markdown links, research-corpus "
+            "indexing, and release-metadata versions. Prints every failure and exits 1 "
+            "if any check fails. Reads the repository only; it never writes."
+        )
+    )
+
+
 def main(root: Path = ROOT) -> int:
     errors = collect_errors(root)
     if errors:
@@ -236,4 +249,5 @@ def main(root: Path = ROOT) -> int:
 
 
 if __name__ == "__main__":
+    build_parser().parse_args()
     sys.exit(main())

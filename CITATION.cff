@@ -4,14 +4,14 @@ message: >
   using the metadata below.
 type: software
 title: "Global Unified Catastrophe Hazard Model (GUCM-H)"
-version: 0.1.1
-date-released: "2026-09-22"
+version: 0.1.2
+date-released: 2026-10-01
 abstract: >
   An open, AI-first global multi-peril catastrophe hazard module built from free
   public NWP/reanalysis and observational data. Hazard-only; research-corpus-led.
 comment: >
   theonlymuffinbot is a composite AI collaboration identity spanning Anthropic
-  Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models; see the
+  Claude Opus 5 and Opus 5.5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models; see the
   manuscript attribution statement in docs/MANUSCRIPT_ATTRIBUTION.md.
 authors:
   - family-names: Melhauser

@@ -6,7 +6,7 @@ Stage scripts must import from this module — never redefine constants inline.
 
 from __future__ import annotations
 
-MODEL_VERSION = "0.1.1"
+MODEL_VERSION = "0.1.2"
 MODEL_NAME = "global-unified-cat-model"
 AI_COLLABORATOR = "theonlymuffinbot"
 
@@ -16,7 +16,9 @@ AI_COLLABORATOR = "theonlymuffinbot"
 GRID_RESOLUTION_DEG: float | None = None
 SPARSE_EVENT_KEYS = ("rows", "cols", "vals")
 
-RNG_SEED = 42
+# No random seed is defined here. The substrate and the GF4-A rehearsal are
+# deterministic, and the H01 block bootstrap's per-stratum PCG64 seeds must be
+# recorded in the execution manifest before execution, never defaulted in code.
 
 # Stage registry grows as peril pipelines are designed from the research corpus.
 PIPELINE_STAGES: tuple[tuple[int, str, str], ...] = (

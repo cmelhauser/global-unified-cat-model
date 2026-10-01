@@ -6,6 +6,79 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-10-01
+
+### Added
+
+- Recorded the owner's 2026-09-22 statistical pre-registration selections in
+  [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and the
+  [owner review ledger](docs/GF4_DP_01_H01_OWNER_REVIEW.md): inner split,
+  season-year block unit and complete-season eligibility, effective-support
+  rule, resampling and interval method, a 128-test primary multiplicity family
+  under Benjamini--Yekutieli at `q = 0.05`, climate regimes out of scope, and
+  the stability and result-class criteria. The selections are an owner decision
+  only; they are not independently reviewed and authorize no execution.
+- Help text for `run_pipeline.py --from/--only`, an argument parser for
+  `scripts/check_policy_consistency.py`, and `-h`/`--help` usage for
+  `scripts/quality_gate.sh` and `scripts/setup_git_remotes.sh`, which now also
+  reject unknown arguments. Previously `setup_git_remotes.sh --help` replaced
+  the `origin` remote. New tests require help text on every Python CLI option.
+- Recorded the H01 basin/ocean-mask selection (owner choice 3) in
+  [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and the
+  [owner review ledger](docs/GF4_DP_01_H01_OWNER_REVIEW.md). On 2026-10-01 the
+  owner delegated the pick to the AI contributor and adopted it:
+  - repository-declared WGS84 basins `NA`, `ENP`, `WNP`, `NI`, `SI`, `SP`,
+    `SA`, and `MED`, capped at 40° (`MED` to 46°N);
+  - marginal seas out, and `SEP` named unsupported;
+  - land-path NA/ENP and NI/WNP divides;
+  - EPSG:4326 conventions with analytic spherical cell area;
+  - per-path native validity with a cross-path coverage diagnostic;
+  - any-ice exclusion, and the error field as a diagnostic only;
+  - design-lock operator order with transforms fitted after the basin
+    summary.
+
+  The 2026-09-20 draft geometry is corrected, not adopted as written. Its
+  NA/ENP divide crossed water, `NA` and `MED` overlapped, the northern Gulf of
+  Guinea fell in no basin, and the 100°E meridian split the Gulf of Thailand.
+  The selection is not independently reviewed, and it authorizes no execution.
+
+### Changed
+
+- Superseded the 2026-08-25 documentation review with a 2026-09-29 review of
+  all tracked Markdown, agent files, CLI help, code comments, and coverage; see
+  [`docs/DOCUMENTATION_REVIEW.md`](docs/DOCUMENTATION_REVIEW.md) for the
+  corrections. It changes no decision or authorization.
+- Aligned every "next step" statement with the three owner-only items, and
+  aligned `AGENTS.md`, `CONTRIBUTING.md`, `docs/GIT_REMOTES.md`, and
+  `docs/ai_instructions.md` with the promote-only route to `main`.
+- Registered both H01 option sets as required files in the policy checker.
+- Corrected the Benjamini--Yekutieli harmonic factor quoted in the
+  pre-registration option set (about 5.4 at 128 tests, not 5.8); no selection
+  changes.
+- Recorded that the selected resampling method makes a deterministic seed scope
+  mandatory before H01 execution; the generator is recorded and the per-stratum
+  seeds are not. The synthetic GF4-A rehearsal binding is unaffected.
+- Reduced the owner-only item lists in `README.md`, `AGENTS.md`, and
+  [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) from four items to three:
+  the Earthdata account/terms evidence, the source terms rows, and the basin
+  and ocean-mask selection. After the 2026-10-01 selection, two remain.
+- Added Claude Opus 5.5 to the composite `theonlymuffinbot` model-provenance
+  statement in every attribution entry point (`README.md`, `AGENTS.md`,
+  `AUTHORS.md`, `CITATION.cff`, `.zenodo.json`, and the manuscript, handoff,
+  operating-model, and AI-instruction docs).
+
+- Released `v0.1.2`, a documentation-and-tooling engineering release that
+  carries the owner's recorded H01 statistical pre-registration and
+  basin/ocean-mask selection, the 2026-09-29 staleness review, and the CLI-help
+  fixes. No research gate moved, and no terms, data, or execution authority
+  changed.
+
+### Removed
+
+- The unused `RNG_SEED = 42` constant in `scripts/_config.py`, so it cannot be
+  mistaken for an H01 execution seed; a dated correction is recorded in
+  manifest section 4.
+
 ## [0.1.1] - 2026-09-22
 
 ### Added

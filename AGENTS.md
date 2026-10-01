@@ -1,4 +1,4 @@
-# AGENTS.md — Global Unified Catastrophe Hazard Model v0.1.1
+# AGENTS.md — Global Unified Catastrophe Hazard Model v0.1.2
 
 For AI agents and developers. Read this before touching code, docs, pipeline
 state, or git.
@@ -11,16 +11,16 @@ requested but not legally required. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
 `theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
-Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
+Claude Opus 5 and Opus 5.5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
 manuscripts and reports, use `docs/MANUSCRIPT_ATTRIBUTION.md`. Christopher
 Melhauser remains the scientific/accountability identity.
 
-Last reviewed: 2026-08-25 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)
-passed; a full 155-file Markdown freshness sweep corrected a stale CI branch
-rule, the H01 owner-review ledger, a self-contradiction in the execution
-manifest, and an incomplete repository layout; no decision gate changed).
+Last reviewed: 2026-09-29 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)
+passed; a sweep of all 141 tracked Markdown files, CLI help, code comments, and
+coverage aligned every next-step statement with the then three owner-only items and
+fixed CLI help gaps; no decision gate changed).
 
-Last state update: 2026-09-15 (D1 TC intent retained; GF0/GF3, synthetic-only
+Last state update: 2026-09-22 (D1 TC intent retained; GF0/GF3, synthetic-only
 GF4-A, and GF1/GF2 governance accepted; the [GF4-A control rehearsal](docs/GF4_A_SYNTHETIC_REHEARSAL.md)
 passed without data. Decision 0010 accepts the GF4-DP-01 H01 research design
 with a hard pre-execution hold. Candidate sources have H01-scoped proposed
@@ -32,8 +32,11 @@ account/terms review. The version-independent branch/tag/release structure
 rebound into the manifest's code-revision/lock evidence table on 2026-08-24;
 neither is an H01 execution decision. An evidence-backed H01 manifest draft and
 owner-review package are available, while data access, execution, GF5, and
-D2--D7 remain blocked. Releases `v0.1.0` (2026-09-15) and `v0.1.1` (2026-09-22) are engineering
-releases and move no research gate. See "Open owner-only items" below.)
+D2--D7 remain blocked. Releases `v0.1.0` (2026-09-15), `v0.1.1` (2026-09-22), and `v0.1.2` (2026-10-01) are engineering
+releases and move no research gate. The owner's 2026-09-22 H01 statistical
+pre-registration (2026-09-22) and basin/ocean-mask selection (2026-10-01) are
+recorded in the manifest and await independent review. See "Open owner-only
+items" below.)
 
 ## Open owner-only items
 
@@ -45,10 +48,12 @@ documentation but must not perform the action itself.
 |---|------|--------|
 | 1 | Create the Earthdata Login and record the Decision 0011 account/terms evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | H01 execution manifest completion |
 | 2 | Resolve the exact OISST/ERA5/MERRA-2 terms rows: asset lists, vintage state, and attribution (checksum values follow an authorized request) | H01 execution manifest completion |
-| 3 | Select basin names, geometry, CRS, ocean mask, and sea-ice/missingness rules for the section 3 ledger; alternatives are stated in the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) | H01 execution manifest completion |
-| 4 | Fix the manifest's pre-registration design choices: chronology, holdouts, split, purge/embargo, effective-block threshold; seasonal/anomaly/trend policy, diagnostic family, null/comparator, multiplicity, resampling, abstention; alternatives are stated in the [pre-registration option set](docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) | H01 execution manifest completion |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
+
+Settled 2026-09-22 by the owner: release `v0.1.1`; the full H01 statistical pre-registration (inner split, season-year block unit and eligibility, effective-support rule, resampling and interval method, multiplicity family and Benjamini--Yekutieli procedure, climate regimes out of scope, and the stability and result-class criteria), recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and awaiting independent review.
+
+Settled 2026-10-01 by the owner: release `v0.1.2`; the H01 basin/ocean-mask selection (owner choice 3), made by delegation to the AI contributor from the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3, awaiting the divide coastline check and independent review.
 
 ## What this project is
 
@@ -57,7 +62,7 @@ and observational data, with an AI-first development and operations loop
 (theonlymuffinbot). Hazard-only. Starts from a research corpus before science
 stages are implemented.
 
-- Version: **0.1.1** (tag `v0.1.1`)
+- Version: **0.1.2** (tag `v0.1.2`)
 - Active branch: **`develop`**; releases are tags `vX.Y.Z` on `main` (see [release process](docs/RELEASE_PROCESS.md))
 - Output: gridded multi-peril hazard (eventual); not financial loss
 - Pipeline: research-first bootstrap; stages TBD from PLAN
@@ -104,6 +109,8 @@ stages are implemented.
 |-- docs/GF4_DP_01_H01_ACCESS_AUDIT.md
 |-- docs/GF4_DP_01_H01_LINEAGE_AUDIT.md
 |-- docs/GF4_DP_01_H01_EXECUTION_DESIGN.md
+|-- docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md      # owner option set; selects nothing
+|-- docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md   # option set; selections recorded 2026-09-22
 |-- docs/GLOBAL_FOUNDATION_PLAN.md
 |-- docs/PERIL_DEPENDENCY_MAP.md
 |-- docs/GIT_REMOTES.md
@@ -123,7 +130,7 @@ stages are implemented.
 |-- scripts/gf4a_synthetic_rehearsal.py  # Decision 0006 synthetic control; hash bound in the H01 manifest
 |-- scripts/setup_git_remotes.sh
 |-- scripts/quality_gate.sh
-|-- .pre-commit-config.yaml        # optional local guard; never replaces the quality gate
+|-- .pre-commit-config.yaml        # optional hooks; the installed set runs the full quality gate
 |-- run_pipeline.py
 |-- tests/
 |-- aws/gucm_aws/
@@ -172,7 +179,9 @@ stages are implemented.
 3. Only after the applicable decisions are accepted, implement the smallest
    vertical slice with tests + docs.
 4. Run `./scripts/quality_gate.sh` before committing.
-5. Push only to `origin`; open PRs with `--base main` when merging to stable.
+5. Push only to `origin`. Topic-branch PRs target `develop`; `develop` reaches
+   `main` only through the promote step in
+   [RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md).
 
 ## Parallel AI work
 

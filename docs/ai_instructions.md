@@ -1,4 +1,4 @@
-# AI Instructions — GUCM-H v0.1.1
+# AI Instructions — GUCM-H v0.1.2
 
 **Project identities:** Credit scientific direction and accountability to
 **Christopher Melhauser**. Credit all AI work as **theonlymuffinbot**.
@@ -7,7 +7,7 @@ under The Unlicense; courtesy credit is requested but not legally required. Sole
 (`cmelhauser/global-unified-cat-model`). See `docs/GIT_REMOTES.md`.
 
 `theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
-Claude Opus 5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. Use
+Claude Opus 5 and Opus 5.5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. Use
 `docs/MANUSCRIPT_ATTRIBUTION.md` for publication wording; do not describe the
 AI systems as holding scientific authority, copyright, or legal rights.
 
@@ -53,8 +53,8 @@ AI systems as holding scientific authority, copyright, or legal rights.
 6. Keep 100% statement and branch coverage on `scripts`+`run_pipeline` and
    `gucm_aws`+`run_pipeline_aws`, and keep the `mypy` static type check clean on
    the same targets.
-7. Push only to `origin`; target `develop` for ongoing work and `main` only
-   when stabilizing a release, as specified in `CONTRIBUTING.md`.
+7. Push only to `origin`; target `develop`. `main` changes only through the
+   promote merge in `docs/RELEASE_PROCESS.md`.
 8. Use `docs/AGENT_OPERATING_MODEL.md` for parallel work; preserve single-writer
    ownership for shared contracts, constants, indexes, CI, and dependency files.
 9. Apply the accepted GF1/GF2/GF3 governance under the accepted GF0 charter.

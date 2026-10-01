@@ -5,7 +5,7 @@ Status: D0/D1-TC/GF0/GF1/GF2/GF3 and synthetic GF4-A accepted; the
 accepted with a hard pre-execution hold; GF5 deferred; regional/peril D2--D7
 paused; not implementation-ready
 Evidence audit date: 2026-08-09
-Documentation/handoff review: 2026-08-12; see
+Documentation/handoff review: 2026-09-29; see
 [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md). No decision or
 authorization changed.
 AI contributor: theonlymuffinbot
@@ -13,7 +13,7 @@ AI contributor: theonlymuffinbot
 ## Outcome
 
 No additional broad evidence pass was required before D1. The corpus now
-contains 55 indexed cards across all in-scope perils, shared methodology, and
+contained 55 indexed cards at this 2026-08-10 audit (58 today) across all in-scope perils, shared methodology, and
 governance; targeted TC work and the Global Foundation pass added conditional
 validation/source-role/dependence evidence without selecting a method or data
 product. The audit found no silent method adoption, no accepted primary data
@@ -27,7 +27,7 @@ correct boundary, not a defect to bypass.
 
 | Area | Result | Required next action |
 |---|---|---|
-| Decision order | D0, TC-local D1, GF0/GF1/GF2/GF3, synthetic GF4-A, and the H01 research design (Decision 0010) are accepted; the [GF4-A control record](GF4_A_SYNTHETIC_REHEARSAL.md) passed, H01 has a hard pre-execution hold, and GF5 precedes every paused D2--D11 peril path | Complete and explicitly owner-approve the separate H01 execution manifest before any study may be considered for execution; later GF5 hands shared context to peril packages |
+| Decision order | D0, TC-local D1, GF0/GF1/GF2/GF3, synthetic GF4-A, and the H01 research design (Decision 0010) are accepted; the [GF4-A control record](GF4_A_SYNTHETIC_REHEARSAL.md) passed, H01 has a hard pre-execution hold, and GF5 precedes every paused D2--D7 peril path | Complete the two owner-only items (Decision 0011 evidence, exact terms rows), then complete and explicitly owner-approve the separate H01 execution manifest before any study may be considered for execution; later GF5 hands shared context to peril packages |
 | Data status | Research lead, audited lead, proposed candidate, accepted source, and screen-out now have distinct meanings; H01 candidate sources have study-scoped design roles only | A later approved execution manifest may address only H01's exact study; a GF5-linked D4 assigns exact peril roles and authorizes nothing outside its accepted scope |
 | Authorization | D0 only authorizes decision drafting; GF4-A only authorizes synthetic process checks; H01 design acceptance does not lift the pre-execution hold | Apart from Christopher Melhauser's owner-only Decision 0011 Earthdata account/terms review, do not accept terms or credentials, issue requests, retrieve data, cache, analyze, report results, select a global product, or begin GF5/D2--D7 until applicable later gates are satisfied |
 | Contracts | Sparse/event/manifest invariants, high-occupancy behavior, and contract-test expectations are explicit | Resolve them in D6 for the chosen pilot |
@@ -64,10 +64,11 @@ rehearsal and the design-accepted [H01 review package](GF4_DP_01_REVIEW_PACKAGE.
 [0005](decisions/0005-gf3-descriptive-dependence-governance.md),
 [0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md),
 [0007](decisions/0007-gf1-global-variable-governance.md),
-[0008](decisions/0008-gf2-global-source-role-governance.md), and
-[0009](decisions/0009-gf4dp01-package-preparation-authorization.md), and
-[0010](decisions/0010-gf4dp01-h01-design-acceptance.md) record the accepted
-scope and boundary.
+[0008](decisions/0008-gf2-global-source-role-governance.md),
+[0009](decisions/0009-gf4dp01-package-preparation-authorization.md),
+[0010](decisions/0010-gf4dp01-h01-design-acceptance.md), and
+[0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) record the
+accepted scope and boundary.
 
 **No-go for implementation:** any missing required GF5/D2--D7 field,
 unresolved licence, non-independent claimed validation, missing sparse/contract

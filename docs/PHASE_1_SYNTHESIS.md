@@ -5,7 +5,7 @@ synthetic GF4-A accepted; its [control record](GF4_A_SYNTHETIC_REHEARSAL.md)
 passed; H01 research design accepted with a hard pre-execution hold; deferred
 GF5 pauses all regional/peril D2--D7 packages
 Evidence date: 2026-08-09
-Status refreshed: 2026-08-10
+Status refreshed: 2026-08-11
 AI contributor: theonlymuffinbot
 
 This synthesis consolidates the first corpus pass. It is an evidence and
@@ -83,7 +83,10 @@ data register links each research lead or screen-out finding to its evidence.
    [Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md), and
    [pilot package](PILOT_DECISION_PACKAGE.md) as the authoritative sequence.
 
-## Recommended next bounded work
+## Completed follow-on work
+
+The current bounded task is item 5 above: complete and owner-approve the H01
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md).
 
 The [pilot-peril comparison memo](PILOT_PERIL_COMPARISON.md) is complete. It
 scores only evidence completeness, public-data eligibility, independent

@@ -127,9 +127,12 @@ regional partition, copula, or joint event generator. See the
 [dependence protocol](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) and
 [regionalization framework](REGIONALIZATION_FRAMEWORK.md).
 
-## Recorded outcome and remaining owner response
+## Recorded outcomes
 
-Reply with the following, changing only the choice and any requested revision:
+The owner recorded the following outcomes. The remaining owner action is to
+complete and approve the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md);
+its open owner-only items are listed in the
+[agent handoff](AGENT_HANDOFF.md).
 
 ```text
 GF1: accepted — Decision 0007; governance only, no variable/source/product selection

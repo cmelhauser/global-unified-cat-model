@@ -1,4 +1,4 @@
-"""GUCM-H pipeline orchestrator (v0.1.1 substrate).
+"""GUCM-H pipeline orchestrator (v0.1.2 substrate).
 
 Stages will be added from the research corpus plan. Today this entrypoint
 supports dry-run / validate scaffolding only.
@@ -25,8 +25,22 @@ def build_parser() -> argparse.ArgumentParser:
         "--validate", action="store_true", help="Validate substrate configuration only"
     )
     stage_selection = p.add_mutually_exclusive_group()
-    stage_selection.add_argument("--from", dest="from_stage", type=int, default=0)
-    stage_selection.add_argument("--only", dest="only_stage", type=int, default=None)
+    stage_selection.add_argument(
+        "--from",
+        dest="from_stage",
+        type=int,
+        default=0,
+        metavar="STAGE",
+        help="With --dry-run: report registered stages with id >= STAGE (default 0)",
+    )
+    stage_selection.add_argument(
+        "--only",
+        dest="only_stage",
+        type=int,
+        default=None,
+        metavar="STAGE",
+        help="With --dry-run: report only the registered stage with id STAGE",
+    )
     return p
 
 

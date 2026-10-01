@@ -2,7 +2,7 @@
 
 This package contains the optional cloud-execution adapter, `gucm_aws`.
 
-**Status (v0.1.1):** configuration + CLI dry-run stub only. No reanalysis
+**Status (v0.1.2):** configuration + CLI dry-run stub only. No reanalysis
 product, grid, cache, or peril stage is selected. Full ECS/CDK orchestration is
 deferred until an accepted GF5 Global Context Contract and a compatible
 peril-local D2--D7 package authorize an implementation. An accepted data-bearing

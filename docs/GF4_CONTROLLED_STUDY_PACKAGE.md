@@ -35,14 +35,18 @@ held because:
 
 1. No exact source collection/run has a recorded permitted-use conclusion,
    immutable version, full lineage DAG, or pairwise-independence verdict.
-2. The accepted `GF3-H-ID` design in H01 still lacks the execution-manifest
-   lock for its exact estimand fields, support/crosswalk, holdouts, purge, and
-   result boundary.
-3. No accepted H01 execution manifest or independent-review plan exists for a
-   data-bearing study. The owner-recorded retention/resource envelope and the
-   dated macOS ARM64 [development environment lock](ENVIRONMENT_LOCK.md) are
-   available, but exact manifest binding, source/request evidence, code
-   revision, and reviewer acceptance remain open.
+2. The accepted `GF3-H-ID` design in H01 still lacks a complete
+   execution-manifest lock. The holdouts, purge, and statistical lock are
+   owner-recorded (2026-08-11 and 2026-09-22) but not independently reviewed;
+   the support/crosswalk ledger remains unselected.
+3. No accepted H01 execution manifest exists for a data-bearing study. The
+   owner-recorded retention/resource envelope and the dated macOS ARM64
+   [development environment lock](ENVIRONMENT_LOCK.md) are available, and the
+   manifest's lock/code-revision binding was recorded 2026-08-24. The
+   independent reviewer is named with a disclosed conflict the owner accepted
+   on 2026-09-15. Source/request evidence, the per-stratum seeds, the
+   configuration digest, the reviewer's acceptance of the review plan, and a
+   completed review remain open.
 
 Those are intentional gates, not omissions to bypass.
 
@@ -165,7 +169,12 @@ validation, or a production input.
    passed. Decision 0009 authorized review-package preparation, and Decision
    0010 accepts the H01 study design only; none authorizes data access or
    execution.
-3. Complete and obtain an explicit accept, revise, or decline decision for the
+3. Decision 0011 permits only Christopher Melhauser's Earthdata account/terms
+   review. The owner recorded H01-only OISST/ERA5 terms and retention decisions
+   on 2026-08-11, the statistical pre-registration on 2026-09-22, and the
+   basin/ocean-mask selection (by delegation) on 2026-10-01. Two owner-only
+   items remain: the Decision 0011 evidence and the exact terms rows.
+4. Complete and obtain an explicit accept, revise, or decline decision for the
    [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md); do not infer that
    the accepted design approves terms, source access, retrieval, or outputs.
 

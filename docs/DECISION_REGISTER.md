@@ -5,6 +5,9 @@ Status: D0/D1/GF0/GF1/GF2/GF3 and no-data GF4-A accepted; the
 design is accepted with a hard pre-execution hold; GF5 is deferred and
 regional/peril D2--D7 packages are paused; not implementation-ready
 Date: 2026-08-10
+Last updated: 2026-10-01 — basin/ocean-mask selection noted; 2026-09-29 Decision
+0011 added to the response template and the owner-only items named. No
+decision record changed.
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 
@@ -97,6 +100,7 @@ GF2: accepted — Decision 0008; governance only, no source role, terms, or data
 GF3: accepted — Decision 0005; descriptive governance only
 GF4-A: accepted — Decision 0006; [synthetic control record passed](GF4_A_SYNTHETIC_REHEARSAL.md); no data-bearing authority
 GF4-DP-01-H01: study design accepted — Decision 0010; execution held pending a separately accepted execution manifest
+GF4-DP-01-H01 Earthdata review: accepted — Decision 0011; owner-only account/terms review, no data action
 D2: every regional/peril endpoint decision paused until GF5
 D8: decline for pilot | evaluate ML only after validated baseline  # optional
 ```
@@ -113,6 +117,11 @@ resolves its access and reproducibility controls. Its companion
 [access](GF4_DP_01_H01_ACCESS_AUDIT.md),
 [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and
 [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) documents are evidence only.
+Decision 0011 permits only Christopher Melhauser's Earthdata account/terms
+review. The owner recorded the H01 statistical pre-registration in the manifest
+on 2026-09-22 and the basin/ocean-mask selection, by delegation, on 2026-10-01.
+Two owner-only items remain: the Decision 0011 evidence and the exact
+OISST/ERA5/MERRA-2 terms rows.
 Decision 0003 remains
 transparent and non-authorizing, but its TC D2 choice—and every other
 regional/peril D2 package—remains paused until authorized H01 execution, its

@@ -41,7 +41,8 @@ and validation boundary that every future ontology entry must reference.
 
 ## GF1 all-peril physical-hypothesis matrix
 
-This matrix is the required source-agnostic consolidation for owner review. It
+This matrix is the source-agnostic consolidation accepted as governance by
+Decision 0007. It
 does not choose a product, feature list, grid, or peril method. The more
 detailed endpoint, regionalization, and validation boundaries remain in the
 [all-peril dependency map](PERIL_DEPENDENCY_MAP.md).

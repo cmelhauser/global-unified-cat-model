@@ -1,4 +1,4 @@
-# GUCM-H project plan (v0.1.1)
+# GUCM-H project plan (v0.1.2)
 
 This is the single delivery plan for the Global Unified Catastrophe Hazard Model.
 It controls sequencing; `docs/ARCHITECTURE.md` controls code and data contracts;
@@ -15,8 +15,11 @@ hazard-only, public-data-only, sparse end-to-end, and credits AI work as
   choice require an accepted record in `docs/decisions/`.
 - **Engineering gate:** each change includes tests and documentation, preserves
   100% coverage, and passes `./scripts/quality_gate.sh` before commit.
-- **Release gate:** no release is made without independent observational
-  validation, reproducible manifests, and a stated uncertainty scope.
+- **Release gate:** no scientific or model release (hazard outputs, `v1.0.0`)
+  is made without independent observational validation, reproducible
+  manifests, and a stated uncertainty scope. Engineering and documentation
+  tags follow [RELEASE_PROCESS.md](RELEASE_PROCESS.md) and move no research
+  gate.
 
 ## Work breakdown and exit criteria
 
@@ -27,9 +30,9 @@ and a sparse-first rule. The remaining foundation work is contract-led and is
 scheduled in Phase 2, rather than pre-creating unapproved science modules.
 
 **Exit evidence:** CI and quality gate green; sole `origin` remote; no loss or
-excluded-peril code. Branch-protection/review settings require separate host
-configuration verification before any release; they are not inferred from this
-repository alone.
+excluded-peril code. `main` has carried branch protection since 2026-09-15
+(force-push and deletion blocked, enforced for administrators; no required pull
+requests or status checks); see [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
 
 ### 1. Evidence and data inventory
 

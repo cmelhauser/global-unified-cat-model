@@ -1,6 +1,8 @@
 # Phase 1 research-corpus protocol
 
-Status: initial and recency passes complete; active for bounded evidence maintenance
+Status: initial, recency, TC-pilot, and Global Foundation passes complete (see
+[EVIDENCE_SEARCH_MANIFEST.md](EVIDENCE_SEARCH_MANIFEST.md)); active for
+bounded evidence maintenance
 Date: 2026-08-09
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
@@ -71,8 +73,9 @@ recorded in [EVIDENCE_SEARCH_MANIFEST.md](EVIDENCE_SEARCH_MANIFEST.md). Update
 that manifest when a new source changes a decision boundary, data-access
 conclusion, or known gap.
 
-A controlled global primary-data study needs a separately accepted data-bearing
-GF4-DP package. A regional/peril decision may proceed only after the all-peril
+A controlled global primary-data study needs an accepted data-bearing GF4-DP
+design (for H01, Decision 0010) plus a separately completed, explicitly
+owner-approved execution manifest. A regional/peril decision may proceed only after the all-peril
 GF5 handoff and
 its own bounded intent/D2--D7 package; neither corpus completion nor GF0 alone
 authorizes retrieval or implementation.

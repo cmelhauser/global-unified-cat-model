@@ -6,6 +6,7 @@ from pathlib import Path
 
 import run_pipeline
 from scripts import _config, _io, _logging
+from scripts.check_policy_consistency import build_parser as policy_build_parser
 from scripts.check_policy_consistency import (
     collect_corpus_index_errors,
     collect_errors,
@@ -16,7 +17,7 @@ from scripts.check_policy_consistency import main as policy_main
 
 
 def test_config_identity():
-    assert _config.MODEL_VERSION == "0.1.1"
+    assert _config.MODEL_VERSION == "0.1.2"
     assert _config.AI_COLLABORATOR == "theonlymuffinbot"
     assert "earthquake" in _config.PERILS_OUT_OF_SCOPE
     assert _config.SPARSE_EVENT_KEYS == ("rows", "cols", "vals")
@@ -206,6 +207,14 @@ def test_build_parser():
     ns = p.parse_args(["--dry-run", "--from", "0"])
     assert ns.dry_run is True
     assert ns.from_stage == 0
+
+
+def test_every_cli_option_has_help_text():
+    parsers = (run_pipeline.build_parser(), policy_build_parser())
+    for parser in parsers:
+        assert parser.description
+        for action in parser._actions:
+            assert action.help, f"{parser.prog}: {action.option_strings} has no help text"
 
 
 def test_run_pipeline_requires_an_explicit_mode():

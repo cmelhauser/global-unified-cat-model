@@ -4,7 +4,10 @@
   2026-08-10 evidence snapshot, no provider terms were accepted and no data
   was accessed**. Later [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md)
   permits only the owner's Earthdata account/terms review; it does not change
-  this audit or authorize a data action.
+  this audit or authorize a data action. The owner's later H01-only OISST and
+  ERA5 terms, named-holder, and retention decisions (2026-08-11) are recorded
+  in [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 1, not
+  here; the `unresolved` cells below are the 2026-08-10 snapshot.
 - Date: 2026-08-10
 - Owner: Christopher Melhauser
 - AI contributor: theonlymuffinbot

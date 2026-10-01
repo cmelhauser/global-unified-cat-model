@@ -44,12 +44,14 @@ static checks once in a `lint` job, then a Python 3.10--3.12 test matrix.
 Do not use `--no-verify` unless the maintainer explicitly orders it.
 
 For an additional local guard after installing the development dependencies, run
-`pre-commit install`. This is optional and does not replace manually running
-the full quality gate before a commit.
+`pre-commit install`; the installed hook set runs the full quality gate on every
+commit. Installing it is optional; without it, run the gate manually before
+every commit.
 
 ### PR checklist
 
-- Target `develop` for ongoing work (or `main` when stabilizing a release)
+- Target `develop`; `main` changes only through the promote merge in
+  [`docs/RELEASE_PROCESS.md`](docs/RELEASE_PROCESS.md)
 - Sync `AGENTS.md` / `docs/ai_instructions.md` / touched docs
 - Keep the 100% statement and branch coverage gates
 - No paywalled data, vulnerability/loss modules, or seismic perils

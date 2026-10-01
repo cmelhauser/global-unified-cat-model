@@ -1,4 +1,4 @@
-# Agent handoff — Cursor, Claude, Codex, and ChatGPT (GUCM-H v0.1.1)
+# Agent handoff — Cursor, Claude, Codex, and ChatGPT (GUCM-H v0.1.2)
 
 This is the canonical, tracked handoff for a new Cursor, Claude, Codex,
 ChatGPT, or human collaborator. It explains the project, the current decision
@@ -32,25 +32,29 @@ version-independent branch/tag/release structure (`main` / `develop` /
 annotated `vMAJOR.MINOR.PATCH` tags) is implemented; see
 [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
 This handoff and its linked live-state documents were consistency-reviewed on
-2026-08-25; see [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md). The review
+2026-09-29; see [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md). The review
 does not remove any owner gate.
 Always trust `git status --short --branch` and the current decision register
 over a static snapshot when beginning a new task.
 
-Four items remain owner-only and cannot be performed by an agent: (1) create
+Two items remain owner-only and cannot be performed by an agent: (1) create
 the Earthdata Login and record the Decision 0011 account/terms evidence;
 (2) resolve the exact OISST/ERA5/MERRA-2 terms rows (asset lists, vintage
-state, attribution); (3) select basin names/geometry/CRS/ocean mask and
-sea-ice/missingness rules, for which the
-[basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) states the
-alternatives; (4) fix the manifest's pre-registration design
-choices, for which the
-[pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) states
-the alternatives. An agent may prepare supporting documentation or option sets for any
-of these but must not make the choice or perform the action itself. Settled
+state, attribution). An agent may prepare supporting documentation or option
+sets for either, but must not make the choice or perform the action itself. Settled
 on 2026-09-15: release `v0.1.0` (see [RELEASE_PROCESS.md](RELEASE_PROCESS.md)),
 SHA-256 as the checksum algorithm, the disclosed-conflict reviewer
-arrangement, and force-push/deletion protection on `main`.
+arrangement, and force-push/deletion protection on `main`. Settled on
+2026-09-22: release `v0.1.1` and the full statistical pre-registration, from
+the [pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md),
+recorded in [manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and awaiting
+independent review. Settled on 2026-10-01: release `v0.1.2` and the basin/ocean-mask selection
+(owner choice 3). The owner explicitly delegated the pick to the AI
+contributor, choosing from the
+[basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md), and adopted
+the result. It is recorded in the same section. That delegation was specific
+to choice 3; it is not a standing permission for an agent to make owner
+choices.
 
 ## Read this first
 
@@ -98,18 +102,18 @@ arrangement, and force-push/deletion protection on `main`.
 
 | Item | Current state |
 |---|---|
-| Version / branch | `0.1.1` (tag `v0.1.1`) / `develop` (releases are `vX.Y.Z` tags on `main`) |
+| Version / branch | `0.1.2` (tag `v0.1.2`) / `develop` (releases are `vX.Y.Z` tags on `main`) |
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-08-22); verify its hash before use and do not mistake it for H01 approval |
-| Immediate objective | Christopher records the limited Earthdata account/terms evidence permitted by Decision 0011; then complete the evidence-backed H01 execution manifest and obtain owner approval, then stop; do not execute H01 and keep every D2 paused |
+| Immediate objective | Christopher completes the two owner-only items (Decision 0011 Earthdata evidence, exact OISST/ERA5/MERRA-2 terms rows); then complete the evidence-backed H01 execution manifest — including independent review of the recorded 2026-09-22 statistical pre-registration and 2026-10-01 basin/ocean-mask selection, the divide coastline check, per-stratum seeds, lineage arrows, and the configuration digest — and obtain owner approval, then stop; do not execute H01 and keep every D2 paused |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
 | Branch / tag structure | `main` trunk, `develop` active, topic branches off `develop`; versions exist only as annotated `vX.Y.Z` tags on `main`. See [RELEASE_PROCESS.md](RELEASE_PROCESS.md) |
 
 For manuscript and report attribution, `theonlymuffinbot` means the composite
-AI collaboration spanning Anthropic Claude Opus 5, OpenAI GPT-5.6 Terra and
+AI collaboration spanning Anthropic Claude Opus 5 and Opus 5.5, OpenAI GPT-5.6 Terra and
 Sol, and xAI Grok 4.5 models. Use the [reusable attribution statement](MANUSCRIPT_ATTRIBUTION.md);
 Christopher Melhauser remains the scientific/accountability identity.
 
@@ -131,7 +135,7 @@ remain behind the research and decision gates.
 | GF2 | Accepted governance | [Decision 0008](decisions/0008-gf2-global-source-role-governance.md) accepts source-role, terms, vintage, and lineage guardrails only; it selects and accepts nothing. |
 | GF3 | Accepted governance | [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md) permits no source, data, code, numerical result, or method selection. |
 | GF4-A | Accepted, scope-limited; control record passed | [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) permits synthetic/no-primary-data process checks only. The [GF4-A synthetic rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md) passed its fixed control checks and provides no data or science authority. |
-| GF4-DP-01 | H01 research design accepted; hard pre-execution hold | [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the [H01 design](GF4_DP_01_REVIEW_PACKAGE.md), not execution. Candidate source roles are proposed within H01 only; H01-only OISST/ERA5 owner terms decisions are recorded and [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) permits only the owner's Earthdata account/terms review. The [owner review](GF4_DP_01_H01_OWNER_REVIEW.md), [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), and [dated development lock](ENVIRONMENT_LOCK.md) support—but do not complete—the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Obtain owner approval, then stop. |
+| GF4-DP-01 | H01 research design accepted; hard pre-execution hold | [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the [H01 design](GF4_DP_01_REVIEW_PACKAGE.md), not execution. Candidate source roles are proposed within H01 only; H01-only OISST/ERA5 owner terms decisions are recorded and [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) permits only the owner's Earthdata account/terms review. The [owner review](GF4_DP_01_H01_OWNER_REVIEW.md), [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), and [dated development lock](ENVIRONMENT_LOCK.md) support—but do not complete—the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Complete the two owner-only items, obtain owner approval, then stop. |
 | GF5 + peril-local D2--D7 | Deferred | Required together before any peril data retrieval, cache, grid, schema, or science implementation. |
 
 No record globally selects a reanalysis, data source or product, feature list,
@@ -159,22 +163,25 @@ GF4-A nor H01 design acceptance changes that state.
 - Do not commit secrets, credentials, downloaded source data, or generated
   artifacts. Use environment variables for credentials.
 
-## Do next — record Decision 0011 evidence, then complete and owner-approve the H01 execution manifest
+## Do next — complete the owner-only items, then complete and owner-approve the H01 execution manifest
 
 The next scientific action is **not** a model or a data download. GF1/GF2
 governance is already accepted, and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
 accepts the [GF4-DP-01-H01 research design](GF4_DP_01_REVIEW_PACKAGE.md) with
-a hard pre-execution hold. The immediate owner-only action is the narrow
-Decision 0011 Earthdata account/terms review. It must record the named holder,
+a hard pre-execution hold. The immediate actions are
+the two owner-only items: the Decision 0011 Earthdata account/terms
+evidence and the exact OISST/ERA5/MERRA-2 terms rows. The Decision 0011 review must record the named holder,
 then-current terms evidence, review/acceptance date, attribution, and stated
 restrictions in [the execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md),
 without requesting, browsing, enumerating, downloading, or otherwise accessing
-data assets. After that evidence is recorded, complete and obtain owner approval
+data assets. After those items are recorded, complete and obtain owner approval
 for the execution manifest using the existing corpus, public metadata, protocols, data audits,
 [owner review](GF4_DP_01_H01_OWNER_REVIEW.md),
 [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
 [lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md),
-[pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), and the
+[pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), the
+[pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) whose
+selections the owner recorded on 2026-09-22, and the
 [peril dependency map](PERIL_DEPENDENCY_MAP.md), then stop. It records scoped
 owner choices but does not authorize data retrieval or analysis, or turn an
 H01-scoped candidate source role into global source acceptance.
@@ -185,7 +192,7 @@ H01-scoped candidate source role into global source acceptance.
 | GF2 | Apply accepted source-role, terms, vintage, lineage, and independence guardrails to future proposals | Promote a source, accept terms/credentials outside the narrow Decision 0011 action, retrieve data, or claim independence by provider name alone |
 | GF3 | Accepted governance: apply its named mechanisms, anomaly/trend controls, blocked tests, tail diagnostics, uncertainty, and regional crosswalk rules only in a later authorized study | Produce a raw global correlation matrix, causal claim, copula, joint generator, or peril model |
 | GF4-A | [Passed synthetic control record](GF4_A_SYNTHETIC_REHEARSAL.md): demonstrably synthetic, no-primary-data manifest, chunk/tile budget, split/purge, multiplicity, resume, and no-dense checks | Retrieve or analyze primary data; select/promote sources; create a cache/grid/schema/pipeline; claim a scientific result; advance GF5 or a peril package |
-| GF4-DP-01 | Record only the Decision 0011 Earthdata account/terms evidence, then complete or correct the evidence-backed H01 execution manifest using the three companion audits/lock and obtain explicit owner approval | Treat the companion records as asset/execution approval; accept provider terms/credentials outside the narrow Decision 0011 action; retrieve/analyze data; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
+| GF4-DP-01 | After the two owner-only items (Decision 0011 Earthdata evidence, exact terms rows) are recorded, complete or correct the evidence-backed H01 execution manifest using the companion audits/lock and option sets, and obtain explicit owner approval | Treat the companion records as asset/execution approval; accept provider terms/credentials outside the narrow Decision 0011 action; retrieve/analyze data; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
 | Integrator | Maintain the accepted decision, H01 design, and execution manifest; record its owner disposition, then stop | Let parallel researchers edit shared plans, indexes, decision records, or methodology |
 
 ### Traffic light
@@ -254,8 +261,9 @@ only a synthetic, no-primary-data GF4-A rehearsal. Decision 0010 accepts the
 [H01 research design](GF4_DP_01_REVIEW_PACKAGE.md) with a hard pre-execution
 hold. Its candidate source roles are H01-scoped and proposed only; no provider
 terms or credentials are accepted. The only remaining bounded documentation
-task is to complete the evidence-backed manifest using the companion audit/lock
-records and obtain owner approval, then stop:
+task, alongside the two owner-only items, is to complete the evidence-backed
+manifest using the companion audit/lock records and obtain owner approval,
+then stop:
 
 | ID | Task | Allowed write scope | Required result |
 |---|---|---|---|
@@ -435,7 +443,8 @@ and recency passes are complete, and
 within their stated limits. The [GF4-A synthetic rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md)
 has passed only its synthetic process controls. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
 remains paused/non-authorizing. The immediate safe goal is for Christopher to
-record the narrow Decision 0011 Earthdata account/terms evidence, then complete
+complete the two owner-only items: the Decision 0011 Earthdata account/terms
+evidence and the exact OISST/ERA5/MERRA-2 terms rows, then complete
 and obtain owner approval for the evidence-backed
 [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), using its
 [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),

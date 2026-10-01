@@ -1,10 +1,12 @@
 # GF4-DP-01 H01 statistical pre-registration — owner option set
 
-Status: documentation-only decision aid; nothing is selected, approved, or
-authorized. The hard pre-execution hold on H01 is unchanged; no provider terms,
-account, credential, request, retrieval, cache, code, analysis, or result is
-authorized by this document
-Date: 2026-09-22
+Status: decision aid; the owner selected from it on 2026-09-22 and the
+selections are recorded in
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 3, not here. The hard
+pre-execution hold on H01 is unchanged; no provider terms, account, credential,
+request, retrieval, cache, code, analysis, or result is authorized by this
+document or by the selections
+Date: 2026-09-22 (selections recorded the same day)
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Authority: [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
@@ -14,6 +16,30 @@ Governing controls: [pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.m
 sections 3--5 and the
 [GF3 dependence protocol](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md)
 Companion: [basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md)
+
+## Recorded outcome
+
+On 2026-09-22 the owner selected **P1-a, P2-a, P2-c, P3-a, the proposed P4 set,
+P5-a, P5-d, P6-a, and the proposed P7 set** — the recommendation on every line.
+The exact values are written into
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and summarised in the
+[owner review package](GF4_DP_01_H01_OWNER_REVIEW.md). The statistical lock is
+therefore an answered owner decision; it is not independently reviewed, and it
+authorizes nothing.
+
+Two consequences follow immediately and are recorded in the manifest:
+
+1. Selecting P4 makes a deterministic seed scope mandatory before execution.
+   The generator is recorded; per-stratum seed values are not, and they cannot
+   be chosen at run time.
+2. Production-era sensitivity still depends on the OISST sea-ice and error rule,
+   which is part of the
+   [basin ledger decision](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md). That rule
+   was selected on 2026-10-01 and is recorded in the manifest.
+
+The rest of this document is retained unchanged as the record of what was
+considered and why, so the reviewer can see the alternatives that were
+available at the time of the choice.
 
 ## Purpose and hard boundary
 
@@ -171,7 +197,7 @@ Procedure, at the recorded `q = 0.05`:
 
 | Option | Procedure | Trade-off |
 |---|---|---|
-| P5-d (proposed) | Benjamini--Yekutieli | Valid under arbitrary dependence, which is the honest description of 128 tests across neighbouring basins and seasons; costs power by the harmonic factor, about 5.8 at a family of 128 |
+| P5-d (proposed) | Benjamini--Yekutieli | Valid under arbitrary dependence, which is the honest description of 128 tests across neighbouring basins and seasons; costs power by the harmonic factor, about 5.4 at a family of 128 (corrected 2026-09-29 from 5.8; H₁₂₈ ≈ 5.43) |
 | P5-e | Benjamini--Hochberg | More power, but its guarantee needs independence or positive regression dependence, which is not demonstrated here and would itself need an argument the reviewer must accept |
 | P5-f | Resampling-calibrated FDR using the block-resampling null | Adapts to the actual dependence; adds a substantial machinery and calibration burden to a study whose result classes are descriptive |
 

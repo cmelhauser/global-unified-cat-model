@@ -9,6 +9,10 @@ AI contributor: theonlymuffinbot
 Authority: [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
 Accepted design: [GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md)
 Required approval artifact: [GF4-DP-01 H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md)
+Later owner values: the 2026-09-22 statistical pre-registration (inner split,
+effective-support rule, resampling, multiplicity level and procedure, result
+classes) is recorded in [manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 3
+and fills the corresponding "must fix" slots below; this template is unchanged.
 
 ## Purpose, authority, and hard boundary
 
