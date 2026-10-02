@@ -176,8 +176,8 @@ historical green CI is not evidence for a newer SHA.
 
 - The owner-only items: the Decision 0011 Earthdata evidence, and the exact
   OISST/ERA5/MERRA-2 asset lists, vintage state, and attribution. The
-  basin/ocean-mask selection (owner choice 3) was recorded on 2026-10-01; its
-  divide coastline check remains.
+  basin/ocean-mask selection (owner choice 3) was recorded on 2026-10-01, and
+  its divides passed a coastline check on 2026-10-02.
 - The completed ledger: source-support rows, the membership partial-cell rule,
   and the ledger digest. The sea-ice/error rule and the operator order were
   selected on 2026-10-01.

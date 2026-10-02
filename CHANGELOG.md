@@ -29,6 +29,13 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 All four items need owner confirmation and independent review, and none
 authorizes execution.
+- On 2026-10-02 the owner confirmed the seed scope, the transform IDs, and the
+  `dependent` verdict, and asked the independent reviewer to assess how much
+  the MERRA-2 path contributes in the dependent span.
+- The land-path divides passed a coastline check against Natural Earth 1:10m
+  land (v5.1.1, held outside the repository), after one vertex was added to
+  each divide. The 2026-10-01 vertices had crossed about 0.005° of the Bay of
+  Panama and about 0.1° of Bandon Bay.
 
 ## [0.1.2] - 2026-10-01
 

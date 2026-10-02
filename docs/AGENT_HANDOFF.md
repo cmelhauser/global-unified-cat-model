@@ -106,7 +106,7 @@ choices.
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-08-22); verify its hash before use and do not mistake it for H01 approval |
-| Immediate objective | Christopher completes the two owner-only items (Decision 0011 Earthdata evidence, exact OISST/ERA5/MERRA-2 terms rows); then complete the evidence-backed H01 execution manifest — including independent review of the recorded 2026-09-22 statistical pre-registration and 2026-10-01 basin/ocean-mask selection, the divide coastline check, per-stratum seeds, lineage arrows, and the configuration digest — and obtain owner approval, then stop; do not execute H01 and keep every D2 paused |
+| Immediate objective | Christopher completes the two owner-only items (Decision 0011 Earthdata evidence, exact OISST/ERA5/MERRA-2 terms rows); then complete the evidence-backed H01 execution manifest — including independent review of the recorded 2026-09-22 statistical pre-registration and 2026-10-01 basin/ocean-mask selection, per-stratum seeds, lineage arrows, and the configuration digest — and obtain owner approval, then stop; do not execute H01 and keep every D2 paused |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |

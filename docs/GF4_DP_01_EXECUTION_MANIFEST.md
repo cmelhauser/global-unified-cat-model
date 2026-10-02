@@ -5,7 +5,10 @@ complete or owner-approved. Decision 0011 permits only the owner's Earthdata
 account/terms review; no provider data access, retrieval, or analysis is
 authorized
 Date: 2026-08-10
-Last revised: 2026-10-01 — basin/ocean-mask selection (owner choice 3)
+Last revised: 2026-10-02 — owner confirmed the seed scope, transform IDs, and
+`dependent` verdict; coastline check of the divides completed, adding one
+vertex to each; owner request to the reviewer on MERRA-2's dependent span.
+2026-10-01 — basin/ocean-mask selection (owner choice 3)
 recorded by owner delegation in section 3. Also drafted the same day: lineage
 evidence for six arrows, a proposed `dependent` OISST ↔ MERRA-2 verdict for
 1982-01 -- 2006-03 (section 2), proposed transform IDs, and a proposed
@@ -81,7 +84,7 @@ following restrictions. Preserve these minimum design restrictions:
 | Pair | Existing restriction | Required execution-manifest outcome |
 |---|---|---|
 | OISST ↔ ERA5 final | `unproven`; never independent validation | Versioned, time-bounded source-family overlap and transform evidence; otherwise preserve `unproven` and make no validation claim. |
-| OISST ↔ MERRA-2 | `unproven`; never independent validation | Versioned prescribed-boundary/input and transform evidence; otherwise preserve `unproven` and make no validation claim. |
+| OISST ↔ MERRA-2 | `dependent` for 1982-01 -- 2006-03 and `unproven` from 2006-04, owner-confirmed 2026-10-02 and awaiting independent review (see the drafted evidence below); never independent validation | Versioned prescribed-boundary/input and transform evidence; otherwise preserve `unproven` and make no validation claim. |
 | ERA5 final ↔ MERRA-2 | structural sensitivity only; never independent truth | Confirm final/reprocessing, support, and shared-lineage caveats; retain sensitivity-only interpretation regardless of agreement. |
 
 ### Versioned lineage DAG — instantiated form
@@ -123,20 +126,20 @@ MERRA-2 observation/GEOS/3D-Var lineage <system/version/date range>
 One row per arrow above. An arrow is complete only when its publisher, exact
 cited version/page/section, applicability dates, reviewer, and review date are
 all recorded. Any row that is not reviewed holds the pairwise restriction in
-force. `evidence drafted` and `proposed` rows are not complete.
+force. `evidence drafted` and `owner-confirmed` rows are not complete until reviewed.
 
 | Arrow ID | Arrow | Required evidence | Reviewer / date | Status |
 |---|---|---|---|---|
 | `L-OI-01` | OISST input stream -> production branch | Platform/feed inventory, in-situ and satellite bias-adjustment versions, Argo use, sea-ice input/proxy rule, applicability dates | AI contributor, drafted 2026-10-01; reviewer `pending` | `evidence drafted` (see below) |
 | `L-OI-02` | OISST production branch -> H01 SST asset | Exact v2.1/v2.1a/v2.1b branch, asset listing rule, identifiers, checksums after an authorized request | `unresolved` | `unresolved` — requires authorized request |
-| `L-OI-03` | H01 SST asset -> daily-to-monthly transform | Transform ID/version, valid-coverage rule, no-imputation confirmation | AI contributor, drafted 2026-10-01; reviewer `pending` | `proposed` — `H01-T-OISST-D2M-v1` |
+| `L-OI-03` | H01 SST asset -> daily-to-monthly transform | Transform ID/version, valid-coverage rule, no-imputation confirmation | AI contributor, drafted 2026-10-01; reviewer `pending` | `owner-confirmed 2026-10-02` — `H01-T-OISST-D2M-v1`; review pending |
 | `L-OI-04` | Daily-to-monthly transform -> basin x ocean-mask summary | Ledger ID and crosswalk version from section 3 | `unresolved` | `unresolved` — basin IDs selected 2026-10-01; blocked on the ledger digest |
 | `L-E5-01` | ERA5 assimilation lineage -> final pressure-level source | System/version/date range and explicit final vs. ERA5T `expver` evidence | AI contributor, drafted 2026-10-01; reviewer `pending` | `evidence drafted` (see below) |
 | `L-E5-02` | Final source -> CDS monthly delivery | Exact request payload, response asset identifiers, as-of cutoff, checksums | `unresolved` | `unresolved` — requires authorized request |
-| `L-E5-03` | CDS delivery -> U/V difference transform | Transform ID/version, level-pairing rule, component-vs-magnitude role | AI contributor, drafted 2026-10-01; reviewer `pending` | `proposed` — `H01-T-SHEAR-v1`; ERA5 below-ground rule still required |
+| `L-E5-03` | CDS delivery -> U/V difference transform | Transform ID/version, level-pairing rule, component-vs-magnitude role | AI contributor, drafted 2026-10-01; reviewer `pending` | `owner-confirmed 2026-10-02` — `H01-T-SHEAR-v1`; ERA5 below-ground rule still required; review pending |
 | `L-E5-04` | Difference transform -> basin x ocean-mask summary | Ledger ID and crosswalk version from section 3 | `unresolved` | `unresolved` — basin IDs selected 2026-10-01; blocked on the ledger digest |
-| `L-M2-01` | MERRA-2 GEOS/3D-Var lineage -> M2IMNPASM 5.12.4 | System/version/date range, prescribed SST/sea-ice source and version, reprocessing/filename evidence | AI contributor, drafted 2026-10-01; reviewer `pending` | `evidence drafted` (see below); proposes `dependent` OISST ↔ MERRA-2 for 1982-01 -- 2006-03 |
-| `L-M2-02` | M2IMNPASM 5.12.4 -> U/V difference transform | Transform ID/version and level-pairing rule | AI contributor, drafted 2026-10-01; reviewer `pending` | `proposed` — `H01-T-SHEAR-v1` |
+| `L-M2-01` | MERRA-2 GEOS/3D-Var lineage -> M2IMNPASM 5.12.4 | System/version/date range, prescribed SST/sea-ice source and version, reprocessing/filename evidence | AI contributor, drafted 2026-10-01; reviewer `pending` | `evidence drafted` (see below); `dependent` OISST ↔ MERRA-2 for 1982-01 -- 2006-03, owner-confirmed 2026-10-02 |
+| `L-M2-02` | M2IMNPASM 5.12.4 -> U/V difference transform | Transform ID/version and level-pairing rule | AI contributor, drafted 2026-10-01; reviewer `pending` | `owner-confirmed 2026-10-02` — `H01-T-SHEAR-v1`; review pending |
 | `L-M2-03` | Difference transform -> basin x ocean-mask summary | Ledger ID and crosswalk version from section 3 | `unresolved` | `unresolved` — basin IDs selected 2026-10-01; blocked on the ledger digest |
 
 The prescribed-SST arrow `L-M2-01` is the specific evidence path that could
@@ -318,9 +321,9 @@ Sources, with the short codes used below:
   1982-01 -- 2002-12 is forced by the same SST field H01 uses on its OISST
   path.
 
-**Proposed pairwise verdict update (2026-10-01).** This needs owner
-confirmation and independent review. Both proposals are strictly more
-restrictive than the current `unproven`, so neither loosens any rule.
+**Pairwise verdict update.** Proposed 2026-10-01 and owner-confirmed
+2026-10-02; it awaits independent review. Both changes are strictly more
+restrictive than the previous `unproven`, so neither loosens any rule.
 
 - **OISST ↔ MERRA-2.**
   - `dependent` for 1982-01 -- 2006-03: MERRA-2's lower boundary is OISST
@@ -338,6 +341,12 @@ restrictive than the current `unproven`, so neither loosens any rule.
   OISST. HadISST2 shares in-situ and AVHRR radiometer families with OISST.
 - **ERA5 ↔ MERRA-2.** Structural sensitivity only, now with a documented
   shared OSTIA boundary from 2007-09; MERRA-2 switched to OSTIA in 2006-04.
+
+**Owner request to the independent reviewer (2026-10-02).** Assess how much
+the MERRA-2 path still contributes in the dependent span: all of `E1` and `T1`
+through 2006-03. Recommend whether those results should be reported, flagged,
+or dropped as a predeclared sensitivity. Until the reviewer answers, nothing
+about the MERRA-2 path changes.
 
 **Context for `L-E5-03` and `L-M2-02`.**
 - **Levels.** 200 and 850 hPa are archived standard levels in both products:
@@ -363,10 +372,11 @@ restrictive than the current `unproven`, so neither loosens any rule.
     Over open ocean, 850 hPa is above the surface in a monthly mean, so the
     question is limited to coastal cells.
 
-#### Proposed transform identifiers (2026-10-01)
+#### Transform identifiers (owner-confirmed 2026-10-02)
 
 Proposed by the AI contributor on 2026-10-01 for arrows `L-OI-03`, `L-E5-03`,
-and `L-M2-02`. They need owner confirmation and independent review. The
+and `L-M2-02`, and confirmed by the owner on 2026-10-02. They await
+independent review. The
 identifiers name operations; no code implements them, and none runs before an
 execution decision.
 
@@ -390,8 +400,8 @@ exact manifest values are supplied, independently reviewed, and accepted.
   weighting, sea-ice/missingness rule, and source-native support are attached.
   Scaffolded 2026-08-22 below with the owner-recorded values carried in. Basin
   names, geometry, CRS, ocean-mask semantics, sea-ice/error rule, and operator
-  order were selected on 2026-10-01 by owner delegation (see below). The
-  coastline check of the land-path divides, the source-support rows, the
+  order were selected on 2026-10-01 by owner delegation (see below), and the
+  divides passed a coastline check on 2026-10-02. The source-support rows, the
   membership partial-cell rule, the ledger digest, and independent review remain.
 - [ ] Exact development chronology, outer holdouts, inner split, purge/embargo,
   climate-regime treatment, and effective-block threshold are fixed. The owner
@@ -512,29 +522,53 @@ excludes belongs to no basin unless the table names it.
 | `SEP` | South-east Pacific | 0°--40°S | 120°W to the South American coast. **Named unsupported**: not in the reporting family, no ledger row |
 
 Land-path divides. Each must lie wholly on land. A divide that crosses no
-water assigns every water cell the same way wherever its vertices sit on land,
-so vertex placement is a verification detail, not a scientific choice. Treat
-the Panama Canal and Lake Nicaragua as land: neither is ocean in the source
-masks.
+water sends every body of water to the same basin wherever its vertices sit on
+land. Vertex placement can still move the area split of a source cell that
+straddles a narrow isthmus, because the Panama and Kra isthmuses are narrower
+than a MERRA-2 cell. Treat the Panama Canal and Lake Nicaragua as land: neither
+is ocean in the source masks.
 
 ```text
 NA/ENP (Pacific side west -> ENP):
 (0.0N, 75.0W) -> (7.5N, 76.8W) -> (8.5N, 77.7W) -> (8.8N, 78.3W) ->
-(9.2N, 79.7W) -> (8.4N, 81.0W) -> (9.0N, 82.8W) -> (9.9N, 83.7W) ->
+(9.2N, 78.9W) -> (9.2N, 79.7W) -> (8.4N, 81.0W) -> (9.0N, 82.8W) -> (9.9N, 83.7W) ->
 (12.5N, 85.5W) -> (14.5N, 87.5W) -> (15.0N, 90.5W) -> (17.0N, 93.5W) ->
 (18.5N, 97.0W) -> (20.0N, 99.0W) -> (40.0N, 99.0W)
 
 NI/WNP (Andaman and Malacca side west -> NI):
-(30.0N, 100.0E) -> (14.0N, 99.0E) -> (10.2N, 98.85E) -> (7.0N, 100.3E) ->
+(30.0N, 100.0E) -> (14.0N, 99.0E) -> (10.2N, 98.85E) -> (9.0N, 98.9E) ->
+(7.0N, 100.3E) ->
 (4.0N, 101.5E) -> (1.5N, 103.9E), then the Singapore Strait cut south along
 104.0E to the equator
 ```
 
-Required before the ledger digest is assigned: check every divide segment
-against a declared public coastline at 0.05° or better, and adjust any vertex
-found off land. Because a divide that stays on land does not change
-membership, that adjustment is a ledger revision, not a new owner choice. The
-strait cuts (Gibraltar, Bab-el-Mandeb, Hormuz, Dardanelles, Singapore) and the
+Coastline check, 2026-10-02 (AI contributor, with the owner's permission to
+download the reference). The check used Natural Earth 1:10m land polygons,
+version 5.1.1:
+- file `ne_10m_land.zip`, SHA-256
+  `e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc`, public
+  domain, from <https://naciscdn.org/naturalearth/10m/physical/>;
+- held outside the repository and used only for verification. Natural Earth is
+  not the boundary authority; `A1` remains the authority.
+
+Method: every divide segment was sampled every 0.005° (about 0.55 km) and
+tested point-in-polygon. Results:
+- The 2026-10-01 vertices crossed water twice, so one vertex was added to each
+  divide:
+  - NA/ENP: about 0.005° of the Bay of Panama near 9.02°N, 79.09°W; vertex
+    `(9.2N, 78.9W)` added;
+  - NI/WNP: about 0.1° of Bandon Bay, Gulf of Thailand, near 9.2--9.3°N,
+    99.25°E; vertex `(9.0N, 98.9E)` added.
+- The revised divides above lie wholly on land: 10 130 and 5 705 samples, none
+  off land.
+- The closest approach to a coast, from a 1-in-25 subsample, is about 8 km
+  for NA/ENP (near 9.20°N, 78.94°W) and about 4 km for NI/WNP (near 11.67°N,
+  98.91°E).
+- The other land claims also hold: 20°E for 0°--30°N, 68°W for 0°--40°S, and
+  37°E for 30°--40°N have no samples off land.
+- Adding these vertices is a ledger revision, not a new owner choice.
+
+The strait cuts (Gibraltar, Bab-el-Mandeb, Hormuz, Dardanelles, Singapore) and the
 open-water meridians (180°, 20°E, 135°E, 120°W) are conventions, not land
 paths.
 
@@ -569,7 +603,7 @@ the selected `A1` and `C3` options add no provenance/terms review.
 | Ledger identity | `H01-BASIN-MASK-LEDGER` semantic version, date, and SHA-256 digest to be assigned when the geometry and mask rows are filled | Assign on first complete draft; any geometry, mask, operator, or weight change is a new version requiring review |
 | Basin identity and role | `NA`, `ENP`, `WNP`, `NI`, `SI`, `SP`, `SA`, `MED`; reporting stratum and candidate whole-basin holdout roles only; `SEP` named unsupported (selected 2026-10-01) | None beyond review. Boundary authority is the repository-declared table above, never a source product or TC record |
 | Season definition | UTC `DJF`, `MAM`, `JJA`, `SON`; fixed before evaluation; no data-driven grouping | Record hemisphere/calendar convention explicitly per basin |
-| Geometry reference | Repository-declared WGS84 polygons (`A1`), EPSG:4326, `[-180, 180)` with antimeridian splits, 40° cap (MED to 46°N), selected 2026-10-01; no external product, so no terms review | Coastline check of the land-path divides; the immutable vertex table and its digest at the first complete ledger version |
+| Geometry reference | Repository-declared WGS84 polygons (`A1`), EPSG:4326, `[-180, 180)` with antimeridian splits, 40° cap (MED to 46°N), selected 2026-10-01; no external product, so no terms review | The immutable vertex table and its digest at the first complete ledger version. The divides passed the 2026-10-02 coastline check |
 | Ocean-mask identity and role | `C3`: each path's native validity and land-sea semantics; no external mask; cross-path valid-area spread reported per basin × month (selected 2026-10-01) | The exact native land-sea and validity fields per path, cited in the source-support rows |
 | Source-support identity | One row required per candidate path (OISST daily; ERA5 monthly 200/850 hPa; MERRA-2 monthly 200/850 hPa); source-native support only, no regridding, imputation, or pooling | Native coordinates, calendar, vertical-level pairing, units, missing/quality semantics, and coverage period per path |
 | Membership rule | Fractional-overlap baseline | Partial-cell threshold, antimeridian handling, and invalid-cell behavior. Fixed across an outer-fold comparison unless predeclared |
@@ -578,7 +612,7 @@ the selected `A1` and `C3` options add no provenance/terms review.
 | Coverage diagnostic | 90% valid fractional-ocean-area threshold per region x source path x month; a stratum below threshold is abstained, never pooled or imputed | Month-level valid area/count, weighted coverage fraction, and excluded-support reason fields |
 | Operator order | Design-lock steps 1-7 adopted unchanged; transforms fitted after the basin-month summary (`E-a`) (selected 2026-10-01) | None beyond review; any reordering is a manifest revision |
 | Crosswalk perturbation | Fractional-overlap baseline plus centroid and full-cell-containment sensitivities | Reporting rule for disagreement across the three variants |
-| Review record | Independent reviewer: `theonlymuffinbot`, named by owner determination 2026-08-22; disclosed-conflict arrangement accepted by the owner 2026-09-15 | Per-section accept/revise/decline disposition and review date on the completed ledger |
+| Review record | Independent reviewer: `theonlymuffinbot`, named by owner determination 2026-08-22; disclosed-conflict arrangement accepted by the owner 2026-09-15 | Per-section accept/revise/decline disposition and review date on the completed ledger; the owner's 2026-10-02 request on the MERRA-2 path's dependent-span contribution (section 2) |
 
 #### Ledger row scaffold
 
@@ -727,12 +761,13 @@ finding and its control digest are unaffected. The constant was removed on
 same date the module hash, control digest, and lock hash above were re-verified
 unchanged.
 
-### Proposed execution seed scope (2026-10-01)
+### Execution seed scope (owner-confirmed 2026-10-02)
 
 Proposed by the AI contributor on 2026-10-01, at the owner's request, to meet
 the `P4` requirement that per-stratum seeds be recorded before execution.
-**Owner confirmation and independent review are required**; until then this is
-a draft and the "Deterministic seed scope" requirement above stays open.
+Confirmed by the owner on 2026-10-02. **Independent review is still
+required.** Until then, the "Deterministic seed scope" requirement above is met
+by an owner record only.
 
 | Element | Proposed value |
 |---|---|
