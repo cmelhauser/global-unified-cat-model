@@ -181,7 +181,9 @@ historical green CI is not evidence for a newer SHA.
 - The completed ledger: source-support rows, the membership partial-cell rule,
   and the ledger digest. The sea-ice/error rule and the operator order were
   selected on 2026-10-01.
-- Resolution of all 11 lineage-DAG arrows, each currently `unresolved`.
+- Resolution of all 11 lineage-DAG arrows, each `unresolved` at review time.
+  *Update 2026-10-01:* evidence was drafted for six; all eleven still await
+  review.
 - The execution per-stratum seeds and the manifest configuration digest.
 - The named reviewer's (`theonlymuffinbot`) acceptance of the review plan, and
   a completed independent review. The review covers the recorded statistical

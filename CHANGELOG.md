@@ -6,6 +6,30 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Added
+
+- Drafted documentary lineage evidence for H01 arrows `L-OI-01`, `L-E5-01`, and
+  `L-M2-01` in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 2, from
+  public provider documentation and papers only. The evidence covers:
+  - OISST input streams, bias adjustment, and sea-ice proxy rules by period,
+    and its v2.1/v2.1a/v2.1b branches;
+  - ERA5 final versus ERA5T `expver`, the ERA5.1 scope, production splices,
+    and its HadISST2/OSTIA boundary;
+  - MERRA-2 streams, reprocessed `401` months, and its prescribed SST.
+- Proposed a `dependent` OISST ↔ MERRA-2 verdict for 1982-01 -- 2006-03.
+  MERRA-2's prescribed SST in that span was NOAA OISST itself. OISST ↔ ERA5
+  stays `unproven`, with a documented partial overlap.
+- Proposed transform IDs `H01-T-OISST-D2M-v1` and `H01-T-SHEAR-v1` for arrows
+  `L-OI-03`, `L-E5-03`, and `L-M2-02`. The ERA5 path needs a declared
+  below-ground rule, because ERA5 extrapolates below-surface values instead of
+  masking them.
+- Proposed an execution seed scope in manifest section 4: 64 per-stratum
+  PCG64 seeds (basin × season × outer fold), each derived from its stratum
+  label by SHA-256, with a table digest and a test vector.
+
+All four items need owner confirmation and independent review, and none
+authorizes execution.
+
 ## [0.1.2] - 2026-10-01
 
 ### Added
