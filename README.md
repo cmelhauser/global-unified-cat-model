@@ -77,11 +77,15 @@ available; neither changes H01 authorization.
 
 ### Owner-only next steps
 
-None remain. The Decision 0011 Earthdata evidence was recorded in the
-[execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) on 2026-10-03,
-which closes that exception, and the reviewer accepted the review plan the same
-day. Next come the independent review itself and the owner's execution
-decision under manifest section 5.
+The evidence items are complete: the Decision 0011 Earthdata evidence was
+recorded on 2026-10-03, closing that exception. The same day, independent
+[review round 1](docs/GF4_DP_01_EXECUTION_MANIFEST.md#independent-review--round-1-2026-10-03) returned `revise` with three owner decisions:
+
+1. **R1:** the null and p-value calibration for the BY family.
+2. **R2:** the climate-regime deviation from GF3 governance.
+3. **R5:** accepting the staged execution plan.
+
+The section 5 decision follows those.
 
 The OISST/ERA5/MERRA-2 terms rows were drafted and the owner's entries recorded
 on 2026-10-03. The same day the WD retention volume was re-secured and

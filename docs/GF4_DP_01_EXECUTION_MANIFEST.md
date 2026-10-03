@@ -5,7 +5,10 @@ complete or owner-approved. Decision 0011 permits only the owner's Earthdata
 account/terms review; no provider data access, retrieval, or analysis is
 authorized
 Date: 2026-08-10
-Last revised: 2026-10-03 — reviewer accepted the review plan (section 4); terms rows drafted and the owner's entries
+Last revised: 2026-10-03 — independent review round 1: disposition `revise`.
+Owner decisions R1 (null and p-values), R2 (regime deviation), and R5 (staged
+execution plan) are needed; R3, R4, and R6 were resolved in this revision. Also
+that day: reviewer accepted the review plan (section 4); terms rows drafted and the owner's entries
 recorded, including the Decision 0011 Earthdata evidence, which ends that
 exception (section 1); storage cap raised to
 1 TB on the WD drive; retention re-check failed, then passed after the owner
@@ -73,6 +76,9 @@ and approve the exact source, terms, access, retention, lineage, support,
 reproducibility, and resource fields in this manifest before H01 can execute.
 
 ## 1. Exact source, access, and terms register
+
+The status cells in this table are superseded by the 2026-10-03 terms rows
+below it (review R4).
 
 | H01 role | Candidate collection/release and still-required asset/request | Final-vintage/as-of rule | Terms URL/version/date and attribution | Permitted-use, retention, derivative/distribution conclusion | Owner-authorized terms decision | Status |
 |---|---|---|---|---|---|---|
@@ -706,6 +712,9 @@ the same terms, and they carry no time dimension.
    area, so there is no minimum-overlap threshold.
 5. **Crosswalk variants.**
    - Centroid: full footprint area if the cell centre lies inside the polygon.
+     Edges are half-open for this test, latitude `[south, north)` and longitude
+     `[west, east)`. A centre on a land-path divide goes to the basin east of
+     it (R3, 2026-10-03).
    - Full containment: full footprint area if the whole footprint lies inside
      the polygon.
 
@@ -803,7 +812,8 @@ complete the checks below.
   `melhauserc:staff`, with 2.0 TB free. The volume root stays `root:wheel`.
   Re-confirm at execution time.
 - [ ] Chunk/tile dimensions, peak memory, intermediate footprint,
-  interruption/resume, and cleanup policy are bounded.
+  interruption/resume, and cleanup policy are bounded. Drafted in the round-1
+  review (2026-10-03); the measured peak memory is a Stage A record under R5.
 - [x] A synthetic sparse-safety rehearsal passed without a dense global cube:
   [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md). This is a process
   control only and supplies no H01 data-bearing authority.
@@ -827,7 +837,8 @@ complete the checks below.
   - the three content tensions in the
     [documentation review](DOCUMENTATION_REVIEW.md).
 
-  The review itself is not yet performed.
+  Round 1 of the review was performed on 2026-10-03, with disposition `revise`
+  (see the review section below section 4).
 
 ### Owner-recorded operational values
 
@@ -961,6 +972,172 @@ Seed values (128-bit, hex):
 Any change to the label format, the stratum definition, the generator, or the
 draw shape is a new seed-scope version requiring review. It is never an
 execution-time adjustment.
+
+## Independent review — round 1 (2026-10-03)
+
+Reviewer: `theonlymuffinbot`, named 2026-08-22. The review plan was accepted on
+2026-10-03.
+
+**Conflict disclosure.** The reviewer is the AI contributor that drafted most of
+what is reviewed here: the design lock, lineage evidence, transforms, seeds,
+geometry, support rows, and membership rules. The owner accepted this
+arrangement on 2026-09-15. Read the dispositions with that in mind. This round
+deliberately looked for the reviewer's own errors, and two of the findings
+below are exactly that.
+
+Method: the full manifest was read on 2026-10-03 against Decisions 0005, 0010,
+and 0011, the [design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), the
+[GF3 dependence protocol](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md), and the
+current repository and environment.
+
+**Overall disposition: `revise`.** The manifest is not yet ready for a section 5
+decision.
+- Two revisions need owner decisions: **R1** and **R2**.
+- One needs a staged plan the owner must accept: **R5**.
+- The reviewer can make the rest under the 2026-10-03 delegation: **R3**,
+  **R4**, and **R6**. These were resolved in this revision.
+
+### Per-section dispositions
+
+| Section | Disposition | Notes |
+|---|---|---|
+| 1. Source, access, terms | **Accept** | All three terms rows are complete for a pre-request manifest, and the Decision 0011 evidence is recorded. The summary table's "unresolved" status cells are superseded by the 2026-10-03 rows (R4) |
+| 2. Lineage DAG and arrows | **Accept** for the six drafted arrows as documentary evidence | Source conflicts are flagged, for example the v2.1a start date, the ICOADS release, and ERA5T latency. None changes a verdict. `L-OI-02` and `L-E5-02` are execution-time records (R6). `L-OI-04`, `L-E5-04`, and `L-M2-03` close at the ledger freeze (R6) |
+| 2. Pairwise verdicts | **Accept** | OISST ↔ MERRA-2: `dependent` for 1982-01 -- 2006-03 and `unproven` after. OISST ↔ ERA5: `unproven`, with documented partial overlap. ERA5 ↔ MERRA-2: structural sensitivity only |
+| 2. Transform IDs | **Accept with R4** | `H01-T-OISST-D2M-v1` and `H01-T-SHEAR-v1` are well defined; the elevation guard closes the ERA5 below-ground gap |
+| 3. Geometry and coastline check | **Accept with R3** | The divides lie on land and the meridian claims hold. The centroid variant needed a boundary tie-break |
+| 3. Source-support rows and membership | **Accept with R3 and R6** | The *to verify* items become execution-time checks |
+| 3. P1, P2, P3, P4, P5, P7 | **Accept** | Checked against the design lock. The inner split applies the two-sided three-month boundary. The 13/13/14/14 eligible counts reproduce from the fold boundaries and the purge and embargo. Season-year blocks are fixed in advance, which is stricter than a development-selected block length. BY is valid under arbitrary dependence |
+| 3. P5 null and p-values | **Revise: R1 (owner)** | The design lock requires a named null and a dependence-preserving calibration for the multiplicity family. The manifest names the BY procedure and a bootstrap *interval* (`P4`), but never states how the p-values entering BY are computed |
+| 3. P6 climate regimes | **Revise: R2 (owner)** | See R2 |
+| 4. Retention | **Accept** | Re-verified 2026-10-03 |
+| 4. Seed scope | **Accept** | The derivation, table digest, and test vector reproduce. R1, if adopted, needs a second derived stream (specified in R1) |
+| 4. Code, configuration digest, resources | **Revise: R5 (owner accepts the staged plan)** | No H01 analysis code exists. The bound code revision is the GF4-A rehearsal's. The locked environment has no NetCDF or GRIB reader. The resource bounds are drafted below |
+
+### Owner decisions required
+
+**R1 — null and p-value calibration for the 128-test BY family.** Proposed:
+- **Null:** a season-year block permutation within each stratum. The order of
+  the wind series' complete season-year blocks is permuted relative to the SST
+  series 10 000 times. This keeps within-block dependence and the season
+  structure, and breaks only the cross-series alignment the null says is absent.
+- **p-value:** two-sided, `p = (1 + #{|r*| ≥ |r|}) / (1 + 10 000)` on the
+  Pearson statistic of the season-adjusted series, computed on the same months
+  as the primary estimate.
+- **Seed:** a separate stream from the bootstrap. Use the same derivation with
+  `block-permutation` in place of `block-bootstrap` in the label.
+- **Null ID:** `H01-NULL-BLOCKPERM-v1`.
+
+The block bootstrap (`P4`) stays the interval method. Permutation and bootstrap
+answer different questions, so both are kept. **`<OWNER: adopt R1 as proposed |
+name an alternative>`**
+
+**R2 — climate regimes (`P6-a`) versus accepted GF3 governance.**
+- Decision 0005 and [protocol step 5](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md)
+  call for association stability to be evaluated across climate regimes as well
+  as time blocks. `P6-a` puts regimes out of scope.
+- That is a deviation from accepted governance, so it should be an explicit
+  owner decision in the manifest. It should not stand only as a pre-registration
+  line.
+- Options:
+  - **(a) Recommended: a scoped, recorded deviation.** H01 does not evaluate
+    regime stability. Every result label carries the qualifier
+    "regime stability not evaluated". `T1` and `T2` each span several ENSO
+    and PDO phases, but that is stated as context only, never as evidence of
+    regime stability.
+  - **(b)** Add a predeclared regime sensitivity, such as an ENSO-phase split,
+    that can only downgrade a class. That adds an index source with its own
+    lineage, which `P6-a` was chosen to avoid.
+  - **(c)** Cap H01 at `exploratory`.
+
+**`<OWNER: (a) | (b) | (c)>`**
+
+**R5 — staged execution plan.** A section 5 acceptance should authorize these
+stages in order. Each has a stop gate, and each records its bindings before the
+next begins.
+
+| Stage | Authorizes | Gate before the next stage |
+|---|---|---|
+| A — code, no data | Write the H01 analysis code. Test it on synthetic fixtures only, at 100% statement and branch coverage. Add NetCDF and GRIB readers through a new environment lock under the [lock protocol](ENVIRONMENT_LOCK.md). Compute the configuration digest: SHA-256 of a canonical JSON of every frozen value (basins, divides, seeds, thresholds, transforms, family, null) | The code revision, the new lock hash, and the configuration digest are recorded here, and the reviewer accepts them |
+| B — static fields | **The owner** runs the two static-field requests (ERA5 `land_sea_mask` and `geopotential`; MERRA-2 `M2C0NXASM`) with his own credentials, using commands the AI prepares. The AI must never use a credential. Then: hash them; compute and freeze the static water sets, components, weights, and vertex table; assign the ledger version and digest | The ledger digest and the dropped-component list are recorded. Arrows `L-*-04/03` close. The *to verify* items for the static fields are confirmed |
+| C — dynamic data | The owner runs the OISST, ERA5, and MERRA-2 retrievals into `/Volumes/WD/gucm-h01/`, recording every request and asset in the section 4 record format. Every ERA5 field must be `expver` `0001` | All checksums are recorded. `L-OI-02` and `L-E5-02` close. The remaining *to verify* items are confirmed. Retention is re-confirmed |
+| D — analysis | Run the frozen code at the bound revision and configuration digest. Produce results, plus output hashes | Results go to the independent review of outputs before any report |
+
+**`<OWNER: accept R5 as the execution plan | revise>`**
+
+### Resolved in this revision (reviewer, under the 2026-10-03 delegation)
+
+**R3 — centroid tie-break.** ERA5 and MERRA-2 cell centres can lie exactly on
+shared basin edges: the equator, 30°N, 40°N, 20°E, 135°E, 180°, and 120°W, and
+6°W for ERA5. Under "closed on both edges", such a cell would count in two
+basins. For the centroid variant only, edges are now half-open:
+- latitude in `[south, north)`;
+- longitude in `[west, east)` in the `[-180, 180)` frame;
+- a centre exactly on a land-path divide goes to the basin east of it.
+
+The fractional baseline (shared edges have zero area) and the full-containment
+variant are unaffected.
+
+**R4 — clarifications.**
+1. **Transform mapping.** The design lock's four transform IDs map onto the
+   owner's three-member family:
+   - Raw → raw;
+   - Seasonally adjusted, *and* Trend sensitive → season-adjusted with the trend
+     retained;
+   - Detrended → season-adjusted plus a development-fitted linear detrend.
+
+   The trend sensitivity is the season-adjusted versus detrended contrast,
+   reported for every stratum.
+2. **Spatial transfer.** No spatial-transfer check is eligible in H01: every
+   estimand is basin-local, and no fitted object moves between basins. The
+   design lock's "eligible spatial-transfer checks" condition is therefore met
+   vacuously. The candidate whole-basin holdout role is unused in H01.
+3. **Coverage and eligibility.** A month below 90% coverage is abstained.
+   Under `P2-c`, a season-year with any abstained month is ineligible.
+4. **Section 1 summary table.** Its status cells are superseded by the
+   2026-10-03 terms rows beneath it.
+
+**R6 — execution-time fields.** These are completed at the R5 stage named, not
+before the section 5 decision, and each is a stop gate at that stage:
+- request payload records, asset checksums, and `L-OI-02` / `L-E5-02`
+  (Stage C);
+- the static water sets, ledger version and digest, and `L-OI-04` / `L-E5-04` /
+  `L-M2-03` (Stage B);
+- the *to verify* provider details (Stages B and C);
+- output hashes (Stage D).
+
+### Answer to the owner's 2026-10-02 MERRA-2 question
+
+- **Keep the MERRA-2 path,** with its dependent span flagged.
+- In **E1** it only fits transforms, so its dependence affects no score.
+- In **T1** (1997-01 -- 2010-12), it is OISST-forced through 2006-03 and
+  OSTIA-forced after. Every T1 OISST--MERRA-2 result carries that flag.
+- `P5` already makes MERRA-2 an unadjusted sensitivity that can never upgrade a
+  class. In `P7`, the source-difference tolerance is a necessary condition, so
+  it can only downgrade. Dependence therefore cannot inflate any result class.
+- A T1 sub-split at 2006-04 would leave about 9 and 5 season-years, below the
+  12-year floor, so it is not added.
+- In **T2**, the path is OSTIA-forced and `unproven`, and it carries the most
+  information. Dropping it would remove the only structural-sensitivity
+  comparison.
+
+### Draft resource bounds (section 4 item; accepted with R5)
+
+**Reads**, all within the 2 GiB memory ceiling:
+- **OISST:** one UTC day per read. `sst`, `err`, and `ice` on 1440 × 720 are
+  about 12 MB as float32. The per-cell monthly accumulators (sum, count, ice
+  flag, error sum) are about 25 MB.
+- **ERA5:** one month per read. 4 fields × 1440 × 721 is about 17 MB.
+- **MERRA-2:** read only `U` and `V` at the two levels from each granule (about
+  3.3 MB), with the HDF5 chunk cache capped at 256 MiB.
+
+**Footprint and recovery:**
+- **Peak memory:** measured by the Stage A tests and recorded.
+- **Intermediate footprint:** at most 10 GiB under `/Volumes/WD/gucm-h01/work/`.
+- **Resume:** per-month outputs are written to a temporary file, then renamed
+  atomically. A run resumes at the first month without a verified output record.
+- **Cleanup:** `work/` is deleted once the basin-month records are hashed. Raw
+  assets are kept five years after independent review.
 
 ## 5. Owner execution decision
 

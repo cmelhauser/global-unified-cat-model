@@ -46,7 +46,9 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| — | None remaining. The Decision 0011 Earthdata evidence was recorded on 2026-10-03 | — |
+| 1 | Decide review R1: the null and p-value calibration for the 128-test BY family (proposed: a season-year block permutation). See [review round 1](docs/GF4_DP_01_EXECUTION_MANIFEST.md#independent-review--round-1-2026-10-03) | Section 5 decision |
+| 2 | Decide review R2: the climate-regime deviation from GF3 governance (recommended: (a), a scoped and recorded deviation) | Section 5 decision |
+| 3 | Accept or revise review R5, the staged execution plan: A code, B static fields, C dynamic data, D analysis | Section 5 decision |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 

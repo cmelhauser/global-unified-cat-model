@@ -85,6 +85,24 @@ authorizes execution.
   2026-10-03; no stated restrictions; no conflict with the H01 use intent.
   This closes the Decision 0011 exception. Also recorded the reviewer's
   acceptance of the review plan; the review itself is not yet performed.
+- Independent review round 1 (2026-10-03) recorded in the manifest. Overall
+  disposition `revise`. Owner decisions:
+  - **R1:** the null and p-value calibration for BY, which the manifest never
+    defined (proposed: a season-year block permutation);
+  - **R2:** `P6-a` deviates from GF3 protocol step 5 (Decision 0005), so a
+    scoped deviation is recommended;
+  - **R5:** a staged execution plan (A code with a new NetCDF/GRIB environment
+    lock, B owner-run static fields with the ledger freeze, C owner-run data,
+    D analysis), because no H01 analysis code or readers exist.
+
+  Resolved under delegation:
+  - **R3:** a centroid tie-break for cell centres on shared basin edges;
+  - **R4:** the transform mapping, the vacuous spatial-transfer condition, the
+    coverage and eligibility link, and a superseded-table note;
+  - **R6:** execution-time fields assigned to stages.
+
+  Resource bounds were drafted, and the MERRA-2 question was answered: keep
+  the path and flag T1 through 2006-03.
 
 ## [0.1.2] - 2026-10-01
 
