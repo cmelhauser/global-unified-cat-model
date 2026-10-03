@@ -11,8 +11,8 @@ candidate sources have proposed H01-scoped roles only, not global source or
 product acceptance. Owner H01-only terms decisions for OISST/ERA5 are recorded,
 and Decision 0011 permits only the owner's Earthdata account/terms review; no
 data retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local
-D2--D7 work is authorized. Christopher's remaining owner-only action is the
-Decision 0011 Earthdata account/terms evidence; then complete and obtain owner approval for the execution
+D2--D7 work is authorized. The owner-only evidence was completed on 2026-10-03;
+next, complete the independent review and obtain owner approval for the execution
 manifest, then stop. The owner's 2026-09-22 statistical pre-registration and
 2026-10-01 basin/ocean-mask selection are recorded in the manifest and await
 independent review.

@@ -80,6 +80,11 @@ authorizes execution.
   the same day passed (`FileVault: Yes`, `Owners: Enabled`, empty, mode `700`,
   `melhauserc:staff`), so the box is checked again. One owner-only item
   remains: the Decision 0011 terms details.
+- Recorded the Decision 0011 Earthdata evidence (2026-10-03): account holder
+  Christopher Melhauser; ESDIS Earthdata Login Guidelines v1.2, accepted
+  2026-10-03; no stated restrictions; no conflict with the H01 use intent.
+  This closes the Decision 0011 exception. Also recorded the reviewer's
+  acceptance of the review plan; the review itself is not yet performed.
 
 ## [0.1.2] - 2026-10-01
 

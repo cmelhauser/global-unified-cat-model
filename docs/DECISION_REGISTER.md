@@ -120,8 +120,9 @@ resolves its access and reproducibility controls. Its companion
 Decision 0011 permits only Christopher Melhauser's Earthdata account/terms
 review. The owner recorded the H01 statistical pre-registration in the manifest
 on 2026-09-22 and the basin/ocean-mask selection, by delegation, on 2026-10-01.
-The terms rows were recorded, and the WD retention volume re-verified, on
-2026-10-03. One owner-only item remains: the Decision 0011 evidence.
+The terms rows, the WD retention re-verification, and the Decision 0011
+evidence were recorded on 2026-10-03, and the reviewer accepted the review
+plan. No owner-only evidence item remains.
 Decision 0003 remains
 transparent and non-authorizing, but its TC D2 choice—and every other
 regional/peril D2 package—remains paused until authorized H01 execution, its

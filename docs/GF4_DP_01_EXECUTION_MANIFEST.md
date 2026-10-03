@@ -5,8 +5,9 @@ complete or owner-approved. Decision 0011 permits only the owner's Earthdata
 account/terms review; no provider data access, retrieval, or analysis is
 authorized
 Date: 2026-08-10
-Last revised: 2026-10-03 — terms rows drafted and the owner's entries
-recorded (section 1; Earthdata terms details still open); storage cap raised to
+Last revised: 2026-10-03 — reviewer accepted the review plan (section 4); terms rows drafted and the owner's entries
+recorded, including the Decision 0011 Earthdata evidence, which ends that
+exception (section 1); storage cap raised to
 1 TB on the WD drive; retention re-check failed, then passed after the owner
 re-secured the volume (section 4); source-support rows, membership and weight rules,
 and the reanalysis elevation guard recorded by delegation (section 3).
@@ -77,7 +78,7 @@ reproducibility, and resource fields in this manifest before H01 can execute.
 |---|---|---|---|---|---|---|
 | OISST v2.1 SST context/diagnostic | NOAA/NCEI *NOAA 0.25-degree Daily OISST, Version 2.1* (DOI `10.25921/RE9P-PT57`); intended future scope is global daily `sst`, error, and sea-ice fields for 1982-01-01 through 2024-12-31, retained in provider-native NetCDF only. Exact assets, production branch, listing rule, and identifiers remain required. See the [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md). | Frozen H01 study period only; exact v2.1/v2.1a/v2.1b applicability, official page snapshot, asset listing, and checksum/as-of rule remain required. | Official [metadata/use constraints](https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc%3AC01606/html) and [CDR use agreement](https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Sea_Surface_Temperature_Optimum_Interpolation/UseAgreement_01B-09.pdf) reviewed by owner 2026-08-11; exact attribution record remains required. | Owner decision 2026-08-11: H01-only use, private five-year retention, no redistribution, and required attribution. Exact asset/retention record remains required. | Christopher Melhauser. | Terms intent recorded; exact asset, production-state, attribution, retention evidence, and access record unresolved. |
 | ERA5 final reference context | CDS `reanalysis-era5-pressure-levels-monthly-means` (DOI `10.24381/cds.6860a573`); intended future scope is global final monthly `u_component_of_wind`/`v_component_of_wind` at 200/850 hPa for 1982-01 through 2024-12, retained in provider-native GRIB only. Exact final-monthly request/payload and response assets remain required. See the [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md). | Final-only design rule; record exact final/ERA5T/`expver` evidence, CDS page snapshot, as-of cutoff, request payload, and checksums before execution. | Official [dataset](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels-monthly-means) and [CDS Terms of Use](https://cds.climate.copernicus.eu/disclaimer-privacy) reviewed by owner 2026-08-11; exact current licence/attribution artifact remains required. | Owner decision 2026-08-11: H01-only use under the reviewed current terms, private five-year retention, no redistribution, and required attribution. | Christopher Melhauser, existing CDS account. | Terms intent and named holder recorded; exact licence/attribution evidence, final-vintage rule, request, response, checksum, and retention record unresolved. |
-| MERRA-2 structural sensitivity | NASA GES DISC `M2IMNPASM_5.12.4`, *MERRA-2 instM_3d_asm_Np*, Version 5.12.4 (DOI `10.5067/2E096JV59PK7`); intended future scope is global monthly `U`/`V` at 200/850 hPa for 1982-01 through 2024-12, retained in provider-native NetCDF only. Exact assets/file semantics/reprocessing state remain required. See the [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md). | Frozen H01 study period only; record collection/file-specification snapshot, reprocessing/service-change status, filename/date-stream rule, and checksums before execution. | Official [collection](https://disc.gsfc.nasa.gov/datasets/M2IMNPASM_5.12.4/summary), [NASA data-use policy](https://www.earthdata.nasa.gov/engage/open-data-services-software/data-use-policy), and [Earthdata Login documentation](https://urs.earthdata.nasa.gov/documentation/what_do_i_need_to_know) reviewed 2026-08-10; collection-specific terms, attribution, and account record remain required. | `unresolved` — retain the structural-sensitivity role. Accepted [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) permits Christopher Melhauser's account/terms review only; it does not determine use, retention, or distribution. | Christopher Melhauser; Earthdata account not yet created. | Account/terms, exact file/reprocessing, permitted use, retention, and access decision unresolved. |
+| MERRA-2 structural sensitivity | NASA GES DISC `M2IMNPASM_5.12.4`, *MERRA-2 instM_3d_asm_Np*, Version 5.12.4 (DOI `10.5067/2E096JV59PK7`); intended future scope is global monthly `U`/`V` at 200/850 hPa for 1982-01 through 2024-12, retained in provider-native NetCDF only. Exact assets/file semantics/reprocessing state remain required. See the [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md). | Frozen H01 study period only; record collection/file-specification snapshot, reprocessing/service-change status, filename/date-stream rule, and checksums before execution. | Official [collection](https://disc.gsfc.nasa.gov/datasets/M2IMNPASM_5.12.4/summary), [NASA data-use policy](https://www.earthdata.nasa.gov/engage/open-data-services-software/data-use-policy), and [Earthdata Login documentation](https://urs.earthdata.nasa.gov/documentation/what_do_i_need_to_know) reviewed 2026-08-10. Earthdata account terms: [ESDIS Earthdata Login Guidelines, v1.2](https://www.earthdata.nasa.gov/data/earthdata-login/guidance), accepted by the owner 2026-10-03, no stated restrictions (Decision 0011 evidence). Attribution: see the draft row below. | Owner decision 2026-10-03: H01-only use, private five-year retention, no redistribution, attribution required. Retain the structural-sensitivity role. | Christopher Melhauser; Earthdata account created 2026-10-03. | Terms, account, and use/retention recorded 2026-10-03; exact files, reprocessing state, checksums, and access record follow an authorized request. |
 
 ### Draft terms rows (2026-10-03)
 
@@ -87,8 +88,7 @@ directory listing, or data file was used. Every **`<OWNER: …>`** field needs
 Christopher Melhauser's own entry or confirmation. *To verify* marks a detail
 not stated on an official page. Checksums, response identifiers, and access
 dates follow an authorized request and are not drafted. The owner's entries of
-2026-10-03 are marked inline; the remaining **`<OWNER: …>`** fields are
-Earthdata terms details only.
+2026-10-03 are marked inline, and no **`<OWNER: …>`** field remains.
 
 #### OISST v2.1
 
@@ -123,9 +123,9 @@ Earthdata terms details only.
 | Asset rule | 516 monthly granules `MERRA2_<SVv>.instM_3d_asm_Np.YYYYMM.nc4` for 1982-01 -- 2024-12. `SVv` is `100` (1982--1991), `200` (1992--2000), `300` (2001--2010), or `400` (2011--2024). It is `401` for the reprocessed months 2019-04, 2020-09, and 2021-06 -- 2021-09, which are accepted as the current record. Plus the single time-invariant `M2C0NXASM` file, whose exact filename is *to verify* |
 | Storage | Full `M2IMNPASM` granules are about 1.2 GB each (GES DISC), roughly 620 GB for 516 months. That exceeded the 250 GiB envelope. **Owner 2026-10-03: retain the full archived granules on the WD external drive ("Put it all on the WD external")**, with no provider-side subset, so the retained asset is the archived granule itself. The envelope change is recorded in section 4 |
 | Vintage and as-of rule | Accept the highest available `SVv` per month at request time; record which months are `401`. Record the reprocessing-records PDF date (2026-04-23 at drafting) as the as-of state |
-| Terms | GES DISC citation guidelines: data are "available free to the user community"; cite the data set; the GES DISC would appreciate a copy of publications. The NASA ESDS data-use policy page was unavailable to the drafter (*to verify*). **Decision 0011 evidence:** account holder Christopher Melhauser; account created 2026-10-03 (owner statement). **`<OWNER: terms URL and version or date shown at registration; acceptance date; any stated restrictions>`**. Accessing the collection also requires approving the "NASA GESDISC DATA ARCHIVE" application; that is a data-access step and is not done until execution approval |
+| Terms | GES DISC citation guidelines: data are "available free to the user community"; cite the data set; the GES DISC would appreciate a copy of publications. The NASA ESDS data-use policy page was unavailable to the drafter (*to verify*). **Decision 0011 evidence (owner statement, recorded 2026-10-03):** account holder Christopher Melhauser; account created 2026-10-03; terms [ESDIS Earthdata Login Guidelines, v1.2](https://www.earthdata.nasa.gov/data/earthdata-login/guidance), accepted 2026-10-03; stated restrictions: none. The page returned HTTP 403 to an automated fetch on 2026-10-03, so the URL and version are the owner's record and were not fetched independently. Checked against the H01 intent (H01-only use, private five-year retention, no redistribution): no conflict, so no `revise` is triggered. **This records the evidence, which ends the Decision 0011 exception.** Approving the "NASA GESDISC DATA ARCHIVE" application remains a data-access step, deferred until execution approval. Accessing the collection also requires approving the "NASA GESDISC DATA ARCHIVE" application; that is a data-access step and is not done until execution approval |
 | Attribution | "Global Modeling and Assimilation Office (GMAO) (2015), MERRA-2 instM_3d_asm_Np: 3d,Monthly mean,Instantaneous,Pressure-Level,Assimilation,Assimilated Meteorological Fields V5.12.4, Greenbelt, MD, USA, Goddard Earth Sciences Data and Information Services Center (GES DISC), Accessed: [date], 10.5067/2E096JV59PK7". The same form applies for `const_2d_asm_Nx: 2d, constants V5.12.4`, DOI `10.5067/ME5QX6Q5IGGU`. Paper: Gelaro et al. 2017, J. Climate 30, 5419--5454 |
-| Use, retention, distribution | **Owner 2026-10-03: H01-only use, private five-year retention, no redistribution, attribution required**, the same as OISST and ERA5. The owner must still check this against the Earthdata terms once those are recorded; any conflict returns the manifest to `revise` (Decision 0011) |
+| Use, retention, distribution | **Owner 2026-10-03: H01-only use, private five-year retention, no redistribution, attribution required**, the same as OISST and ERA5. Checked against the Earthdata terms recorded the same day: no conflict |
 
 ## 2. Provenance and lineage
 
@@ -807,7 +807,7 @@ complete the checks below.
 - [x] A synthetic sparse-safety rehearsal passed without a dense global cube:
   [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md). This is a process
   control only and supplies no H01 data-bearing authority.
-- [ ] An independent reproducibility reviewer is named and accepts the review
+- [x] An independent reproducibility reviewer is named and accepts the review
   plan. Named 2026-08-22 by owner determination: `theonlymuffinbot`.
   Disclosure: the named reviewer is also the AI contributor credited with
   authoring this manifest, the [design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md),
@@ -818,7 +818,16 @@ complete the checks below.
   [manuscript attribution](MANUSCRIPT_ATTRIBUTION.md). On 2026-09-15 the owner
   accepted this disclosed-conflict arrangement as sufficient independence for H01
   review; that does not substitute for the reviewer's own acceptance of the
-  review plan, which is not yet recorded.
+  review plan. **Review plan accepted 2026-10-03:** the owner recorded "theonlymuffinbot
+  accepts it", and the reviewer accepts the plan. The plan is the
+  per-section accept/revise/decline disposition required by the ledger review
+  record and the [design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), covering:
+  - the drafted lineage arrows and the `dependent` verdict;
+  - the owner's 2026-10-02 MERRA-2 question;
+  - the three content tensions in the
+    [documentation review](DOCUMENTATION_REVIEW.md).
+
+  The review itself is not yet performed.
 
 ### Owner-recorded operational values
 
@@ -845,9 +854,9 @@ complete the checks below.
 - The synthetic-only [GF4-A rehearsal](GF4_A_SYNTHETIC_REHEARSAL.md) passed
   under Decision 0006. It validates only process controls. Its H01-manifest
   binding, code revision, and seed scope are recorded below as of 2026-08-24;
-  the independent reviewer is named but has not accepted the review plan, the
-  configuration digest remains pending, and the execution per-stratum seeds
-  required by the 2026-09-22 `P4` selection are not yet recorded.
+  the independent reviewer accepted the review plan on 2026-10-03 but has not yet
+  performed the review, the configuration digest remains pending, and the
+  execution per-stratum seeds (owner-confirmed 2026-10-02) await that review.
 
 ### Request-payload and checksum recording format
 

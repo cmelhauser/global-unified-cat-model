@@ -46,7 +46,7 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| 1 | Finish the Decision 0011 evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md). The account was created 2026-10-03; still needed are the terms URL and version, the acceptance date, and any stated restrictions | H01 execution manifest completion |
+| — | None remaining. The Decision 0011 Earthdata evidence was recorded on 2026-10-03 | — |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 
@@ -54,7 +54,7 @@ Settled 2026-09-22 by the owner: release `v0.1.1`; the full H01 statistical pre-
 
 Settled 2026-10-01 by the owner: release `v0.1.2`; the H01 basin/ocean-mask selection (owner choice 3), made by delegation to the AI contributor from the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3, awaiting independent review (the divides passed a coastline check on 2026-10-02).
 
-Settled 2026-10-03 by the owner: the OISST, ERA5, and MERRA-2 terms rows (product line, licence review, attribution, and H01-only use, private five-year retention, and no redistribution for all three), a storage cap of 1 TB on the WD drive so full MERRA-2 granules are kept; and the WD retention volume re-secured (encrypted, ownership enabled, `gucm-h01` mode `700`) and re-verified; recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) sections 1 and 4.
+Settled 2026-10-03 by the owner: the OISST, ERA5, and MERRA-2 terms rows (product line, licence review, attribution, and H01-only use, private five-year retention, and no redistribution for all three), a storage cap of 1 TB on the WD drive so full MERRA-2 granules are kept; the WD retention volume re-secured (encrypted, ownership enabled, `gucm-h01` mode `700`) and re-verified; the Decision 0011 Earthdata evidence (ESDIS Earthdata Login Guidelines v1.2, accepted 2026-10-03, no restrictions), which closes that exception; and the reviewer's acceptance of the review plan; recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) sections 1 and 4.
 
 ## What this project is
 
