@@ -64,6 +64,19 @@ authorizes execution.
   They flag that 516 full MERRA-2 granules (about 620 GB) exceed the recorded
   250 GiB storage envelope; the owner must choose a provider-side subset or an
   envelope change.
+- Recorded the owner's 2026-10-03 entries in the terms rows:
+  - OISST: v2.1, v2.1a, and v2.1b accepted as one product line; the Use
+    Agreement and attribution confirmed;
+  - ERA5: the CC-BY 4.0 licence reviewed;
+  - MERRA-2: H01-only use, private five-year retention, and no
+    redistribution, as for the others;
+  - the Earthdata account created 2026-10-03.
+
+  The owner chose to keep full MERRA-2 granules on the WD drive, so the
+  storage cap rises from 250 GiB to 1 TB. A 2026-10-03 re-check found the WD
+  volume unencrypted, with ownership disabled and the H01 directory missing.
+  The retention box is reopened, and re-securing the volume is now an
+  owner-only item.
 
 ## [0.1.2] - 2026-10-01
 

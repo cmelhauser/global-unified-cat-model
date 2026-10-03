@@ -46,14 +46,16 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| 1 | Create the Earthdata Login and record the Decision 0011 account/terms evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | H01 execution manifest completion |
-| 2 | Resolve the exact OISST/ERA5/MERRA-2 terms rows: asset lists (including the ERA5 and MERRA-2 static land-sea and surface-height fields added 2026-10-03), vintage state, and attribution (checksum values follow an authorized request) | H01 execution manifest completion |
+| 1 | Finish the Decision 0011 evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md). The account was created 2026-10-03; still needed are the terms URL and version, the acceptance date, and any stated restrictions | H01 execution manifest completion |
+| 2 | Re-secure the WD retention volume: it re-checked on 2026-10-03 as unencrypted (`FileVault: No`), with ownership disabled and `/Volumes/WD/gucm-h01/` missing. Re-enable encryption and ownership, recreate the directory with mode `700`, and have it re-verified. Encryption and ownership are security settings an agent must not change | Any H01 data action |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 
 Settled 2026-09-22 by the owner: release `v0.1.1`; the full H01 statistical pre-registration (inner split, season-year block unit and eligibility, effective-support rule, resampling and interval method, multiplicity family and Benjamini--Yekutieli procedure, climate regimes out of scope, and the stability and result-class criteria), recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and awaiting independent review.
 
 Settled 2026-10-01 by the owner: release `v0.1.2`; the H01 basin/ocean-mask selection (owner choice 3), made by delegation to the AI contributor from the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3, awaiting independent review (the divides passed a coastline check on 2026-10-02).
+
+Settled 2026-10-03 by the owner: the OISST, ERA5, and MERRA-2 terms rows (product line, licence review, attribution, and H01-only use, private five-year retention, and no redistribution for all three), and a storage cap of 1 TB on the WD drive so full MERRA-2 granules are kept; recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) sections 1 and 4.
 
 ## What this project is
 

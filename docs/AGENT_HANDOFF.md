@@ -37,10 +37,12 @@ does not remove any owner gate.
 Always trust `git status --short --branch` and the current decision register
 over a static snapshot when beginning a new task.
 
-Two items remain owner-only and cannot be performed by an agent: (1) create
-the Earthdata Login and record the Decision 0011 account/terms evidence;
-(2) resolve the exact OISST/ERA5/MERRA-2 terms rows (asset lists, vintage
-state, attribution). An agent may prepare supporting documentation or option
+Two items remain owner-only and cannot be performed by an agent: (1) finish
+the Decision 0011 Earthdata evidence (account created 2026-10-03; terms URL and
+version, acceptance date, and restrictions still needed); (2) re-secure the WD
+retention volume, which re-checked on 2026-10-03 as unencrypted with ownership
+disabled and the H01 directory missing. The terms rows were recorded on
+2026-10-03. An agent may prepare supporting documentation or option
 sets for either, but must not make the choice or perform the action itself. Settled
 on 2026-09-15: release `v0.1.0` (see [RELEASE_PROCESS.md](RELEASE_PROCESS.md)),
 SHA-256 as the checksum algorithm, the disclosed-conflict reviewer
@@ -106,7 +108,7 @@ choices.
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-08-22); verify its hash before use and do not mistake it for H01 approval |
-| Immediate objective | Christopher completes the two owner-only items (Decision 0011 Earthdata evidence, exact OISST/ERA5/MERRA-2 terms rows); then complete the evidence-backed H01 execution manifest — including independent review of the recorded 2026-09-22 statistical pre-registration and 2026-10-01 basin/ocean-mask selection, per-stratum seeds, lineage arrows, and the configuration digest — and obtain owner approval, then stop; do not execute H01 and keep every D2 paused |
+| Immediate objective | Christopher completes the two owner-only items (Decision 0011 Earthdata evidence; re-securing the WD retention volume); then complete the evidence-backed H01 execution manifest — including independent review of the recorded 2026-09-22 statistical pre-registration and 2026-10-01 basin/ocean-mask selection, per-stratum seeds, lineage arrows, and the configuration digest — and obtain owner approval, then stop; do not execute H01 and keep every D2 paused |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -170,7 +172,7 @@ governance is already accepted, and [Decision 0010](decisions/0010-gf4dp01-h01-d
 accepts the [GF4-DP-01-H01 research design](GF4_DP_01_REVIEW_PACKAGE.md) with
 a hard pre-execution hold. The immediate actions are
 the two owner-only items: the Decision 0011 Earthdata account/terms
-evidence and the exact OISST/ERA5/MERRA-2 terms rows. The Decision 0011 review must record the named holder,
+evidence, and re-securing the WD retention volume. The Decision 0011 review must record the named holder,
 then-current terms evidence, review/acceptance date, attribution, and stated
 restrictions in [the execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md),
 without requesting, browsing, enumerating, downloading, or otherwise accessing
@@ -192,7 +194,7 @@ H01-scoped candidate source role into global source acceptance.
 | GF2 | Apply accepted source-role, terms, vintage, lineage, and independence guardrails to future proposals | Promote a source, accept terms/credentials outside the narrow Decision 0011 action, retrieve data, or claim independence by provider name alone |
 | GF3 | Accepted governance: apply its named mechanisms, anomaly/trend controls, blocked tests, tail diagnostics, uncertainty, and regional crosswalk rules only in a later authorized study | Produce a raw global correlation matrix, causal claim, copula, joint generator, or peril model |
 | GF4-A | [Passed synthetic control record](GF4_A_SYNTHETIC_REHEARSAL.md): demonstrably synthetic, no-primary-data manifest, chunk/tile budget, split/purge, multiplicity, resume, and no-dense checks | Retrieve or analyze primary data; select/promote sources; create a cache/grid/schema/pipeline; claim a scientific result; advance GF5 or a peril package |
-| GF4-DP-01 | After the two owner-only items (Decision 0011 Earthdata evidence, exact terms rows) are recorded, complete or correct the evidence-backed H01 execution manifest using the companion audits/lock and option sets, and obtain explicit owner approval | Treat the companion records as asset/execution approval; accept provider terms/credentials outside the narrow Decision 0011 action; retrieve/analyze data; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
+| GF4-DP-01 | After the two owner-only items (Decision 0011 Earthdata evidence; the WD retention re-check) are done, complete or correct the evidence-backed H01 execution manifest using the companion audits/lock and option sets, and obtain explicit owner approval | Treat the companion records as asset/execution approval; accept provider terms/credentials outside the narrow Decision 0011 action; retrieve/analyze data; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
 | Integrator | Maintain the accepted decision, H01 design, and execution manifest; record its owner disposition, then stop | Let parallel researchers edit shared plans, indexes, decision records, or methodology |
 
 ### Traffic light
@@ -444,7 +446,7 @@ within their stated limits. The [GF4-A synthetic rehearsal record](GF4_A_SYNTHET
 has passed only its synthetic process controls. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
 remains paused/non-authorizing. The immediate safe goal is for Christopher to
 complete the two owner-only items: the Decision 0011 Earthdata account/terms
-evidence and the exact OISST/ERA5/MERRA-2 terms rows, then complete
+evidence, and re-securing the WD retention volume, then complete
 and obtain owner approval for the evidence-backed
 [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), using its
 [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),

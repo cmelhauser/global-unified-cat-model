@@ -81,12 +81,17 @@ available; neither changes H01 authorization.
 These require Christopher Melhauser personally and cannot be performed by an
 AI agent:
 
-1. Create the Earthdata Login and record the Decision 0011 account/terms
-   evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md).
-2. Resolve the exact OISST/ERA5/MERRA-2 terms rows (asset lists, vintage
-   state, attribution). The asset lists include the ERA5 and MERRA-2 static
-   land-sea and surface-height fields added on 2026-10-03. Checksum values
-   follow an authorized request.
+1. Finish the Decision 0011 evidence in the
+   [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md). The account was
+   created on 2026-10-03; still needed are the terms URL and version, the
+   acceptance date, and any stated restrictions.
+2. Re-secure the WD retention volume. A re-check on 2026-10-03 found it
+   unencrypted, with ownership disabled and the H01 directory missing.
+   Re-enable encryption and ownership, recreate `/Volumes/WD/gucm-h01/` with
+   mode `700`, and have it re-verified.
+
+The OISST/ERA5/MERRA-2 terms rows were drafted and the owner's entries recorded
+on 2026-10-03. Checksum values follow an authorized request.
 
 Settled 2026-09-15: release `v0.1.0` (see [release process](docs/RELEASE_PROCESS.md));
 SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer

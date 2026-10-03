@@ -5,8 +5,10 @@ complete or owner-approved. Decision 0011 permits only the owner's Earthdata
 account/terms review; no provider data access, retrieval, or analysis is
 authorized
 Date: 2026-08-10
-Last revised: 2026-10-03 — draft terms rows for all three sources (section 1;
-owner fields open; MERRA-2 storage conflict flagged); source-support rows, membership and weight rules,
+Last revised: 2026-10-03 — terms rows drafted and the owner's entries
+recorded (section 1; Earthdata terms details still open); storage cap raised to
+1 TB on the WD drive, and the retention box reopened after a failed re-check
+(section 4); source-support rows, membership and weight rules,
 and the reanalysis elevation guard recorded by delegation (section 3).
 2026-10-02 — owner confirmed the seed scope, transform IDs, and
 `dependent` verdict; coastline check of the divides completed, adding one
@@ -84,8 +86,9 @@ public documentation pages read that day. No login, request, API call,
 directory listing, or data file was used. Every **`<OWNER: …>`** field needs
 Christopher Melhauser's own entry or confirmation. *To verify* marks a detail
 not stated on an official page. Checksums, response identifiers, and access
-dates follow an authorized request and are not drafted. Nothing here changes
-the table above until the owner confirms it.
+dates follow an authorized request and are not drafted. The owner's entries of
+2026-10-03 are marked inline; the remaining **`<OWNER: …>`** fields are
+Earthdata terms details only.
 
 #### OISST v2.1
 
@@ -93,10 +96,10 @@ the table above until the owner confirms it.
 |---|---|
 | Collection | NOAA 0.25-degree Daily OISST, Version 2.1, NCEI, DOI `10.25921/RE9P-PT57` |
 | Asset rule | Final daily files named `oisst-avhrr-v02r01.YYYYMMDD.nc`, as stated in the NCEI ISO metadata, for every day 1982-01-01 -- 2024-12-31: 15 706 files. A file without exactly that final name is rejected. The preliminary-file name is *to verify*; it is never accepted |
-| Branch applicability | Sep 1981 -- Dec 2015: SST identical to v2.0, converted to NetCDF 4. v2.1 from 2016-01; v2.1a ACSPO satellite input from 2021-10-01 (2021-11 per Huang et al. 2023); v2.1b monthly ship bias from 2023-04-01. All are served under one DOI. **`<OWNER: accept v2.1, v2.1a, and v2.1b as one H01 product line, or revise>`** |
+| Branch applicability | Sep 1981 -- Dec 2015: SST identical to v2.0, converted to NetCDF 4. v2.1 from 2016-01; v2.1a ACSPO satellite input from 2021-10-01 (2021-11 per Huang et al. 2023); v2.1b monthly ship bias from 2023-04-01. All are served under one DOI. **Owner 2026-10-03: accepted as one H01 product line.** |
 | Vintage and as-of rule | Final only. Final files appear about two weeks after the day, so every H01 day has been final since about mid-January 2025. Record the retrieval date and per-file SHA-256 at request time |
-| Terms | The NCEI ISO metadata states no named licence. It refers to the CDR Use Agreement ("no restrictions are placed upon their use"; US Open Data Policy M-13-13) and a liability disclaimer. The Use Agreement PDF dates from the v2 era (old DOI `10.7289/V5SQ8XB5`) but is still the one linked from the CDR page. Reviewed by the owner 2026-08-11. **`<OWNER: confirm that the linked Use Agreement still applies to v2.1; date>`** |
-| Attribution | Dataset: "Huang, Boyin; Liu, Chunying; Banzon, Viva F.; Freeman, Eric; Graham, Garrett; Hankins, William; Smith, Thomas M.; Zhang, Huai-Min. (2020): NOAA 0.25-degree Daily Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1. [subset]. NOAA National Centers for Environmental Information. https://doi.org/10.25921/RE9P-PT57. Accessed [date]." Papers: Huang et al., J. Climate 34, 2923--2939, doi:10.1175/JCLI-D-20-0166.1. NCEI prints the year as 2020; the journal volume is 2021, so cite 2021. Also Reynolds et al. 2007, J. Climate 20, 5473--5496. **`<OWNER: confirm wording>`** |
+| Terms | The NCEI ISO metadata states no named licence. It refers to the CDR Use Agreement ("no restrictions are placed upon their use"; US Open Data Policy M-13-13) and a liability disclaimer. The Use Agreement PDF dates from the v2 era (old DOI `10.7289/V5SQ8XB5`) but is still the one linked from the CDR page. Reviewed by the owner 2026-08-11. **Owner 2026-10-03: confirmed for v2.1.** |
+| Attribution | Dataset: "Huang, Boyin; Liu, Chunying; Banzon, Viva F.; Freeman, Eric; Graham, Garrett; Hankins, William; Smith, Thomas M.; Zhang, Huai-Min. (2020): NOAA 0.25-degree Daily Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1. [subset]. NOAA National Centers for Environmental Information. https://doi.org/10.25921/RE9P-PT57. Accessed [date]." Papers: Huang et al., J. Climate 34, 2923--2939, doi:10.1175/JCLI-D-20-0166.1. NCEI prints the year as 2020; the journal volume is 2021, so cite 2021. Also Reynolds et al. 2007, J. Climate 20, 5473--5496. **Owner 2026-10-03: wording confirmed.** |
 | Use, retention, distribution | Recorded 2026-08-11: H01-only use, private five-year retention, no redistribution, attribution required. That is stricter than the Use Agreement requires |
 
 #### ERA5
@@ -107,7 +110,7 @@ the table above until the owner confirms it.
 | Request payload 1 (winds), not submitted | `product_type: monthly_averaged_reanalysis`; `variable: [u_component_of_wind, v_component_of_wind]`; `pressure_level: [200, 850]`; `year: 1982..2024`; `month: 01..12`; `time: 00:00`; `data_format: grib`; no `area` or `grid` key, so the provider's global 0.25° grid. 516 months × 4 fields, roughly 4 GB as GRIB (estimate) |
 | Request payload 2 (static fields), not submitted | `product_type: monthly_averaged_reanalysis`; `variable: [land_sea_mask, geopotential]`; `year: 1982`; `month: 01`; `time: 00:00`; `data_format: grib`. Both fields are documented as time-invariant, so one month suffices |
 | Vintage and as-of rule | Every field must carry `expver` `0001` (final ERA5); any `0005` (ERA5T) field is rejected and re-requested. ERA5T is replaced 2--3 months after each month, so 2024-12 has been final since about March 2025. The CDS serves ERA5, not ERA5.1, for 2000--2006 |
-| Terms | The CDS dataset pages state a **CC-BY 4.0** licence (CDS id `cc-by`, revision 1). This differs from the "CDS Terms of Use" link the owner reviewed 2026-08-11. **`<OWNER: confirm the licence shown as accepted in your CDS profile, and its acceptance date>`** |
+| Terms | The CDS dataset pages state a **CC-BY 4.0** licence (CDS id `cc-by`, revision 1). This differs from the "CDS Terms of Use" link the owner reviewed 2026-08-11. **Owner 2026-10-03: CC-BY 4.0 licence reviewed.** The acceptance date in the CDS profile is not separately recorded |
 | Attribution | Required: "Generated using or contains modified Copernicus Climate Change Service information [year]. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains." Data citations: Hersbach, H., Bell, B., Berrisford, P., Biavati, G., Horányi, A., Muñoz Sabater, J., Nicolas, J., Peubey, C., Radu, R., Rozum, I., Schepers, D., Simmons, A., Soci, C., Dee, D., Thépaut, J-N. (2023), for both datasets with the DOIs above, (Accessed on [date]). Paper: Hersbach et al. 2020, QJRMS, doi:10.1002/qj.3803 |
 | Named holder | Christopher Melhauser, existing CDS account (recorded 2026-08-11) |
 | Use, retention, distribution | Recorded 2026-08-11: H01-only use, private five-year retention, no redistribution, attribution required. That is stricter than CC-BY 4.0 requires, so it is compatible |
@@ -118,11 +121,11 @@ the table above until the owner confirms it.
 |---|---|
 | Collections | `M2IMNPASM` 5.12.4, `instM_3d_asm_Np`, DOI `10.5067/2E096JV59PK7`, for winds. `M2C0NXASM` 5.12.4, `const_2d_asm_Nx`, DOI `10.5067/ME5QX6Q5IGGU`, for `FROCEAN` and `PHIS`. Both from GES DISC |
 | Asset rule | 516 monthly granules `MERRA2_<SVv>.instM_3d_asm_Np.YYYYMM.nc4` for 1982-01 -- 2024-12. `SVv` is `100` (1982--1991), `200` (1992--2000), `300` (2001--2010), or `400` (2011--2024). It is `401` for the reprocessed months 2019-04, 2020-09, and 2021-06 -- 2021-09, which are accepted as the current record. Plus the single time-invariant `M2C0NXASM` file, whose exact filename is *to verify* |
-| **Storage conflict** | Each full `M2IMNPASM` granule is about 1.2 GB (GES DISC), so 516 granules come to roughly 620 GB. That exceeds the recorded 250 GiB H01 storage envelope. Options: a provider-side subset to `U` and `V` at 200 and 850 hPa only, roughly 3 MB a month and about 2 GB in total, but then the retained asset is a provider-generated subset rather than the archived granule; or raising the envelope. **`<OWNER: choose subset or envelope change>`**. The reviewer must also confirm that a provider subset still counts as "provider-native NetCDF" |
+| Storage | Full `M2IMNPASM` granules are about 1.2 GB each (GES DISC), roughly 620 GB for 516 months. That exceeded the 250 GiB envelope. **Owner 2026-10-03: retain the full archived granules on the WD external drive ("Put it all on the WD external")**, with no provider-side subset, so the retained asset is the archived granule itself. The envelope change is recorded in section 4 |
 | Vintage and as-of rule | Accept the highest available `SVv` per month at request time; record which months are `401`. Record the reprocessing-records PDF date (2026-04-23 at drafting) as the as-of state |
-| Terms | GES DISC citation guidelines: data are "available free to the user community"; cite the data set; the GES DISC would appreciate a copy of publications. The NASA ESDS data-use policy page was unavailable to the drafter (*to verify*). **`<OWNER: Decision 0011 Earthdata evidence — account-holder name, creation date, terms URL and version, acceptance date, stated restrictions>`**. Accessing the collection also requires approving the "NASA GESDISC DATA ARCHIVE" application; that is a data-access step and is not done until execution approval |
+| Terms | GES DISC citation guidelines: data are "available free to the user community"; cite the data set; the GES DISC would appreciate a copy of publications. The NASA ESDS data-use policy page was unavailable to the drafter (*to verify*). **Decision 0011 evidence:** account holder Christopher Melhauser; account created 2026-10-03 (owner statement). **`<OWNER: terms URL and version or date shown at registration; acceptance date; any stated restrictions>`**. Accessing the collection also requires approving the "NASA GESDISC DATA ARCHIVE" application; that is a data-access step and is not done until execution approval |
 | Attribution | "Global Modeling and Assimilation Office (GMAO) (2015), MERRA-2 instM_3d_asm_Np: 3d,Monthly mean,Instantaneous,Pressure-Level,Assimilation,Assimilated Meteorological Fields V5.12.4, Greenbelt, MD, USA, Goddard Earth Sciences Data and Information Services Center (GES DISC), Accessed: [date], 10.5067/2E096JV59PK7". The same form applies for `const_2d_asm_Nx: 2d, constants V5.12.4`, DOI `10.5067/ME5QX6Q5IGGU`. Paper: Gelaro et al. 2017, J. Climate 30, 5419--5454 |
-| Use, retention, distribution | **`<OWNER: decide; the intent is H01-only use, private five-year retention, no redistribution, attribution required>`** |
+| Use, retention, distribution | **Owner 2026-10-03: H01-only use, private five-year retention, no redistribution, attribution required**, the same as OISST and ERA5. The owner must still check this against the Earthdata terms once those are recorded; any conflict returns the manifest to `revise` (Decision 0011) |
 
 ## 2. Provenance and lineage
 
@@ -782,12 +785,19 @@ complete the checks below.
   2026-09-22 resampling selection makes an execution seed scope mandatory and
   it is not yet recorded; request payloads, asset checksums, and output hashes cannot exist
   until an authorized request occurs.
-- [x] Owner-approved raw and derived retention locations outside Git, access
+- [ ] Owner-approved raw and derived retention locations outside Git, access
   controls, deletion schedule, and no-credential repository policy are set.
-  Verified 2026-08-22: `/Volumes/WD/gucm-h01/` exists and is empty; the volume
-  reports `FileVault: Yes` and `Owners: Enabled`; the directory is mode `700`,
-  owner `melhauserc`. Deletion schedule is five years after independent review.
-  No credential, token, raw asset, or derived artifact is present in Git.
+  Verified 2026-08-22: `/Volumes/WD/gucm-h01/` existed and was empty; the
+  volume reported `FileVault: Yes` and `Owners: Enabled`; the directory was
+  mode `700`, owner `melhauserc`. Deletion schedule is five years after
+  independent review. No credential, token, raw asset, or derived artifact is
+  present in Git; the owner's Earthdata token lives in the git-ignored `.env`
+  and is never committed or read by an agent.
+  **Re-check 2026-10-03 failed; box reopened.** The volume now reports
+  `FileVault: No` and `Owners: Disabled`, `/Volumes/WD/gucm-h01/` does not
+  exist, and the volume holds about 1 MB, which suggests it was reformatted.
+  The owner must re-enable encryption and ownership, recreate the directory
+  with mode `700`, and have it re-verified before any data action.
 - [ ] Chunk/tile dimensions, peak memory, intermediate footprint,
   interruption/resume, and cleanup policy are bounded.
 - [x] A synthetic sparse-safety rehearsal passed without a dense global cube:
@@ -812,7 +822,14 @@ complete the checks below.
   only; encrypted volume and local-account permissions; retain raw and derived
   artifacts for five years after independent review; no distribution outside
   the approved location.
-- Proposed execution envelope: 250 GiB external-storage cap, one worker,
+- Storage envelope change, owner direction 2026-10-03: "Put it all on the WD
+  external". The external-storage cap is raised from 250 GiB to 1 TB
+  (10¹² bytes), so full MERRA-2 granules can be retained. The AI contributor
+  set the figure from the owner's direction: expected need is about 650 GB,
+  and the volume showed 2.0 TB free on 2026-10-03. The OISST share is still
+  *to verify*. All other envelope terms below are unchanged, and a breach of
+  the new cap is still a stop.
+- Proposed execution envelope (original): 250 GiB external-storage cap, one worker,
   2 GiB memory ceiling, one UTC day at a time for OISST, one monthly slice at a
   time for ERA5/MERRA-2, and a 10 GiB intermediate-footprint ceiling. Any
   breach is a stop, not an automatic enlargement.
