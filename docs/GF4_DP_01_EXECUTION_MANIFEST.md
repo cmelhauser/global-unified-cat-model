@@ -5,7 +5,9 @@ complete or owner-approved. Decision 0011 permits only the owner's Earthdata
 account/terms review; no provider data access, retrieval, or analysis is
 authorized
 Date: 2026-08-10
-Last revised: 2026-10-02 — owner confirmed the seed scope, transform IDs, and
+Last revised: 2026-10-03 — source-support rows, membership and weight rules,
+and the reanalysis elevation guard recorded by delegation (section 3).
+2026-10-02 — owner confirmed the seed scope, transform IDs, and
 `dependent` verdict; coastline check of the divides completed, adding one
 vertex to each; owner request to the reviewer on MERRA-2's dependent span.
 2026-10-01 — basin/ocean-mask selection (owner choice 3)
@@ -136,7 +138,7 @@ force. `evidence drafted` and `owner-confirmed` rows are not complete until revi
 | `L-OI-04` | Daily-to-monthly transform -> basin x ocean-mask summary | Ledger ID and crosswalk version from section 3 | `unresolved` | `unresolved` — basin IDs selected 2026-10-01; blocked on the ledger digest |
 | `L-E5-01` | ERA5 assimilation lineage -> final pressure-level source | System/version/date range and explicit final vs. ERA5T `expver` evidence | AI contributor, drafted 2026-10-01; reviewer `pending` | `evidence drafted` (see below) |
 | `L-E5-02` | Final source -> CDS monthly delivery | Exact request payload, response asset identifiers, as-of cutoff, checksums | `unresolved` | `unresolved` — requires authorized request |
-| `L-E5-03` | CDS delivery -> U/V difference transform | Transform ID/version, level-pairing rule, component-vs-magnitude role | AI contributor, drafted 2026-10-01; reviewer `pending` | `owner-confirmed 2026-10-02` — `H01-T-SHEAR-v1`; ERA5 below-ground rule still required; review pending |
+| `L-E5-03` | CDS delivery -> U/V difference transform | Transform ID/version, level-pairing rule, component-vs-magnitude role | AI contributor, drafted 2026-10-01; reviewer `pending` | `owner-confirmed 2026-10-02` — `H01-T-SHEAR-v1`; ERA5 below-ground rule recorded 2026-10-03 (elevation guard, section 3); review pending |
 | `L-E5-04` | Difference transform -> basin x ocean-mask summary | Ledger ID and crosswalk version from section 3 | `unresolved` | `unresolved` — basin IDs selected 2026-10-01; blocked on the ledger digest |
 | `L-M2-01` | MERRA-2 GEOS/3D-Var lineage -> M2IMNPASM 5.12.4 | System/version/date range, prescribed SST/sea-ice source and version, reprocessing/filename evidence | AI contributor, drafted 2026-10-01; reviewer `pending` | `evidence drafted` (see below); `dependent` OISST ↔ MERRA-2 for 1982-01 -- 2006-03, owner-confirmed 2026-10-02 |
 | `L-M2-02` | M2IMNPASM 5.12.4 -> U/V difference transform | Transform ID/version and level-pairing rule | AI contributor, drafted 2026-10-01; reviewer `pending` | `owner-confirmed 2026-10-02` — `H01-T-SHEAR-v1`; review pending |
@@ -383,7 +385,7 @@ execution decision.
 | Transform ID | Arrow | Definition | Validity and no-imputation rule |
 |---|---|---|---|
 | `H01-T-OISST-D2M-v1` | `L-OI-03` | Per native 0.25° cell and calendar month (UTC), the arithmetic mean of the daily `sst` values. The monthly error diagnostic (`D-e1`) is the arithmetic mean of the daily `err` values | A cell-month is valid only if every day of the month is present and no day shows ice (`D1`). Otherwise the cell-month is invalid and is never filled, interpolated, or partially averaged. OISST is an analysed field with values everywhere over open water, so a complete-month rule costs coverage only where ice or a missing file occurs, and it adds no tunable day-count threshold |
-| `H01-T-SHEAR-v1` | `L-E5-03`, `L-M2-02` | Per native cell-month, on the provider-delivered grid: ΔU = U200 − U850 and ΔV = V200 − V850, both levels taken from the same monthly-mean record. The secondary magnitude diagnostic \|Δ\| = √(ΔU² + ΔV²) is computed per cell-month, before the basin summary | No vertical interpolation, regridding, or level substitution. A cell-month is invalid if either level of either component is missing or a fill value. MERRA-2 marks below-ground points as fill `1e15`. ERA5 extrapolates below-ground values instead of masking them, so the ERA5 source-support row must declare its own below-ground rule before execution. The component differences are the primary diagnostics; the magnitude never replaces them |
+| `H01-T-SHEAR-v1` | `L-E5-03`, `L-M2-02` | Per native cell-month, on the provider-delivered grid: ΔU = U200 − U850 and ΔV = V200 − V850, both levels taken from the same monthly-mean record. The secondary magnitude diagnostic \|Δ\| = √(ΔU² + ΔV²) is computed per cell-month, before the basin summary | No vertical interpolation, regridding, or level substitution. A cell-month is invalid if either level of either component is missing or a fill value. MERRA-2 marks below-ground points as fill `1e15`. ERA5 extrapolates below-ground values instead of masking them, so both reanalysis paths apply the 1000 m elevation guard recorded in section 3 on 2026-10-03. The component differences are the primary diagnostics; the magnitude never replaces them |
 
 The same `H01-T-SHEAR-v1` definition is applied separately to each reanalysis
 on its own native grid. The two paths are never combined or regridded to each
@@ -401,8 +403,10 @@ exact manifest values are supplied, independently reviewed, and accepted.
   Scaffolded 2026-08-22 below with the owner-recorded values carried in. Basin
   names, geometry, CRS, ocean-mask semantics, sea-ice/error rule, and operator
   order were selected on 2026-10-01 by owner delegation (see below), and the
-  divides passed a coastline check on 2026-10-02. The source-support rows, the
-  membership partial-cell rule, the ledger digest, and independent review remain.
+  divides passed a coastline check on 2026-10-02. The source-support rows and
+  membership rules were recorded on 2026-10-03 by delegation. The *to verify*
+  provider details, the frozen static water sets and the ledger digest, and
+  independent review remain.
 - [ ] Exact development chronology, outer holdouts, inner split, purge/embargo,
   climate-regime treatment, and effective-block threshold are fixed. The owner
   selected these on 2026-09-22 from the documentation-only
@@ -589,6 +593,89 @@ The draft also had three other defects:
 
 The geometry above corrects each of these.
 
+### Source-support rows and membership rules (2026-10-03)
+
+On 2026-10-03 the owner delegated the remaining non-owner-only ledger
+decisions to the AI contributor ("TheOnlyMuffinBot refers to AI so use your
+best judgement"):
+- the ERA5 below-ground rule;
+- the source-support rows;
+- the membership partial-cell rule.
+
+They are recorded here as decisions by delegation. Accountability stays with
+the owner, and the independent review is still required. Provider facts are
+from the 2026-10-01 documentary evidence in section 2. Items marked
+*to verify* must be confirmed against the provider documentation, or the first
+authorized asset listing, before execution.
+
+#### Source-support rows
+
+| Field | `oisst-daily` | `era5-monthly-200/850` | `merra2-monthly-200/850` |
+|---|---|---|---|
+| Native grid | 0.25° regular latitude/longitude, cell centres offset by 0.125°; longitudes 0--360 | 0.25° regular latitude/longitude delivered by the CDS, interpolated by the provider from TL639; centres on whole quarter degrees; longitudes 0--360 | 0.5° latitude × 0.625° longitude (361 × 576); centres from −180°; longitudes −180 to 180 |
+| Time and calendar | Daily analyses, Gregorian calendar, aggregated to UTC calendar months by `H01-T-OISST-D2M-v1` | Monthly mean of hourly analyses 00--23 UTC (`monthly_averaged_reanalysis`); final ERA5 `expver` `0001` only | Monthly mean of instantaneous fields (`instM`); whether all eight 3-hourly times are averaged is *to verify* |
+| Variables and units | `sst` (°C); `err` (°C standard deviation); `ice` (concentration fraction) | `u`, `v` (m s⁻¹) at 200 and 850 hPa | `U`, `V` (m s⁻¹) at `lev` 200 and 850 hPa (levels 23 and 7) |
+| Vertical pairing | Surface only | Both levels from the same monthly-mean record; standard archived pressure levels; no vertical interpolation by H01 | Both levels from the same monthly file; no vertical interpolation by H01 |
+| Missing and quality semantics | Land is undefined. Ice-affected values are proxies, excluded by `D1`. `err` is a diagnostic only (`D-e1`). Fill and scale attributes are read from the files (*to verify*) | **No fill below ground: ERA5 extrapolates.** Handled by the elevation guard below | Below-ground points are fill `1e15`; any fill makes the cell-month invalid. Version-401 reprocessed months are accepted as the current record |
+| Static water definition | A cell is water if `sst` is defined on at least one day of 1982-01-01 -- 2024-12-31. This comes from the data assets themselves, so no extra file is needed | A cell is water if the invariant `land_sea_mask` < 0.5 | A cell is water if the invariant `FROCEAN` ≥ 0.5 (collection `M2C0NXASM`, *to verify*) |
+| Additional static asset | None | Invariant `land_sea_mask` and surface `geopotential` from the ERA5 single-levels product | `FROCEAN` and `PHIS` from the MERRA-2 constants collection |
+| Coverage period | 1981-09 onward; H01 uses 1982-01-01 -- 2024-12-31 | 1940 onward; H01 uses 1982-01 -- 2024-12 | 1980 onward; H01 uses 1982-01 -- 2024-12 |
+
+The two reanalysis static assets add to the asset lists in owner-only item 2,
+the exact terms rows. They are invariant fields from the same providers under
+the same terms, and they carry no time dimension.
+
+#### Membership, weight, and denominator rules
+
+1. **Cell footprint.** Each cell is the rectangle extending half a grid
+   spacing either side of its centre. Longitudes are converted to
+   `[-180, 180)`. A footprint straddling ±180° is split into two rectangles
+   before any intersection.
+2. **Elevation guard (reanalysis paths).** A cell is excluded from the
+   static water set if its surface height exceeds 1000 m. That is surface
+   geopotential `z` for ERA5, or `PHIS` for MERRA-2, divided by
+   g₀ = 9.80665 m s⁻². The 850 hPa surface lies near 1200--1600 m in monthly
+   means across the basins (standard atmosphere about 1460 m), so the guard
+   keeps a margin of roughly 200 m or more. It is applied to
+   both reanalyses so that the two paths use the same rule. Over open ocean it
+   removes nothing. It exists for coastal cells near steep terrain, where ERA5
+   would otherwise contribute extrapolated below-ground winds. MERRA-2 fill
+   values remain invalid in addition.
+3. **Inland and isolated water.** Within each basin polygon, a path's water
+   cells are grouped into 8-connected components. A component whose
+   polygon-intersected area is below 100 000 km² is dropped. This excludes
+   inland lakes inside the basin polygons, the largest being Lake Victoria at
+   about 69 000 km², along with any small water body a coarse mask cuts off
+   from the sea. Each basin's main ocean component is millions of square
+   kilometres, so the threshold cannot remove it.
+   Dropped components are listed per path and basin in the support record.
+4. **Baseline weight.** For a water cell, the weight is the analytic
+   spherical area of its footprint intersected with the basin polygon; for any
+   other cell it is zero. Every positive overlap counts in proportion to its
+   area, so there is no minimum-overlap threshold.
+5. **Crosswalk variants.**
+   - Centroid: full footprint area if the cell centre lies inside the polygon.
+   - Full containment: full footprint area if the whole footprint lies inside
+     the polygon.
+
+   Both use the same water set as the baseline.
+6. **Validity and denominator.**
+   - The coverage fraction for a basin × path × month is the summed weight of
+     valid cells divided by the summed weight of all static water cells.
+   - Below 0.90, the stratum abstains (`P7`).
+   - An invalid cell (ice under `D1`, a fill value, or an incomplete month
+     under `H01-T-OISST-D2M-v1`) stays in the denominator and leaves the
+     numerator. It is never zero-filled or imputed.
+7. **Stability.** The static water sets, components, and weights are computed
+   once per path and frozen with the ledger digest. They are identical across
+   outer folds.
+
+Because the ERA5 below-ground rule is now the elevation guard, the
+`L-E5-03` gap noted on 2026-10-01 is closed, pending review. The C3 cross-path
+diagnostic still reports the valid-area spread between paths. Most of it now
+traces to the three paths' different grids and water definitions, which is
+why the spread is reported for every stratum.
+
 ### Basin x ocean-mask/crosswalk ledger — scaffold
 
 Structured from the required ledger fields in the
@@ -604,10 +691,10 @@ the selected `A1` and `C3` options add no provenance/terms review.
 | Basin identity and role | `NA`, `ENP`, `WNP`, `NI`, `SI`, `SP`, `SA`, `MED`; reporting stratum and candidate whole-basin holdout roles only; `SEP` named unsupported (selected 2026-10-01) | None beyond review. Boundary authority is the repository-declared table above, never a source product or TC record |
 | Season definition | UTC `DJF`, `MAM`, `JJA`, `SON`; fixed before evaluation; no data-driven grouping | Record hemisphere/calendar convention explicitly per basin |
 | Geometry reference | Repository-declared WGS84 polygons (`A1`), EPSG:4326, `[-180, 180)` with antimeridian splits, 40° cap (MED to 46°N), selected 2026-10-01; no external product, so no terms review | The immutable vertex table and its digest at the first complete ledger version. The divides passed the 2026-10-02 coastline check |
-| Ocean-mask identity and role | `C3`: each path's native validity and land-sea semantics; no external mask; cross-path valid-area spread reported per basin × month (selected 2026-10-01) | The exact native land-sea and validity fields per path, cited in the source-support rows |
-| Source-support identity | One row required per candidate path (OISST daily; ERA5 monthly 200/850 hPa; MERRA-2 monthly 200/850 hPa); source-native support only, no regridding, imputation, or pooling | Native coordinates, calendar, vertical-level pairing, units, missing/quality semantics, and coverage period per path |
-| Membership rule | Fractional-overlap baseline | Partial-cell threshold, antimeridian handling, and invalid-cell behavior. Fixed across an outer-fold comparison unless predeclared |
-| Weight and denominator rule | Area/coverage weighting on a valid-area denominator; missing, sea-ice, and outside-support values are never replaced with zero | Exact weight definition per basin x mask x path, using the analytic spherical cell area selected 2026-10-01 |
+| Ocean-mask identity and role | `C3`: each path's native water definition (OISST defined `sst`, ERA5 `land_sea_mask` < 0.5, MERRA-2 `FROCEAN` ≥ 0.5); no external mask; cross-path valid-area spread reported per basin × month (selected 2026-10-01; definitions recorded 2026-10-03) | Confirm the *to verify* items in the source-support rows |
+| Source-support identity | Three rows (`oisst-daily`, `era5-monthly-200/850`, `merra2-monthly-200/850`) recorded 2026-10-03 by delegation; source-native support only, no regridding, imputation, or pooling | Confirm the *to verify* items, and the two reanalysis static assets in the terms rows |
+| Membership rule | Fractional-overlap baseline: weight = spherical area of footprint ∩ polygon for static water cells, no minimum-overlap threshold, antimeridian footprints split, inland and isolated water components under 100 000 km² dropped; centroid and full-containment variants on the same water set (recorded 2026-10-03 by delegation) | None beyond review; fixed across outer folds |
+| Weight and denominator rule | Coverage = valid weight / static water weight per basin × path × month; invalid cells stay in the denominator and are never zero-filled; reanalysis elevation guard of 1000 m (recorded 2026-10-03 by delegation) | Compute and freeze the static water sets and weights with the ledger digest |
 | Sea-ice and error rule | `D1` any-ice-any-day cell-month exclusion; `D-e1` error field recorded as a diagnostic only; production eras listed as a stated limitation with no adjustment (selected 2026-10-01) | Cite the OISST ice and error field definitions and the era structure (`L-OI-01`); unreviewed handling blocks execution |
 | Coverage diagnostic | 90% valid fractional-ocean-area threshold per region x source path x month; a stratum below threshold is abstained, never pooled or imputed | Month-level valid area/count, weighted coverage fraction, and excluded-support reason fields |
 | Operator order | Design-lock steps 1-7 adopted unchanged; transforms fitted after the basin-month summary (`E-a`) (selected 2026-10-01) | None beyond review; any reordering is a manifest revision |

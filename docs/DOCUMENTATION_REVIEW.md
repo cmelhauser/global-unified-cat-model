@@ -178,9 +178,10 @@ historical green CI is not evidence for a newer SHA.
   OISST/ERA5/MERRA-2 asset lists, vintage state, and attribution. The
   basin/ocean-mask selection (owner choice 3) was recorded on 2026-10-01, and
   its divides passed a coastline check on 2026-10-02.
-- The completed ledger: source-support rows, the membership partial-cell rule,
-  and the ledger digest. The sea-ice/error rule and the operator order were
-  selected on 2026-10-01.
+- The completed ledger: the frozen static water sets and the ledger digest.
+  The sea-ice/error rule and the operator order were selected on 2026-10-01,
+  and the source-support rows and membership rules were recorded on
+  2026-10-03.
 - Resolution of all 11 lineage-DAG arrows, each `unresolved` at review time.
   *Update 2026-10-01:* evidence was drafted for six; all eleven still await
   review.

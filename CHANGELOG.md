@@ -36,6 +36,21 @@ authorizes execution.
   land (v5.1.1, held outside the repository), after one vertex was added to
   each divide. The 2026-10-01 vertices had crossed about 0.005° of the Bay of
   Panama and about 0.1° of Bandon Bay.
+- Recorded the H01 source-support rows and membership rules in manifest
+  section 3 (2026-10-03). The owner delegated these non-owner-only ledger
+  decisions to the AI contributor. They comprise:
+  - per-path native grids, calendars, variables, and missing semantics;
+  - static water definitions: OISST defined `sst`, ERA5 `land_sea_mask` <
+    0.5, MERRA-2 `FROCEAN` ≥ 0.5;
+  - a 1000 m surface-height guard for both reanalyses, which closes the ERA5
+    below-ground-extrapolation gap;
+  - removal of inland or isolated water components under 100 000 km² inside
+    basin polygons (Lake Victoria is about 69 000 km²);
+  - fractional-overlap weights with antimeridian splitting and an
+    invalid-in-denominator coverage rule.
+
+  The two reanalysis static-field assets join the owner's terms-row asset
+  lists. These records await independent review.
 
 ## [0.1.2] - 2026-10-01
 

@@ -47,7 +47,7 @@ documentation but must not perform the action itself.
 | # | Item | Blocks |
 |---|------|--------|
 | 1 | Create the Earthdata Login and record the Decision 0011 account/terms evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | H01 execution manifest completion |
-| 2 | Resolve the exact OISST/ERA5/MERRA-2 terms rows: asset lists, vintage state, and attribution (checksum values follow an authorized request) | H01 execution manifest completion |
+| 2 | Resolve the exact OISST/ERA5/MERRA-2 terms rows: asset lists (including the ERA5 and MERRA-2 static land-sea and surface-height fields added 2026-10-03), vintage state, and attribution (checksum values follow an authorized request) | H01 execution manifest completion |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 

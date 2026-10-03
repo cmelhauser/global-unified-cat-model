@@ -84,7 +84,9 @@ AI agent:
 1. Create the Earthdata Login and record the Decision 0011 account/terms
    evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md).
 2. Resolve the exact OISST/ERA5/MERRA-2 terms rows (asset lists, vintage
-   state, attribution); checksum values follow an authorized request.
+   state, attribution). The asset lists include the ERA5 and MERRA-2 static
+   land-sea and surface-height fields added on 2026-10-03. Checksum values
+   follow an authorized request.
 
 Settled 2026-09-15: release `v0.1.0` (see [release process](docs/RELEASE_PROCESS.md));
 SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer
