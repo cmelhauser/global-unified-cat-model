@@ -5,7 +5,8 @@ complete or owner-approved. Decision 0011 permits only the owner's Earthdata
 account/terms review; no provider data access, retrieval, or analysis is
 authorized
 Date: 2026-08-10
-Last revised: 2026-10-03 — source-support rows, membership and weight rules,
+Last revised: 2026-10-03 — draft terms rows for all three sources (section 1;
+owner fields open; MERRA-2 storage conflict flagged); source-support rows, membership and weight rules,
 and the reanalysis elevation guard recorded by delegation (section 3).
 2026-10-02 — owner confirmed the seed scope, transform IDs, and
 `dependent` verdict; coastline check of the divides completed, adding one
@@ -75,6 +76,53 @@ reproducibility, and resource fields in this manifest before H01 can execute.
 | OISST v2.1 SST context/diagnostic | NOAA/NCEI *NOAA 0.25-degree Daily OISST, Version 2.1* (DOI `10.25921/RE9P-PT57`); intended future scope is global daily `sst`, error, and sea-ice fields for 1982-01-01 through 2024-12-31, retained in provider-native NetCDF only. Exact assets, production branch, listing rule, and identifiers remain required. See the [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md). | Frozen H01 study period only; exact v2.1/v2.1a/v2.1b applicability, official page snapshot, asset listing, and checksum/as-of rule remain required. | Official [metadata/use constraints](https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc%3AC01606/html) and [CDR use agreement](https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Sea_Surface_Temperature_Optimum_Interpolation/UseAgreement_01B-09.pdf) reviewed by owner 2026-08-11; exact attribution record remains required. | Owner decision 2026-08-11: H01-only use, private five-year retention, no redistribution, and required attribution. Exact asset/retention record remains required. | Christopher Melhauser. | Terms intent recorded; exact asset, production-state, attribution, retention evidence, and access record unresolved. |
 | ERA5 final reference context | CDS `reanalysis-era5-pressure-levels-monthly-means` (DOI `10.24381/cds.6860a573`); intended future scope is global final monthly `u_component_of_wind`/`v_component_of_wind` at 200/850 hPa for 1982-01 through 2024-12, retained in provider-native GRIB only. Exact final-monthly request/payload and response assets remain required. See the [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md). | Final-only design rule; record exact final/ERA5T/`expver` evidence, CDS page snapshot, as-of cutoff, request payload, and checksums before execution. | Official [dataset](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels-monthly-means) and [CDS Terms of Use](https://cds.climate.copernicus.eu/disclaimer-privacy) reviewed by owner 2026-08-11; exact current licence/attribution artifact remains required. | Owner decision 2026-08-11: H01-only use under the reviewed current terms, private five-year retention, no redistribution, and required attribution. | Christopher Melhauser, existing CDS account. | Terms intent and named holder recorded; exact licence/attribution evidence, final-vintage rule, request, response, checksum, and retention record unresolved. |
 | MERRA-2 structural sensitivity | NASA GES DISC `M2IMNPASM_5.12.4`, *MERRA-2 instM_3d_asm_Np*, Version 5.12.4 (DOI `10.5067/2E096JV59PK7`); intended future scope is global monthly `U`/`V` at 200/850 hPa for 1982-01 through 2024-12, retained in provider-native NetCDF only. Exact assets/file semantics/reprocessing state remain required. See the [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md). | Frozen H01 study period only; record collection/file-specification snapshot, reprocessing/service-change status, filename/date-stream rule, and checksums before execution. | Official [collection](https://disc.gsfc.nasa.gov/datasets/M2IMNPASM_5.12.4/summary), [NASA data-use policy](https://www.earthdata.nasa.gov/engage/open-data-services-software/data-use-policy), and [Earthdata Login documentation](https://urs.earthdata.nasa.gov/documentation/what_do_i_need_to_know) reviewed 2026-08-10; collection-specific terms, attribution, and account record remain required. | `unresolved` — retain the structural-sensitivity role. Accepted [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) permits Christopher Melhauser's account/terms review only; it does not determine use, retention, or distribution. | Christopher Melhauser; Earthdata account not yet created. | Account/terms, exact file/reprocessing, permitted use, retention, and access decision unresolved. |
+
+### Draft terms rows (2026-10-03)
+
+Drafted by the AI contributor on 2026-10-03, at the owner's request, from
+public documentation pages read that day. No login, request, API call,
+directory listing, or data file was used. Every **`<OWNER: …>`** field needs
+Christopher Melhauser's own entry or confirmation. *To verify* marks a detail
+not stated on an official page. Checksums, response identifiers, and access
+dates follow an authorized request and are not drafted. Nothing here changes
+the table above until the owner confirms it.
+
+#### OISST v2.1
+
+| Field | Draft |
+|---|---|
+| Collection | NOAA 0.25-degree Daily OISST, Version 2.1, NCEI, DOI `10.25921/RE9P-PT57` |
+| Asset rule | Final daily files named `oisst-avhrr-v02r01.YYYYMMDD.nc`, as stated in the NCEI ISO metadata, for every day 1982-01-01 -- 2024-12-31: 15 706 files. A file without exactly that final name is rejected. The preliminary-file name is *to verify*; it is never accepted |
+| Branch applicability | Sep 1981 -- Dec 2015: SST identical to v2.0, converted to NetCDF 4. v2.1 from 2016-01; v2.1a ACSPO satellite input from 2021-10-01 (2021-11 per Huang et al. 2023); v2.1b monthly ship bias from 2023-04-01. All are served under one DOI. **`<OWNER: accept v2.1, v2.1a, and v2.1b as one H01 product line, or revise>`** |
+| Vintage and as-of rule | Final only. Final files appear about two weeks after the day, so every H01 day has been final since about mid-January 2025. Record the retrieval date and per-file SHA-256 at request time |
+| Terms | The NCEI ISO metadata states no named licence. It refers to the CDR Use Agreement ("no restrictions are placed upon their use"; US Open Data Policy M-13-13) and a liability disclaimer. The Use Agreement PDF dates from the v2 era (old DOI `10.7289/V5SQ8XB5`) but is still the one linked from the CDR page. Reviewed by the owner 2026-08-11. **`<OWNER: confirm that the linked Use Agreement still applies to v2.1; date>`** |
+| Attribution | Dataset: "Huang, Boyin; Liu, Chunying; Banzon, Viva F.; Freeman, Eric; Graham, Garrett; Hankins, William; Smith, Thomas M.; Zhang, Huai-Min. (2020): NOAA 0.25-degree Daily Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1. [subset]. NOAA National Centers for Environmental Information. https://doi.org/10.25921/RE9P-PT57. Accessed [date]." Papers: Huang et al., J. Climate 34, 2923--2939, doi:10.1175/JCLI-D-20-0166.1. NCEI prints the year as 2020; the journal volume is 2021, so cite 2021. Also Reynolds et al. 2007, J. Climate 20, 5473--5496. **`<OWNER: confirm wording>`** |
+| Use, retention, distribution | Recorded 2026-08-11: H01-only use, private five-year retention, no redistribution, attribution required. That is stricter than the Use Agreement requires |
+
+#### ERA5
+
+| Field | Draft |
+|---|---|
+| Collections | `reanalysis-era5-pressure-levels-monthly-means`, DOI `10.24381/cds.6860a573`, for winds. `reanalysis-era5-single-levels-monthly-means`, DOI `10.24381/cds.f17050d7`, for the invariant `land_sea_mask` and surface `geopotential` |
+| Request payload 1 (winds), not submitted | `product_type: monthly_averaged_reanalysis`; `variable: [u_component_of_wind, v_component_of_wind]`; `pressure_level: [200, 850]`; `year: 1982..2024`; `month: 01..12`; `time: 00:00`; `data_format: grib`; no `area` or `grid` key, so the provider's global 0.25° grid. 516 months × 4 fields, roughly 4 GB as GRIB (estimate) |
+| Request payload 2 (static fields), not submitted | `product_type: monthly_averaged_reanalysis`; `variable: [land_sea_mask, geopotential]`; `year: 1982`; `month: 01`; `time: 00:00`; `data_format: grib`. Both fields are documented as time-invariant, so one month suffices |
+| Vintage and as-of rule | Every field must carry `expver` `0001` (final ERA5); any `0005` (ERA5T) field is rejected and re-requested. ERA5T is replaced 2--3 months after each month, so 2024-12 has been final since about March 2025. The CDS serves ERA5, not ERA5.1, for 2000--2006 |
+| Terms | The CDS dataset pages state a **CC-BY 4.0** licence (CDS id `cc-by`, revision 1). This differs from the "CDS Terms of Use" link the owner reviewed 2026-08-11. **`<OWNER: confirm the licence shown as accepted in your CDS profile, and its acceptance date>`** |
+| Attribution | Required: "Generated using or contains modified Copernicus Climate Change Service information [year]. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains." Data citations: Hersbach, H., Bell, B., Berrisford, P., Biavati, G., Horányi, A., Muñoz Sabater, J., Nicolas, J., Peubey, C., Radu, R., Rozum, I., Schepers, D., Simmons, A., Soci, C., Dee, D., Thépaut, J-N. (2023), for both datasets with the DOIs above, (Accessed on [date]). Paper: Hersbach et al. 2020, QJRMS, doi:10.1002/qj.3803 |
+| Named holder | Christopher Melhauser, existing CDS account (recorded 2026-08-11) |
+| Use, retention, distribution | Recorded 2026-08-11: H01-only use, private five-year retention, no redistribution, attribution required. That is stricter than CC-BY 4.0 requires, so it is compatible |
+
+#### MERRA-2
+
+| Field | Draft |
+|---|---|
+| Collections | `M2IMNPASM` 5.12.4, `instM_3d_asm_Np`, DOI `10.5067/2E096JV59PK7`, for winds. `M2C0NXASM` 5.12.4, `const_2d_asm_Nx`, DOI `10.5067/ME5QX6Q5IGGU`, for `FROCEAN` and `PHIS`. Both from GES DISC |
+| Asset rule | 516 monthly granules `MERRA2_<SVv>.instM_3d_asm_Np.YYYYMM.nc4` for 1982-01 -- 2024-12. `SVv` is `100` (1982--1991), `200` (1992--2000), `300` (2001--2010), or `400` (2011--2024). It is `401` for the reprocessed months 2019-04, 2020-09, and 2021-06 -- 2021-09, which are accepted as the current record. Plus the single time-invariant `M2C0NXASM` file, whose exact filename is *to verify* |
+| **Storage conflict** | Each full `M2IMNPASM` granule is about 1.2 GB (GES DISC), so 516 granules come to roughly 620 GB. That exceeds the recorded 250 GiB H01 storage envelope. Options: a provider-side subset to `U` and `V` at 200 and 850 hPa only, roughly 3 MB a month and about 2 GB in total, but then the retained asset is a provider-generated subset rather than the archived granule; or raising the envelope. **`<OWNER: choose subset or envelope change>`**. The reviewer must also confirm that a provider subset still counts as "provider-native NetCDF" |
+| Vintage and as-of rule | Accept the highest available `SVv` per month at request time; record which months are `401`. Record the reprocessing-records PDF date (2026-04-23 at drafting) as the as-of state |
+| Terms | GES DISC citation guidelines: data are "available free to the user community"; cite the data set; the GES DISC would appreciate a copy of publications. The NASA ESDS data-use policy page was unavailable to the drafter (*to verify*). **`<OWNER: Decision 0011 Earthdata evidence — account-holder name, creation date, terms URL and version, acceptance date, stated restrictions>`**. Accessing the collection also requires approving the "NASA GESDISC DATA ARCHIVE" application; that is a data-access step and is not done until execution approval |
+| Attribution | "Global Modeling and Assimilation Office (GMAO) (2015), MERRA-2 instM_3d_asm_Np: 3d,Monthly mean,Instantaneous,Pressure-Level,Assimilation,Assimilated Meteorological Fields V5.12.4, Greenbelt, MD, USA, Goddard Earth Sciences Data and Information Services Center (GES DISC), Accessed: [date], 10.5067/2E096JV59PK7". The same form applies for `const_2d_asm_Nx: 2d, constants V5.12.4`, DOI `10.5067/ME5QX6Q5IGGU`. Paper: Gelaro et al. 2017, J. Climate 30, 5419--5454 |
+| Use, retention, distribution | **`<OWNER: decide; the intent is H01-only use, private five-year retention, no redistribution, attribution required>`** |
 
 ## 2. Provenance and lineage
 

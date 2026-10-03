@@ -51,6 +51,19 @@ authorizes execution.
 
   The two reanalysis static-field assets join the owner's terms-row asset
   lists. These records await independent review.
+- Drafted the OISST, ERA5, and MERRA-2 terms rows in manifest section 1 from
+  public documentation, with owner-only fields marked. The drafts cover:
+  - asset rules: 15 706 final OISST daily files; 516 MERRA-2 monthly
+    granules with `401` reprocessed months;
+  - unsubmitted ERA5 request payloads;
+  - final-vintage rules;
+  - licence evidence: CC-BY 4.0 on the CDS pages, and the NCEI CDR Use
+    Agreement;
+  - verbatim citations.
+
+  They flag that 516 full MERRA-2 granules (about 620 GB) exceed the recorded
+  250 GiB storage envelope; the owner must choose a provider-side subset or an
+  envelope change.
 
 ## [0.1.2] - 2026-10-01
 
