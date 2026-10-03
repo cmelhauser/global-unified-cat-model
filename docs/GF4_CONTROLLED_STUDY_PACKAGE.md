@@ -173,8 +173,8 @@ validation, or a production input.
    review. The owner recorded H01-only OISST/ERA5 terms and retention decisions
    on 2026-08-11, the statistical pre-registration on 2026-09-22, and the
    basin/ocean-mask selection (by delegation) on 2026-10-01, and the terms rows
-   on 2026-10-03. Two owner-only items remain: the Decision 0011 evidence, and
-   re-securing the WD retention volume.
+   on 2026-10-03, when the WD retention volume was also re-verified. One
+   owner-only item remains: the Decision 0011 evidence.
 4. Complete and obtain an explicit accept, revise, or decline decision for the
    [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md); do not infer that
    the accepted design approves terms, source access, retrieval, or outputs.

@@ -7,8 +7,8 @@ authorized
 Date: 2026-08-10
 Last revised: 2026-10-03 — terms rows drafted and the owner's entries
 recorded (section 1; Earthdata terms details still open); storage cap raised to
-1 TB on the WD drive, and the retention box reopened after a failed re-check
-(section 4); source-support rows, membership and weight rules,
+1 TB on the WD drive; retention re-check failed, then passed after the owner
+re-secured the volume (section 4); source-support rows, membership and weight rules,
 and the reanalysis elevation guard recorded by delegation (section 3).
 2026-10-02 — owner confirmed the seed scope, transform IDs, and
 `dependent` verdict; coastline check of the divides completed, adding one
@@ -785,7 +785,7 @@ complete the checks below.
   2026-09-22 resampling selection makes an execution seed scope mandatory and
   it is not yet recorded; request payloads, asset checksums, and output hashes cannot exist
   until an authorized request occurs.
-- [ ] Owner-approved raw and derived retention locations outside Git, access
+- [x] Owner-approved raw and derived retention locations outside Git, access
   controls, deletion schedule, and no-credential repository policy are set.
   Verified 2026-08-22: `/Volumes/WD/gucm-h01/` existed and was empty; the
   volume reported `FileVault: Yes` and `Owners: Enabled`; the directory was
@@ -796,8 +796,12 @@ complete the checks below.
   **Re-check 2026-10-03 failed; box reopened.** The volume now reports
   `FileVault: No` and `Owners: Disabled`, `/Volumes/WD/gucm-h01/` does not
   exist, and the volume holds about 1 MB, which suggests it was reformatted.
-  The owner must re-enable encryption and ownership, recreate the directory
-  with mode `700`, and have it re-verified before any data action.
+  The owner then re-enabled encryption and ownership and recreated the
+  directory. **Re-verified 2026-10-03 (about 19:55 UTC, read-only, by the AI
+  contributor):** the volume reports `FileVault: Yes` and `Owners: Enabled`.
+  `/Volumes/WD/gucm-h01/` exists and is empty, mode `700`, owner
+  `melhauserc:staff`, with 2.0 TB free. The volume root stays `root:wheel`.
+  Re-confirm at execution time.
 - [ ] Chunk/tile dimensions, peak memory, intermediate footprint,
   interruption/resume, and cleanup policy are bounded.
 - [x] A synthetic sparse-safety rehearsal passed without a dense global cube:

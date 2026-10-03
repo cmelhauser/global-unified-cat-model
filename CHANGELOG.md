@@ -75,8 +75,11 @@ authorizes execution.
   The owner chose to keep full MERRA-2 granules on the WD drive, so the
   storage cap rises from 250 GiB to 1 TB. A 2026-10-03 re-check found the WD
   volume unencrypted, with ownership disabled and the H01 directory missing.
-  The retention box is reopened, and re-securing the volume is now an
-  owner-only item.
+  The retention box was reopened. The owner then re-enabled encryption and
+  ownership and recreated `/Volumes/WD/gucm-h01/`. A read-only re-verification
+  the same day passed (`FileVault: Yes`, `Owners: Enabled`, empty, mode `700`,
+  `melhauserc:staff`), so the box is checked again. One owner-only item
+  remains: the Decision 0011 terms details.
 
 ## [0.1.2] - 2026-10-01
 
