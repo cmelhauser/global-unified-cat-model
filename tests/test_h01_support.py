@@ -59,12 +59,31 @@ def test_oisst_water_mask_rejects_non_boolean_or_non_2d(flags: np.ndarray) -> No
         oisst_water_mask(flags)
 
 
+def test_oisst_water_mask_treats_masked_flags_as_not_water() -> None:
+    flags = np.ma.masked_array(
+        [[True, True], [False, True]], mask=np.array([[1, 0], [0, 0]], dtype=bool)
+    )
+    mask = oisst_water_mask(flags)
+    np.testing.assert_array_equal(mask, [[False, True], [False, True]])
+    assert type(mask) is np.ndarray and mask.dtype == np.bool_
+    fully = np.ma.masked_array(np.ones((2, 2), dtype=bool), mask=np.ones((2, 2), dtype=bool))
+    assert not oisst_water_mask(fully).any()
+    with pytest.raises(ValueError, match="2-D boolean"):
+        oisst_water_mask(
+            np.ma.masked_array(np.ones((2, 2)), mask=np.array([[1, 0], [0, 0]], dtype=bool))
+        )
+
+
 def test_accumulator_ors_finite_days() -> None:
     acc = OisstWaterAccumulator((2, 3))
     assert acc.n_days == 0
     acc.add_day(np.array([[1.0, np.nan, np.nan], [np.nan, np.nan, np.inf]]))
     acc.add_day(np.array([[np.nan, -1.8, np.nan], [np.nan, np.nan, -np.inf]]))
-    acc.add_day(np.ma.masked_array([[0.0, 0.0, 9.0], [0.0, 0.0, 0.0]], mask=[[1, 1, 0], [1, 1, 1]]))
+    acc.add_day(
+        np.ma.masked_array(
+            [[0.0, 0.0, 9.0], [0.0, 0.0, 0.0]], mask=np.array([[1, 1, 0], [1, 1, 1]], dtype=bool)
+        )
+    )
     assert acc.n_days == 3
     expected = np.array([[True, True, True], [False, False, False]])
     mask = acc.mask()
@@ -117,7 +136,9 @@ def test_era5_boundaries_are_exact() -> None:
 
 
 def test_era5_missing_values_are_not_water() -> None:
-    lsm = np.ma.masked_array([[np.nan, 0.0, 0.0, -np.inf, 0.0]], mask=[[0, 0, 0, 0, 1]])
+    lsm = np.ma.masked_array(
+        [[np.nan, 0.0, 0.0, -np.inf, 0.0]], mask=np.array([[0, 0, 0, 0, 1]], dtype=bool)
+    )
     z = np.array([[0.0, np.nan, -np.inf, 0.0, 0.0]])
     np.testing.assert_array_equal(era5_water_mask(lsm, z), [[False] * 5])
 
@@ -136,7 +157,9 @@ def test_merra2_boundaries_are_exact() -> None:
 
 def test_merra2_missing_values_are_not_water() -> None:
     frocean = np.array([[np.nan, 1.0, 1.0, np.inf, 1.0]])
-    phis = np.ma.masked_array([[0.0, np.nan, np.inf, 0.0, 0.0]], mask=[[0, 0, 0, 0, 1]])
+    phis = np.ma.masked_array(
+        [[0.0, np.nan, np.inf, 0.0, 0.0]], mask=np.array([[0, 0, 0, 0, 1]], dtype=bool)
+    )
     np.testing.assert_array_equal(merra2_water_mask(frocean, phis), [[False] * 5])
 
 

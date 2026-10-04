@@ -45,9 +45,10 @@ def oisst_water_mask(sst_defined_any_day: ArrayLike) -> BoolArray:
     """OISST static water set: ``sst`` finite on at least one study-period day.
 
     Takes the per-cell "defined on any day" flags (2-D boolean) and returns a
-    copy; build them while streaming days with :class:`OisstWaterAccumulator`.
+    copy; masked flags are not water. Build the flags while streaming days with
+    :class:`OisstWaterAccumulator`.
     """
-    defined = np.asarray(sst_defined_any_day)
+    defined = np.asarray(np.ma.filled(sst_defined_any_day, False))
     if defined.dtype != np.bool_ or defined.ndim != 2:
         raise ValueError("sst_defined_any_day must be a 2-D boolean array")
     return defined.copy()

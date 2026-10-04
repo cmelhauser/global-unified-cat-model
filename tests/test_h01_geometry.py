@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import dataclasses
+import functools
 import math
 import time
 from itertools import pairwise
@@ -10,6 +11,7 @@ from itertools import pairwise
 import numpy as np
 import pytest
 import shapely
+from scipy.integrate import quad
 from shapely.geometry import GeometryCollection, LineString, MultiPolygon, Point, Polygon, box
 
 from scripts._config import EARTH_RADIUS_M
@@ -22,18 +24,40 @@ from scripts.h01.geometry import (
     basin_weights,
     cell_area_m2,
     cell_footprint,
+    centre_in_basin,
     normalize_longitude,
     spherical_area_m2,
+    wgs84_area_m2,
 )
 
 R2 = EARTH_RADIUS_M**2
 SPHERE_M2 = 4.0 * math.pi * R2
 BASELINE, CENTROID, CONTAINMENT = config.CROSSWALK_VARIANTS
+SPHERICAL, WGS84 = geometry.AREA_MODELS
+# WGS84 (EPSG:7030) and its published authalic radius: NIMA TR8350.2, 3rd ed.,
+# "radius of sphere of equal area" R2 = 6 371 007.1809 m.
+WGS84_A2 = 6_378_137.0**2
+WGS84_E2 = (2.0 - 1.0 / 298.257223563) / 298.257223563
+WGS84_AUTHALIC_RADIUS_M = 6_371_007.1809
+ELLIPSOID_M2 = 4.0 * math.pi * WGS84_AUTHALIC_RADIUS_M**2
+CLOSED_TOL_DEG = 1e-9  # closure tolerance for centres on a boundary up to float rounding
 
 
 def _rect_m2(west: float, south: float, east: float, north: float) -> float:
     dsin = math.sin(math.radians(north)) - math.sin(math.radians(south))
     return R2 * math.radians(east - west) * dsin
+
+
+def _wgs84_density(phi: float) -> float:
+    """dA / (a^2 dlambda dphi) = M N cos(phi) / a^2 on the WGS84 ellipsoid."""
+    s = math.sin(phi)
+    return (1.0 - WGS84_E2) * math.cos(phi) / (1.0 - WGS84_E2 * s * s) ** 2
+
+
+def _wgs84_rect_m2(west: float, south: float, east: float, north: float) -> float:
+    """Ellipsoidal rectangle area by numerical quadrature (independent of the closed form)."""
+    band, _ = quad(_wgs84_density, math.radians(south), math.radians(north), epsabs=0, epsrel=1e-13)
+    return WGS84_A2 * math.radians(east - west) * band
 
 
 def _literal_ring_m2(coords: list[tuple[float, float]]) -> float:
@@ -59,6 +83,46 @@ def _offset_grid(lon0: float = -179.5, descending: bool = False) -> RegularGrid:
 def _integer_grid() -> RegularGrid:
     """Global 1-degree grid with centres on whole degrees incl. poles (ERA5-like)."""
     return RegularGrid.from_centers(np.arange(90.0, -90.5, -1.0), np.arange(0.0, 360.0, 1.0))
+
+
+# Provider-like global grids (source-support rows): native centres and order.
+PROVIDER_GRIDS = {
+    "oisst": (np.arange(-89.875, 90.0, 0.25), np.arange(0.125, 360.0, 0.25)),
+    "era5": (np.arange(90.0, -90.01, -0.25), np.arange(0.0, 360.0, 0.25)),
+    "merra2": (np.arange(-90.0, 90.01, 0.5), -180.0 + 0.625 * np.arange(576)),
+    "integer-1deg": (np.arange(90.0, -90.5, -1.0), np.arange(0.0, 360.0, 1.0)),
+}
+
+
+@functools.cache
+def _ownership(
+    name: str,
+) -> tuple[RegularGrid, dict[str, np.ndarray], dict[str, np.ndarray], np.ndarray]:
+    """Centroid owners and closed (to 1e-9 deg) membership of every centre, all water.
+
+    Returns the grid, per-basin centroid-owner masks, per-basin closed-membership
+    masks, and the mask of centres in the interior of the union of all basins.
+    """
+    grid = RegularGrid.from_centers(*PROVIDER_GRIDS[name])
+    water = _all_water(grid)
+    lat2, lon2 = np.meshgrid(grid.lats, normalize_longitude(grid.lons), indexing="ij")
+    band = (lat2 >= -41.0) & (lat2 <= 47.0)  # every basin lies in -40..46
+    points = shapely.points(lon2[band], lat2[band])
+    owners: dict[str, np.ndarray] = {}
+    closed: dict[str, np.ndarray] = {}
+    for basin in config.BASINS:
+        weights = basin_weights(grid, basin.basin_id, water, CENTROID)
+        owners[basin.basin_id] = np.zeros(grid.shape, dtype=bool)
+        owners[basin.basin_id][weights.rows, weights.cols] = True
+        closed[basin.basin_id] = np.zeros(grid.shape, dtype=bool)
+        geom = basin_geometry(basin.basin_id)
+        closed[basin.basin_id][band] = shapely.dwithin(geom, points, CLOSED_TOL_DEG)
+    union = shapely.union_all([basin_geometry(b.basin_id) for b in config.BASINS])
+    interior = np.zeros(grid.shape, dtype=bool)
+    interior[band] = shapely.contains(union, points) & ~shapely.dwithin(
+        union.boundary, points, CLOSED_TOL_DEG
+    )
+    return grid, owners, closed, interior
 
 
 def _index(grid: RegularGrid, lat: float, lon: float) -> tuple[int, int]:
@@ -304,6 +368,83 @@ def test_spherical_area_rejects_invalid_input(geom: object) -> None:
         spherical_area_m2(geom)
 
 
+# --- WGS84 ellipsoidal area (conventions `B` sensitivity) -----------------------------
+
+
+def test_wgs84_parameters_reproduce_the_published_authalic_radius() -> None:
+    assert geometry.WGS84_SEMI_MAJOR_AXIS_M == 6_378_137.0
+    assert geometry.WGS84_INVERSE_FLATTENING == 298.257223563
+    whole = wgs84_area_m2(box(-180.0, -90.0, 180.0, 90.0))
+    assert whole == pytest.approx(ELLIPSOID_M2, rel=1e-10)
+    north = wgs84_area_m2(box(-180.0, 0.0, 180.0, 90.0))
+    assert north == pytest.approx(ELLIPSOID_M2 / 2.0, rel=1e-10)
+
+
+@pytest.mark.parametrize(
+    "rect",
+    [
+        (0.0, 0.0, 1.0, 1.0),
+        (10.0, -30.0, 50.0, 60.0),
+        (-5.0, 89.0, 5.0, 90.0),
+        (179.0, -10.0, 180.0, 10.0),
+        (100.0, 12.5, 100.25, 12.75),
+        (-120.0, -40.0, -68.0, 0.0),
+    ],
+)
+def test_wgs84_rectangle_matches_numerical_quadrature(
+    rect: tuple[float, float, float, float],
+) -> None:
+    assert wgs84_area_m2(box(*rect)) == pytest.approx(_wgs84_rect_m2(*rect), rel=1e-11)
+
+
+def test_wgs84_sloped_edges_match_numerical_quadrature() -> None:
+    # Triangle 0 <= phi <= 10 deg, 0 <= lambda <= 10 deg - phi.
+    top = math.radians(10.0)
+    tri, _ = quad(lambda p: (top - p) * _wgs84_density(p), 0.0, top, epsabs=0, epsrel=1e-13)
+    assert wgs84_area_m2(Polygon([(0.0, 0.0), (10.0, 0.0), (0.0, 10.0)])) == pytest.approx(
+        WGS84_A2 * tri, rel=1e-12
+    )
+
+    # A 60-degree sloped edge from (20E, 10N) to (5E, 70N), closed along 0E.
+    def width(p: float) -> float:
+        return math.radians(20.0 - 15.0 * (math.degrees(p) - 10.0) / 60.0)
+
+    lo, hi = math.radians(10.0), math.radians(70.0)
+    trap, _ = quad(lambda p: width(p) * _wgs84_density(p), lo, hi, epsabs=0, epsrel=1e-13)
+    quad_poly = Polygon([(0.0, 10.0), (20.0, 10.0), (5.0, 70.0), (0.0, 70.0)])
+    assert wgs84_area_m2(quad_poly) == pytest.approx(WGS84_A2 * trap, rel=1e-12)
+    assert wgs84_area_m2(Polygon(list(quad_poly.exterior.coords)[::-1])) == pytest.approx(
+        WGS84_A2 * trap, rel=1e-12
+    )
+
+
+@pytest.mark.parametrize("dphi_rad", [0.0, 2e-15, 1e-13, 1e-10])
+def test_wgs84_nearly_parallel_edge_is_numerically_stable(dphi_rad: float) -> None:
+    ring = [(0.0, 10.0), (1.0, 10.0 + math.degrees(dphi_rad)), (1.0, 20.0), (0.0, 20.0)]
+    # Exact area to first order in dphi: the rectangle minus the thin bottom triangle.
+    sliver = WGS84_A2 * math.radians(1.0) * _wgs84_density(math.radians(10.0)) * dphi_rad / 2.0
+    expected = _wgs84_rect_m2(0.0, 10.0, 1.0, 20.0) - sliver
+    assert wgs84_area_m2(Polygon(ring)) == pytest.approx(expected, rel=1e-12)
+
+
+def test_wgs84_holes_parts_and_empty_geometries() -> None:
+    shell = [(0.0, 0.0), (20.0, 0.0), (20.0, 20.0), (0.0, 20.0)]
+    hole = [(5.0, 5.0), (5.0, 10.0), (10.0, 10.0), (10.0, 5.0)]
+    expected = _wgs84_rect_m2(0.0, 0.0, 20.0, 20.0) - _wgs84_rect_m2(5.0, 5.0, 10.0, 10.0)
+    assert wgs84_area_m2(Polygon(shell, [hole])) == pytest.approx(expected, rel=1e-12)
+    parts = MultiPolygon([box(0.0, 0.0, 1.0, 1.0), box(30.0, -40.0, 32.0, -38.0)])
+    expected = _wgs84_rect_m2(0.0, 0.0, 1.0, 1.0) + _wgs84_rect_m2(30.0, -40.0, 32.0, -38.0)
+    assert wgs84_area_m2(parts) == pytest.approx(expected, rel=1e-12)
+    assert wgs84_area_m2(Polygon()) == 0.0
+    assert wgs84_area_m2(LineString([(0, 0), (1, 1)])) == 0.0
+
+
+@pytest.mark.parametrize("geom", [box(0.0, 80.0, 1.0, 91.0), "POLYGON"])
+def test_wgs84_area_rejects_invalid_input(geom: object) -> None:
+    with pytest.raises(ValueError):
+        wgs84_area_m2(geom)
+
+
 # --- cell areas --------------------------------------------------------------------
 
 
@@ -326,10 +467,32 @@ def test_global_cell_areas_sum_to_sphere(grid: RegularGrid) -> None:
 def test_cell_area_matches_footprint_area() -> None:
     grid = _integer_grid()
     areas = cell_area_m2(grid)
+    ellipsoidal = cell_area_m2(grid, WGS84)
     for i, j in [(0, 0), (90, 180), (45, 10), (180, 359), (100, 0)]:
         pieces = cell_footprint(grid, i, j)
         assert sum(spherical_area_m2(p) for p in pieces) == pytest.approx(areas[i, j], rel=1e-12)
+        assert sum(wgs84_area_m2(p) for p in pieces) == pytest.approx(ellipsoidal[i, j], rel=1e-12)
     np.testing.assert_array_equal(areas[:, 0], areas[:, 123])
+    np.testing.assert_array_equal(cell_area_m2(grid, SPHERICAL), areas)
+
+
+@pytest.mark.parametrize("name", list(PROVIDER_GRIDS))
+def test_wgs84_cell_areas_sum_to_the_ellipsoid(name: str) -> None:
+    grid = RegularGrid.from_centers(*PROVIDER_GRIDS[name])
+    areas = cell_area_m2(grid, WGS84)
+    assert areas.shape == grid.shape and np.all(areas > 0.0)
+    assert float(areas.sum()) == pytest.approx(ELLIPSOID_M2, rel=1e-10)
+    # The sensitivity moves a cell's area by under 1% (about -0.45% at the equator).
+    ratio = areas / cell_area_m2(grid)
+    assert np.all(np.abs(ratio - 1.0) < 0.01)
+
+
+def test_unknown_area_model_is_rejected() -> None:
+    grid = _offset_grid()
+    with pytest.raises(ValueError, match="unknown area model"):
+        cell_area_m2(grid, "ellipsoid")
+    with pytest.raises(ValueError, match="unknown area model"):
+        basin_weights(grid, "NA", _all_water(grid), BASELINE, area_model="WGS84")
 
 
 # --- basin geometry ----------------------------------------------------------------
@@ -410,6 +573,7 @@ def test_baseline_weights_partition_every_basin(grid: RegularGrid) -> None:
         area = spherical_area_m2(basin_geometry(basin.basin_id))
         assert float(weights.weights_m2.sum()) == pytest.approx(area, rel=1e-9)
         assert weights.basin_id == basin.basin_id and weights.variant == BASELINE
+        assert weights.area_model == SPHERICAL
         assert weights.dropped_components == ()
         assert np.all(weights.weights_m2 > 0.0)
         assert weights.rows.dtype == np.int64 and weights.cols.dtype == np.int64
@@ -417,6 +581,14 @@ def test_baseline_weights_partition_every_basin(grid: RegularGrid) -> None:
         assert not weights.weights_m2.flags.writeable
         flat = weights.rows * grid.shape[1] + weights.cols
         assert np.all(np.diff(flat) > 0)  # unique, row-major
+        # WGS84 sensitivity: same cells, weights partition the ellipsoidal basin area.
+        ellipsoidal = basin_weights(grid, basin.basin_id, water, BASELINE, area_model=WGS84)
+        assert ellipsoidal.area_model == WGS84
+        np.testing.assert_array_equal(ellipsoidal.rows, weights.rows)
+        np.testing.assert_array_equal(ellipsoidal.cols, weights.cols)
+        assert np.all(ellipsoidal.weights_m2 > 0.0)
+        wgs84_area = wgs84_area_m2(basin_geometry(basin.basin_id))
+        assert float(ellipsoidal.weights_m2.sum()) == pytest.approx(wgs84_area, rel=1e-9)
 
 
 def test_global_quarter_degree_grid_is_fast() -> None:
@@ -433,17 +605,20 @@ def test_global_quarter_degree_grid_is_fast() -> None:
         assert float(baseline.weights_m2.sum()) == pytest.approx(area, rel=1e-9)
 
 
-def test_fractional_weights_never_exceed_cell_area_and_basins_do_not_overlap() -> None:
+@pytest.mark.parametrize("area_model", [SPHERICAL, WGS84])
+def test_fractional_weights_never_exceed_cell_area_and_basins_do_not_overlap(
+    area_model: str,
+) -> None:
     grid = _integer_grid()
     water = _all_water(grid)
     total = np.zeros(grid.shape)
     centroid_hits = np.zeros(grid.shape, dtype=int)
     for basin in config.BASINS:
-        base = basin_weights(grid, basin.basin_id, water, BASELINE)
+        base = basin_weights(grid, basin.basin_id, water, BASELINE, area_model=area_model)
         np.add.at(total, (base.rows, base.cols), base.weights_m2)
-        cen = basin_weights(grid, basin.basin_id, water, CENTROID)
+        cen = basin_weights(grid, basin.basin_id, water, CENTROID, area_model=area_model)
         np.add.at(centroid_hits, (cen.rows, cen.cols), 1)
-    assert np.all(total <= cell_area_m2(grid) * (1.0 + 1e-12))
+    assert np.all(total <= cell_area_m2(grid, area_model) * (1.0 + 1e-12))
     # R3: half-open edges put every centre in at most one basin.
     assert centroid_hits.max() == 1
 
@@ -467,21 +642,29 @@ def test_lake_component_is_dropped_and_listed() -> None:
     assert results[CONTAINMENT].dropped_components == results[BASELINE].dropped_components
     with pytest.raises(dataclasses.FrozenInstanceError):
         dropped.n_cells = 3  # type: ignore[misc]
+    # The WGS84 sensitivity keeps the same water set and the same (spherical) record.
+    for variant, weights in results.items():
+        ellipsoidal = basin_weights(grid, "SI", water, variant, area_model=WGS84)
+        assert ellipsoidal.dropped_components == weights.dropped_components
+        assert set(_cells(ellipsoidal)) == set(_cells(weights))
 
 
-def test_variants_share_the_kept_water_set() -> None:
+@pytest.mark.parametrize("area_model", [SPHERICAL, WGS84])
+def test_variants_share_the_kept_water_set(area_model: str) -> None:
     grid = _integer_grid()
     water = _lake_mask(grid, [(-20.0, 60.0)])
     water[_index(grid, -10.0, 70.0)] = False  # a land cell inside the basin
-    base = _cells(basin_weights(grid, "SI", water, BASELINE))
-    cen = _cells(basin_weights(grid, "SI", water, CENTROID))
-    con = _cells(basin_weights(grid, "SI", water, CONTAINMENT))
+    base = _cells(basin_weights(grid, "SI", water, BASELINE, area_model=area_model))
+    cen = _cells(basin_weights(grid, "SI", water, CENTROID, area_model=area_model))
+    con = _cells(basin_weights(grid, "SI", water, CONTAINMENT, area_model=area_model))
     assert set(cen) <= set(base) and set(con) <= set(base)
     for cell in [_index(grid, -20.0, 60.0), _index(grid, -10.0, 70.0)]:
         assert cell not in base and cell not in cen and cell not in con
-    full = cell_area_m2(grid)
+    full = cell_area_m2(grid, area_model)
     for (i, j), w in {**cen, **con}.items():
         assert w == pytest.approx(full[i, j], rel=1e-15)
+    for i, j in con:
+        assert base[i, j] == pytest.approx(full[i, j], rel=1e-12)
 
 
 def test_component_threshold_is_inclusive(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -560,6 +743,105 @@ def test_centroid_tie_breaks_follow_r3() -> None:
     assert cen["ENP"][i, j] == pytest.approx(full[i, j], rel=1e-15)
 
 
+def test_east_nudge_decides_on_every_sloped_basin_edge() -> None:
+    # The north step must never outweigh the east step on an edge that is not a
+    # parallel: (north / east) * |dlon / dlat| << 1 for every basin edge.
+    kappa = geometry.CENTROID_NUDGE_NORTH_DEG / geometry.CENTROID_NUDGE_EAST_DEG
+    steepest = 0.0
+    for basin in config.BASINS:
+        rings = shapely.get_rings(shapely.get_parts(basin_geometry(basin.basin_id)))
+        coords, idx = shapely.get_coordinates(rings, return_index=True)
+        same = idx[1:] == idx[:-1]
+        dlon = np.diff(coords[:, 0])[same]
+        dlat = np.diff(coords[:, 1])[same]
+        sloped = dlat != 0.0
+        steepest = max(steepest, float(np.max(np.abs(dlon[sloped] / dlat[sloped]))))
+    assert steepest >= 1.0  # the Panama segment alone has dlon / dlat = 1.625
+    assert kappa * steepest < 1e-3
+
+
+@pytest.mark.parametrize("divide", ["NA_ENP_DIVIDE", "NI_WNP_DIVIDE"])
+def test_centre_on_any_divide_segment_goes_to_the_basin_east_of_it(divide: str) -> None:
+    # R3, read literally: the owner is the basin found a short step due east of
+    # the centre (due north on a parallel segment, where "east of it" is undefined).
+    basins = [b.basin_id for b in config.BASINS]
+    for (x1, y1), (x2, y2) in pairwise(getattr(config, divide)):
+        for t in (0.25, 0.5, 0.75):
+            x, y = x1 + t * (x2 - x1), y1 + t * (y2 - y1)
+            probe = Point(x + 1e-4, y) if y1 != y2 else Point(x, y + 1e-4)
+            expected = [b for b in basins if basin_geometry(b).contains(probe)]
+            owners = [b for b in basins if centre_in_basin(b, y, x)]
+            assert len(expected) == 1
+            assert owners == expected, ((x, y), owners, expected)
+
+
+def test_centre_on_the_panama_divide_goes_to_the_basin_east_of_it(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Segment (9.2N, 79.7W) -> (8.4N, 81.0W) has dlon / dlat = 1.625: a nudge with
+    # equal east and north steps would send an on-divide centre north-west, to NA.
+    monkeypatch.setattr(config, "INLAND_COMPONENT_MIN_AREA_KM2", 0.0)
+    grid = RegularGrid.from_centers([8.4, 8.8], [-81.0, -80.35])
+    water = _all_water(grid)
+    cen = {b: _cells(basin_weights(grid, b, water, CENTROID)) for b in ("NA", "ENP")}
+
+    def owner(i: int, j: int) -> list[str]:
+        return [b for b, cells in cen.items() if (i, j) in cells]
+
+    assert owner(0, 0) == ["ENP"]  # (8.4N, 81.0W): a divide vertex
+    assert owner(1, 1) == ["ENP"]  # (8.8N, 80.35W): mid-segment
+    assert owner(0, 1) == ["ENP"]
+    assert owner(1, 0) == ["NA"]
+    assert basin_geometry("ENP").contains(Point(-80.35 + 0.01, 8.8))  # due east is ENP
+
+
+@pytest.mark.parametrize("name", list(PROVIDER_GRIDS))
+def test_centroid_owners_partition_the_basin_union(name: str) -> None:
+    _, owners, closed, interior = _ownership(name)
+    hits = np.sum([m.astype(int) for m in owners.values()], axis=0)
+    shared = np.sum([m.astype(int) for m in closed.values()], axis=0) >= 2
+    assert hits.max() == 1
+    # Every centre inside the union of all basins, including every centre on a
+    # boundary two basins share, has exactly one centroid owner.
+    assert np.all(hits[interior] == 1)
+    assert np.any(shared & interior)
+    # An owner always holds the centre in its closure: none outside every basin.
+    for basin_id, mask in owners.items():
+        assert not np.any(mask & ~closed[basin_id]), basin_id
+    # Corners where a shared edge meets the union's outer boundary own nothing
+    # under the half-open rule (e.g. 40N 99W, 40N 6W, 0N 20E).
+    assert set(np.unique(hits[shared & ~interior])) <= {0, 1}
+
+
+def test_oisst_centres_on_the_sloped_na_enp_divide_go_to_na() -> None:
+    grid, owners, closed, _ = _ownership("oisst")
+    on_divide = closed["NA"] & closed["ENP"]
+    lon = normalize_longitude(grid.lons)
+    centres = sorted((float(grid.lats[i]), float(lon[j])) for i, j in zip(*np.nonzero(on_divide)))
+    # Eleven centres sit on sloped segments (one, 10.875N 84.375W, up to float
+    # rounding); each has dlon / dlat < 0, so both nudge readings agree here.
+    assert len(centres) == 11
+    assert {(10.875, -84.375), (12.625, -85.625), (18.125, -96.125)} <= set(centres)
+    assert np.all(owners["NA"][on_divide]) and not np.any(owners["ENP"][on_divide])
+    lats, lons = np.array(centres).T
+    assert np.all(centre_in_basin("NA", lats, lons))
+    assert not np.any(centre_in_basin("ENP", lats, lons))
+
+
+def test_centre_in_basin_normalizes_and_validates() -> None:
+    assert bool(centre_in_basin("ENP", 10.0, 210.0)) and bool(centre_in_basin("ENP", 10.0, -150.0))
+    assert bool(centre_in_basin("ENP", 10.0, 180.0))  # 180 -> -180: the eastern side
+    assert centre_in_basin("SP", [-10.0, 10.0], [180.0, 180.0]).tolist() == [True, False]
+    with pytest.raises(ValueError, match="lat shape"):
+        centre_in_basin("NA", [1.0, 2.0], [1.0])
+    with pytest.raises(ValueError, match="finite"):
+        centre_in_basin("NA", [np.nan], [0.0])
+    with pytest.raises(ValueError, match="finite"):
+        centre_in_basin("NA", [0.0], [np.inf])
+    with pytest.raises(ValueError, match="unknown basin id"):
+        centre_in_basin("XX", [0.0], [0.0])
+
+
 def test_full_containment_excludes_straddling_cells() -> None:
     grid = _integer_grid()
     water = _all_water(grid)
@@ -626,9 +908,34 @@ def test_basin_weights_rejects_invalid_input() -> None:
         basin_weights(grid, "NA", water[:, :-1], BASELINE)
     with pytest.raises(ValueError, match="boolean array of shape"):
         basin_weights(grid, "NA", water.astype(float), BASELINE)
+    with pytest.raises(ValueError, match="boolean array of shape"):
+        basin_weights(grid, "NA", np.ma.masked_array(water.astype(float)), BASELINE)
+
+
+def test_masked_water_entries_are_never_water() -> None:
+    grid = _offset_grid()
+    water = _all_water(grid)
+    fully_masked = np.ma.masked_array(water, mask=np.ones(grid.shape, dtype=bool))
+    for variant in config.CROSSWALK_VARIANTS:
+        assert basin_weights(grid, "ENP", fully_masked, variant).rows.size == 0
+    cell = _index(grid, 20.5, -150.5)
+    mask = np.zeros(grid.shape, dtype=bool)
+    mask[cell] = True
+    partly = _cells(basin_weights(grid, "ENP", np.ma.masked_array(water, mask=mask), BASELINE))
+    as_land = water.copy()
+    as_land[cell] = False
+    assert cell not in partly
+    assert partly == _cells(basin_weights(grid, "ENP", as_land, BASELINE))
+    unmasked = np.ma.masked_array(water, mask=np.zeros(grid.shape, dtype=bool))
+    assert _cells(basin_weights(grid, "ENP", unmasked, BASELINE)) == _cells(
+        basin_weights(grid, "ENP", water, BASELINE)
+    )
 
 
 def test_module_constants_follow_the_specification() -> None:
     assert geometry.SPACING_TOL_DEG == 1e-6
-    assert geometry.CENTROID_NUDGE_DEG == 1e-7
+    assert geometry.CENTROID_NUDGE_EAST_DEG == 1e-7
+    assert geometry.CENTROID_NUDGE_NORTH_DEG == 1e-12
+    assert geometry.AREA_MODELS == ("spherical", "wgs84-ellipsoidal")
+    assert geometry.BASELINE_AREA_MODEL == "spherical"
     assert DroppedComponent(1.0, 2.0, 3.0, 4) == DroppedComponent(1.0, 2.0, 3.0, 4)
