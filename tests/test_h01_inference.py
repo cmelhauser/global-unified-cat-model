@@ -20,6 +20,9 @@ from scripts.h01.inference import (
     stratum_generator,
 )
 
+PublicEstimator = Callable[[ArrayLike, ArrayLike], float]
+FISHER_Z_BOUND = 1.0 - 1e-12  # spec Module D: r* is clipped to [-1 + 1e-12, 1 - 1e-12]
+
 
 def _blocks(seed: int, n_blocks: int = 14, slope: float = 0.4) -> tuple[np.ndarray, np.ndarray]:
     """Synthetic SST and wind season-year blocks with a linear association."""
@@ -96,13 +99,33 @@ def test_correlations_are_stable_at_extreme_magnitudes() -> None:
     ],
 )
 def test_degenerate_correlations_are_nan(
-    estimator: inference.Estimator, x: list[float], y: list[float]
+    estimator: PublicEstimator, x: list[float], y: list[float]
 ) -> None:
     assert np.isnan(estimator(np.asarray(x), np.asarray(y)))
 
 
 @pytest.mark.parametrize("estimator", [pearson, spearman])
-def test_correlation_shape_errors(estimator: inference.Estimator) -> None:
+@pytest.mark.parametrize(
+    ("constant", "varying"),
+    [
+        ([0.1, 0.1, 0.1], [1.0, 2.0, 3.0]),
+        ([0.1] * 6, [0.3, -1.2, 0.8, 1.5, 0.2, 2.1]),
+        ([0.1] * 7, [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0]),
+    ],
+)
+def test_constant_series_with_an_inexact_mean_is_nan(
+    estimator: PublicEstimator, constant: list[float], varying: list[float]
+) -> None:
+    # The float mean of these constants differs from the constant, so the centred
+    # values are tiny but non-zero and 0/0 never happens: only the zero-variance
+    # rule makes the correlation undefined, on either side.
+    assert float(np.mean(constant)) != constant[0]
+    assert np.isnan(estimator(np.asarray(constant), np.asarray(varying)))
+    assert np.isnan(estimator(np.asarray(varying), np.asarray(constant)))
+
+
+@pytest.mark.parametrize("estimator", [pearson, spearman])
+def test_correlation_shape_errors(estimator: PublicEstimator) -> None:
     with pytest.raises(ValueError, match="shape mismatch"):
         estimator(np.arange(4.0), np.arange(5.0))
     with pytest.raises(ValueError, match="must be 1-D"):
@@ -268,6 +291,57 @@ def test_bootstrap_counts_and_excludes_degenerate_replicates() -> None:
     assert (result.lower, result.upper) == _fisher_interval(r_star)
 
 
+@pytest.mark.parametrize("constant_side", ["sst", "wind"])
+def test_bootstrap_counts_resampled_constants_with_an_inexact_mean(constant_side: str) -> None:
+    # Resampling block 0 twice gives a 0.1-constant series whose float mean is not 0.1.
+    constant = np.array([[0.1, 0.1, 0.1], [0.7, 0.2, 0.4]])
+    varying = np.array([[0.3, -1.2, 0.8], [1.5, 0.2, 2.1]])
+    x, y = (constant, varying) if constant_side == "sst" else (varying, constant)
+    assert float(np.mean(np.repeat(0.1, 6))) != 0.1
+    result = bootstrap_interval(
+        x, y, stratum_generator("block-bootstrap", "WNP", "MAM", "T1"), replicates=400
+    )
+    idx = stratum_generator("block-bootstrap", "WNP", "MAM", "T1").integers(0, 2, (400, 2))
+    constant_rows = (idx == 0).all(axis=1)
+    r_star = np.array([pearson(x[row].ravel(), y[row].ravel()) for row in idx])
+    assert np.array_equal(np.isnan(r_star), constant_rows)
+    assert result.n_degenerate == int(np.count_nonzero(constant_rows)) > 0
+    assert (result.lower, result.upper) == _fisher_interval(r_star)
+
+
+def test_bootstrap_clips_perfect_replicates_instead_of_dropping_them() -> None:
+    # Every resample of perfectly collinear blocks has r* = 1: z* is finite only
+    # because of the clip, so the interval collapses to tanh(arctanh(1 - 1e-12)).
+    x = np.arange(12.0).reshape(4, 3)
+    result = bootstrap_interval(
+        x, 2.0 * x + 1.0, stratum_generator("block-bootstrap", "NI", "SON", "T2"), replicates=300
+    )
+    bound = float(np.tanh(np.arctanh(FISHER_Z_BOUND)))
+    assert inference.FISHER_Z_CLIP == 1e-12
+    assert result.estimate == 1.0
+    assert result.lower == result.upper == bound < 1.0
+    assert result.n_degenerate == 0
+
+
+def test_bootstrap_clips_both_signs_of_perfect_replicates() -> None:
+    # Block 0 alone gives r* = +1, block 1 alone r* = -1, a mix gives r* = 0.
+    x = np.array([[0.0, 1.0, 2.0], [0.0, 1.0, 2.0]])
+    y = np.array([[0.0, 1.0, 2.0], [2.0, 1.0, 0.0]])
+    result = bootstrap_interval(
+        x, y, stratum_generator("block-bootstrap", "SP", "DJF", "T2"), replicates=400
+    )
+    idx = stratum_generator("block-bootstrap", "SP", "DJF", "T2").integers(0, 2, (400, 2))
+    r_star = np.array([pearson(x[row].ravel(), y[row].ravel()) for row in idx])
+    assert set(r_star.tolist()) == {-1.0, 0.0, 1.0}
+    # Both tails of the 2.5/97.5 percentiles lie inside the runs of tied +/-1 replicates.
+    assert np.count_nonzero(r_star == -1.0) > 11 and np.count_nonzero(r_star == 1.0) > 11
+    assert result.estimate == 0.0
+    assert result.lower == float(np.tanh(np.arctanh(-FISHER_Z_BOUND)))
+    assert result.upper == float(np.tanh(np.arctanh(FISHER_Z_BOUND)))
+    assert -1.0 < result.lower < result.estimate < result.upper < 1.0
+    assert result.n_degenerate == 0
+
+
 def test_bootstrap_interval_is_nan_without_a_finite_replicate() -> None:
     x = np.array([[0.0, 0.0, 0.0], [1.0, 1.0, 1.0]])
     y = np.array([[0.3, -1.2, 0.8], [1.5, 0.2, 2.1]])
@@ -329,7 +403,7 @@ def _brute_force_pvalue(
         r_star = estimator(x.ravel(), y[perm].ravel())
         if np.isnan(r_star):
             degenerate += 1
-        elif abs(r_star) >= abs(observed) - 1e-12:
+        elif abs(r_star) >= abs(observed):
             extreme += 1
     return observed, (1 + extreme) / (1 + replicates), degenerate
 
@@ -365,9 +439,9 @@ def test_permutation_calls_permutation_once_per_replicate() -> None:
     used = stratum_generator("block-permutation", "SI", "SON", "T1")
     permutation_pvalue(x, y, used, replicates=250)
     reference = stratum_generator("block-permutation", "SI", "SON", "T1")
-    expected = [reference.permutation(12) for _ in range(250)]
+    for _ in range(250):
+        reference.permutation(12)
     assert used.bit_generator.state == reference.bit_generator.state
-    assert len(expected) == 250
 
 
 def test_permutation_permutes_wind_blocks_relative_to_sst() -> None:
@@ -387,11 +461,19 @@ def test_permutation_permutes_wind_blocks_relative_to_sst() -> None:
         assert np.array_equal(wind, y[perm].ravel())
 
 
-def test_permutation_two_sided_tie_tolerance_and_degenerate_count() -> None:
-    x = np.arange(15.0).reshape(5, 3)
-    y = np.zeros((5, 3))
-    y[:, 0] = [10.0, 20.0, 30.0, 40.0, 50.0]
-    keyed = {10.0: 0.5, 20.0: 0.5 - 5e-13, 30.0: -(0.5 - 1e-13), 40.0: 0.5 - 2e-12, 50.0: np.nan}
+def test_permutation_two_sided_exact_inclusive_comparison_and_degenerate_count() -> None:
+    # R1: p = (1 + #{|r*| >= |r|}) / (1 + B), exact and inclusive (no tie tolerance).
+    x = np.arange(18.0).reshape(6, 3)
+    y = np.zeros((6, 3))
+    y[:, 0] = [10.0, 20.0, 30.0, 40.0, 50.0, 60.0]
+    keyed = {
+        10.0: 0.5,  # the observed pairing: |r*| == |r| counts
+        20.0: -0.5,  # two-sided: equal magnitude, opposite sign counts
+        30.0: 0.75,  # larger magnitude counts
+        40.0: float(np.nextafter(0.5, 0.0)),  # one ulp below |r| does not count
+        50.0: 0.5 - 1e-12,  # nor does a value inside any tie tolerance
+        60.0: np.nan,  # degenerate: never extreme, counted separately
+    }
 
     def by_first_wind_block(_: np.ndarray, wind: np.ndarray) -> float:
         return keyed[float(wind[0])]
@@ -400,12 +482,29 @@ def test_permutation_two_sided_tie_tolerance_and_degenerate_count() -> None:
         x, y, np.random.Generator(np.random.PCG64(3)), 600, by_first_wind_block
     )
     reference = np.random.Generator(np.random.PCG64(3))
-    leaders = np.array([reference.permutation(5)[0] for _ in range(600)])
+    leaders = np.array([reference.permutation(6)[0] for _ in range(600)])
     extreme = int(np.count_nonzero(leaders <= 2))
+    assert all(np.count_nonzero(leaders == block) > 0 for block in range(6))
     assert result.observed == 0.5
-    assert result.n_degenerate == int(np.count_nonzero(leaders == 4)) > 0
+    assert result.n_degenerate == int(np.count_nonzero(leaders == 5))
     assert result.pvalue == (1 + extreme) / 601
-    assert 0 < extreme < 600
+
+
+@pytest.mark.parametrize("seed", [31, 32, 33])
+def test_permutation_counts_every_replicate_that_restores_the_observed_pairing(seed: int) -> None:
+    # With 3 blocks there are 6 orders; the observed pairing is the unique largest |r|,
+    # so exactly the identity permutations are extreme, and only if r* reproduces r.
+    x, y = _blocks(seed, n_blocks=3, slope=4.0)
+    orders = [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)]
+    magnitudes = [abs(pearson(x.ravel(), y[list(order)].ravel())) for order in orders]
+    assert magnitudes[0] > max(magnitudes[1:])
+    result = permutation_pvalue(
+        x, y, stratum_generator("block-permutation", "MED", "JJA", "T1"), 500
+    )
+    reference = stratum_generator("block-permutation", "MED", "JJA", "T1")
+    identity = sum(int(np.array_equal(reference.permutation(3), np.arange(3))) for _ in range(500))
+    assert identity > 0
+    assert result.pvalue == (1 + identity) / 501
 
 
 def test_permutation_pvalue_is_nan_when_observed_is_undefined() -> None:
@@ -482,8 +581,13 @@ def test_resampling_rejects_bad_replicates(
 
 def test_resampling_accepts_numpy_integer_replicates() -> None:
     x, y = _blocks(28, n_blocks=4)
-    result = bootstrap_interval(x, y, np.random.Generator(np.random.PCG64(2)), np.int64(5))
-    assert result.replicates == 5
+    interval = bootstrap_interval(x, y, np.random.Generator(np.random.PCG64(2)), np.int64(5))
+    null = permutation_pvalue(x, y, np.random.Generator(np.random.PCG64(2)), np.int32(5))
+    for result in (interval, null):
+        assert result.replicates == 5
+        assert type(result.replicates) is int
+    assert interval == bootstrap_interval(x, y, np.random.Generator(np.random.PCG64(2)), 5)
+    assert null == permutation_pvalue(x, y, np.random.Generator(np.random.PCG64(2)), 5)
 
 
 @pytest.mark.parametrize("level", [0.0, 1.0, -0.5, 1.5, float("nan")])

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
@@ -28,10 +29,10 @@ from scripts.h01 import config
 FloatArray = NDArray[np.float64]
 Estimator = Callable[[FloatArray, FloatArray], float]
 
-# Numerical guards stated by the Stage A specification (not manifest-frozen).
+# Numerical guards stated by the Stage A specification (not manifest-frozen and not
+# in the configuration digest; recorded for review).
 MIN_POINTS = 3  # fewer paired months than this leaves a correlation undefined
 FISHER_Z_CLIP = 1e-12  # r* is clipped to [-1 + clip, 1 - clip] before arctanh
-PERMUTATION_TIE_TOLERANCE = 1e-12  # |r*| >= |r_obs| - tolerance counts as extreme
 
 MONTHS_PER_BLOCK = len(config.SEASONS[0][1])
 SEASON_IDS: tuple[str, ...] = tuple(season for season, _ in config.SEASONS)
@@ -142,11 +143,13 @@ def _as_blocks(x_blocks: ArrayLike, y_blocks: ArrayLike) -> tuple[FloatArray, Fl
     return np.ascontiguousarray(xb), np.ascontiguousarray(yb)
 
 
-def _check_replicates(replicates: int) -> None:
+def _check_replicates(replicates: object) -> int:
+    """Return ``replicates`` as a Python ``int`` (``int`` or NumPy integer, at least 1)."""
     if isinstance(replicates, bool) or not isinstance(replicates, (int, np.integer)):
         raise ValueError(f"replicates must be an integer, got {replicates!r}")
     if replicates < 1:
         raise ValueError(f"replicates must be at least 1, got {replicates}")
+    return int(replicates)
 
 
 def stratum_generator(kind: str, basin: str, season: str, fold: str) -> np.random.Generator:
@@ -172,7 +175,7 @@ def bootstrap_interval(
     x_blocks: ArrayLike,
     y_blocks: ArrayLike,
     generator: np.random.Generator,
-    replicates: int = config.BOOTSTRAP_REPLICATES,
+    replicates: int | np.integer[Any] = config.BOOTSTRAP_REPLICATES,
     level: float = config.INTERVAL_LEVEL,
     estimator: Estimator = pearson,
 ) -> BootstrapResult:
@@ -184,12 +187,13 @@ def bootstrap_interval(
     interval is ``tanh`` of the lower and upper ``(1 - level) / 2`` percentiles
     of the finite ``z*`` (``numpy.percentile``, linear method; the percentile
     ranks are rounded to 10 decimals so 0.95 gives exactly 2.5 and 97.5).
-    Non-finite replicates are excluded and counted in ``n_degenerate``. The
-    interval is NaN when the estimate on the original data is undefined or no
-    replicate is finite.
+    Replicates with ``|r*| = 1`` are clipped, never dropped. Non-finite
+    replicates are excluded and counted in ``n_degenerate``. The interval is
+    NaN when the estimate on the original data is undefined or no replicate is
+    finite. These two NaN rules are interpretations: `P4` is silent on them.
     """
     xb, yb = _as_blocks(x_blocks, y_blocks)
-    _check_replicates(replicates)
+    replicates = _check_replicates(replicates)
     if not 0.0 < level < 1.0:
         raise ValueError(f"level must lie strictly between 0 and 1, got {level}")
     n_blocks = xb.shape[0]
@@ -220,7 +224,7 @@ def permutation_pvalue(
     x_blocks: ArrayLike,
     y_blocks: ArrayLike,
     generator: np.random.Generator,
-    replicates: int = config.PERMUTATION_REPLICATES,
+    replicates: int | np.integer[Any] = config.PERMUTATION_REPLICATES,
     estimator: Estimator = pearson,
 ) -> PermutationResult:
     """R1 two-sided block-permutation p-value (``H01-NULL-BLOCKPERM-v1``).
@@ -228,12 +232,15 @@ def permutation_pvalue(
     For each replicate in order, ``perm = generator.permutation(n)`` (one call
     per replicate) reorders the wind series' season-year blocks relative to SST
     and ``r* = estimator(x_blocks.ravel(), y_blocks[perm].ravel())``. Then
-    ``p = (1 + #{|r*| >= |r_obs| - 1e-12}) / (1 + replicates)``; non-finite
-    ``r*`` never count as extreme and are reported in ``n_degenerate``. An
-    undefined observed estimate gives a NaN p-value.
+    ``p = (1 + #{|r*| >= |r_obs|}) / (1 + replicates)`` with the exact, inclusive
+    comparison of the manifest (no tie tolerance). For the built-in estimators
+    ``r_obs`` and every ``r*`` use the same arithmetic, so a permutation that
+    restores the observed pairing reproduces ``r_obs`` bit for bit and counts
+    as extreme. Non-finite ``r*`` never count as extreme and are reported in
+    ``n_degenerate``. An undefined observed estimate gives a NaN p-value.
     """
     xb, yb = _as_blocks(x_blocks, y_blocks)
-    _check_replicates(replicates)
+    replicates = _check_replicates(replicates)
     n_blocks = xb.shape[0]
     months = n_blocks * MONTHS_PER_BLOCK
     x_flat = xb.ravel()
@@ -247,7 +254,7 @@ def permutation_pvalue(
     n_degenerate = int(r_star.size - np.count_nonzero(np.isfinite(r_star)))
     pvalue = float("nan")
     if np.isfinite(observed):
-        extreme = np.count_nonzero(np.abs(r_star) >= abs(observed) - PERMUTATION_TIE_TOLERANCE)
+        extreme = np.count_nonzero(np.abs(r_star) >= abs(observed))
         pvalue = (1.0 + float(extreme)) / (1.0 + float(replicates))
     return PermutationResult(
         observed=observed, pvalue=pvalue, n_degenerate=n_degenerate, replicates=replicates
@@ -261,7 +268,8 @@ def benjamini_yekutieli(pvalues: ArrayLike, q: float = config.FDR_Q) -> NDArray[
     sorted ascending (stable), find the largest ``k`` with
     ``p_(k) <= k * q / (m * c(m))`` and reject the ``k`` smallest. A missing
     (NaN) p-value counts toward ``m`` as ``p = 1`` and is never rejected, so the
-    family keeps its predeclared size. Returns a boolean mask in input order.
+    family keeps its predeclared size (an interpretation: `P5-d` is silent on
+    missing p-values). Returns a boolean mask in input order.
     """
     p = np.asarray(pvalues, dtype=np.float64)
     if p.ndim != 1:
