@@ -99,7 +99,10 @@ ignore = [
 quote-style = "double"
 
 [tool.mypy]
-python_version = "3.10"
+# Type-check against the locked development interpreter (Python 3.12). NumPy
+# >= 2.3 stubs use PEP 695 syntax that a 3.10 target cannot parse; 3.10/3.11
+# compatibility is enforced by Ruff's py310 target and the CI test matrix.
+python_version = "3.12"
 ignore_missing_imports = true
 warn_unused_ignores = true
 

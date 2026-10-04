@@ -64,3 +64,6 @@ htmlcov/
 
 # ── Claude Code ───────────────────────────────────────────────────────────────
 CLAUDE.md
+
+# Agent worktrees created during orchestrated work
+.claude/worktrees/
