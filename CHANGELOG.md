@@ -19,6 +19,19 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
     `eccodeslib` wheels skip Python 3.10, and then installs `.[dev,h01]`.
   - `cfgrib` was left out: GRIB is read directly with ecCodes so that each
     message's `expver` key can be checked.
+- `scripts/h01/config.py`: the frozen H01 configuration (every
+  manifest-frozen value) with its configuration digest and seed-table
+  verification. It adds coastline-checked exclusion polygons for the Red Sea,
+  Persian Gulf, Black Sea/Marmara/Azov, and Bay of Biscay; earth radius and g0
+  go in `scripts/_config.py`.
+
+### Fixed
+
+- `scripts/quality_gate.sh` used a git-ignored repository `.venv` (Homebrew
+  Python) ahead of the active environment. Local gate runs therefore did not
+  test the locked `gucm` environment. It now uses an active conda/micromamba
+  environment first and prints the interpreter it chose. The 2026-10-04 lock
+  record is corrected accordingly.
 
 - Drafted documentary lineage evidence for H01 arrows `L-OI-01`, `L-E5-01`, and
   `L-M2-01` in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 2, from

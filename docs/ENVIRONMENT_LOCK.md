@@ -107,8 +107,16 @@ which authorizes a new lock with NetCDF and GRIB readers in Stage A:
   stayed at `3.12.14`.
 - Recreating an environment from the new lock reproduced its 128 package URLs
   and MD5 fragments **identically**.
-- The full quality gate passed (substrate 279/86, AWS 36/6, both at 100%
-  statement and branch coverage).
+- **Correction, same day:** the first quality-gate run reported for this
+  refresh did not use the new environment. `scripts/quality_gate.sh`
+  preferred a git-ignored repository `.venv`, created 2026-08-09 on Homebrew
+  Python, over the active environment. The gate now uses an active
+  conda/micromamba environment first (`CONDA_PREFIX`), and prints the
+  interpreter it uses. Rerun in `gucm` rebuilt from this lock, the full gate
+  passed with 100% statement and branch coverage on both suites. The direct
+  checks below always ran in the locked environment. Earlier records of gate
+  runs "in `gucm`" could not have run there whenever that `.venv` existed;
+  their direct environment checks are unaffected.
 - The GF4-A rehearsal reproduced control digest
   `c67c2b8a506fb19f35a82225ca4d54d43073e782ac8705e68eb97c624aaa3c2c`
   byte-identically.
