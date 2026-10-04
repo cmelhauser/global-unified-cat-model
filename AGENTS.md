@@ -46,8 +46,7 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| 1 | Confirm the R2(b) RONI regime-sensitivity specifics drafted 2026-10-03; see [review round 2](docs/GF4_DP_01_EXECUTION_MANIFEST.md#independent-review--round-2-2026-10-03) | Section 5 decision |
-| 2 | Confirm the RONI terms row (terms, attribution, use and retention) in manifest section 1 | Section 5 decision |
+| 1 | Confirm the RONI terms row (terms, attribution, use and retention) in manifest section 1 | Section 5 decision |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 

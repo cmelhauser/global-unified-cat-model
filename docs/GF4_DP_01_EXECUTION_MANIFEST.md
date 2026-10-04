@@ -6,8 +6,8 @@ account/terms review; no provider data access, retrieval, or analysis is
 authorized
 Date: 2026-08-10
 Last revised: 2026-10-03 — review round 2: R1 adopted (block-permutation
-null); R2 option (b), a RONI regime sensitivity, with its specifics and RONI
-terms row awaiting owner confirmation; R5 staged plan accepted. Earlier that
+null); R2 option (b), a RONI regime sensitivity, with its specifics owner-confirmed
+and the RONI terms row awaiting confirmation; R5 staged plan accepted. Earlier that
 day: independent review round 1, disposition `revise`.
 Owner decisions R1 (null and p-values), R2 (regime deviation), and R5 (staged
 execution plan) are needed; R3, R4, and R6 were resolved in this revision. Also
@@ -543,7 +543,7 @@ unchanged.
 | P4 | `P4` proposed resampling set (selected) | Non-overlapping season-year blocks; 10 000 replicates; 95% percentile interval computed on the Fisher `z` scale and back-transformed; generator PCG64 with a per-stratum seed recorded before execution |
 | P5 | `P5-a` primary family, `P5-d` Benjamini--Yekutieli | Controlled family is basin x season x component x outer fold on the ERA5 reference path, season-adjusted transform, Pearson, baseline crosswalk: 8 x 4 x 2 x 2 = 128 tests at `q = 0.05` under Benjamini--Yekutieli. Every other axis -- MERRA-2, other transforms, Spearman, magnitude, crosswalk variants -- is reported unadjusted and labelled a predeclared sensitivity that can never upgrade a result class |
 | P5 null | R1, owner-adopted 2026-10-03 | `H01-NULL-BLOCKPERM-v1`: within each stratum, the order of the wind series' complete season-year blocks is permuted relative to the SST series 10 000 times. Two-sided `p = (1 + #{\|r*\| ≥ \|r\|}) / (1 + 10 000)` on the same Pearson statistic and months as the primary estimate. These p-values enter Benjamini--Yekutieli. The `P4` bootstrap remains the interval method. The seed stream is in section 4 |
-| P6 | R2 option (b), owner-chosen 2026-10-03; supersedes `P6-a` | A downgrade-only RONI regime sensitivity. Its specifics were drafted 2026-10-03 and **await owner confirmation**; see the round-2 review. Leave-one-phase-out (El Niño, La Niña) re-estimates of each primary stratum: a sign flip, or a difference beyond `0.20`, downgrades `replicated descriptive` to `exploratory`; fewer than 8 remaining season-years is reported as not evaluable. Four sources; 14 lineage arrows |
+| P6 | R2 option (b), owner-chosen 2026-10-03; supersedes `P6-a` | A downgrade-only RONI regime sensitivity. Its specifics were drafted and **owner-confirmed 2026-10-03**; see the round-2 review. Leave-one-phase-out (El Niño, La Niña) re-estimates of each primary stratum: a sign flip, or a difference beyond `0.20`, downgrades `replicated descriptive` to `exploratory`; fewer than 8 remaining season-years is reported as not evaluable. Four sources; 14 lineage arrows |
 | P7 | `P7` proposed stability set (selected) | Tolerances apply to raw correlation differences, with the Fisher `z` difference reported alongside; sign agreement and interval overlap are both required. Result classes: **unsupported** when coverage is below 90%, or fewer than 12 eligible season-years, or fewer than 10 effective blocks, or a required fold is not evaluable; **exploratory** when supported and surviving Benjamini--Yekutieli control in at least one fold but a tolerance is exceeded, a sign flips, or intervals do not overlap; **replicated descriptive** only when supported in both folds with matching sign, overlapping intervals, temporal difference at most `0.20`, source and crosswalk differences at most `0.15`, and Benjamini--Yekutieli control survived in both folds |
 
 Selecting `P4` makes a deterministic seed scope mandatory before execution; see
@@ -1194,11 +1194,11 @@ after a section 5 acceptance.
 | Item | Disposition | Notes |
 |---|---|---|
 | R1 null and p-values | **Accept** | Recorded in the section 3 pre-registration table as `H01-NULL-BLOCKPERM-v1`, with its own derived seed stream in section 4. The 64 permutation seeds are distinct from the bootstrap seeds |
-| R2 regime sensitivity, option (b) | **Accept the design; two owner confirmations remain** | The specifics below were drafted by the AI contributor on 2026-10-03. The owner must confirm them and the RONI terms row in section 1 before the section 5 decision |
+| R2 regime sensitivity, option (b) | **Accept** | The specifics below were drafted by the AI contributor and confirmed by the owner on 2026-10-03. The RONI terms row in section 1 still needs owner confirmation |
 | R5 staged plan | **Accept** | Stages A--D, with the gates in round 1, are the execution plan a section 5 acceptance would authorize |
 | R3, R4, R6 | Accepted in round 1 | No change |
 
-**R2(b) specifics (drafted 2026-10-03; owner confirmation required).**
+**R2(b) specifics (drafted 2026-10-03; owner-confirmed 2026-10-03).**
 - **Index.** NOAA CPC **Relative Oceanic Niño Index (RONI)**: a 3-month
   running mean of ERSST.v6 Niño 3.4 anomalies (5°N--5°S, 120°--170°W),
   relative to the tropical mean, on a fixed 1991--2020 base period. Since NWS
@@ -1241,9 +1241,9 @@ after a section 5 acceptance.
   arrows. RONI is the GF3 protocol step 5 regime check, so no governance
   deviation needs recording.
 
-**Round 2 outcome: `accept`, conditional on two owner confirmations.** Once the
-owner confirms the R2(b) specifics and the RONI terms row, the manifest is
-ready for the section 5 decision. That decision authorizes Stage A only. Every
+**Round 2 outcome: `accept`, conditional on one owner confirmation.** The R2(b)
+specifics were confirmed on 2026-10-03. Once the owner confirms the RONI terms
+row, the manifest is ready for the section 5 decision. That decision authorizes Stage A only. Every
 later stage needs its gate recorded first.
 
 ## 5. Owner execution decision

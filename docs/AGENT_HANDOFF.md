@@ -41,8 +41,8 @@ No owner-only evidence item remains. On 2026-10-03 the terms rows and the
 Decision 0011 Earthdata evidence were recorded, closing that exception, and the
 WD retention volume was re-secured and re-verified. The same day, independent
 review round 1 returned `revise`. The owner then decided R1 (adopted), R2
-(option (b)), and R5 (accepted). Round 2 needs two owner confirmations: the
-RONI regime-sensitivity specifics and the RONI terms row. Then comes the
+(option (b)), and R5 (accepted). The owner confirmed the RONI specifics; round 2
+needs one more confirmation, the RONI terms row. Then comes the
 owner's section 5 decision, which authorizes Stage A only. An agent must not make those
 choices. An agent may prepare supporting documentation or option
 sets for either, but must not make the choice or perform the action itself. Settled
