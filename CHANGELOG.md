@@ -122,8 +122,18 @@ authorizes execution.
   - the ERSST v6 citations, J. Climate 38(4), doi:10.1175/JCLI-D-23-0707.1
     and doi:10.1175/JCLI-D-24-0185.1.
 
-  The owner confirmed the RONI terms row on 2026-10-04. Review round 2 now
-  accepts the manifest, which is ready for the owner's section 5 decision.
+  The owner confirmed the RONI terms row on 2026-10-04, and review round 2
+  accepted the manifest.
+- **The owner accepted the exact H01 execution manifest (section 5) on
+  2026-10-04.** The acceptance binds commit `0a47a02`, manifest SHA-256
+  `40787248…f6c`, and lifts the hard pre-execution hold for **Stage A only**:
+  - analysis code tested on synthetic fixtures;
+  - a new environment lock with NetCDF/GRIB readers;
+  - the configuration digest.
+
+  Stages B--D (owner-run static fields, owner-run data, analysis) each need
+  their gate recorded and the owner's go-ahead. An AI agent never uses a
+  credential.
 
 ## [0.1.2] - 2026-10-01
 

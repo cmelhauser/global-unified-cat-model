@@ -58,8 +58,11 @@ within that design only; this is not a global source or product acceptance.
 H01-only owner terms decisions for OISST and ERA5 are recorded, while
 [Decision 0011](docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md)
 permits only Christopher Melhauser's personal Earthdata account/terms review.
-No data retrieval, cache, analysis, scientific result, GF5 handoff, or
-peril-local D2--D7 work is authorized. The owner-only items are complete (see below), all recorded in the
+**On 2026-10-04 the owner accepted the exact H01 execution manifest; the hold
+is lifted for Stage A only** (code tested on synthetic data, a new environment
+lock, and the configuration digest). No data retrieval, cache, analysis,
+scientific result, GF5 handoff, or peril-local D2--D7 work is authorized. The
+owner-only items are complete (see below), all recorded in the
 [H01 execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) without a data
 action; then complete and obtain owner approval for that manifest using its
 documentation-only [owner review](docs/GF4_DP_01_H01_OWNER_REVIEW.md),

@@ -42,8 +42,10 @@ Decision 0011 Earthdata evidence were recorded, closing that exception, and the
 WD retention volume was re-secured and re-verified. The same day, independent
 review round 1 returned `revise`. The owner then decided R1 (adopted), R2
 (option (b)), and R5 (accepted). The owner confirmed the RONI specifics (2026-10-03) and the RONI terms row
-(2026-10-04), and round 2 accepts. Then comes the
-owner's section 5 decision, which authorizes Stage A only. An agent must not make those
+(2026-10-04), and round 2 accepted. **On 2026-10-04 the owner accepted the exact
+manifest (section 5): the hold is lifted for Stage A only.** Stage A covers
+code and synthetic tests, a new environment lock, and the configuration digest.
+Stages B--D each need a recorded gate and the owner's go-ahead. An agent must not make those
 choices. An agent may prepare supporting documentation or option
 sets for either, but must not make the choice or perform the action itself. Settled
 on 2026-09-15: release `v0.1.0` (see [RELEASE_PROCESS.md](RELEASE_PROCESS.md)),
@@ -110,7 +112,7 @@ choices.
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-08-22); verify its hash before use and do not mistake it for H01 approval |
-| Immediate objective | The owner-only evidence is complete (2026-10-03); then complete the evidence-backed H01 execution manifest — including independent review of the recorded 2026-09-22 statistical pre-registration and 2026-10-01 basin/ocean-mask selection, per-stratum seeds, lineage arrows, and the configuration digest — and obtain owner approval, then stop; do not execute H01 and keep every D2 paused |
+| Immediate objective | H01 Stage A, authorized by the owner's 2026-10-04 acceptance of the exact manifest: write the H01 analysis code and test it on synthetic fixtures at 100% coverage; prepare a new environment lock with NetCDF/GRIB readers; compute the configuration digest; record the Stage A gate in the manifest, then stop for the owner's Stage B go-ahead. No data access; keep every D2 paused |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -167,7 +169,7 @@ GF4-A nor H01 design acceptance changes that state.
 - Do not commit secrets, credentials, downloaded source data, or generated
   artifacts. Use environment variables for credentials.
 
-## Do next — complete the owner-only items, then complete and owner-approve the H01 execution manifest
+## Do next — H01 Stage A (authorized 2026-10-04), then stop at its gate
 
 The next scientific action is **not** a model or a data download. GF1/GF2
 governance is already accepted, and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)

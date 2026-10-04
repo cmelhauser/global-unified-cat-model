@@ -1,11 +1,13 @@
 # GF4-DP-01 H01 execution manifest — required pre-execution template
 
-Status: evidence-backed draft with an owner pre-execution review package; not
-complete or owner-approved. Decision 0011 permits only the owner's Earthdata
-account/terms review; no provider data access, retrieval, or analysis is
-authorized
+Status: **owner-accepted 2026-10-04** (section 5) after independent review.
+The hard pre-execution hold is lifted for **Stage A only**: code and synthetic
+tests, a new environment lock, and the configuration digest. No provider data
+access, retrieval, or analysis is authorized until each later stage's gate is
+recorded and the owner gives the go-ahead
 Date: 2026-08-10
-Last revised: 2026-10-04 — RONI terms row confirmed; review round 2 outcome
+Last revised: 2026-10-04 — **owner accepted the exact manifest (section 5);
+Stage A authorized.** Earlier that day: RONI terms row confirmed; review round 2 outcome
 `accept`; ready for the section 5 decision. 2026-10-03 — review round 2: R1 adopted (block-permutation
 null); R2 option (b), a RONI regime sensitivity, with its specifics owner-confirmed
 and the RONI terms row awaiting confirmation; R5 staged plan accepted. Earlier that
@@ -1260,3 +1262,30 @@ An eventual acceptance authorizes only the manifested, non-production,
 context-only H01 study. It does not authorize GF5, a production grid/cache,
 schema, peril model, data reuse, causal/predictive claims, or peril-local
 D2--D7 work.
+
+### Recorded owner decision (2026-10-04)
+
+> GF4-DP-01-H01 execution manifest: accept exact manifest
+
+Given by Christopher Melhauser on 2026-10-04, recorded at about 20:21 UTC.
+
+The accepted manifest is the text at commit
+`0a47a022a834850c6eba1440a763ea3d79c11b37`, with file SHA-256
+`40787248e393e96f2887cb63d88eedc92bddf41bc8d7f414ab3ee9f65ce01f6c`. It was the
+version accepted by independent review round 2. This section and the status
+lines that record the decision are the only edits since. Any later change to
+another section is a manifest revision that needs review before it binds.
+
+Under the accepted R5 staged plan, the acceptance lifts the hard
+pre-execution hold **for Stage A only**:
+- **Authorized:** writing the H01 analysis code and testing it on synthetic
+  fixtures only, at 100% statement and branch coverage; preparing a new
+  environment lock with NetCDF and GRIB readers under the lock protocol; and
+  computing the configuration digest.
+- **Still held:** every provider request, credential use, data retrieval,
+  cache, and analysis. Stage B starts only after Stage A's gate is recorded
+  here (code revision, lock hash, configuration digest, and reviewer
+  acceptance) and the owner gives the go-ahead. Stages C and D follow the same
+  rule.
+- **Never authorized:** an AI agent using a credential. The owner runs every
+  provider request himself.
