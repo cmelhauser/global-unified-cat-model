@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import calendar
+from typing import Any
 
 import numpy as np
 import pytest
@@ -17,7 +18,8 @@ STUDY = temporal.month_range(config.STUDY_START, config.STUDY_END)
 
 
 def test_check_month_normalizes_integral_types() -> None:
-    month = temporal.check_month((np.int64(1990), np.int32(3)))
+    pair: Any = (np.int64(1990), np.int32(3))  # NumPy integers, as read from arrays
+    month = temporal.check_month(pair)
     assert month == (1990, 3)
     assert all(type(part) is int for part in month)
 
@@ -97,7 +99,8 @@ def test_check_window_rejects_non_pairs(bad: object) -> None:
 
 
 def test_check_window_validates_its_months() -> None:
-    assert temporal.check_window(((np.int64(1990), 1), (1990, 12))) == ((1990, 1), (1990, 12))
+    window: Any = ((np.int64(1990), 1), (1990, 12))
+    assert temporal.check_window(window) == ((1990, 1), (1990, 12))
     with pytest.raises(ValueError, match="invalid month"):
         temporal.check_window(((1990, 13), (1991, 1)))
 
@@ -153,7 +156,8 @@ def test_season_months() -> None:
     assert temporal.season_months("DJF", 1998) == ((1997, 12), (1998, 1), (1998, 2))
     assert temporal.season_months("MAM", 2000) == ((2000, 3), (2000, 4), (2000, 5))
     assert temporal.season_months("JJA", 2000) == ((2000, 6), (2000, 7), (2000, 8))
-    assert temporal.season_months("SON", np.int64(2000)) == ((2000, 9), (2000, 10), (2000, 11))
+    year: Any = np.int64(2000)
+    assert temporal.season_months("SON", year) == ((2000, 9), (2000, 10), (2000, 11))
     seasons = {sid for sid, _ in config.SEASONS}
     assert seasons == {"DJF", "MAM", "JJA", "SON"}
 
@@ -163,6 +167,17 @@ def test_season_months_rejects_unknown_season_and_bad_year() -> None:
         temporal.season_months("DJFM", 2000)
     with pytest.raises(ValueError, match="season-year must be an integer"):
         temporal.season_months("DJF", 2000.0)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("season_id", [["DJF"], {"DJF"}, ("DJF",), None, 1, b"DJF"])
+def test_non_string_season_ids_raise_value_error(season_id: object) -> None:
+    # Unhashable IDs must not leak a TypeError from the lookup (hard rule 6).
+    with pytest.raises(ValueError, match="unknown season"):
+        temporal.season_months(season_id, 2000)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="unknown season"):
+        temporal.calendar_season_years("T1", season_id)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="unknown season"):
+        temporal.eligible_season_years("T1", season_id, lambda _m: True)  # type: ignore[arg-type]
 
 
 # --- folds ------------------------------------------------------------------
@@ -176,6 +191,20 @@ def test_scoring_windows_embargo_three_months() -> None:
 def test_development_windows_purge_three_months() -> None:
     assert temporal.development_window("T1") == ((1982, 1), (1996, 9))
     assert temporal.development_window("T2") == ((1982, 1), (2010, 9))
+
+
+def test_t2_development_keeps_the_t1_purge_and_embargo_months() -> None:
+    # Design lock E3 row: T2 develops on eligible E1+E2 records after the T2
+    # boundary purge only; the T1 boundary removes nothing from T2 development.
+    dev_t2 = temporal.development_window("T2")
+    t1_boundary_months = temporal.month_range((1996, 10), (1997, 3))
+    assert all(temporal.in_window(m, dev_t2) for m in t1_boundary_months)
+    assert not any(
+        temporal.in_window(m, temporal.development_window("T1")) for m in t1_boundary_months
+    )
+    assert not any(
+        temporal.in_window(m, dev_t2) for m in temporal.month_range((2010, 10), (2010, 12))
+    )
 
 
 def test_fold_windows_follow_the_frozen_boundaries() -> None:
@@ -201,14 +230,17 @@ def test_rolling_origin_development_never_touches_its_scoring_window() -> None:
         assert max(dev) < min(score)
 
 
-@pytest.mark.parametrize("fold_id", ["E1", "T3", "t1", ""])
+@pytest.mark.parametrize("fold_id", ["E1", "T3", "t1", "", ["T1"], {"T1"}, ("T1",), None, 1])
 def test_unknown_fold_is_rejected(fold_id: str) -> None:
+    # Non-string and unhashable IDs raise ValueError too, never TypeError (hard rule 6).
     with pytest.raises(ValueError, match="unknown outer fold"):
         temporal.scoring_window(fold_id)
     with pytest.raises(ValueError, match="unknown outer fold"):
         temporal.development_window(fold_id)
     with pytest.raises(ValueError, match="unknown outer fold"):
         temporal.calendar_season_years(fold_id, "DJF")
+    with pytest.raises(ValueError, match="unknown outer fold"):
+        temporal.eligible_season_years(fold_id, "DJF", lambda _m: True)
 
 
 def test_inner_split_matches_config_and_two_sided_purge() -> None:
@@ -220,6 +252,11 @@ def test_inner_split_matches_config_and_two_sided_purge() -> None:
     assert temporal.add_months(boundary, config.PURGE_MONTHS) == tune[0]
     assert fit[0] == config.E1[1]
     assert tune[1] == config.E1[2]
+    # The manifest's exact P1-a tune window keeps the T1 purge months (1996-10..12),
+    # which T1 development drops; the values are used verbatim, not clipped.
+    t1_purge = temporal.month_range((1996, 10), (1996, 12))
+    assert all(temporal.in_window(m, tune) for m in t1_purge)
+    assert not any(temporal.in_window(m, temporal.development_window("T1")) for m in t1_purge)
 
 
 # --- season-years -------------------------------------------------------------
@@ -290,9 +327,18 @@ def test_any_abstained_month_makes_its_season_year_ineligible() -> None:
 
 
 def test_eligible_season_years_accepts_numpy_booleans() -> None:
-    years = temporal.eligible_season_years("T2", "SON", lambda m: np.bool_(m[0] != 2015))
+    def supported(month: Month) -> Any:
+        return np.bool_(month[0] != 2015)
+
+    years = temporal.eligible_season_years("T2", "SON", supported)
     assert years == [y for y in range(2011, 2025) if y != 2015]
 
 
 def test_no_supported_month_leaves_no_eligible_season_year() -> None:
     assert temporal.eligible_season_years("T2", "MAM", lambda _m: False) == []
+
+
+@pytest.mark.parametrize("bad", [None, True, {(1997, 4): True}])
+def test_eligible_season_years_requires_a_callable(bad: object) -> None:
+    with pytest.raises(ValueError, match="month_supported must be callable"):
+        temporal.eligible_season_years("T1", "JJA", bad)  # type: ignore[arg-type]

@@ -87,14 +87,16 @@ def days_in_month(month: Month) -> int:
 
 
 def _season(season_id: str) -> tuple[int, int, int]:
-    months = dict(config.SEASONS).get(season_id)
+    # The str check comes first so an unhashable ID raises ValueError, not TypeError.
+    months = dict(config.SEASONS).get(season_id) if isinstance(season_id, str) else None
     if months is None:
         raise ValueError(f"unknown season: {season_id!r}")
     return months
 
 
 def _fold(fold_id: str) -> Window:
-    window = {fold: (first, last) for fold, first, last in config.OUTER_FOLDS}.get(fold_id)
+    folds = {fold: (first, last) for fold, first, last in config.OUTER_FOLDS}
+    window = folds.get(fold_id) if isinstance(fold_id, str) else None
     if window is None:
         raise ValueError(f"unknown outer fold: {fold_id!r}")
     return window
@@ -131,14 +133,21 @@ def development_window(fold_id: str) -> Window:
 
     Development runs from the start of E1 to the month before the purge, i.e.
     it excludes the `PURGE_MONTHS` months immediately before the fold boundary.
-    T2 therefore develops on E1+E2 minus 2010-10 -- 2010-12.
+    T2 therefore develops on E1+E2 minus 2010-10 -- 2010-12; the T1 purge and
+    embargo months (1996-10 -- 1997-03) are T2 development, as in the design
+    lock's E3 row ("eligible E1+E2 records after the T2 boundary purge").
     """
     first, _ = _fold(fold_id)
     return config.E1[1], add_months(first, -config.PURGE_MONTHS - 1)
 
 
 def inner_split() -> tuple[Window, Window]:
-    """Return the `P1-a` inner ``(fit_window, tune_window)`` (development-only; never scored)."""
+    """Return the `P1-a` inner ``(fit_window, tune_window)`` (development-only; never scored).
+
+    The windows are the manifest's exact `P1-a` values. The tune window ends at
+    1996-12, so it includes the three T1 purge months that `development_window`
+    removes from T1 development.
+    """
     return config.INNER_FIT, config.INNER_TUNE
 
 
@@ -174,6 +183,8 @@ def eligible_season_years(
     A month below the coverage threshold is abstained (R4 rule 3), and under
     `P2-c` a season-year with any abstained month is ineligible.
     """
+    if not callable(month_supported):
+        raise ValueError(f"month_supported must be callable: {month_supported!r}")
     return [
         season_year
         for season_year in calendar_season_years(fold_id, season_id)

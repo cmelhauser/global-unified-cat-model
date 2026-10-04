@@ -2,10 +2,11 @@
 
 Implements the owner-confirmed transform identifiers ``H01-T-OISST-D2M-v1``
 (with `D1` and `D-e1`) and ``H01-T-SHEAR-v1``, the area-weighted basin-month
-summary with its coverage denominator (membership rule 6), and the
-development-only series transform family mapped by R4 (raw, season-adjusted,
-detrended). Missing values are ``NaN``; nothing is filled, interpolated, or
-regridded. Masked-array inputs are read with their masked cells as ``NaN``.
+summary with its coverage denominator (membership rule 6), the R4 rule 3 month
+abstention, and the development-only series transform family mapped by R4
+(raw, season-adjusted, detrended). Missing values are ``NaN``; nothing is
+filled, interpolated, or regridded. Masked-array inputs are read with their
+masked cells as ``NaN``.
 """
 
 from __future__ import annotations
@@ -37,28 +38,53 @@ IntArray: TypeAlias = npt.NDArray[np.integer]
 _RAW, _SEASON_ADJUSTED, _DETRENDED = config.SERIES_TRANSFORMS
 
 
-def _float_array(values: npt.ArrayLike) -> FloatArray:
-    """Return ``values`` as float64 with any masked cells as ``NaN``."""
-    return np.asarray(np.ma.asarray(values, dtype=np.float64).filled(np.nan), dtype=np.float64)
+def _float_array(values: npt.ArrayLike, name: str) -> FloatArray:
+    """Return real-valued ``values`` as float64 with any masked cells as ``NaN``."""
+    try:
+        array = np.ma.asarray(values)
+    except (TypeError, ValueError):
+        raise ValueError(f"{name} is not a numeric array") from None
+    # Strings, booleans, and objects are never parsed or coerced into numbers.
+    if array.dtype.kind not in "iuf":
+        raise ValueError(f"{name} must hold real numbers; got dtype {array.dtype}")
+    return np.asarray(np.ma.filled(array.astype(np.float64, copy=False), np.nan), dtype=np.float64)
 
 
 def _is_int(value: object) -> bool:
     return isinstance(value, numbers.Integral) and not isinstance(value, bool)
 
 
+def _real(value: object, what: str) -> float:
+    """Return a real number (NaN and infinities included) as a float; reject str and bool."""
+    if isinstance(value, bool) or not isinstance(value, numbers.Real):
+        raise ValueError(f"{what} is not a real number: {value!r}")
+    return float(value)
+
+
+def _value_or_nan(value: object, what: str) -> float:
+    """Return a finite value or NaN, the only missing marker; reject infinities."""
+    number = _real(value, what)
+    if math.isinf(number):
+        raise ValueError(f"{what} is infinite; a missing value must be NaN")
+    return number
+
+
 class OisstMonthAccumulator:
     """Streaming ``H01-T-OISST-D2M-v1`` aggregation of one UTC calendar month.
 
     Keeps only per-cell running sums, finite-day counts, and an any-day ice
-    flag, plus the set of day numbers already added; no daily field is stored.
-    Sums accumulate in the order days are added.
+    flag, plus the number of days added and the last day number; no daily
+    field is stored. Days must be added once each in ascending calendar order,
+    so the float64 summation order, and with it every output bit, is fixed by
+    the calendar rather than by the caller (hard rule 6).
     """
 
     __slots__ = (
-        "_days",
+        "_days_added",
         "_err_count",
         "_err_sum",
         "_ice",
+        "_last_day",
         "_sst_count",
         "_sst_sum",
         "month",
@@ -74,7 +100,8 @@ class OisstMonthAccumulator:
         if not (_is_int(nlat) and _is_int(nlon)) or nlat < 1 or nlon < 1:
             raise ValueError(f"invalid grid shape: {shape!r}")
         self.shape = (int(nlat), int(nlon))
-        self._days: set[int] = set()
+        self._days_added = 0
+        self._last_day = 0  # day of month of the last day added; 0 before any
         self._sst_sum = np.zeros(self.shape)
         self._err_sum = np.zeros(self.shape)
         self._sst_count = np.zeros(self.shape, dtype=np.int16)
@@ -84,20 +111,26 @@ class OisstMonthAccumulator:
     @property
     def days_added(self) -> int:
         """Number of distinct days added so far."""
-        return len(self._days)
+        return self._days_added
 
     def add_day(
         self, day: date, sst: npt.ArrayLike, err: npt.ArrayLike, ice: npt.ArrayLike
     ) -> None:
-        """Add one daily analysis; reject a day outside the month or already added."""
+        """Add the next daily analysis; reject a day outside the month, repeated, or early."""
         if not isinstance(day, date):
             raise ValueError(f"day must be a datetime.date: {day!r}")
         if (day.year, day.month) != self.month:
             raise ValueError(f"{day.isoformat()} lies outside month {self.month}")
-        if day.day in self._days:
+        if day.day == self._last_day:
             raise ValueError(f"duplicate day {day.isoformat()}")
-        fields = [_float_array(values) for values in (sst, err, ice)]
-        for name, field in zip(("sst", "err", "ice"), fields):
+        if day.day < self._last_day:
+            raise ValueError(
+                f"{day.isoformat()} comes before day {self._last_day}, already added; "
+                "days must be added in ascending calendar order"
+            )
+        named = (("sst", sst), ("err", err), ("ice", ice))
+        fields = [_float_array(values, name) for name, values in named]
+        for (name, _), field in zip(named, fields):
             if field.shape != self.shape:
                 raise ValueError(f"{name} has shape {field.shape}; expected {self.shape}")
         sst_day, err_day, ice_day = fields
@@ -110,7 +143,8 @@ class OisstMonthAccumulator:
         self._sst_count += sst_ok
         self._err_count += err_ok
         self._ice |= np.isfinite(ice_day) & (ice_day > 0)  # D1: any ice on any day
-        self._days.add(day.day)
+        self._days_added += 1
+        self._last_day = day.day
 
     def finalize(self) -> tuple[FloatArray, FloatArray]:
         """Return ``(sst_mean, err_mean)`` for the month (``H01-T-OISST-D2M-v1``).
@@ -121,7 +155,7 @@ class OisstMonthAccumulator:
         ``err`` is non-finite. An incomplete month is NaN everywhere.
         """
         n_days = days_in_month(self.month)
-        if len(self._days) < n_days:
+        if self._days_added < n_days:
             return np.full(self.shape, np.nan), np.full(self.shape, np.nan)
         valid = (self._sst_count == n_days) & ~self._ice
         sst_mean = np.where(valid, self._sst_sum / n_days, np.nan)
@@ -139,7 +173,8 @@ def shear(
     is invalid, and all three outputs NaN, if either level of either component
     is missing or non-finite. No interpolation or level substitution.
     """
-    fields = [_float_array(values) for values in (u200, u850, v200, v850)]
+    named = (("u200", u200), ("u850", u850), ("v200", v200), ("v850", v850))
+    fields = [_float_array(values, name) for name, values in named]
     shape = fields[0].shape
     if any(field.shape != shape for field in fields):
         raise ValueError(f"wind fields differ in shape: {[f.shape for f in fields]}")
@@ -162,7 +197,7 @@ def _check_weights(
     except (TypeError, ValueError):
         raise ValueError("weights must be a (rows, cols, weights_m2) triple") from None
     rows, cols = np.asarray(rows_in), np.asarray(cols_in)
-    area = np.asarray(weights_in, dtype=np.float64)
+    area = _float_array(weights_in, "weights_m2")
     if rows.ndim != 1 or rows.shape != cols.shape or rows.shape != area.shape or not rows.size:
         raise ValueError("rows, cols, and weights_m2 must be non-empty 1-D arrays of one length")
     if not (np.issubdtype(rows.dtype, np.integer) and np.issubdtype(cols.dtype, np.integer)):
@@ -189,7 +224,7 @@ def basin_month_mean(
     numerator, never zero-filled. ``mean`` is the weighted mean over finite
     cells, NaN if there are none.
     """
-    values = _float_array(field)
+    values = _float_array(field, "field")
     if values.ndim != 2:
         raise ValueError(f"field must be 2-D [lat, lon]; got shape {values.shape}")
     rows, cols, area = _check_weights(weights, values.shape)
@@ -202,6 +237,28 @@ def basin_month_mean(
     return mean, coverage
 
 
+def coverage_supported(coverage: float) -> bool:
+    """Return whether a basin-month ``coverage`` meets ``COVERAGE_THRESHOLD`` (R4 rule 3).
+
+    A month below the threshold is abstained.
+    """
+    value = _real(coverage, "coverage")
+    if not 0.0 <= value <= 1.0:  # NaN fails this too
+        raise ValueError(f"coverage must lie in [0, 1]: {coverage!r}")
+    return value >= config.COVERAGE_THRESHOLD
+
+
+def abstain_below_coverage(mean: float, coverage: float) -> float:
+    """Return the basin-month ``mean``, or NaN when the month is abstained (R4 rule 3).
+
+    Build the series given to `fit_series_transform` with this, so an
+    abstained month never enters a development fit (the design lock fits on
+    eligible development records only).
+    """
+    value = _value_or_nan(mean, "mean")
+    return value if coverage_supported(coverage) else math.nan
+
+
 @dataclass(frozen=True)
 class SeriesTransform:
     """A development-fitted series transform (R4 mapping of the transform family).
@@ -209,7 +266,9 @@ class SeriesTransform:
     ``climatology`` holds the 12 calendar-month means (index 0 = January) for
     ``season-adjusted`` and ``detrended``; ``slope`` and ``intercept`` are the
     ``detrended`` OLS trend per month against months since ``STUDY_START``
-    (1982-01). Fields a kind does not fit are ``None``.
+    (1982-01). Fields a kind does not fit are ``None``. Construction validates
+    every field and stores normalized copies (a tuple of floats, Python-int
+    months), so the record stays hashable and equals its refit.
     """
 
     kind: str
@@ -219,25 +278,42 @@ class SeriesTransform:
     intercept: float | None
 
     def __post_init__(self) -> None:
-        if self.kind not in config.SERIES_TRANSFORMS:
+        if not isinstance(self.kind, str) or self.kind not in config.SERIES_TRANSFORMS:
             raise ValueError(f"unknown series transform: {self.kind!r}")
-        check_window(self.dev_window)
+        # object.__setattr__ is the frozen-dataclass idiom for storing a normalized field.
+        object.__setattr__(self, "dev_window", check_window(self.dev_window))
         fitted = (self.climatology is not None, self.slope is not None, self.intercept is not None)
         expected = (self.kind != _RAW, self.kind == _DETRENDED, self.kind == _DETRENDED)
         if fitted != expected:
             raise ValueError(f"fitted fields do not match the {self.kind!r} transform")
-        if self.climatology is not None and len(self.climatology) != 12:
-            raise ValueError("climatology must hold exactly 12 calendar-month values")
+        if self.climatology is not None:
+            object.__setattr__(self, "climatology", _check_climatology(self.climatology))
+        if self.slope is not None and self.intercept is not None:
+            for name, value in (("slope", self.slope), ("intercept", self.intercept)):
+                number = _real(value, name)
+                if not math.isfinite(number):
+                    raise ValueError(f"{name} must be finite: {value!r}")
+                object.__setattr__(self, name, number)
+
+
+def _check_climatology(climatology: tuple[float, ...]) -> tuple[float, ...]:
+    """Return the 12 calendar-month means as floats; NaN marks a month with no fit."""
+    try:
+        values = tuple(climatology)
+    except TypeError:
+        raise ValueError(f"climatology must be a sequence: {climatology!r}") from None
+    if len(values) != 12:
+        raise ValueError("climatology must hold exactly 12 calendar-month values")
+    return tuple(_value_or_nan(v, f"climatology[{i}]") for i, v in enumerate(values))
 
 
 def _check_series(series: Mapping[Month, float]) -> dict[Month, float]:
+    if not isinstance(series, Mapping):
+        raise ValueError(f"series must be a mapping of month to value: {type(series).__name__}")
     checked: dict[Month, float] = {}
     for month, value in series.items():
         key = check_month(month)
-        try:
-            checked[key] = float(value)
-        except (TypeError, ValueError):
-            raise ValueError(f"series value for {key} is not a number: {value!r}") from None
+        checked[key] = _value_or_nan(value, f"series value for {key}")
     return checked
 
 
@@ -257,12 +333,19 @@ def fit_series_transform(
     """Fit a series transform on the development window only (R4; design lock section 4).
 
     ``season-adjusted``: per calendar month, the mean of the finite development
-    values (NaN if none). ``detrended``: season-adjusted, then an OLS line
-    through the finite season-adjusted development values against months since
-    1982-01 (at least two points). ``raw``: identity. Values outside
-    ``dev_window`` never enter the fit.
+    values (NaN if none). ``detrended``: that same climatology, then an OLS
+    line through the finite season-adjusted development values against months
+    since 1982-01 (at least two points); R4 maps it as "season-adjusted plus a
+    development-fitted linear detrend". Its development residuals have zero
+    mean and zero OLS slope. The month means, fitted first, absorb part of any
+    trend: a planted slope ``b`` is recovered as ``b·W/(W+B)`` (``W``, ``B``:
+    within- and between-calendar-month sums of squares of the time index), and
+    a noise-free seasonal-plus-trend series keeps a small within-year sawtooth.
+    ``raw``: identity. Values outside ``dev_window`` never enter the fit.
+    ``series`` must hold NaN for every abstained month (R4 rule 3; see
+    `abstain_below_coverage`); a value present is treated as eligible.
     """
-    if kind not in config.SERIES_TRANSFORMS:
+    if not isinstance(kind, str) or kind not in config.SERIES_TRANSFORMS:
         raise ValueError(f"unknown series transform: {kind!r}")
     window = check_window(dev_window)
     values = _check_series(series)
@@ -291,6 +374,8 @@ def apply_series_transform(
     transform: SeriesTransform, series: Mapping[Month, float]
 ) -> dict[Month, float]:
     """Apply a frozen transform to every month (development and holdout); NaN stays NaN."""
+    if not isinstance(transform, SeriesTransform):
+        raise ValueError(f"transform must be a SeriesTransform: {transform!r}")
     values = _check_series(series)
     transformed: dict[Month, float] = {}
     for month in sorted(values):
