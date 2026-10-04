@@ -5,7 +5,10 @@ complete or owner-approved. Decision 0011 permits only the owner's Earthdata
 account/terms review; no provider data access, retrieval, or analysis is
 authorized
 Date: 2026-08-10
-Last revised: 2026-10-03 — independent review round 1: disposition `revise`.
+Last revised: 2026-10-03 — review round 2: R1 adopted (block-permutation
+null); R2 option (b), a RONI regime sensitivity, with its specifics and RONI
+terms row awaiting owner confirmation; R5 staged plan accepted. Earlier that
+day: independent review round 1, disposition `revise`.
 Owner decisions R1 (null and p-values), R2 (regime deviation), and R5 (staged
 execution plan) are needed; R3, R4, and R6 were resolved in this revision. Also
 that day: reviewer accepted the review plan (section 4); terms rows drafted and the owner's entries
@@ -94,7 +97,7 @@ directory listing, or data file was used. Every **`<OWNER: …>`** field needs
 Christopher Melhauser's own entry or confirmation. *To verify* marks a detail
 not stated on an official page. Checksums, response identifiers, and access
 dates follow an authorized request and are not drafted. The owner's entries of
-2026-10-03 are marked inline, and no **`<OWNER: …>`** field remains.
+2026-10-03 are marked inline, and no **`<OWNER: …>`** field remains for those three sources. The RONI row, added later that day under R2(b), has two.
 
 #### OISST v2.1
 
@@ -133,6 +136,17 @@ dates follow an authorized request and are not drafted. The owner's entries of
 | Attribution | "Global Modeling and Assimilation Office (GMAO) (2015), MERRA-2 instM_3d_asm_Np: 3d,Monthly mean,Instantaneous,Pressure-Level,Assimilation,Assimilated Meteorological Fields V5.12.4, Greenbelt, MD, USA, Goddard Earth Sciences Data and Information Services Center (GES DISC), Accessed: [date], 10.5067/2E096JV59PK7". The same form applies for `const_2d_asm_Nx: 2d, constants V5.12.4`, DOI `10.5067/ME5QX6Q5IGGU`. Paper: Gelaro et al. 2017, J. Climate 30, 5419--5454 |
 | Use, retention, distribution | **Owner 2026-10-03: H01-only use, private five-year retention, no redistribution, attribution required**, the same as OISST and ERA5. Checked against the Earthdata terms recorded the same day: no conflict |
 
+#### RONI (regime label; added 2026-10-03 under R2(b))
+
+| Field | Draft |
+|---|---|
+| Collection | NOAA CPC Relative Oceanic Niño Index (RONI) table, ERSST.v6-based, 1991--2020 base period, 1950 onward: <https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/> |
+| Asset rule | One copy of CPC's published RONI table, retrieved once at Stage B. Its exact data-file URL is *to verify* from the documentation page; no data file was opened in drafting. Hash it and freeze it; never re-fetch |
+| Vintage and as-of rule | Values may change for up to two months after a month ends (CPC notice), so every H01 season through 2024-12 is settled. Record the retrieval date and SHA-256 |
+| Terms | A U.S. government (NOAA/NWS) product. The specific CPC or NWS use statement is *to verify*. **`<OWNER: confirm terms and attribution>`** |
+| Attribution | Cite NOAA CPC RONI and ERSST v6 (Huang et al. 2025, J. Climate, Parts 1 and 2). The exact citation is *to verify* |
+| Use, retention, distribution | The same as the other H01 sources: H01-only use, private five-year retention, no redistribution. **`<OWNER: confirm>`** |
+
 ## 2. Provenance and lineage
 
 Attach a versioned DAG and pairwise register for every source, requested asset,
@@ -145,6 +159,7 @@ following restrictions. Preserve these minimum design restrictions:
 | OISST ↔ ERA5 final | `unproven`; never independent validation | Versioned, time-bounded source-family overlap and transform evidence; otherwise preserve `unproven` and make no validation claim. |
 | OISST ↔ MERRA-2 | `dependent` for 1982-01 -- 2006-03 and `unproven` from 2006-04, owner-confirmed 2026-10-02 and awaiting independent review (see the drafted evidence below); never independent validation | Versioned prescribed-boundary/input and transform evidence; otherwise preserve `unproven` and make no validation claim. |
 | ERA5 final ↔ MERRA-2 | structural sensitivity only; never independent truth | Confirm final/reprocessing, support, and shared-lineage caveats; retain sensitivity-only interpretation regardless of agreement. |
+| OISST ↔ RONI (regime label) | `unproven`; expected shared in-situ input families (ICOADS) via ERSST.v6; label only, never an association variable | Document ERSST.v6 inputs (`L-RONI-01`); flag the `ENP`/`SP` circularity, where the Niño 3.4 region lies inside those basins |
 
 ### Versioned lineage DAG — instantiated form
 
@@ -200,6 +215,9 @@ force. `evidence drafted` and `owner-confirmed` rows are not complete until revi
 | `L-M2-01` | MERRA-2 GEOS/3D-Var lineage -> M2IMNPASM 5.12.4 | System/version/date range, prescribed SST/sea-ice source and version, reprocessing/filename evidence | AI contributor, drafted 2026-10-01; reviewer `pending` | `evidence drafted` (see below); `dependent` OISST ↔ MERRA-2 for 1982-01 -- 2006-03, owner-confirmed 2026-10-02 |
 | `L-M2-02` | M2IMNPASM 5.12.4 -> U/V difference transform | Transform ID/version and level-pairing rule | AI contributor, drafted 2026-10-01; reviewer `pending` | `owner-confirmed 2026-10-02` — `H01-T-SHEAR-v1`; review pending |
 | `L-M2-03` | Difference transform -> basin x ocean-mask summary | Ledger ID and crosswalk version from section 3 | `unresolved` | `unresolved` — basin IDs selected 2026-10-01; blocked on the ledger digest |
+| `L-RONI-01` | ERSST.v6 inputs -> CPC RONI | ERSST.v6 version, in-situ and satellite inputs, base period, and filter (Huang et al. 2025) | `unresolved` | `unresolved` — added 2026-10-03 under R2(b) |
+| `L-RONI-02` | CPC RONI table -> H01 RONI asset | Data-file URL, retrieval date, SHA-256 | `unresolved` | `unresolved` — Stage B |
+| `L-RONI-03` | H01 RONI asset -> season-year phase labels | Label rule ID `H01-T-RONI-PHASE-v1`: CPC five-consecutive-season classification, ±0.5 °C | `unresolved` | `unresolved` — Stage B |
 
 The prescribed-SST arrow `L-M2-01` is the specific evidence path that could
 change the OISST-to-MERRA-2 verdict. Until it is filled with a cited boundary
@@ -524,7 +542,8 @@ unchanged.
 | P3 | `P3-a` no autocorrelation discount | Effective blocks = eligible complete season-years after abstention; the lag-1 autocorrelation of the season-year block means is reported beside it as a diagnostic and never modifies the count or the recorded floor of 10 |
 | P4 | `P4` proposed resampling set (selected) | Non-overlapping season-year blocks; 10 000 replicates; 95% percentile interval computed on the Fisher `z` scale and back-transformed; generator PCG64 with a per-stratum seed recorded before execution |
 | P5 | `P5-a` primary family, `P5-d` Benjamini--Yekutieli | Controlled family is basin x season x component x outer fold on the ERA5 reference path, season-adjusted transform, Pearson, baseline crosswalk: 8 x 4 x 2 x 2 = 128 tests at `q = 0.05` under Benjamini--Yekutieli. Every other axis -- MERRA-2, other transforms, Spearman, magnitude, crosswalk variants -- is reported unadjusted and labelled a predeclared sensitivity that can never upgrade a result class |
-| P6 | `P6-a` climate regimes out of scope | No regime index conditions or stratifies H01. Regime non-stationarity is recorded as a stated limitation of every result. The source list stays at three and the lineage DAG at its 11 arrows |
+| P5 null | R1, owner-adopted 2026-10-03 | `H01-NULL-BLOCKPERM-v1`: within each stratum, the order of the wind series' complete season-year blocks is permuted relative to the SST series 10 000 times. Two-sided `p = (1 + #{\|r*\| ≥ \|r\|}) / (1 + 10 000)` on the same Pearson statistic and months as the primary estimate. These p-values enter Benjamini--Yekutieli. The `P4` bootstrap remains the interval method. The seed stream is in section 4 |
+| P6 | R2 option (b), owner-chosen 2026-10-03; supersedes `P6-a` | A downgrade-only RONI regime sensitivity. Its specifics were drafted 2026-10-03 and **await owner confirmation**; see the round-2 review. Leave-one-phase-out (El Niño, La Niña) re-estimates of each primary stratum: a sign flip, or a difference beyond `0.20`, downgrades `replicated descriptive` to `exploratory`; fewer than 8 remaining season-years is reported as not evaluable. Four sources; 14 lineage arrows |
 | P7 | `P7` proposed stability set (selected) | Tolerances apply to raw correlation differences, with the Fisher `z` difference reported alongside; sign agreement and interval overlap are both required. Result classes: **unsupported** when coverage is below 90%, or fewer than 12 eligible season-years, or fewer than 10 effective blocks, or a required fold is not evaluable; **exploratory** when supported and surviving Benjamini--Yekutieli control in at least one fold but a tolerance is exceeded, a sign flips, or intervals do not overlap; **replicated descriptive** only when supported in both folds with matching sign, overlapping intervals, temporal difference at most `0.20`, source and crosswalk differences at most `0.15`, and Benjamini--Yekutieli control survived in both folds |
 
 Selecting `P4` makes a deterministic seed scope mandatory before execution; see
@@ -969,6 +988,28 @@ Seed values (128-bit, hex):
 | `SA` | `a270bf71b95b2c2c97e647897b4169f7` | `ecc09efd336b77572287832731007015` | `532c5df74629ec00223fd6afa8b781f6` | `30cca87bc0733e2389da4917a51601e9` | `20f4cf9c6307a9456b7b292fe9ce49fe` | `d96f95089244e0999d4d1c535ea50993` | `cbd873e14aeccc6684657e0c7ec37013` | `dd8970a043ae3636051153c376b1552b` |
 | `MED` | `aab7a28402c75b776a37e1389a42c88a` | `01225064bccd21ae8d5cbec2f71cdf63` | `87e4b2db7d93e0326556110729c2fa4f` | `4cd5f82e47c2479274591e94a52944e6` | `e32c8ac386da66409948d84ee2779ee8` | `263b63ea8fc47788ecbe11eaca5a84ce` | `4f0e77023639443911e79cce207a6eeb` | `ee8b2bb6ff217b2331f707a6cbbcd8b4` |
 
+#### Permutation-null seed stream (R1, 2026-10-03)
+
+Uses the same derivation, generator, and stratum as the bootstrap stream, with
+`block-permutation` in place of `block-bootstrap` in the label. Each stratum
+gets one generator, which draws 10 000 permutations of its ordered eligible
+season-year blocks with `permutation(n)`. None of the 64 seeds equals a
+bootstrap seed. Table digest, computed the same way:
+`ebdeac57acb9da59eab72ebe7fd9629adc54e20bf6e9dcc5020b72e2ac911373`. Test
+vector: `NA`/`DJF`/`T1` seed `6bc52e6e12e40544b8ed9b9514ef9a21`, whose first
+`integers(0, 2**63)` draw is `3678095313675885141` under NumPy 2.5.2.
+
+| Basin | DJF T1 | DJF T2 | MAM T1 | MAM T2 | JJA T1 | JJA T2 | SON T1 | SON T2 |
+|---|---|---|---|---|---|---|---|---|
+| `NA` | `6bc52e6e12e40544b8ed9b9514ef9a21` | `c785853c0e7945996cd4add75e6da9b9` | `845a6e8352a03ff80a68e66c058e7e26` | `e497a5a3669c3adcbb8df5b2d8670369` | `889a0fcfe81585b5281d8a5570ebb0a1` | `e0e3bdb3130e9c4993377da4b9e6e887` | `3e6cb32873a3704f520b55f357117633` | `3b36f87bca480c1928f181f8fed0678f` |
+| `ENP` | `76226ca4a0d56f10cac10693d86ec5f5` | `cbacb0fa7008619e905b9c3880a73b07` | `fb12ea0bf0aee1e456ea71c2f9c2bc30` | `84716e667cfd2507423c5b9bdd15fa04` | `99cd6c2758a8500a7a4d7fa9ed63b258` | `2afb76ba062b9268e260c8b73d6a58da` | `b6c2b14114c0c62a74d4f79f5d06caaa` | `329de9cbf40c7e4170da56a16dbc30da` |
+| `WNP` | `f8b6dec3649a5f1fac0938840b8fd92b` | `3208a9eaba4b67f521a41ade109856eb` | `db41161af0b6a85fc0f13d3d1ca94a30` | `375e717fecd402842ac14c86054d529e` | `a582e86dbc8acd792d04edc30e749601` | `74bc83217f5bece1ab25d6c42f79fbd8` | `7768e2199ac3385be50656610c68981d` | `b149a406ff0fd2f5f853f6a4d003d6f3` |
+| `NI` | `2600ff7cd1078ca53d01c3e2d92f2767` | `d246158d5b7fc4969533171b90e5ed04` | `5a12a633ccb025b69ca453eca38fbf30` | `76642e01b80764084315e3982e4d7756` | `047780d10bb1cbb8eeb316032c733169` | `27935746e3d77158e111193d8ff96e20` | `713fdf2b0698cfab4b9b39e6f6ad3133` | `27922a9d424957130aa7fec0b2fd8241` |
+| `SI` | `83e4695ecdfec0e21a152bf2063fa06e` | `6a02d8ef7f4f8f5be909c6928e3f0754` | `11380cae4e5ce5f727ee5fcb0a6e4381` | `747055492957b27c4cdbaaa9bc953352` | `8a95d7fcef235bf3fb5e151a07e55c22` | `90d839e09ad1082f095edd12a0932565` | `bafcbe4bdbe770311e8e8a7d59520fdd` | `ef83cfdc5f95367a7dc5591e763db8c0` |
+| `SP` | `ccedc25b8e069dcd43d8f31011ae6126` | `c9a479de558196aa761c9de18a7c0fb7` | `e58e3e6ccd57c25fca7f409054078410` | `efbee1f897c5077058d7f7483f953284` | `f935588b19a05ef0c53bef58753858b8` | `5284171efa3523356041ea6467f4d7d3` | `7bbb69b7bfd0625ef17d49495468d504` | `670a8b8dc06ff1e9a27556a944315891` |
+| `SA` | `87c2628ec233033bc9a00f2a2f3bc00d` | `625ed5046f6ea34c17999227a9f12a1d` | `47cf40b6f861bcb98fff5e57556b39d4` | `0384a612eb63195df126442b32aab8a4` | `19b65b45e2f5624facf2e3aef190e2b2` | `f91a0b081142011da0d9258f2ab6f8c6` | `dacf09f4ccd00e34bb48c609008ef6de` | `0e00151055d4b203377b6952436aa680` |
+| `MED` | `a49f2a8fab473b8258f9a4424a10cd2d` | `68f59dc3e3fa5359aed527fa4c9583a9` | `a68fe39ba2cc2d5083bcc226f3cb5ac8` | `245ed7e25ade0af2e6ecef28eb40fb5f` | `880ff1ddd29aa5a38ebeaf20a00fa37e` | `60ba8e8c693b3d121245fba2a3f4c3a5` | `0549d6d9c5b8f90ba0b37d06d9d5707a` | `ed76d29e0b3159080cdefb296b8cb3c4` |
+
 Any change to the label format, the stratum definition, the generator, or the
 draw shape is a new seed-scope version requiring review. It is never an
 execution-time adjustment.
@@ -1138,6 +1179,72 @@ before the section 5 decision, and each is a stop gate at that stage:
   atomically. A run resumes at the first month without a verified output record.
 - **Cleanup:** `work/` is deleted once the basin-month records are hashed. Raw
   assets are kept five years after independent review.
+
+## Independent review — round 2 (2026-10-03)
+
+Owner decisions recorded 2026-10-03:
+- **R1:** adopt as proposed.
+- **R2:** option (b).
+- **R5:** accepted.
+
+The owner's reply was "R5 - A". The reviewer reads it as accepting the staged
+plan. Either reading leaves Stage A as the only stage that can begin, and only
+after a section 5 acceptance.
+
+| Item | Disposition | Notes |
+|---|---|---|
+| R1 null and p-values | **Accept** | Recorded in the section 3 pre-registration table as `H01-NULL-BLOCKPERM-v1`, with its own derived seed stream in section 4. The 64 permutation seeds are distinct from the bootstrap seeds |
+| R2 regime sensitivity, option (b) | **Accept the design; two owner confirmations remain** | The specifics below were drafted by the AI contributor on 2026-10-03. The owner must confirm them and the RONI terms row in section 1 before the section 5 decision |
+| R5 staged plan | **Accept** | Stages A--D, with the gates in round 1, are the execution plan a section 5 acceptance would authorize |
+| R3, R4, R6 | Accepted in round 1 | No change |
+
+**R2(b) specifics (drafted 2026-10-03; owner confirmation required).**
+- **Index.** NOAA CPC **Relative Oceanic Niño Index (RONI)**: a 3-month
+  running mean of ERSST.v6 Niño 3.4 anomalies (5°N--5°S, 120°--170°W),
+  relative to the tropical mean, on a fixed 1991--2020 base period. Since NWS
+  Public Information Statement 26-05, CPC uses RONI for official ENSO
+  monitoring. It was preferred to ONI because the relative form removes the
+  tropical-mean warming trend across 1982--2024, and its base period is fixed.
+  Source pages read 2026-10-03:
+  <https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/> and
+  <https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/>.
+- **Phase label per season-year.** CPC's own classification: El Niño or La
+  Niña when the ±0.5 °C threshold is met for at least five consecutive
+  overlapping seasons, otherwise neutral. RONI's `DJF`, `MAM`, `JJA`, and `SON`
+  values align directly with H01 seasons.
+- **Check.** For each primary stratum (ERA5 path, season-adjusted transform,
+  Pearson, baseline crosswalk) in each outer fold, re-estimate the
+  association twice: once excluding El Niño season-years, and once excluding
+  La Niña season-years.
+- **Downgrade-only rule.** A `replicated descriptive` result becomes
+  `exploratory` if either re-estimate changes sign or differs from the
+  full-stratum estimate by more than the `0.20` temporal tolerance. The check
+  never upgrades a result and never enters the BY family.
+- **Not evaluable.** If fewer than 8 season-years remain after an exclusion,
+  that check is reported as "regime stability not evaluable". This adds a
+  qualifier and no downgrade.
+- **Freezing and lineage.**
+  - The RONI table is retrieved once at Stage B, hashed, and frozen. Values
+    can change for up to two months after a month ends; H01 ends in 2024-12,
+    so its values are settled.
+  - New lineage arrows: `L-RONI-01` (ERSST.v6 inputs -> RONI), `L-RONI-02`
+    (RONI table -> H01 asset), and `L-RONI-03` (asset -> phase labels).
+  - New pair OISST ↔ RONI: `unproven`, with expected shared in-situ input
+    families (ICOADS). RONI is a stratifying label only, never an association
+    variable.
+- **Circularity flag.** The Niño 3.4 region lies inside `ENP` and `SP`. For
+  those two basins the label is partly derived from SST in the basin being
+  correlated, so their regime checks carry a flag. The rule is downgrade-only,
+  so the overlap can only make a downgrade more likely; it cannot inflate a
+  class.
+- **Scope.** This supersedes `P6-a`. H01 now has four sources and 14 lineage
+  arrows. RONI is the GF3 protocol step 5 regime check, so no governance
+  deviation needs recording.
+
+**Round 2 outcome: `accept`, conditional on two owner confirmations.** Once the
+owner confirms the R2(b) specifics and the RONI terms row, the manifest is
+ready for the section 5 decision. That decision authorizes Stage A only. Every
+later stage needs its gate recorded first.
 
 ## 5. Owner execution decision
 

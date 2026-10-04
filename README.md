@@ -81,11 +81,12 @@ The evidence items are complete: the Decision 0011 Earthdata evidence was
 recorded on 2026-10-03, closing that exception. The same day, independent
 [review round 1](docs/GF4_DP_01_EXECUTION_MANIFEST.md#independent-review--round-1-2026-10-03) returned `revise` with three owner decisions:
 
-1. **R1:** the null and p-value calibration for the BY family.
-2. **R2:** the climate-regime deviation from GF3 governance.
-3. **R5:** accepting the staged execution plan.
+The owner decided all three on 2026-10-03: R1 adopted, R2 option (b), and R5
+accepted. [review round 2](docs/GF4_DP_01_EXECUTION_MANIFEST.md#independent-review--round-2-2026-10-03) then needs two owner confirmations before the section 5
+decision:
 
-The section 5 decision follows those.
+1. the RONI regime-sensitivity specifics drafted for R2(b); and
+2. the RONI terms row in manifest section 1.
 
 The OISST/ERA5/MERRA-2 terms rows were drafted and the owner's entries recorded
 on 2026-10-03. The same day the WD retention volume was re-secured and

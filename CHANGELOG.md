@@ -103,6 +103,18 @@ authorizes execution.
 
   Resource bounds were drafted, and the MERRA-2 question was answered: keep
   the path and flag T1 through 2006-03.
+- Owner decisions on round 1 (2026-10-03):
+  - **R1 adopted:** the `H01-NULL-BLOCKPERM-v1` block-permutation null feeds
+    BY. It has its own 64-seed stream with a table digest and a test vector.
+  - **R2 option (b):** a downgrade-only regime sensitivity using NOAA CPC's
+    **Relative ONI** (ERSST.v6, 1991--2020 base), which CPC has used
+    officially since NWS PIS 26-05, in preference to ONI. It replaces
+    `P6-a`. It adds a fourth source, three lineage arrows, and an
+    `ENP`/`SP` circularity flag.
+  - **R5 accepted.**
+
+  Review round 2 accepts, conditional on the owner confirming the RONI
+  specifics and the RONI terms row.
 
 ## [0.1.2] - 2026-10-01
 
