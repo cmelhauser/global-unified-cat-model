@@ -143,8 +143,8 @@ dates follow an authorized request and are not drafted. The owner's entries of
 | Collection | NOAA CPC Relative Oceanic Niño Index (RONI) table, ERSST.v6-based, 1991--2020 base period, 1950 onward: <https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/> |
 | Asset rule | One copy of CPC's published RONI table, retrieved once at Stage B. Its exact data-file URL is *to verify* from the documentation page; no data file was opened in drafting. Hash it and freeze it; never re-fetch |
 | Vintage and as-of rule | Values may change for up to two months after a month ends (CPC notice), so every H01 season through 2024-12 is settled. Record the retrieval date and SHA-256 |
-| Terms | A U.S. government (NOAA/NWS) product. The specific CPC or NWS use statement is *to verify*. **`<OWNER: confirm terms and attribution>`** |
-| Attribution | Cite NOAA CPC RONI and ERSST v6 (Huang et al. 2025, J. Climate, Parts 1 and 2). The exact citation is *to verify* |
+| Terms | The NWS disclaimer, linked from every CPC page (<https://www.weather.gov/disclaimer>, read 2026-10-04): NWS information is "in the public domain, unless specifically noted otherwise". It may be used without charge for any lawful purpose, provided the user does not claim it as their own or imply NWS endorsement. The RONI page states no exception. **`<OWNER: confirm terms and attribution>`** |
+| Attribution | Cite the NOAA CPC Relative Oceanic Niño Index (RONI), with the page URL and retrieval date, and ERSST v6: Huang et al. 2025, J. Climate 38(4), Part 1 doi:10.1175/JCLI-D-23-0707.1 and Part 2 doi:10.1175/JCLI-D-24-0185.1, as linked from the RONI page on 2026-10-04. Full author lists and titles are recorded at Stage B from the journal pages |
 | Use, retention, distribution | The same as the other H01 sources: H01-only use, private five-year retention, no redistribution. **`<OWNER: confirm>`** |
 
 ## 2. Provenance and lineage

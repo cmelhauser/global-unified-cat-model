@@ -116,6 +116,13 @@ authorizes execution.
   Review round 2 accepts, conditional on the owner confirming the RONI
   specifics and the RONI terms row. The owner confirmed the RONI specifics on
   2026-10-03; the terms row remains.
+- Filled two of the RONI terms row's *to verify* items from official pages
+  (2026-10-04):
+  - the NWS public-domain disclaimer;
+  - the ERSST v6 citations, J. Climate 38(4), doi:10.1175/JCLI-D-23-0707.1
+    and doi:10.1175/JCLI-D-24-0185.1.
+
+  Owner confirmation of the row is still required.
 
 ## [0.1.2] - 2026-10-01
 
