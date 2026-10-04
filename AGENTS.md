@@ -46,7 +46,7 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| 1 | Confirm the RONI terms row (terms, attribution, use and retention) in manifest section 1 | Section 5 decision |
+| 1 | Give the section 5 decision on the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) in its exact form (`accept exact manifest` \| `revise <fields>` \| `decline`). Review round 2 accepted it on 2026-10-04. An acceptance authorizes Stage A only | H01 Stage A |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 

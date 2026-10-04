@@ -5,7 +5,8 @@ complete or owner-approved. Decision 0011 permits only the owner's Earthdata
 account/terms review; no provider data access, retrieval, or analysis is
 authorized
 Date: 2026-08-10
-Last revised: 2026-10-03 — review round 2: R1 adopted (block-permutation
+Last revised: 2026-10-04 — RONI terms row confirmed; review round 2 outcome
+`accept`; ready for the section 5 decision. 2026-10-03 — review round 2: R1 adopted (block-permutation
 null); R2 option (b), a RONI regime sensitivity, with its specifics owner-confirmed
 and the RONI terms row awaiting confirmation; R5 staged plan accepted. Earlier that
 day: independent review round 1, disposition `revise`.
@@ -97,7 +98,7 @@ directory listing, or data file was used. Every **`<OWNER: …>`** field needs
 Christopher Melhauser's own entry or confirmation. *To verify* marks a detail
 not stated on an official page. Checksums, response identifiers, and access
 dates follow an authorized request and are not drafted. The owner's entries of
-2026-10-03 are marked inline, and no **`<OWNER: …>`** field remains for those three sources. The RONI row, added later that day under R2(b), has two.
+2026-10-03 are marked inline, and no **`<OWNER: …>`** field remains for those three sources. The RONI row, added later that day under R2(b), was confirmed on 2026-10-04.
 
 #### OISST v2.1
 
@@ -143,9 +144,9 @@ dates follow an authorized request and are not drafted. The owner's entries of
 | Collection | NOAA CPC Relative Oceanic Niño Index (RONI) table, ERSST.v6-based, 1991--2020 base period, 1950 onward: <https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/> |
 | Asset rule | One copy of CPC's published RONI table, retrieved once at Stage B. Its exact data-file URL is *to verify* from the documentation page; no data file was opened in drafting. Hash it and freeze it; never re-fetch |
 | Vintage and as-of rule | Values may change for up to two months after a month ends (CPC notice), so every H01 season through 2024-12 is settled. Record the retrieval date and SHA-256 |
-| Terms | The NWS disclaimer, linked from every CPC page (<https://www.weather.gov/disclaimer>, read 2026-10-04): NWS information is "in the public domain, unless specifically noted otherwise". It may be used without charge for any lawful purpose, provided the user does not claim it as their own or imply NWS endorsement. The RONI page states no exception. **`<OWNER: confirm terms and attribution>`** |
+| Terms | The NWS disclaimer, linked from every CPC page (<https://www.weather.gov/disclaimer>, read 2026-10-04): NWS information is "in the public domain, unless specifically noted otherwise". It may be used without charge for any lawful purpose, provided the user does not claim it as their own or imply NWS endorsement. The RONI page states no exception. **Owner 2026-10-04: terms and attribution confirmed.** |
 | Attribution | Cite the NOAA CPC Relative Oceanic Niño Index (RONI), with the page URL and retrieval date, and ERSST v6: Huang et al. 2025, J. Climate 38(4), Part 1 doi:10.1175/JCLI-D-23-0707.1 and Part 2 doi:10.1175/JCLI-D-24-0185.1, as linked from the RONI page on 2026-10-04. Full author lists and titles are recorded at Stage B from the journal pages |
-| Use, retention, distribution | The same as the other H01 sources: H01-only use, private five-year retention, no redistribution. **`<OWNER: confirm>`** |
+| Use, retention, distribution | The same as the other H01 sources: H01-only use, private five-year retention, no redistribution. **Owner 2026-10-04: confirmed.** |
 
 ## 2. Provenance and lineage
 
@@ -1194,7 +1195,7 @@ after a section 5 acceptance.
 | Item | Disposition | Notes |
 |---|---|---|
 | R1 null and p-values | **Accept** | Recorded in the section 3 pre-registration table as `H01-NULL-BLOCKPERM-v1`, with its own derived seed stream in section 4. The 64 permutation seeds are distinct from the bootstrap seeds |
-| R2 regime sensitivity, option (b) | **Accept** | The specifics below were drafted by the AI contributor and confirmed by the owner on 2026-10-03. The RONI terms row in section 1 still needs owner confirmation |
+| R2 regime sensitivity, option (b) | **Accept** | The specifics below were drafted by the AI contributor and confirmed by the owner on 2026-10-03. The RONI terms row in section 1 was confirmed on 2026-10-04 |
 | R5 staged plan | **Accept** | Stages A--D, with the gates in round 1, are the execution plan a section 5 acceptance would authorize |
 | R3, R4, R6 | Accepted in round 1 | No change |
 
@@ -1241,9 +1242,9 @@ after a section 5 acceptance.
   arrows. RONI is the GF3 protocol step 5 regime check, so no governance
   deviation needs recording.
 
-**Round 2 outcome: `accept`, conditional on one owner confirmation.** The R2(b)
-specifics were confirmed on 2026-10-03. Once the owner confirms the RONI terms
-row, the manifest is ready for the section 5 decision. That decision authorizes Stage A only. Every
+**Round 2 outcome: `accept`.** The R2(b) specifics were confirmed on 2026-10-03
+and the RONI terms row on 2026-10-04. The manifest is ready for the owner's
+section 5 decision. That decision authorizes Stage A only. Every
 later stage needs its gate recorded first.
 
 ## 5. Owner execution decision

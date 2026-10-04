@@ -122,7 +122,8 @@ authorizes execution.
   - the ERSST v6 citations, J. Climate 38(4), doi:10.1175/JCLI-D-23-0707.1
     and doi:10.1175/JCLI-D-24-0185.1.
 
-  Owner confirmation of the row is still required.
+  The owner confirmed the RONI terms row on 2026-10-04. Review round 2 now
+  accepts the manifest, which is ready for the owner's section 5 decision.
 
 ## [0.1.2] - 2026-10-01
 

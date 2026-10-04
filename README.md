@@ -83,9 +83,10 @@ recorded on 2026-10-03, closing that exception. The same day, independent
 
 The owner decided all three on 2026-10-03: R1 adopted, R2 option (b), and R5
 accepted. The RONI regime-sensitivity specifics were confirmed the same day.
-[Review round 2](docs/GF4_DP_01_EXECUTION_MANIFEST.md#independent-review--round-2-2026-10-03)
-needs one more owner confirmation before the section 5 decision: the RONI
-terms row in manifest section 1.
+The RONI terms row was confirmed on 2026-10-04, and
+[review round 2](docs/GF4_DP_01_EXECUTION_MANIFEST.md#independent-review--round-2-2026-10-03)
+accepts the manifest. The remaining owner step is the section 5 decision; an
+acceptance authorizes Stage A (code on synthetic data) only.
 
 The OISST/ERA5/MERRA-2 terms rows were drafted and the owner's entries recorded
 on 2026-10-03. The same day the WD retention volume was re-secured and
