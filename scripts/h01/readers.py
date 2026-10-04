@@ -8,6 +8,11 @@ with netCDF4 auto mask-and-scale. GRIB is read with the ecCodes Python API, not
 cfgrib, so that every message's ``expver`` is checked: H01 accepts only final
 ERA5 (``expver`` ``0001``) and stops on any other vintage.
 
+ERA5 winds are streamed: :func:`iter_era5_winds` checks every message header
+first and then decodes one month at a time, so the single 516-month request
+file stays within the manifest's "one month per read" bound and its 2 GiB
+memory ceiling (section 4, draft resource bounds).
+
 Returned arrays are read-only, so a frozen record cannot be edited in place.
 """
 
@@ -15,10 +20,12 @@ from __future__ import annotations
 
 import math
 import os
+import re
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass
 from datetime import date
 from itertools import pairwise
-from typing import Any
+from typing import Any, BinaryIO, TypeVar
 
 import eccodes
 import netCDF4
@@ -29,6 +36,11 @@ from scripts.h01 import config
 
 Month = tuple[int, int]
 FloatArray = NDArray[np.float64]
+_T = TypeVar("_T")
+
+# WindMonth's u200/v200 hold the upper (lower-pressure) configured level and
+# u850/v850 the lower one; the levels themselves come only from config.
+_UPPER_HPA, _LOWER_HPA = sorted(config.PRESSURE_LEVELS_HPA)
 
 # CPC overlapping three-month seasons, in table column order.
 RONI_SEASONS: tuple[str, ...] = (
@@ -46,12 +58,24 @@ RONI_SEASONS: tuple[str, ...] = (
     "NDJ",
 )
 RONI_MISSING_VALUES: tuple[float, ...] = (-99.9, -99.99)
+# Non-numeric cells read as missing (compared case-insensitively). Any other
+# token that is not a plain decimal number raises; it is never skipped.
+RONI_PLACEHOLDERS: frozenset[str] = frozenset({"-", "--", "---", "NA", "N/A", "NAN", "M"})
+_RONI_NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)")
+_RONI_YEAR = re.compile(r"[0-9]+")
 # MERRA-2 marks below-ground points with fill 1e15 (manifest, H01-T-SHEAR-v1).
 MERRA2_FILL_VALUE = 1.0e15
 ERA5_WIND_SHORT_NAMES: tuple[str, ...] = ("u", "v")
 ERA5_INVARIANT_SHORT_NAMES: tuple[str, ...] = ("lsm", "z")
+# MARS labels of the manifest's ERA5 product: class ``ea`` (ERA5) and stream
+# ``moda``, the monthly means of daily means that the CDS serves as
+# ``monthly_averaged_reanalysis`` (ERA5 data documentation). *To verify* on the
+# first delivered asset (Stage B static fields, Stage C winds).
+ERA5_MARS_CLASS = "ea"
+ERA5_MONTHLY_MEANS_STREAM = "moda"
 # GRIB1 stores grid coordinates in millidegrees.
 GRIB_GRID_TOLERANCE_DEG = 1e-3
+_FULL_CIRCLE_DEG = 360.0
 
 _OISST_LEADING_DIMS: tuple[tuple[str, ...], ...] = ((), ("time",), ("zlev",), ("time", "zlev"))
 _MERRA2_WIND_DIMS = ("time", "lev", "lat", "lon")
@@ -87,7 +111,11 @@ class OisstDay:
 
 @dataclass(frozen=True, eq=False)
 class WindMonth:
-    """Monthly-mean winds at 200 and 850 hPa on one native grid (``H01-T-SHEAR-v1``)."""
+    """Monthly-mean winds at 200 and 850 hPa on one native grid (``H01-T-SHEAR-v1``).
+
+    Both levels come from the same monthly record (one file or one month of
+    GRIB messages), as ``H01-T-SHEAR-v1`` requires.
+    """
 
     month: Month
     lats: FloatArray
@@ -98,15 +126,23 @@ class WindMonth:
     v850: FloatArray
 
 
-@dataclass(frozen=True, eq=False)
-class _GribField:
-    short_name: str
-    type_of_level: str
-    level: int
-    month: Month
-    lats: FloatArray
-    lons: FloatArray
-    values: FloatArray
+def _wind_month(
+    month: Month,
+    lats: FloatArray,
+    lons: FloatArray,
+    fields: Mapping[tuple[str, int], FloatArray],
+    u_name: str,
+    v_name: str,
+) -> WindMonth:
+    return WindMonth(
+        month=month,
+        lats=lats,
+        lons=lons,
+        u200=fields[(u_name, _UPPER_HPA)],
+        u850=fields[(u_name, _LOWER_HPA)],
+        v200=fields[(v_name, _UPPER_HPA)],
+        v850=fields[(v_name, _LOWER_HPA)],
+    )
 
 
 def _frozen(array: FloatArray) -> FloatArray:
@@ -140,9 +176,13 @@ def _nc_coordinate(ds: Any, name: str, where: str) -> FloatArray:
 
 
 def _nc_single_time(ds: Any, where: str) -> Any:
-    """Return the file's single time stamp, decoded with its units and calendar."""
-    var = _nc_variable(ds, "time", where)
-    values = _to_float64(var[...]).ravel()
+    """Return the file's single time stamp, decoded with its units and calendar.
+
+    ``time`` must be 1-D on dimension ``time`` with one step, so every field on
+    that dimension holds exactly one time step and none is selected silently.
+    """
+    values = _nc_coordinate(ds, "time", where)
+    var = ds.variables["time"]
     if values.size != 1:
         raise ValueError(f"{where}: expected exactly one time step, found {values.size}")
     if not np.isfinite(values[0]):
@@ -211,7 +251,8 @@ def read_merra2_month(path: str | os.PathLike[str]) -> WindMonth:
 
     Levels are selected by value (``lev`` in hPa), never by position. Fill
     (``_FillValue``/``missing_value``, and 1e15 in any case) becomes NaN, so a
-    below-ground point stays invalid (``H01-T-SHEAR-v1``).
+    below-ground point stays invalid (``H01-T-SHEAR-v1``). The ``time``
+    dimension must have exactly one step.
     """
     where = os.fspath(path)
     with netCDF4.Dataset(path, "r") as ds:
@@ -231,15 +272,7 @@ def read_merra2_month(path: str | os.PathLike[str]) -> WindMonth:
                 )
             for hpa, k in index.items():
                 fields[(name, hpa)] = _merra2_values(var[0, k, :, :])
-    return WindMonth(
-        month=(stamp.year, stamp.month),
-        lats=lats,
-        lons=lons,
-        u200=fields[("U", 200)],
-        u850=fields[("U", 850)],
-        v200=fields[("V", 200)],
-        v850=fields[("V", 850)],
-    )
+    return _wind_month((stamp.year, stamp.month), lats, lons, fields, "U", "V")
 
 
 def read_merra2_constants(
@@ -289,8 +322,48 @@ def _wrap180(degrees: float) -> float:
     return (degrees + 180.0) % 360.0 - 180.0
 
 
-def _decode_grib_message(gid: Any, label: str) -> _GribField:
-    """Decode one message; the ``expver`` check comes first, before any other check."""
+@dataclass(frozen=True)
+class _GribGrid:
+    """A regular lat/lon grid: the first point plus k signed increments, in scan order."""
+
+    ni: int
+    nj: int
+    lat_first: float
+    lon_first: float
+    lat_step: float
+    lon_step: float
+
+    def lats(self) -> FloatArray:
+        return self.lat_first + self.lat_step * np.arange(self.nj, dtype=np.float64)
+
+    def lons(self) -> FloatArray:
+        return self.lon_first + self.lon_step * np.arange(self.ni, dtype=np.float64)
+
+
+@dataclass(frozen=True)
+class _GribHeader:
+    """Everything H01 checks in one message except its values."""
+
+    short_name: str
+    type_of_level: str
+    level: int
+    month: Month
+    grid: _GribGrid
+    j_consecutive: bool
+
+
+@dataclass(frozen=True)
+class _GribMessage:
+    """A checked message and where its bytes lie, for the one-month decode pass."""
+
+    label: str
+    offset: int
+    length: int
+    header: _GribHeader
+
+
+def _check_expver(gid: Any, label: str) -> None:
+    """Raise :class:`ERA5TError` unless the message is final ERA5 (``expver`` ``0001``)."""
     try:
         raw_expver = eccodes.codes_get_string(gid, "expver")
     except eccodes.KeyValueNotFoundError as exc:
@@ -304,6 +377,8 @@ def _decode_grib_message(gid: Any, label: str) -> _GribField:
             f"expver {config.ERA5_FINAL_EXPVER!r}"
         )
 
+
+def _read_grid(gid: Any, label: str) -> _GribGrid:
     grid_type = eccodes.codes_get_string(gid, "gridType")
     if grid_type != "regular_ll":
         raise ValueError(f"{label}: unsupported gridType {grid_type!r}; expected 'regular_ll'")
@@ -312,16 +387,22 @@ def _decode_grib_message(gid: Any, label: str) -> _GribField:
 
     ni = eccodes.codes_get_long(gid, "Ni")
     nj = eccodes.codes_get_long(gid, "Nj")
-    lat_first = eccodes.codes_get_double(gid, "latitudeOfFirstGridPointInDegrees")
     lat_last = eccodes.codes_get_double(gid, "latitudeOfLastGridPointInDegrees")
-    lon_first = eccodes.codes_get_double(gid, "longitudeOfFirstGridPointInDegrees")
     lon_last = eccodes.codes_get_double(gid, "longitudeOfLastGridPointInDegrees")
     di = eccodes.codes_get_double(gid, "iDirectionIncrementInDegrees")
     dj = eccodes.codes_get_double(gid, "jDirectionIncrementInDegrees")
-    j_step = dj if eccodes.codes_get_long(gid, "jScansPositively") else -dj
-    i_step = -di if eccodes.codes_get_long(gid, "iScansNegatively") else di
-    lats = lat_first + j_step * np.arange(nj, dtype=np.float64)
-    lons = lon_first + i_step * np.arange(ni, dtype=np.float64)
+    # Footprints of a wider row would overlap, counting the same water twice.
+    if ni * di > _FULL_CIRCLE_DEG + GRIB_GRID_TOLERANCE_DEG:
+        raise ValueError(f"{label}: {ni} longitudes {di} degrees apart span more than 360 degrees")
+    grid = _GribGrid(
+        ni=ni,
+        nj=nj,
+        lat_first=eccodes.codes_get_double(gid, "latitudeOfFirstGridPointInDegrees"),
+        lon_first=eccodes.codes_get_double(gid, "longitudeOfFirstGridPointInDegrees"),
+        lat_step=dj if eccodes.codes_get_long(gid, "jScansPositively") else -dj,
+        lon_step=-di if eccodes.codes_get_long(gid, "iScansNegatively") else di,
+    )
+    lats, lons = grid.lats(), grid.lons()
     if abs(lats[-1] - lat_last) > GRIB_GRID_TOLERANCE_DEG:
         raise ValueError(
             f"{label}: latitudes from the first point and increment end at {lats[-1]}, "
@@ -332,88 +413,151 @@ def _decode_grib_message(gid: Any, label: str) -> _GribField:
             f"{label}: longitudes from the first point and increment end at {lons[-1]}, "
             f"not at the declared last point {lon_last}"
         )
+    return grid
 
-    values = np.array(eccodes.codes_get_values(gid), dtype=np.float64)
-    if eccodes.codes_get_long(gid, "bitmapPresent"):
-        bitmap = np.asarray(eccodes.codes_get_long_array(gid, "bitmap"))
-        values[bitmap == 0] = np.nan
-    if eccodes.codes_get_long(gid, "jPointsAreConsecutive"):
-        grid = values.reshape(ni, nj).T
-    else:
-        grid = values.reshape(nj, ni)
 
-    return _GribField(
+def _read_header(gid: Any, label: str) -> _GribHeader:
+    """Check one message's product identity and grid; its ``expver`` is checked first."""
+    mars_class = eccodes.codes_get_string(gid, "class")
+    stream = eccodes.codes_get_string(gid, "stream")
+    if (mars_class, stream) != (ERA5_MARS_CLASS, ERA5_MONTHLY_MEANS_STREAM):
+        raise ValueError(
+            f"{label}: class/stream {mars_class!r}/{stream!r} is not ERA5 monthly means "
+            f"({ERA5_MARS_CLASS!r}/{ERA5_MONTHLY_MEANS_STREAM!r})"
+        )
+    grid = _read_grid(gid, label)
+    return _GribHeader(
         short_name=eccodes.codes_get_string(gid, "shortName"),
         type_of_level=eccodes.codes_get_string(gid, "typeOfLevel"),
         level=eccodes.codes_get_long(gid, "level"),
         month=_month_from_data_date(eccodes.codes_get_long(gid, "dataDate"), label),
-        lats=_frozen(lats),
-        lons=_frozen(lons),
-        values=_frozen(np.ascontiguousarray(grid)),
+        grid=grid,
+        j_consecutive=bool(eccodes.codes_get_long(gid, "jPointsAreConsecutive")),
     )
 
 
-def _read_grib(path: str | os.PathLike[str]) -> list[_GribField]:
-    """Decode every message in a GRIB file; ecCodes failures become ``ValueError``."""
+def _scan_headers(path: str | os.PathLike[str], visit: Callable[[Any, str], _T]) -> list[_T]:
+    """Apply ``visit`` to every message read headers-only (no values are decoded).
+
+    ecCodes failures, such as a truncated message, become ``ValueError``.
+    """
     where = os.fspath(path)
-    fields: list[_GribField] = []
+    results: list[_T] = []
     with open(path, "rb") as handle:
         try:
-            while (gid := eccodes.codes_grib_new_from_file(handle)) is not None:
+            while (gid := eccodes.codes_grib_new_from_file(handle, headers_only=True)) is not None:
                 try:
-                    label = f"{where}: GRIB message {len(fields) + 1}"
-                    fields.append(_decode_grib_message(gid, label))
+                    results.append(visit(gid, f"{where}: GRIB message {len(results) + 1}"))
                 finally:
                     eccodes.codes_release(gid)
         except eccodes.GribInternalError as exc:
-            raise ValueError(f"{where}: unreadable GRIB message {len(fields) + 1}: {exc}") from exc
-    if not fields:
+            raise ValueError(f"{where}: unreadable GRIB message {len(results) + 1}: {exc}") from exc
+    if not results:
         raise ValueError(f"{where}: no GRIB messages")
-    return fields
+    return results
 
 
-def _require_same_grid(field: _GribField, reference: _GribField, label: str) -> None:
-    same = np.array_equal(field.lats, reference.lats) and np.array_equal(field.lons, reference.lons)
-    if not same:
-        raise ValueError(f"{label}: grid differs from GRIB message 1")
+def _locate(gid: Any, label: str) -> _GribMessage:
+    return _GribMessage(
+        label=label,
+        header=_read_header(gid, label),
+        offset=eccodes.codes_get_long(gid, "offset"),
+        length=eccodes.codes_get_long(gid, "totalLength"),
+    )
+
+
+def _scan_grib(path: str | os.PathLike[str]) -> list[_GribMessage]:
+    """Check every message header, ``expver`` of all messages first.
+
+    A vintage stop is therefore never hidden behind an earlier malformed
+    message (ERA5 vintage rule).
+    """
+    _scan_headers(path, _check_expver)
+    return _scan_headers(path, _locate)
+
+
+def _decode(handle: BinaryIO, message: _GribMessage) -> FloatArray:
+    """Decode one checked message from its recorded bytes; bitmap points become NaN.
+
+    The ``expver`` and header are checked again, so a file changed after the
+    header pass stops instead of yielding another field.
+    """
+    handle.seek(message.offset)
+    data = handle.read(message.length)
+    if len(data) != message.length:
+        raise ValueError(f"{message.label} is truncated; the file changed after it was checked")
+    try:
+        gid = eccodes.codes_new_from_message(data)
+        try:
+            _check_expver(gid, message.label)
+            if _read_header(gid, message.label) != message.header:
+                raise ValueError(f"{message.label} changed after its header was checked")
+            values = np.array(eccodes.codes_get_values(gid), dtype=np.float64)
+            if eccodes.codes_get_long(gid, "bitmapPresent"):
+                bitmap = np.asarray(eccodes.codes_get_long_array(gid, "bitmap"))
+                values[bitmap == 0] = np.nan
+        finally:
+            eccodes.codes_release(gid)
+    except eccodes.GribInternalError as exc:
+        raise ValueError(f"{message.label} cannot be decoded: {exc}") from exc
+    grid = message.header.grid
+    if message.header.j_consecutive:
+        array = values.reshape(grid.ni, grid.nj).T
+    else:
+        array = values.reshape(grid.nj, grid.ni)
+    return _frozen(np.ascontiguousarray(array))
+
+
+def _require_same_grid(message: _GribMessage, reference: _GribGrid) -> None:
+    if message.header.grid != reference:
+        raise ValueError(f"{message.label}: grid differs from GRIB message 1")
 
 
 def _month_number(month: Month) -> int:
     return month[0] * 12 + month[1] - 1
 
 
-def read_era5_winds(path: str | os.PathLike[str]) -> list[WindMonth]:
-    """Read ERA5 monthly-mean ``u``/``v`` at 200/850 hPa from a GRIB file.
+def iter_era5_winds(path: str | os.PathLike[str]) -> Iterator[WindMonth]:
+    """Stream ERA5 monthly-mean ``u``/``v`` at 200/850 hPa from a GRIB file, a month a step.
 
-    Every message must be final ERA5 (``expver`` ``0001``, else
-    :class:`ERA5TError`), on ``isobaricInhPa`` level 200 or 850, on one
-    regular lat/lon grid shared by the whole file. Each month needs exactly
-    the four fields; duplicates, missing fields, or missing months between
-    the first and last month raise ``ValueError``. Months are returned sorted.
-    Coordinates are the first grid point plus k increments in the message's
-    scan direction; longitudes are not wrapped, so a grid crossing 360°
-    stays monotonic.
+    Replaces the spec's list-returning ``read_era5_winds``: manifest section 4
+    bounds ERA5 to one month per read within 2 GiB, and request payload 1 is
+    one 516-month file (about 16 GiB decoded). Every check runs on headers
+    only when this function is called, before any value is decoded:
+
+    - every message's ``expver`` first (:class:`ERA5TError` unless ``0001``);
+    - class ``ea``, stream ``moda`` (ERA5 ``monthly_averaged_reanalysis``);
+    - one regular lat/lon grid for the whole file, at most 360° wide;
+    - ``isobaricInhPa`` ``u``/``v`` at the configured levels; each month has
+      exactly the four fields, no duplicates, and no month is missing between
+      the first and the last.
+
+    The returned iterator decodes only the four messages of one month per step,
+    in month order, re-checking each against the file. Coordinates are the
+    first grid point plus k increments in scan direction; longitudes are not
+    wrapped, so a grid crossing 360° stays monotonic.
     """
     where = os.fspath(path)
-    fields = _read_grib(path)
-    reference = fields[0]
-    slots: dict[Month, dict[tuple[str, int], FloatArray]] = {}
-    for number, field in enumerate(fields, start=1):
-        label = f"{where}: GRIB message {number}"
-        if field.short_name not in ERA5_WIND_SHORT_NAMES:
-            raise ValueError(f"{label}: unexpected shortName {field.short_name!r}")
-        if field.type_of_level != "isobaricInhPa":
-            raise ValueError(f"{label}: unexpected typeOfLevel {field.type_of_level!r}")
-        if field.level not in config.PRESSURE_LEVELS_HPA:
-            raise ValueError(f"{label}: unexpected level {field.level} hPa")
-        _require_same_grid(field, reference, label)
-        slot = slots.setdefault(field.month, {})
-        key = (field.short_name, field.level)
+    messages = _scan_grib(path)
+    reference = messages[0].header.grid
+    slots: dict[Month, dict[tuple[str, int], _GribMessage]] = {}
+    for message in messages:
+        header = message.header
+        if header.short_name not in ERA5_WIND_SHORT_NAMES:
+            raise ValueError(f"{message.label}: unexpected shortName {header.short_name!r}")
+        if header.type_of_level != "isobaricInhPa":
+            raise ValueError(f"{message.label}: unexpected typeOfLevel {header.type_of_level!r}")
+        if header.level not in config.PRESSURE_LEVELS_HPA:
+            raise ValueError(f"{message.label}: unexpected level {header.level} hPa")
+        _require_same_grid(message, reference)
+        slot = slots.setdefault(header.month, {})
+        key = (header.short_name, header.level)
         if key in slot:
             raise ValueError(
-                f"{label}: duplicate {field.short_name}{field.level} for month {field.month}"
+                f"{message.label}: duplicate {header.short_name}{header.level} "
+                f"for month {header.month}"
             )
-        slot[key] = field.values
+        slot[key] = message
 
     months = sorted(slots)
     for month in months:
@@ -428,18 +572,25 @@ def read_era5_winds(path: str | os.PathLike[str]) -> list[WindMonth]:
     for previous, current in pairwise(months):
         if _month_number(current) - _month_number(previous) != 1:
             raise ValueError(f"{where}: months are not contiguous between {previous} and {current}")
-    return [
-        WindMonth(
-            month=month,
-            lats=reference.lats,
-            lons=reference.lons,
-            u200=slots[month][("u", 200)],
-            u850=slots[month][("u", 850)],
-            v200=slots[month][("v", 200)],
-            v850=slots[month][("v", 850)],
-        )
-        for month in months
-    ]
+    return _stream_wind_months(path, reference, [(month, slots[month]) for month in months])
+
+
+def _stream_wind_months(
+    path: str | os.PathLike[str],
+    grid: _GribGrid,
+    plan: list[tuple[Month, dict[tuple[str, int], _GribMessage]]],
+) -> Iterator[WindMonth]:
+    lats, lons = _frozen(grid.lats()), _frozen(grid.lons())
+    with open(path, "rb") as handle:
+        for month, slot in plan:
+            # No local keeps a yielded month alive while the next one is decoded.
+            yield _wind_month(
+                month,
+                lats,
+                lons,
+                {key: _decode(handle, message) for key, message in slot.items()},
+                *ERA5_WIND_SHORT_NAMES,
+            )
 
 
 def read_era5_invariants(
@@ -448,27 +599,30 @@ def read_era5_invariants(
     """Read ``(lats, lons, land_sea_mask, geopotential)`` from an ERA5 GRIB file.
 
     Exactly one ``lsm`` and one ``z`` message on ``surface`` level, on one
-    grid; the ``expver`` rule of :func:`read_era5_winds` applies. Inputs to the
-    ERA5 static water set and elevation guard (manifest section 3).
+    grid; the ``expver``, product, and grid checks of :func:`iter_era5_winds`
+    apply, and all run before either field is decoded. Inputs to the ERA5
+    static water set and elevation guard (manifest section 3).
     """
     where = os.fspath(path)
-    fields = _read_grib(path)
-    reference = fields[0]
-    found: dict[str, FloatArray] = {}
-    for number, field in enumerate(fields, start=1):
-        label = f"{where}: GRIB message {number}"
-        if field.short_name not in ERA5_INVARIANT_SHORT_NAMES:
-            raise ValueError(f"{label}: unexpected shortName {field.short_name!r}")
-        if field.type_of_level != "surface":
-            raise ValueError(f"{label}: unexpected typeOfLevel {field.type_of_level!r}")
-        _require_same_grid(field, reference, label)
-        if field.short_name in found:
-            raise ValueError(f"{label}: duplicate {field.short_name!r}")
-        found[field.short_name] = field.values
+    messages = _scan_grib(path)
+    reference = messages[0].header.grid
+    found: dict[str, _GribMessage] = {}
+    for message in messages:
+        header = message.header
+        if header.short_name not in ERA5_INVARIANT_SHORT_NAMES:
+            raise ValueError(f"{message.label}: unexpected shortName {header.short_name!r}")
+        if header.type_of_level != "surface":
+            raise ValueError(f"{message.label}: unexpected typeOfLevel {header.type_of_level!r}")
+        _require_same_grid(message, reference)
+        if header.short_name in found:
+            raise ValueError(f"{message.label}: duplicate {header.short_name!r}")
+        found[header.short_name] = message
     missing = [name for name in ERA5_INVARIANT_SHORT_NAMES if name not in found]
     if missing:
         raise ValueError(f"{where}: missing {', '.join(missing)}")
-    return reference.lats, reference.lons, found["lsm"], found["z"]
+    with open(path, "rb") as handle:
+        lsm, z = (_decode(handle, found[name]) for name in ERA5_INVARIANT_SHORT_NAMES)
+    return _frozen(reference.lats()), _frozen(reference.lons()), lsm, z
 
 
 # --- CPC RONI table (R2(b), H01-T-RONI-PHASE-v1 input) ------------------------
@@ -484,15 +638,21 @@ def _is_roni_header(tokens: list[str]) -> bool:
     return True
 
 
-def _roni_value(token: str) -> float | None:
-    """Return a table value, or None for a missing-value code or placeholder."""
-    try:
-        value = float(token)
-    except ValueError:
+def _roni_value(token: str, year: int) -> float | None:
+    """Return a table value, or None for a -99.9/-99.99 code or a listed placeholder.
+
+    Any other token that is not a finite plain decimal (a Unicode minus, a
+    footnote mark, a comma decimal) raises: a silently dropped season would
+    shorten or break an R2(b) phase run.
+    """
+    if token.upper() in RONI_PLACEHOLDERS:
         return None
-    if not math.isfinite(value) or value in RONI_MISSING_VALUES:
-        return None
-    return value
+    value = float(token) if _RONI_NUMBER.fullmatch(token) else math.nan
+    if not math.isfinite(value):
+        raise ValueError(
+            f"RONI row for {year}: {token!r} is neither a number nor a listed placeholder"
+        )
+    return None if value in RONI_MISSING_VALUES else value
 
 
 def read_roni_table(text: str) -> dict[tuple[int, str], float]:
@@ -500,31 +660,41 @@ def read_roni_table(text: str) -> dict[tuple[int, str], float]:
 
     The first non-blank row is the header ``Year DJF JFM ... NDJ`` (``Year``
     case-insensitive); an identical header may repeat. Each data row is a year
-    then up to 12 values in column order. Blank lines, -99.9/-99.99 codes, and
-    non-numeric placeholders are skipped. (Format *to verify* against the CPC
-    asset at Stage B, ``L-RONI-02``.)
+    then its values in column order. Years must increase by one, and every row
+    but the last must have all 12 cells, so a lost cell cannot shift later
+    values into the wrong season. Blank lines, -99.9/-99.99 codes, and the
+    :data:`RONI_PLACEHOLDERS` are skipped; any other non-numeric token raises.
+    (Format *to verify* against the CPC asset at Stage B, ``L-RONI-02``.)
     """
     rows = [tokens for tokens in (line.split() for line in text.splitlines()) if tokens]
     if not rows or not _is_roni_header(rows[0]):
         raise ValueError("RONI table must start with a 'Year DJF JFM ... NDJ' header row")
-    values: dict[tuple[int, str], float] = {}
-    years: set[int] = set()
+    table: list[tuple[int, list[str]]] = []
     for tokens in rows[1:]:
         if _is_roni_header(tokens):
             continue
-        try:
-            year = int(tokens[0])
-        except ValueError as exc:
-            raise ValueError(f"RONI row has a non-integer year: {' '.join(tokens)!r}") from exc
-        if year in years:
-            raise ValueError(f"RONI table repeats year {year}")
+        if not _RONI_YEAR.fullmatch(tokens[0]):
+            raise ValueError(f"RONI row has a non-integer year: {' '.join(tokens)!r}")
+        year = int(tokens[0])
+        if table and year != table[-1][0] + 1:
+            raise ValueError(
+                f"RONI row for {year} follows {table[-1][0]}; years must increase by one"
+            )
         if len(tokens) - 1 > len(RONI_SEASONS):
             raise ValueError(f"RONI row for {year} has more than {len(RONI_SEASONS)} values")
-        years.add(year)
-        for season, token in zip(RONI_SEASONS, tokens[1:]):
-            value = _roni_value(token)
+        table.append((year, tokens[1:]))
+    if not table:
+        raise ValueError("RONI table has no data rows")
+    for year, cells in table[:-1]:
+        if len(cells) != len(RONI_SEASONS):
+            raise ValueError(
+                f"RONI row for {year} has {len(cells)} values; every row but the last "
+                f"needs {len(RONI_SEASONS)}"
+            )
+    values: dict[tuple[int, str], float] = {}
+    for year, cells in table:
+        for season, token in zip(RONI_SEASONS, cells):
+            value = _roni_value(token, year)
             if value is not None:
                 values[(year, season)] = value
-    if not years:
-        raise ValueError("RONI table has no data rows")
     return values
