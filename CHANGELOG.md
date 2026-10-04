@@ -8,6 +8,18 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Added
 
+- H01 Stage A environment (2026-10-04, authorized by the manifest acceptance).
+  A new macOS ARM64 explicit lock, SHA-256 `65d50807…1d05`, 128 packages. It
+  adds netCDF4 `1.7.4`, ecCodes and `python-eccodes` `2.49.0`, and shapely
+  `2.1.2`, re-resolved latest-compatible with Python unchanged at `3.12.14`.
+  - It reproduces identically from the lock, passes the full gate, reproduces
+    the GF4-A control digest byte-identically, and keeps both seed test vectors.
+  - A new `h01` optional dependency group.
+  - CI installs the system ecCodes library with `apt`, because the pip
+    `eccodeslib` wheels skip Python 3.10, and then installs `.[dev,h01]`.
+  - `cfgrib` was left out: GRIB is read directly with ecCodes so that each
+    message's `expver` key can be checked.
+
 - Drafted documentary lineage evidence for H01 arrows `L-OI-01`, `L-E5-01`, and
   `L-M2-01` in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 2, from
   public provider documentation and papers only. The evidence covers:

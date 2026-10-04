@@ -19,7 +19,12 @@ dependencies:
   - pytest>=7.0
   - pytest-cov>=4.0
   - pytest-timeout>=2.3
-  - ruff>=0.4
-  - mypy>=1.0
+  - ruff=0.16.4
+  - mypy=2.3.1
   - pre-commit>=3.0
   - boto3>=1.26
+  # H01 Stage A readers and geometry (owner-approved 2026-10-04):
+  - netcdf4>=1.7
+  - eccodes>=2.38
+  - python-eccodes>=2.38
+  - shapely>=2.0

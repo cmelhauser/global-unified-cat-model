@@ -52,6 +52,13 @@ aws = [
     "PyYAML>=6.0",
     "boto3>=1.26",
 ]
+# H01 Stage A readers and geometry. The ecCodes C library is a system
+# dependency (conda `eccodes`, or `libeccodes-dev` on Debian/Ubuntu).
+h01 = [
+    "netCDF4>=1.7",
+    "eccodes>=2.38",
+    "shapely>=2.0",
+]
 
 [project.urls]
 Repository = "https://github.com/cmelhauser/global-unified-cat-model"
