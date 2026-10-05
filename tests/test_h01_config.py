@@ -76,3 +76,32 @@ def test_exclusions_lie_inside_their_hosts() -> None:
         assert ring.difference(host).area < 1e-9
         assert exclusion.exclusion_id in hosts[exclusion.host_basin].exclusions
         assert all(0 <= edge < len(exclusion.ring) for edge in exclusion.cut_edges)
+
+
+# --- Owner decisions pending (integration review round 1) -------------------------------
+# Each test states the manifest value and fails until config.py, which only a reviewed
+# manifest revision may change, records it; strict, so a fix turns the marker into a
+# failure that asks for its removal.
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="owner decision: the BAY_OF_BISCAY ring ends at 0.5 W; manifest A1 says west of 0",
+)
+def test_med_excludes_the_bay_of_biscay_west_of_0_degrees() -> None:
+    # Manifest A1, MED row: "excluding 40--46 N west of 0 (the Bay of Biscay)".
+    [biscay] = [e for e in config.EXCLUSIONS if e.exclusion_id == "BAY_OF_BISCAY"]
+    lons = [lon for lon, _ in biscay.ring]
+    lats = [lat for _, lat in biscay.ring]
+    assert (min(lons), max(lons), min(lats), max(lats)) == (-6.0, 0.0, 40.0, 46.0)
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="owner decision: the association measures are not in the configuration digest",
+)
+def test_configuration_digest_binds_the_association_measures() -> None:
+    # R5: the digest covers every frozen value, the family included; P5 defines the
+    # primary family with Pearson, and the pre-registration fixes Spearman robustness.
+    text = config.canonical_json().lower()
+    assert "pearson" in text and "spearman" in text

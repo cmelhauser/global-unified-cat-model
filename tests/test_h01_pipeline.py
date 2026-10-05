@@ -5,15 +5,20 @@ paths (OISST-like 5 degree cells with 2.5 degree offsets; ERA5-like with
 descending latitudes; MERRA-2-like from -180 degrees), daily and monthly
 fields whose basin values follow a seeded generator, and a synthetic RONI
 table. Each cell takes the values of the basin that owns its centre (R3), so a
-basin's monthly series is planted at basin level on every grid.
+basin's monthly series is planted at basin level on every grid; OISST edge cells
+(inside the centroid but not the full-containment water set) add noise of their
+own, so the three crosswalk variants give distinct series.
 """
 
 from __future__ import annotations
 
 import dataclasses
 import inspect
+import itertools
 import json
 import math
+import subprocess
+import sys
 from collections import Counter
 from collections.abc import Callable, Iterator, Sequence
 from datetime import date, timedelta
@@ -24,18 +29,21 @@ import numpy as np
 import pytest
 from numpy.typing import NDArray
 
-from scripts.h01 import config, pipeline
+from scripts.h01 import config, geometry, pipeline
 from scripts.h01.classify import (
     EXPLORATORY,
     FLAG_CIRCULARITY,
     FLAG_CONTEXT_ONLY,
     FLAG_MERRA2_DEPENDENT_SPAN,
+    REASON_BY_NOT_SURVIVED,
     REASON_NO_BY,
     REASON_NOT_EVALUABLE,
     REASON_REGIME,
     REASON_TOO_FEW_BLOCKS,
     REASON_TOO_FEW_ELIGIBLE,
     REPLICATED_DESCRIPTIVE,
+    SENSITIVITY_LABELS,
+    SOURCE_LABEL,
     UNSUPPORTED,
 )
 from scripts.h01.geometry import centre_in_basin
@@ -48,21 +56,41 @@ from scripts.h01.inference import (
     stratum_generator,
 )
 from scripts.h01.readers import OisstDay, WindMonth
-from scripts.h01.regime import CPC_SEASONS, EL_NINO, LA_NINA
+from scripts.h01.regime import (
+    CPC_SEASONS,
+    EL_NINO,
+    LA_NINA,
+    NEUTRAL,
+    classify_episodes,
+    season_year_phase,
+)
 from scripts.h01.temporal import (
+    calendar_season_years,
     days_in_month,
     development_window,
     month_range,
     season_months,
     season_of,
 )
-from scripts.h01.transforms import abstain_below_coverage, apply_series_transform
+from scripts.h01.transforms import (
+    EXCLUDED_D1_ICE,
+    EXCLUDED_INCOMPLETE_MONTH,
+    EXCLUDED_SST_MISSING,
+    EXCLUDED_WIND_MISSING,
+    OISST_EXCLUSION_REASONS,
+    abstain_below_coverage,
+    apply_series_transform,
+    fit_series_transform,
+)
 
 ERA5 = config.PATH_ERA5
 MERRA2 = config.PATH_MERRA2
 OISST = config.PATH_OISST
 BASELINE = config.BASELINE_CROSSWALK
+CENTROID, CONTAINMENT = config.CROSSWALK_VARIANTS[1:]
 ADJUSTED = config.PRIMARY_SERIES_TRANSFORM
+SPHERICAL = geometry.BASELINE_AREA_MODEL
+WGS84 = pipeline.AREA_SENSITIVITY_MODEL
 U_COMPONENT, V_COMPONENT = config.COMPONENTS
 LEDGER = "H01-BASIN-MASK-LEDGER-synthetic-test"
 
@@ -81,13 +109,16 @@ MERRA2_LATS = np.arange(-90.0, 90.1, 5.0)
 MERRA2_LONS = np.arange(-180.0, 180.0, 7.5)
 GRIDS = {ERA5: (ERA5_LATS, ERA5_LONS), MERRA2: (MERRA2_LATS, MERRA2_LONS)}
 
-# Synthetic RONI years: every overlapping season of a listed year is warm (cold).
+# Synthetic RONI episodes: a listed year is warm (cold) from its AMJ season through
+# JFM of the next year, so its JJA and SON and the next year's DJF season-year are
+# in the episode, and its MAM is not.
 EL_NINO_YEARS = (1982, 1987, 1991, 1997, 2002, 2004, 2009, 2015, 2018, 2019, 2023)
 LA_NINA_YEARS = (1988, 1999, 2000, 2007, 2010, 2011, 2017, 2021, 2022)
+EPISODE_SEASONS = (*((0, s) for s in CPC_SEASONS[4:]), (1, "DJF"), (1, "JFM"))
 
 # Test-only replicate overrides. The smallest permutation p-value is 1 / 1001, and BY
 # over 128 tests at q = 0.05 rejects k such p-values once k * q / (m * c(m)) >= 1 / 1001,
-# that is k >= 14; the main world plants 18 primaries.
+# that is k >= 14; the main world plants 24 primaries that reject.
 FAST = {"bootstrap_replicates": 100, "permutation_replicates": 1000}
 N_RESULTS = (
     N_BASINS
@@ -99,6 +130,8 @@ N_RESULTS = (
     * len(config.CROSSWALK_VARIANTS)
     * len(pipeline.WIND_VARIABLES)
 )
+N_AREA_RESULTS = config.PRIMARY_FAMILY_SIZE  # the WGS84 area sensitivity of the primaries
+INCOMPLETE = EXCLUDED_INCOMPLETE_MONTH
 
 
 def _labels(lats: NDArray[np.float64], lons: NDArray[np.float64]) -> NDArray[np.int64]:
@@ -110,13 +143,27 @@ def _labels(lats: NDArray[np.float64], lons: NDArray[np.float64]) -> NDArray[np.
     return labels
 
 
+def _edge_cells(lats: NDArray[np.float64], lons: NDArray[np.float64]) -> NDArray[np.bool_]:
+    """Cells centred in a basin whose footprint the basin does not fully contain (rule 5).
+
+    They belong to the centroid and baseline water sets but not to full containment.
+    """
+    grid = geometry.RegularGrid.from_centers(lats, lons)
+    water = np.ones(grid.shape, dtype=bool)
+    edge = _labels(lats, lons) < N_BASINS
+    for basin in BASINS:
+        contained = geometry.basin_weights(grid, basin, water, CONTAINMENT)
+        edge[contained.rows, contained.cols] = False
+    return edge
+
+
 def roni_table(skip_year: int | None = None) -> dict[tuple[int, str], float]:
-    return {
-        (year, season): 1.0 if year in EL_NINO_YEARS else -1.0 if year in LA_NINA_YEARS else 0.0
-        for year in range(1950, 2025)
-        for season in CPC_SEASONS
-        if year != skip_year
-    }
+    table = {(year, season): 0.0 for year in range(1950, 2025) for season in CPC_SEASONS}
+    for years, value in ((EL_NINO_YEARS, 1.0), (LA_NINA_YEARS, -1.0)):
+        for year in years:
+            for offset, season in EPISODE_SEASONS:
+                table[(year + offset, season)] = value
+    return {key: value for key, value in table.items() if key[0] != skip_year}
 
 
 class World:
@@ -132,6 +179,12 @@ class World:
             values[N_BASINS] = 0.0
         self.ice = np.zeros(shape, dtype=bool)
         self.wind_gap = {path: np.zeros(shape, dtype=bool) for path in pipeline.WIND_PATHS}
+        self.source_flip = np.zeros(shape, dtype=bool)  # MERRA-2 dU = -(ERA5 dU)
+        self.sst_gaps: dict[date, list[int]] = {}  # basins whose sst is missing that day
+        # Edge cells (centroid but not full containment) carry extra SST noise, so the
+        # three crosswalk variants give distinct series; drawn apart from ``rng``.
+        self.edge_noise = np.random.default_rng(seed + 1).normal(scale=0.5, size=len(MONTHS))
+        self.edge_ice = np.zeros(shape, dtype=bool)
 
     @staticmethod
     def select(
@@ -170,12 +223,36 @@ class World:
         self.du[k, warm] = self.sst[k, warm] + 0.1 * self.rng.normal(size=n_warm)
         self.dv[k, warm] = -self.sst[k, warm] + 0.1 * self.rng.normal(size=n_warm)
 
+    def plant_t1_only(self, basin: str, season: str) -> None:
+        """An association in the T1 scoring season-years only; T2 stays noise."""
+        k, months = self.select(basin, season, range(1997, 2011))
+        n = int(months.sum())
+        self.du[k, months] = self.sst[k, months] + 0.6 * self.rng.normal(size=n)
+        self.dv[k, months] = -0.8 * self.sst[k, months] + 0.5 * self.rng.normal(size=n)
+
+    def flip_source(self, basin: str, season: str) -> None:
+        """MERRA-2 carries the opposite dU anomaly of ERA5 (a source disagreement)."""
+        k, months = self.select(basin, season)
+        self.source_flip[k, months] = True
+
     def freeze(
         self, basin: str, season: str | None = None, years: Sequence[int] | None = None
     ) -> None:
         """Ice on every day of the selected months (`D1`): OISST cell-months invalid."""
         k, months = self.select(basin, season, years)
         self.ice[k, months] = True
+
+    def freeze_edges(self, basin: str, season: str, years: Sequence[int]) -> None:
+        """Ice on the basin's edge cells only: centroid and baseline coverage drop."""
+        k, months = self.select(basin, season, years)
+        self.edge_ice[k, months] = True
+
+    def freeze_month(self, basin: str, month: tuple[int, int]) -> None:
+        self.ice[BASINS.index(basin), MONTHS.index(month)] = True
+
+    def drop_sst(self, basin: str, day: date) -> None:
+        """A missing ``sst`` day: the basin's OISST cell-months of that month are invalid."""
+        self.sst_gaps.setdefault(day, []).append(BASINS.index(basin))
 
     def thaw(self, basin: str, season: str, years: Sequence[int]) -> None:
         k, months = self.select(basin, season, years)
@@ -189,16 +266,22 @@ class World:
 
     def oisst_days(self) -> Callable[[], Iterator[OisstDay]]:
         labels = _labels(OISST_LATS, OISST_LONS)
+        edge = _edge_cells(OISST_LATS, OISST_LONS)
         land = np.broadcast_to(np.abs(OISST_LATS)[:, None] > 80.0, labels.shape)
         err = np.where(land, np.nan, 0.3)
 
         def days() -> Iterator[OisstDay]:
             for i, (year, number) in enumerate(MONTHS):
                 sst = 20.0 + 2.0 * np.sin(2.0 * np.pi * (number - 1) / 12.0) + self.sst[labels, i]
+                sst += np.where(edge, self.edge_noise[i], 0.0)
                 sst[land] = np.nan
-                ice = np.where(self.ice[labels, i], 0.5, np.nan)
+                iced = self.ice[labels, i] | (edge & self.edge_ice[labels, i])
+                ice = np.where(iced, 0.5, np.nan)
                 for day in range(1, days_in_month((year, number)) + 1):
-                    yield OisstDay(date(year, number, day), OISST_LATS, OISST_LONS, sst, err, ice)
+                    today = date(year, number, day)
+                    gap = np.isin(labels, self.sst_gaps.get(today, []))
+                    daily = np.where(gap, np.nan, sst)
+                    yield OisstDay(today, OISST_LATS, OISST_LONS, daily, err, ice)
 
         return days
 
@@ -207,8 +290,9 @@ class World:
         labels = _labels(lats, lons)
         calm = np.zeros(labels.shape)
         months = []
+        du = np.where(self.source_flip, -self.du, self.du) if path == MERRA2 else self.du
         for i, (year, number) in enumerate(MONTHS):
-            u200 = 10.0 + 3.0 * np.cos(2.0 * np.pi * (number - 1) / 12.0) + self.du[labels, i]
+            u200 = 10.0 + 3.0 * np.cos(2.0 * np.pi * (number - 1) / 12.0) + du[labels, i]
             u200[self.wind_gap[path][labels, i]] = np.nan
             v200 = 1.0 + self.dv[labels, i]
             months.append(WindMonth((year, number), lats, lons, u200, calm, v200, calm))
@@ -250,9 +334,22 @@ def main_world() -> World:
     world.freeze("ENP", "JJA", years=range(2012, 2017))  # T2 left with 9 season-years
     for season in ("DJF", "MAM", "SON"):
         world.freeze("ENP", season)
-    for basin in ("NI", "SP", "SA", "MED"):
+    for basin in ("SP", "MED"):
         world.freeze(basin)
+    for basin, seasons in (("NI", ("DJF", "MAM", "SON")), ("SA", ("MAM", "SON"))):
+        for season in seasons:
+            world.freeze(basin, season)
+    # NI JJA T1: three iced edge years leave centroid and baseline 11 eligible
+    # season-years but full containment all 14 (variant-specific support).
+    world.freeze_edges("NI", "JJA", years=(1998, 2000, 2002))
     world.blank_winds("SI")  # wind coverage failure
+    # Drawn last, so every series above keeps its values.
+    world.plant("SA", "DJF")
+    world.flip_source("SA", "DJF")  # MERRA-2 disagrees on U only: U exploratory, V replicated
+    world.plant_t1_only("SA", "JJA")  # BY survives in T1 only: exploratory
+    world.freeze_month("NA", (1993, 7))  # one abstained month in an inner tune season-year
+    world.drop_sst("NA", date(1985, 3, 10))  # iced and missing on one day: both reasons
+    world.drop_sst("WNP", date(2000, 10, 5))  # WNP SON 2000 abstained: a gap inside T1
     return world
 
 
@@ -289,6 +386,7 @@ def _result(
     variable: str = U_COMPONENT,
     kind: str = ADJUSTED,
     measure: str = pipeline.PEARSON,
+    area_model: str = SPHERICAL,
 ) -> pipeline.AssociationResult:
     [result] = [
         r
@@ -296,6 +394,7 @@ def _result(
         if (r.basin_id, r.season, r.fold_id, r.path, r.crosswalk_variant)
         == (basin, season, fold, path, variant)
         and (r.variable, r.series_transform, r.measure) == (variable, kind, measure)
+        and r.area_model == area_model
     ]
     return result
 
@@ -358,6 +457,38 @@ def test_regime_instability_downgrades_a_planted_result(main: pipeline.PipelineR
             assert primary.by_rejected and primary.result_class == EXPLORATORY
 
 
+def test_a_source_disagreement_makes_a_planted_result_exploratory(
+    main: pipeline.PipelineResult,
+) -> None:
+    # SA DJF: MERRA-2 carries the opposite dU anomaly of ERA5 and the same dV (P5, P7).
+    classes = _classes(main)
+    failures = ("sign does not match", "intervals do not overlap", "difference exceeds 0.15")
+    u_class = classes[("SA", "DJF", U_COMPONENT)]
+    assert u_class.result_class == EXPLORATORY
+    assert u_class.reasons == tuple(
+        f"{fold}: {SOURCE_LABEL} {failure}" for fold in pipeline.FOLD_IDS for failure in failures
+    )
+    assert classes[("SA", "DJF", V_COMPONENT)].result_class == REPLICATED_DESCRIPTIVE
+    for fold in pipeline.FOLD_IDS:
+        primary = _result(main, "SA", "DJF", fold)
+        source = _result(main, "SA", "DJF", fold, path=MERRA2)
+        assert primary.by_rejected and primary.estimate > 0.6 > -0.6 > source.estimate
+        assert source.upper < primary.lower  # the source interval is the one P7 compares
+
+
+def test_by_survival_in_one_fold_only_is_exploratory(main: pipeline.PipelineResult) -> None:
+    # SA JJA: an association in the T1 scoring years only; BY is decided per fold (P7).
+    for component in config.COMPONENTS:
+        t1 = _result(main, "SA", "JJA", "T1", variable=component)
+        t2 = _result(main, "SA", "JJA", "T2", variable=component)
+        assert t1.supported and t2.supported
+        assert t1.by_rejected and not t2.by_rejected
+        classified = _classes(main)[("SA", "JJA", component)]
+        assert classified.result_class == EXPLORATORY
+        assert f"T2: {REASON_BY_NOT_SURVIVED}" in classified.reasons
+        assert f"T1: {REASON_BY_NOT_SURVIVED}" not in classified.reasons
+
+
 def test_coverage_failure_abstains_months_and_leaves_the_stratum_unsupported(
     main: pipeline.PipelineResult,
 ) -> None:
@@ -375,12 +506,13 @@ def test_coverage_failure_abstains_months_and_leaves_the_stratum_unsupported(
         assert not t2.supported and math.isnan(t2.pvalue) and t2.bootstrap_replicates is None
         assert t2.unsupported_reasons == (REASON_TOO_FEW_ELIGIBLE, REASON_TOO_FEW_BLOCKS)
         assert math.isfinite(t2.estimate)  # still recorded
-    months = {(m.path, m.basin_id, m.crosswalk_variant, m.month): m for m in main.support_months}
+    months = _support_months(main)
     for year in range(2012, 2017):
-        july = months[(OISST, "ENP", BASELINE, (year, 7))]
+        july = months[(OISST, "ENP", BASELINE, SPHERICAL, (year, 7))]
         assert july.coverage < config.COVERAGE_THRESHOLD and not july.supported
-    assert months[(OISST, "ENP", BASELINE, (2017, 7))].supported
-    failed = [(b, "DJF") for b in ("NI", "SP", "SA", "MED", "SI")] + [("NA", "MAM"), ("WNP", "MAM")]
+    assert months[(OISST, "ENP", BASELINE, SPHERICAL, (2017, 7))].supported
+    failed = [(b, "DJF") for b in ("NI", "SP", "MED", "SI")]
+    failed += [("NA", "MAM"), ("WNP", "MAM"), ("SA", "MAM")]
     for basin, season in failed:
         for component in config.COMPONENTS:
             classified = classes[(basin, season, component)]
@@ -388,11 +520,31 @@ def test_coverage_failure_abstains_months_and_leaves_the_stratum_unsupported(
             assert f"T1: {REASON_TOO_FEW_ELIGIBLE}" in classified.reasons
             assert f"T2: {REASON_TOO_FEW_ELIGIBLE}" in classified.reasons
     assert not any(
-        m.supported for m in main.support_months if m.basin_id == "NI" and m.path == OISST
+        m.supported for m in main.support_months if m.basin_id == "SP" and m.path == OISST
     )
     assert not any(
         m.supported for m in main.support_months if m.basin_id == "SI" and m.path != OISST
     )
+
+
+def test_eligibility_follows_each_crosswalk_variants_own_support(
+    main: pipeline.PipelineResult,
+) -> None:
+    # NI JJA T1: iced edge cells abstain the centroid and baseline months of three
+    # season-years; full containment holds no edge cell, so its months stay supported.
+    months = _support_months(main)
+    for year, number in itertools.product((1998, 2000, 2002), (6, 7, 8)):
+        assert not months[(OISST, "NI", BASELINE, SPHERICAL, (year, number))].supported
+        assert not months[(OISST, "NI", CENTROID, SPHERICAL, (year, number))].supported
+        assert months[(OISST, "NI", CONTAINMENT, SPHERICAL, (year, number))].coverage == 1.0
+    for path, (variant, blocks) in itertools.product(
+        pipeline.WIND_PATHS, ((BASELINE, 11), (CENTROID, 11), (CONTAINMENT, 14))
+    ):
+        result = _result(main, "NI", "JJA", "T1", path=path, variant=variant)
+        assert result.effective_blocks == blocks
+        assert result.supported == (blocks == 14)
+    reasons = _classes(main)[("NI", "JJA", U_COMPONENT)].reasons
+    assert reasons == (f"T1: {REASON_TOO_FEW_ELIGIBLE}",)
 
 
 def test_exactly_128_primary_p_values_enter_benjamini_yekutieli(
@@ -403,28 +555,58 @@ def test_exactly_128_primary_p_values_enter_benjamini_yekutieli(
     keys = {(r.basin_id, r.season, r.fold_id, r.variable) for r in primaries}
     assert len(keys) == 128
     for r in primaries:
-        assert (r.path, r.series_transform, r.measure, r.crosswalk_variant) == (
+        assert (r.path, r.series_transform, r.measure, r.crosswalk_variant, r.area_model) == (
             ERA5,
             ADJUSTED,
             pipeline.PEARSON,
             BASELINE,
+            SPHERICAL,
         )
         assert r.variable in config.COMPONENTS
         assert r.family_id == pipeline.PRIMARY_FAMILY_ID
     expected = benjamini_yekutieli([r.pvalue for r in primaries])
     assert [r.by_rejected for r in primaries] == expected.tolist()
-    # 12 stable planted + 4 regime-only + 2 ENP JJA T1 primaries reject; noise does not.
-    assert sum(r.by_rejected for r in primaries) == 18
+    # 12 stable planted (NA, WNP) + 4 regime-only (WNP JJA) + 2 ENP JJA T1 + 4 SA DJF
+    # + 2 SA JJA T1 primaries reject; noise does not.
+    assert sum(r.by_rejected for r in primaries) == 24
     missing = [r for r in primaries if math.isnan(r.pvalue)]
     assert missing and not any(r.by_rejected for r in missing)
     others = [r for r in main.results if r.family_id != pipeline.PRIMARY_FAMILY_ID]
-    assert len(others) == N_RESULTS - 128
+    assert len(others) == N_RESULTS + N_AREA_RESULTS - 128
     assert all(r.family_id == pipeline.SENSITIVITY_FAMILY_ID for r in others)
     assert all(r.by_rejected is None and r.result_class is None for r in others)
 
 
+def _computed(pvalue: float) -> Any:
+    association = pipeline.Association(0.5, 0.1, 0.9, pvalue, None, None, True, ())
+    return pipeline._Computed((), np.empty((0, 3)), np.empty((0, 3)), association)
+
+
+def test_benjamini_yekutieli_keeps_the_family_at_128_tests_with_missing_p_values() -> None:
+    # P5-d: a missing p-value counts as p = 1, so m stays 128 (never the finite count).
+    primary = [
+        pipeline._primary_key(basin, season, fold, ERA5, BASELINE, component)
+        for basin, season, fold, component in itertools.product(
+            BASINS, pipeline.SEASON_IDS, pipeline.FOLD_IDS, config.COMPONENTS
+        )
+    ]
+    assert len(primary) == 128 and all(pipeline._is_primary(key) for key in primary)
+    others = [(*key[:3], MERRA2, *key[4:]) for key in primary[:40]]
+    assert not any(pipeline._is_primary(key) for key in others)
+    for smallest, n_rejected in ((0.004, 0), (0.0001, 20)):
+        computed = {
+            key: _computed(smallest if k < 20 else math.nan) for k, key in enumerate(primary)
+        }
+        computed.update({key: _computed(1e-6) for key in others})  # never in the family
+        decisions = pipeline._multiplicity(computed)
+        assert list(decisions) == primary
+        assert [decisions[key] for key in primary] == [k < n_rejected for k in range(128)]
+    # Shrinking the family to its 20 finite p-values would reject all of them.
+    assert benjamini_yekutieli([0.004] * 20).all()
+
+
 def test_every_result_carries_complete_identifiers(main: pipeline.PipelineResult) -> None:
-    assert len(main.results) == N_RESULTS == 6912
+    assert len(main.results) == N_RESULTS + N_AREA_RESULTS == 7040
     digest = config.configuration_digest()
     keys = set()
     for r in main.results:
@@ -438,6 +620,7 @@ def test_every_result_carries_complete_identifiers(main: pipeline.PipelineResult
                 r.variable,
                 r.series_transform,
                 r.measure,
+                r.area_model,
             )
         )
         assert r.ledger_version == LEDGER
@@ -454,7 +637,10 @@ def test_every_result_carries_complete_identifiers(main: pipeline.PipelineResult
         assert r.null_id == config.NULL_ID
         assert r.family_id in (pipeline.PRIMARY_FAMILY_ID, pipeline.SENSITIVITY_FAMILY_ID)
         assert r.crosswalk_variant in config.CROSSWALK_VARIANTS
+        assert r.area_model in (SPHERICAL, WGS84)
         assert r.effective_blocks == len(r.eligible_season_years)
+        assert 0 <= r.lag1_pairs <= max(r.effective_blocks - 1, 0)
+        assert r.valid_area_spread_max_m2 >= 0.0 and 0.0 <= r.coverage_spread_max <= 1.0
         assert r.interval_level == config.INTERVAL_LEVEL
         assert FLAG_CONTEXT_ONLY in r.flags
         assert r.supported == (not r.unsupported_reasons)
@@ -463,10 +649,16 @@ def test_every_result_carries_complete_identifiers(main: pipeline.PipelineResult
             assert r.permutation_replicates == FAST["permutation_replicates"]
             assert r.n_degenerate_bootstrap == 0 and r.n_degenerate_permutation == 0
             assert -1.0 <= r.lower <= r.upper <= 1.0 and 0.0 < r.pvalue <= 1.0
-    assert len(keys) == N_RESULTS
-    resampled = Counter(r.bootstrap_replicates is not None for r in main.results)
-    # Six NA and WNP season x fold strata each, plus ENP JJA T1, reach the floors.
-    assert resampled == {True: 13 * 108, False: N_RESULTS - 13 * 108}
+    assert len(keys) == N_RESULTS + N_AREA_RESULTS
+    resampled = Counter((r.area_model, r.bootstrap_replicates is not None) for r in main.results)
+    # 18 basin x season x fold strata reach the floors on every path and variant (six NA,
+    # six WNP, four SA, ENP JJA T1, NI JJA T2); NI JJA T1 only under full containment.
+    assert resampled == {
+        (SPHERICAL, True): 18 * 108 + 36,
+        (SPHERICAL, False): N_RESULTS - 18 * 108 - 36,
+        (WGS84, True): 18 * 2,
+        (WGS84, False): N_AREA_RESULTS - 18 * 2,
+    }
 
 
 def test_flags_mark_the_merra2_dependent_span_and_the_circularity_basins(
@@ -486,6 +678,42 @@ def test_flags_mark_the_merra2_dependent_span_and_the_circularity_basins(
     assert primary.flags == (FLAG_CIRCULARITY, FLAG_CONTEXT_ONLY)
 
 
+def _same(a: float, b: float) -> bool:
+    return (math.isnan(a) and math.isnan(b)) or a == b
+
+
+def test_classification_compares_each_fold_with_its_own_sensitivity_results(
+    main: pipeline.PipelineResult,
+) -> None:
+    # P7 compares, in each fold, the primary with the same stratum on MERRA-2 and on
+    # each crosswalk variant (season-adjusted Pearson); the main world makes them differ.
+    estimates = {
+        (r.basin_id, r.season, r.fold_id, r.path, r.crosswalk_variant, r.variable): r.estimate
+        for r in main.results
+        if (r.series_transform, r.measure, r.area_model) == (ADJUSTED, pipeline.PEARSON, SPHERICAL)
+    }
+    sources = dict(
+        zip(SENSITIVITY_LABELS, ((MERRA2, BASELINE), (ERA5, CENTROID), (ERA5, CONTAINMENT)))
+    )
+    for classified in main.classifications:
+        comparisons = classified.sensitivity_comparisons
+        order = [(c.fold_id, c.sensitivity) for c in comparisons]
+        assert order == list(itertools.product(pipeline.FOLD_IDS, SENSITIVITY_LABELS))
+        for comparison in comparisons:
+            stratum = (classified.basin_id, classified.season, comparison.fold_id)
+            reference = estimates[(*stratum, ERA5, BASELINE, classified.component)]
+            sensitivity = estimates[
+                (*stratum, *sources[comparison.sensitivity], classified.component)
+            ]
+            assert _same(comparison.r_reference, reference)
+            assert _same(comparison.r_sensitivity, sensitivity)
+    supported = [c for c in main.classifications if c.result_class != UNSUPPORTED]
+    for classified in supported:  # distinct values, so a crossed wire cannot pass
+        values = {c.r_sensitivity for c in classified.sensitivity_comparisons}
+        values |= {c.r_reference for c in classified.sensitivity_comparisons}
+        assert len(values) == 8
+
+
 def test_regime_checks_cover_exactly_the_supported_primary_folds(
     main: pipeline.PipelineResult,
 ) -> None:
@@ -494,42 +722,63 @@ def test_regime_checks_cover_exactly_the_supported_primary_folds(
     }
     checked = {(r.basin_id, r.season, r.component, r.fold_id) for r in main.regimes}
     assert checked == supported
+    phases = classify_episodes(roni_table())
     for record in main.regimes:
         primary = _result(
             main, record.basin_id, record.season, record.fold_id, variable=record.component
         )
         assert record.season_years == primary.eligible_season_years
         assert record.outcome.full_r == primary.estimate
-        assert len(record.block_phases) == len(record.season_years)
+        # R2(b): H01 season-year y takes the CPC column of its season in row y.
+        expected = tuple(season_year_phase(phases, record.season, y) for y in record.season_years)
+        assert record.block_phases == expected
+    # DJF season-year y is CPC row y DJF (December y - 1 to February y): the 1997 El Nino
+    # labels DJF 1998, and the neutral 1997 MAM stays neutral.
+    na_djf = next(
+        r for r in main.regimes if (r.basin_id, r.season, r.fold_id) == ("NA", "DJF", "T1")
+    )
+    assert dict(zip(na_djf.season_years, na_djf.block_phases))[1998] == EL_NINO
+    assert season_year_phase(phases, "DJF", 1997) == NEUTRAL
+    assert season_year_phase(phases, "MAM", 1997) == NEUTRAL
+    assert season_year_phase(phases, "JJA", 1997) == EL_NINO
+
+
+def _support_months(run: pipeline.PipelineResult) -> dict[tuple[Any, ...], Any]:
+    return {
+        (m.path, m.basin_id, m.crosswalk_variant, m.area_model, m.month): m
+        for m in run.support_months
+    }
 
 
 def test_support_record_lists_water_sets_and_dropped_components(
     main: pipeline.PipelineResult,
 ) -> None:
-    assert [s.path for s in main.support] == [OISST] * 24 + [ERA5] * 24 + [MERRA2] * 24
-    by_key = {(s.path, s.basin_id, s.crosswalk_variant): s for s in main.support}
-    for variant in config.CROSSWALK_VARIANTS:
-        [sliver] = by_key[(ERA5, "NA", variant)].dropped_components
+    n_sets = N_BASINS * len(pipeline.WEIGHT_SETS)
+    assert [s.path for s in main.support] == [OISST] * n_sets + [ERA5] * n_sets + [MERRA2] * n_sets
+    by_key = {(s.path, s.basin_id, s.crosswalk_variant, s.area_model): s for s in main.support}
+    assert len(by_key) == 3 * n_sets
+    for variant, area_model in pipeline.WEIGHT_SETS:
+        [sliver] = by_key[(ERA5, "NA", variant, area_model)].dropped_components
         assert (sliver.centroid_lat, sliver.centroid_lon, sliver.n_cells) == (40.0, -5.0, 1)
         assert sliver.area_km2 < config.INLAND_COMPONENT_MIN_AREA_KM2
-        assert by_key[(OISST, "NA", variant)].dropped_components == ()
+        assert by_key[(OISST, "NA", variant, area_model)].dropped_components == ()
     for support in main.support:
         assert support.n_cells > 0 and support.water_area_m2 > 0.0
-    baseline = by_key[(ERA5, "NA", BASELINE)]
-    assert baseline.water_area_m2 >= by_key[(ERA5, "NA", "full-containment")].water_area_m2
-    assert len(main.support_months) == 3 * 24 * len(MONTHS)
+    baseline = by_key[(ERA5, "NA", BASELINE, SPHERICAL)]
+    assert baseline.water_area_m2 >= by_key[(ERA5, "NA", CONTAINMENT, SPHERICAL)].water_area_m2
+    assert len(main.support_months) == 3 * n_sets * len(MONTHS)
     for month in main.support_months:
         assert 0.0 <= month.coverage <= 1.0
         assert month.supported == (month.coverage >= config.COVERAGE_THRESHOLD)
     oisst = [m for m in main.support_months if m.path == OISST]
     assert all(dict(m.diagnostics).keys() == {pipeline.ERR_DIAGNOSTIC} for m in oisst)
     assert all(dict(m.means).keys() == {pipeline.SST_VARIABLE} for m in oisst)
-    # NA-centred cells are iced only in MAM; the baseline also overlaps iced ENP cells.
-    na = [m for m in oisst if m.basin_id == "NA" and m.crosswalk_variant == "centroid"]
-    assert [m.month for m in na] == MONTHS
+    # NA-centred cells are iced in MAM and July 1993; the baseline also overlaps ENP cells.
+    na = [m for m in oisst if (m.basin_id, m.crosswalk_variant) == ("NA", CENTROID)]
+    assert [m.month for m in na if m.area_model == SPHERICAL] == MONTHS
     for m in na:
         err = dict(m.diagnostics)[pipeline.ERR_DIAGNOSTIC]
-        if season_of(m.month)[0] == "MAM":
+        if season_of(m.month)[0] == "MAM" or m.month == (1993, 7):
             assert m.coverage == 0.0 and math.isnan(err) and math.isnan(dict(m.means)["sst"])
         else:
             assert m.coverage == 1.0 and err == pytest.approx(0.3)
@@ -538,14 +787,141 @@ def test_support_record_lists_water_sets_and_dropped_components(
     assert all(m.diagnostics == () for m in winds)
 
 
+def test_support_months_record_valid_area_count_and_excluded_support_reasons(
+    main: pipeline.PipelineResult,
+) -> None:
+    # The ledger coverage diagnostic: valid area and count, weighted coverage, reasons.
+    static = {(s.path, s.basin_id, s.crosswalk_variant, s.area_model): s for s in main.support}
+    for m in main.support_months:
+        water = static[(m.path, m.basin_id, m.crosswalk_variant, m.area_model)]
+        assert (m.water_area_m2, m.n_static_cells) == (water.water_area_m2, water.n_cells)
+        assert m.valid_area_m2 / m.water_area_m2 == pytest.approx(m.coverage, rel=1e-12)
+        assert 0 <= m.n_valid_cells <= m.n_static_cells
+        assert (m.n_valid_cells == m.n_static_cells) == (m.coverage == 1.0)
+        reasons = OISST_EXCLUSION_REASONS if m.path == OISST else (EXCLUDED_WIND_MISSING,)
+        assert tuple(e.reason for e in m.excluded) == reasons
+        invalid_area = m.water_area_m2 - m.valid_area_m2
+        largest = max(e.area_m2 for e in m.excluded)
+        assert largest <= invalid_area * (1 + 1e-12) + 1e-3
+        assert invalid_area <= sum(e.area_m2 for e in m.excluded) * (1 + 1e-12) + 1e-3
+        assert max(e.n_cells for e in m.excluded) <= m.n_static_cells - m.n_valid_cells
+    months = _support_months(main)
+
+    def excluded(path: str, basin: str, variant: str, month: tuple[int, int]) -> Any:
+        row = months[(path, basin, variant, SPHERICAL, month)]
+        return row, {e.reason: e.n_cells for e in row.excluded}
+
+    row, cells = excluded(OISST, "NA", CENTROID, (1986, 4))  # D1 ice alone
+    assert cells == {EXCLUDED_D1_ICE: row.n_static_cells, EXCLUDED_SST_MISSING: 0, INCOMPLETE: 0}
+    row, cells = excluded(OISST, "NA", CENTROID, (1985, 3))  # ice and a missing sst day
+    assert cells == {
+        EXCLUDED_D1_ICE: row.n_static_cells,
+        EXCLUDED_SST_MISSING: row.n_static_cells,
+        INCOMPLETE: 0,
+    }
+    row, cells = excluded(OISST, "WNP", CENTROID, (2000, 10))  # a missing sst day alone
+    assert row.coverage == 0.0 and row.valid_area_m2 == 0.0 and row.n_valid_cells == 0
+    assert cells == {EXCLUDED_D1_ICE: 0, EXCLUDED_SST_MISSING: row.n_static_cells, INCOMPLETE: 0}
+    row, cells = excluded(OISST, "NI", CENTROID, (1998, 7))  # edge cells only
+    assert 0 < cells[EXCLUDED_D1_ICE] == row.n_static_cells - row.n_valid_cells
+    assert row.supported is False and row.coverage > 0.8
+    row, cells = excluded(ERA5, "SI", CENTROID, (2000, 1))  # SI-centred winds are missing
+    assert cells == {EXCLUDED_WIND_MISSING: row.n_static_cells} and row.coverage == 0.0
+    [excluded_wind] = row.excluded
+    assert excluded_wind.area_m2 == row.water_area_m2
+    row, cells = excluded(ERA5, "NA", CENTROID, (2000, 1))
+    assert cells == {EXCLUDED_WIND_MISSING: 0} and row.valid_area_m2 == row.water_area_m2
+
+
+def test_cross_path_valid_area_spread_is_reported_with_every_stratum(
+    main: pipeline.PipelineResult,
+) -> None:
+    # C3: each path's valid area per basin x month, the spread between paths, and the
+    # largest spread over each stratum's calendar months on every result.
+    months = _support_months(main)
+    assert len(main.support_spread) == N_BASINS * len(pipeline.WEIGHT_SETS) * len(MONTHS)
+    spreads = {}
+    for spread in main.support_spread:
+        areas, coverage = dict(spread.valid_area_m2), dict(spread.coverage)
+        assert tuple(areas) == tuple(coverage) == pipeline.PATHS
+        for path in pipeline.PATHS:
+            row = months[
+                (path, spread.basin_id, spread.crosswalk_variant, spread.area_model, spread.month)
+            ]
+            assert (areas[path], coverage[path]) == (row.valid_area_m2, row.coverage)
+        assert spread.valid_area_spread_m2 == max(areas.values()) - min(areas.values())
+        assert spread.coverage_spread == max(coverage.values()) - min(coverage.values())
+        spreads[(spread.basin_id, spread.crosswalk_variant, spread.area_model, spread.month)] = (
+            spread
+        )
+    si = spreads[("SI", CENTROID, SPHERICAL, (2000, 1))]  # no valid SI-centred winds
+    assert si.coverage_spread == 1.0
+    assert si.valid_area_spread_m2 == dict(si.valid_area_m2)[OISST] > 0.0
+    na = spreads[("NA", CENTROID, SPHERICAL, (2000, 1))]  # three grids, three water areas
+    assert na.coverage_spread == 0.0 < na.valid_area_spread_m2
+    for r in main.results:
+        stratum_months = [
+            month
+            for year in calendar_season_years(r.fold_id, r.season)
+            for month in season_months(r.season, year)
+        ]
+        local = [
+            spreads[(r.basin_id, r.crosswalk_variant, r.area_model, m)] for m in stratum_months
+        ]
+        assert r.valid_area_spread_max_m2 == max(s.valid_area_spread_m2 for s in local)
+        assert r.coverage_spread_max == max(s.coverage_spread for s in local)
+
+
+def test_the_wgs84_area_sensitivity_reestimates_the_primary_family(
+    main: pipeline.PipelineResult,
+) -> None:
+    # Conventions B: the same water sets under ellipsoidal weights, as an unadjusted
+    # sensitivity of the 128 primaries that never enters BY or a class.
+    primaries = {(r.basin_id, r.season, r.fold_id, r.variable): r for r in main.primary_results}
+    area = [r for r in main.results if r.area_model == WGS84]
+    assert len(area) == N_AREA_RESULTS == len(primaries)
+    changed = 0
+    for r in area:
+        primary = primaries[(r.basin_id, r.season, r.fold_id, r.variable)]
+        assert (r.path, r.crosswalk_variant, r.series_transform, r.measure) == (
+            ERA5,
+            BASELINE,
+            ADJUSTED,
+            pipeline.PEARSON,
+        )
+        assert r.family_id == pipeline.SENSITIVITY_FAMILY_ID
+        assert r.by_rejected is None and r.result_class is None
+        assert r.eligible_season_years == primary.eligible_season_years
+        assert r.supported == primary.supported
+        if r.supported:
+            assert r.estimate == pytest.approx(primary.estimate, abs=0.01)
+            changed += r.estimate != primary.estimate
+    assert changed > 0
+    support = {(s.path, s.basin_id, s.crosswalk_variant, s.area_model): s for s in main.support}
+    for path, basin in itertools.product(pipeline.PATHS, BASINS):
+        sphere = support[(path, basin, BASELINE, SPHERICAL)]
+        ellipsoid = support[(path, basin, BASELINE, WGS84)]
+        assert ellipsoid.n_cells == sphere.n_cells
+        assert ellipsoid.dropped_components == sphere.dropped_components
+        assert ellipsoid.water_area_m2 == pytest.approx(sphere.water_area_m2, rel=1e-2)
+        assert ellipsoid.water_area_m2 != sphere.water_area_m2
+
+
 def test_transforms_are_fold_specific_and_fitted_on_development_only(
     main: pipeline.PipelineResult,
 ) -> None:
     n_series = 24 + 2 * 24 * len(pipeline.WIND_VARIABLES)
-    assert len(main.transforms) == n_series * 2 * 3
+    spherical = [t for t in main.transforms if t.area_model == SPHERICAL]
+    assert len(spherical) == n_series * 2 * 3
+    area = [t for t in main.transforms if t.area_model == WGS84]
+    assert len(area) == (N_BASINS + 2 * N_BASINS) * 2 == len(main.transforms) - len(spherical)
+    assert {(t.path, t.crosswalk_variant, t.kind) for t in area} == {
+        (OISST, BASELINE, ADJUSTED),
+        (ERA5, BASELINE, ADJUSTED),
+    }
     fitted = {
         (t.path, t.basin_id, t.crosswalk_variant, t.variable, t.fold_id, t.kind): t.transform
-        for t in main.transforms
+        for t in spherical
     }
     for fold in pipeline.FOLD_IDS:
         for kind in config.SERIES_TRANSFORMS:
@@ -553,8 +929,8 @@ def test_transforms_are_fold_specific_and_fitted_on_development_only(
             assert transform is not None
             assert transform.kind == kind and transform.dev_window == development_window(fold)
         # A basin iced in every month has no development value to detrend.
-        assert fitted[(OISST, "NI", BASELINE, "sst", fold, "detrended")] is None
-        frozen = fitted[(OISST, "NI", BASELINE, "sst", fold, ADJUSTED)]
+        assert fitted[(OISST, "SP", BASELINE, "sst", fold, "detrended")] is None
+        frozen = fitted[(OISST, "SP", BASELINE, "sst", fold, ADJUSTED)]
         assert frozen is not None and frozen.climatology is not None
         assert all(math.isnan(v) for v in frozen.climatology)
     t1 = fitted[(ERA5, "NA", BASELINE, U_COMPONENT, "T1", ADJUSTED)]
@@ -562,52 +938,143 @@ def test_transforms_are_fold_specific_and_fitted_on_development_only(
     assert t1 is not None and t2 is not None and t1.climatology != t2.climatology
 
 
-def test_primary_result_rederives_from_the_support_and_transform_records(
-    main: pipeline.PipelineResult,
-) -> None:
-    """Rebuild one primary from the emitted records alone, with fresh stratum generators."""
+def _rederive(
+    run: pipeline.PipelineResult, key: tuple[str, ...]
+) -> tuple[tuple[int, ...], NDArray[np.float64], NDArray[np.float64]]:
+    """Eligible season-years and blocks of one result, from the emitted records alone."""
+    basin, season, fold, path, variant, variable, kind, _, area_model = key
     rows = {
         (m.path, m.month): m
-        for m in main.support_months
-        if m.basin_id == "NA" and m.crosswalk_variant == BASELINE
-    }
-    fitted = {
-        (t.path, t.variable): t
-        for t in main.transforms
-        if (t.basin_id, t.crosswalk_variant, t.fold_id, t.kind) == ("NA", BASELINE, "T1", ADJUSTED)
+        for m in run.support_months
+        if (m.basin_id, m.crosswalk_variant, m.area_model) == (basin, variant, area_model)
     }
     series = {}
-    for path, variable in ((OISST, "sst"), (ERA5, U_COMPONENT)):
-        abstained = {
-            month: abstain_below_coverage(
-                dict(rows[(path, month)].means)[variable], rows[(path, month)].coverage
-            )
-            for month in MONTHS
-        }
-        record = fitted[(path, variable)]
+    for source, name in ((OISST, pipeline.SST_VARIABLE), (path, variable)):
+        [record] = [
+            t
+            for t in run.transforms
+            if (t.path, t.basin_id, t.crosswalk_variant, t.area_model, t.variable)
+            == (source, basin, variant, area_model, name)
+            and (t.fold_id, t.kind) == (fold, kind)
+        ]
         assert record.transform is not None
-        series[path] = apply_series_transform(record.transform, abstained)
-        np.testing.assert_array_equal(record.values, [series[path][m] for m in MONTHS])
-    primary = _result(main, "NA", "DJF", "T1")
-    assert primary.eligible_season_years == tuple(range(1998, 2011))
-    x = np.array([[series[OISST][m] for m in season_months("DJF", y)] for y in range(1998, 2011)])
-    y = np.array([[series[ERA5][m] for m in season_months("DJF", y)] for y in range(1998, 2011)])
-    association = pipeline.estimate_association(x, y, "NA", "DJF", "T1", pearson, **FAST)
-    assert (association.estimate, association.lower, association.upper, association.pvalue) == (
-        primary.estimate,
-        primary.lower,
-        primary.upper,
-        primary.pvalue,
+        assert record.transform.dev_window == development_window(fold)
+        abstained = {
+            m: abstain_below_coverage(
+                dict(rows[(source, m)].means)[name], rows[(source, m)].coverage
+            )
+            for m in MONTHS
+        }
+        series[source] = apply_series_transform(record.transform, abstained)
+        np.testing.assert_array_equal(record.values, [series[source][m] for m in MONTHS])
+    years = tuple(
+        year
+        for year in calendar_season_years(fold, season)
+        if all(
+            rows[(OISST, m)].supported and rows[(path, m)].supported
+            for m in season_months(season, year)
+        )
     )
+    x, y = (
+        np.array([[series[s][m] for m in season_months(season, year)] for year in years])
+        for s in (OISST, path)
+    )
+    return years, x, y
+
+
+REDERIVED = [
+    ("NA", "DJF", "T1", ERA5, BASELINE, U_COMPONENT, ADJUSTED, "pearson", SPHERICAL),
+    ("NA", "DJF", "T2", ERA5, BASELINE, V_COMPONENT, ADJUSTED, "pearson", SPHERICAL),
+    ("WNP", "JJA", "T2", ERA5, BASELINE, U_COMPONENT, ADJUSTED, "pearson", SPHERICAL),
+    ("WNP", "JJA", "T2", ERA5, BASELINE, U_COMPONENT, ADJUSTED, "spearman", SPHERICAL),
+    ("WNP", "SON", "T1", ERA5, BASELINE, V_COMPONENT, ADJUSTED, "pearson", SPHERICAL),
+    ("SA", "DJF", "T1", MERRA2, CENTROID, "shear-magnitude", "detrended", "spearman", SPHERICAL),
+    ("NA", "JJA", "T2", ERA5, CONTAINMENT, V_COMPONENT, "raw", "pearson", SPHERICAL),
+    ("NI", "JJA", "T1", MERRA2, CONTAINMENT, U_COMPONENT, ADJUSTED, "pearson", SPHERICAL),
+    ("SA", "JJA", "T1", ERA5, BASELINE, V_COMPONENT, ADJUSTED, "pearson", WGS84),
+]
+
+
+@pytest.mark.parametrize("key", REDERIVED, ids=["-".join(k[:3] + k[4:]) for k in REDERIVED])
+def test_results_rederive_from_the_support_and_transform_records(
+    main: pipeline.PipelineResult, key: tuple[str, ...]
+) -> None:
+    """Rebuild a result from the emitted records with fresh generators of its own stratum.
+
+    Covers both folds' transforms (P1), each stratum's seeds (section 4), both
+    measures (P5), every path, crosswalk variant, and transform, and the area model.
+    """
+    basin, season, fold, path, variant, variable, kind, measure, area_model = key
+    years, x, y = _rederive(main, key)
+    result = _result(main, basin, season, fold, path, variant, variable, kind, measure, area_model)
+    assert result.supported and result.eligible_season_years == years
+    estimator = {pipeline.PEARSON: pearson, pipeline.SPEARMAN: spearman}[measure]
     boot = bootstrap_interval(
-        x, y, stratum_generator("block-bootstrap", "NA", "DJF", "T1"), replicates=100
+        x,
+        y,
+        stratum_generator("block-bootstrap", basin, season, fold),
+        replicates=FAST["bootstrap_replicates"],
+        estimator=estimator,
     )
     perm = permutation_pvalue(
-        x, y, stratum_generator("block-permutation", "NA", "DJF", "T1"), replicates=1000
+        x,
+        y,
+        stratum_generator("block-permutation", basin, season, fold),
+        replicates=FAST["permutation_replicates"],
+        estimator=estimator,
     )
-    assert (boot.lower, boot.upper, perm.pvalue) == (primary.lower, primary.upper, primary.pvalue)
-    assert primary.lag1_autocorrelation_sst == pipeline.lag1_autocorrelation(x)
-    assert primary.lag1_autocorrelation_wind == pipeline.lag1_autocorrelation(y)
+    assert (boot.estimate, boot.lower, boot.upper, perm.pvalue) == (
+        result.estimate,
+        result.lower,
+        result.upper,
+        result.pvalue,
+    )
+    assert result.lag1_pairs == pipeline.lag1_pairs(years)
+    assert result.lag1_autocorrelation_sst == pipeline.lag1_autocorrelation(x, years)
+    assert result.lag1_autocorrelation_wind == pipeline.lag1_autocorrelation(y, years)
+
+
+def test_compute_results_uses_each_results_own_series_and_support() -> None:
+    # Every key has its own abstained months and series, so a result wired to another
+    # fold, variant, or path cannot reproduce its blocks (P1, P2-c, R4 rule 3).
+    rng = np.random.default_rng(17)
+    supported = {
+        key: dict(zip(MONTHS, (rng.random(len(MONTHS)) > 0.03).tolist()))
+        for key in itertools.product(pipeline.PATHS, BASINS, config.CROSSWALK_VARIANTS)
+    }
+    transformed: dict[tuple[str, ...], dict[tuple[int, int], float]] = {}
+    for (path, basin, variant), fold, kind in itertools.product(
+        supported, pipeline.FOLD_IDS, config.SERIES_TRANSFORMS
+    ):
+        variables = (pipeline.SST_VARIABLE,) if path == OISST else pipeline.WIND_VARIABLES
+        for variable in variables:
+            values = rng.normal(size=len(MONTHS)).tolist()
+            transformed[(path, basin, variant, variable, fold, kind)] = dict(zip(MONTHS, values))
+    computed = pipeline._compute_results(supported, transformed, 1, 1)
+    assert len(computed) == N_RESULTS
+    estimators = dict(pipeline.MEASURES)
+    for (basin, season, fold, path, variant, variable, kind, measure), item in computed.items():
+        sst_support = supported[(OISST, basin, variant)]
+        wind_support = supported[(path, basin, variant)]
+        years = tuple(
+            year
+            for year in calendar_season_years(fold, season)
+            if all(sst_support[m] and wind_support[m] for m in season_months(season, year))
+        )
+        assert item.years == years
+        for blocks, source, name in (
+            (item.x, OISST, pipeline.SST_VARIABLE),
+            (item.y, path, variable),
+        ):
+            values = transformed[(source, basin, variant, name, fold, kind)]
+            expected = [[values[m] for m in season_months(season, year)] for year in years]
+            np.testing.assert_array_equal(blocks, np.reshape(expected, (-1, 3)))
+        estimate = estimators[measure](item.x.ravel(), item.y.ravel())
+        assert _same(item.association.estimate, estimate)
+    scoped = pipeline._compute_results(
+        supported, transformed, 1, 1, pipeline.AREA_SENSITIVITY_SCOPE
+    )
+    assert len(scoped) == 128 and all(pipeline._is_primary(key) for key in scoped)
 
 
 def test_inner_split_is_a_development_only_diagnostic(main: pipeline.PipelineResult) -> None:
@@ -616,7 +1083,7 @@ def test_inner_split_is_a_development_only_diagnostic(main: pipeline.PipelineRes
     expected_years = {
         "DJF": tuple(range(1991, 1997)),
         "MAM": (),  # NA MAM is iced in every year
-        "JJA": tuple(range(1990, 1997)),
+        "JJA": (1990, 1991, 1992, 1994, 1995, 1996),  # July 1993 is abstained
         "SON": tuple(range(1990, 1997)),
     }
     for season, years in expected_years.items():
@@ -626,8 +1093,53 @@ def test_inner_split_is_a_development_only_diagnostic(main: pipeline.PipelineRes
         assert diagnostic.tune_window == config.INNER_TUNE
     assert diagnostics[("NA", "DJF", U_COMPONENT)].estimate > 0.5
     assert diagnostics[("NA", "DJF", V_COMPONENT)].estimate < -0.5
-    assert diagnostics[("NI", "DJF", U_COMPONENT)].season_years == ()
-    assert math.isnan(diagnostics[("NI", "DJF", U_COMPONENT)].estimate)
+    assert diagnostics[("SP", "DJF", U_COMPONENT)].season_years == ()
+    assert math.isnan(diagnostics[("SP", "DJF", U_COMPONENT)].estimate)
+
+
+@pytest.mark.parametrize(("season", "component"), [("DJF", U_COMPONENT), ("JJA", V_COMPONENT)])
+def test_inner_split_rederives_from_the_support_records(
+    main: pipeline.PipelineResult, season: str, component: str
+) -> None:
+    # P1-a: season-adjusted fits on 1982-01 -- 1989-09 only, a Pearson estimate on the
+    # tune season-years whose three months are supported for both series.
+    fit_window, tune_window = config.INNER_FIT, config.INNER_TUNE
+    rows = {
+        (m.path, m.month): m
+        for m in main.support_months
+        if (m.basin_id, m.crosswalk_variant, m.area_model) == ("NA", BASELINE, SPHERICAL)
+    }
+    series = {}
+    for path, variable in ((OISST, pipeline.SST_VARIABLE), (ERA5, component)):
+        abstained = {
+            m: abstain_below_coverage(
+                dict(rows[(path, m)].means)[variable], rows[(path, m)].coverage
+            )
+            for m in MONTHS
+        }
+        fit_only = {m: abstained[m] for m in month_range(*fit_window)}
+        fitted = fit_series_transform(fit_only, fit_window, ADJUSTED)
+        series[path] = apply_series_transform(fitted, abstained)
+    years = [
+        year
+        for year in range(1989, 1998)
+        if all(tune_window[0] <= m <= tune_window[1] for m in season_months(season, year))
+        and all(
+            rows[(OISST, m)].supported and rows[(ERA5, m)].supported
+            for m in season_months(season, year)
+        )
+    ]
+    x, y = (
+        np.array([[series[p][m] for m in season_months(season, year)] for year in years])
+        for p in (OISST, ERA5)
+    )
+    [diagnostic] = [
+        d
+        for d in main.inner_split
+        if (d.basin_id, d.season, d.component) == ("NA", season, component)
+    ]
+    assert diagnostic.season_years == tuple(years)
+    assert diagnostic.estimate == pearson(x.ravel(), y.ravel())
 
 
 def test_to_records_is_plain_json(main: pipeline.PipelineResult) -> None:
@@ -636,6 +1148,7 @@ def test_to_records_is_plain_json(main: pipeline.PipelineResult) -> None:
         "run",
         "support",
         "support_months",
+        "support_spread",
         "transforms",
         "results",
         "regimes",
@@ -649,7 +1162,7 @@ def test_to_records_is_plain_json(main: pipeline.PipelineResult) -> None:
         "configuration_digest": config.configuration_digest(),
         **FAST,
     }
-    assert len(records["results"]) == N_RESULTS
+    assert len(records["results"]) == N_RESULTS + N_AREA_RESULTS
     json.dumps(records, allow_nan=False)  # NaN became None; tuples became lists
     unsupported = next(r for r in records["results"] if r["effective_blocks"] == 0)
     assert unsupported["estimate"] is None and unsupported["eligible_season_years"] == []
@@ -657,6 +1170,8 @@ def test_to_records_is_plain_json(main: pipeline.PipelineResult) -> None:
     assert frozen["kind"] == "detrended"
     primary = next(r for r in records["results"] if r["family_id"] == pipeline.PRIMARY_FAMILY_ID)
     assert primary["by_rejected"] in (True, False) and isinstance(primary["result_class"], str)
+    month = records["support_months"][0]
+    assert {e["reason"] for e in month["excluded"]} == set(OISST_EXCLUSION_REASONS)
 
 
 # --- Default replicates, determinism, and support failures --------------------------------
@@ -709,6 +1224,100 @@ def test_identical_inputs_give_byte_identical_records(
     assert first.read_bytes() == second.read_bytes()
 
 
+# --- Peak memory (section 4 resource bounds, R5) -----------------------------------------
+
+PEAK_MEMORY_CEILING_BYTES = 2 * 1024**3  # the 2 GiB ceiling; a breach is a stop
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _peak_memory_probe() -> dict[str, int]:
+    """Peak memory of the pipeline, run in a fresh interpreter by the test below.
+
+    First the grid-sized stages (static support, both OISST passes, the wind
+    summaries, and the `C3` spread) on the production grids (OISST 720 x 1440,
+    ERA5 721 x 1440, MERRA-2 361 x 576) over one study month, every input a
+    generator yielding one day or month at a time; then the whole pipeline on
+    the main synthetic world, whose later stages hold only basin-level series
+    and so do not grow with the grid. Water everywhere below 80 degrees gives
+    every basin its largest possible water set.
+    """
+    import resource
+    import sys
+    import tracemalloc
+
+    def one_month() -> tuple[date, date]:
+        return date(1982, 1, 1), date(1982, 1, 31)
+
+    study, months = pipeline.study_days, pipeline.STUDY_MONTHS
+    pipeline.study_days, pipeline.STUDY_MONTHS = one_month, ((1982, 1),)  # this interpreter only
+    grids = {
+        OISST: (np.arange(-89.875, 90.0, 0.25), np.arange(0.125, 360.0, 0.25)),
+        ERA5: (np.arange(90.0, -90.01, -0.25), np.arange(0.0, 360.0, 0.25)),
+        MERRA2: (np.arange(-90.0, 90.01, 0.5), -180.0 + 0.625 * np.arange(576)),
+    }
+    polar = {
+        p: np.broadcast_to(np.abs(la)[:, None] > 80.0, (la.size, lo.size))
+        for p, (la, lo) in grids.items()
+    }
+
+    def oisst_days() -> Iterator[OisstDay]:
+        lats, lons = grids[OISST]
+        for day in range(1, 32):
+            sst = np.where(polar[OISST], np.nan, 20.0 + 0.01 * day)
+            err, ice = np.full(sst.shape, 0.3), np.full(sst.shape, np.nan)
+            yield OisstDay(date(1982, 1, day), lats, lons, sst, err, ice)
+
+    def winds(path: str) -> Iterator[WindMonth]:
+        lats, lons = grids[path]
+        shape = (lats.size, lons.size)
+        u200, u850, v200 = np.full(shape, 12.0), np.full(shape, 2.0), np.full(shape, 1.0)
+        yield WindMonth((1982, 1), lats, lons, u200, u850, v200, np.zeros(shape))
+
+    lsm = polar[ERA5].astype(np.float64)
+    frocean = 1.0 - polar[MERRA2]
+    tracemalloc.start()
+    _, rows = pipeline._support_and_series(
+        oisst_days,
+        (*grids[ERA5], lsm, np.zeros_like(lsm)),
+        winds(ERA5),
+        (*grids[MERRA2], frocean, np.zeros_like(frocean)),
+        winds(MERRA2),
+    )
+    pipeline._spreads(rows)
+    _, streaming_peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    pipeline.study_days, pipeline.STUDY_MONTHS = study, months
+    pipeline.run_pipeline(**main_world().inputs())
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return {
+        "streaming_tracemalloc_peak_bytes": streaming_peak,
+        "max_rss_bytes": rss if sys.platform == "darwin" else rss * 1024,  # Linux: KiB
+        "production_support_months": len(rows),
+    }
+
+
+def test_peak_memory_stays_below_the_2_gib_ceiling(
+    record_testsuite_property: Callable[[str, object], None],
+) -> None:
+    """Measure and record the Stage A peak memory (section 4, R5) in a fresh interpreter."""
+    code = (
+        "import json, runpy, sys\n"
+        f"sys.path.insert(0, {str(ROOT)!r})\n"
+        f"probe = runpy.run_path({str(Path(__file__).resolve())!r})['_peak_memory_probe']\n"
+        "print(json.dumps(probe()))\n"
+    )
+    done = subprocess.run(
+        [sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, timeout=900
+    )
+    assert done.returncode == 0, done.stderr
+    measured = json.loads(done.stdout.strip().splitlines()[-1])
+    for name, value in measured.items():
+        record_testsuite_property(f"h01_{name}", value)  # the R5 record (--junitxml)
+    assert measured["production_support_months"] == 3 * N_BASINS * len(pipeline.WEIGHT_SETS)
+    assert 0 < measured["streaming_tracemalloc_peak_bytes"] < PEAK_MEMORY_CEILING_BYTES
+    assert 0 < measured["max_rss_bytes"] < PEAK_MEMORY_CEILING_BYTES
+
+
 # --- estimate_association and lag1_autocorrelation -----------------------------------------
 
 
@@ -731,10 +1340,20 @@ def test_estimate_association_uses_fresh_stratum_generators() -> None:
     x, y = _blocks(13)
     first = pipeline.estimate_association(x, y, "NA", "DJF", "T1", spearman, 50, 50)
     again = pipeline.estimate_association(x, y, "NA", "DJF", "T1", spearman, 50, 50)
-    other = pipeline.estimate_association(x, y, "NA", "DJF", "T2", spearman, 50, 50)
     assert first == again
-    assert (first.lower, first.upper) != (other.lower, other.upper)
-    assert first.estimate == other.estimate == spearman(x.ravel(), y.ravel())
+    # Section 4: the stratum is basin x season x fold; each one alone changes the draws.
+    for other in (("NA", "DJF", "T2"), ("WNP", "DJF", "T1"), ("NA", "JJA", "T1")):
+        changed = pipeline.estimate_association(x, y, *other, spearman, 50, 50)
+        assert (first.lower, first.upper) != (changed.lower, changed.upper)
+        assert changed.estimate == first.estimate == spearman(x.ravel(), y.ravel())
+    # The resampling uses the result's own measure (P4, R1).
+    boot = bootstrap_interval(
+        x, y, stratum_generator("block-bootstrap", "NA", "DJF", "T1"), 50, estimator=spearman
+    )
+    perm = permutation_pvalue(
+        x, y, stratum_generator("block-permutation", "NA", "DJF", "T1"), 50, estimator=spearman
+    )
+    assert (first.lower, first.upper, first.pvalue) == (boot.lower, boot.upper, perm.pvalue)
 
 
 def test_estimate_association_below_the_floors_keeps_only_the_estimate() -> None:
@@ -756,14 +1375,39 @@ def test_estimate_association_rejects_mismatched_blocks() -> None:
             pipeline.estimate_association(bad_x, bad_y, "NA", "DJF", "T1")
 
 
+BLOCK_MEANS = np.array([[1.0, 1.0, 1.0], [2.0, 2.0, 2.0], [4.0, 4.0, 4.0], [3.0, 3.0, 3.0]])
+DEVIATIONS = np.array([-1.5, -0.5, 1.5, 0.5])
+
+
 def test_lag1_autocorrelation_of_block_means() -> None:
-    blocks = np.array([[1.0, 1.0, 1.0], [2.0, 2.0, 2.0], [4.0, 4.0, 4.0], [3.0, 3.0, 3.0]])
-    deviations = np.array([-1.5, -0.5, 1.5, 0.5])
-    expected = float(deviations[:-1] @ deviations[1:] / (deviations @ deviations))
-    assert pipeline.lag1_autocorrelation(blocks) == pytest.approx(expected)
-    assert math.isnan(pipeline.lag1_autocorrelation(np.empty((0, 3))))
-    assert math.isnan(pipeline.lag1_autocorrelation(blocks[:1]))
-    assert math.isnan(pipeline.lag1_autocorrelation(np.ones((5, 3))))
+    years = [2001, 2002, 2003, 2004]
+    expected = float(DEVIATIONS[:-1] @ DEVIATIONS[1:] / (DEVIATIONS @ DEVIATIONS))
+    assert pipeline.lag1_autocorrelation(BLOCK_MEANS, years) == pytest.approx(expected)
+    assert pipeline.lag1_pairs(years) == 3
+    assert math.isnan(pipeline.lag1_autocorrelation(np.empty((0, 3)), []))
+    assert math.isnan(pipeline.lag1_autocorrelation(BLOCK_MEANS[:1], [2001]))
+    assert math.isnan(pipeline.lag1_autocorrelation(np.ones((5, 3)), range(2001, 2006)))
+
+
+def test_lag1_autocorrelation_pairs_consecutive_season_years_only(
+    main: pipeline.PipelineResult,
+) -> None:
+    # P3: lag 1 is one season-year. An abstained season-year inside a fold breaks a
+    # pair; the mean and variance still use every eligible block.
+    gapped = [2001, 2002, 2005, 2006]
+    pairs = DEVIATIONS[0] * DEVIATIONS[1] + DEVIATIONS[2] * DEVIATIONS[3]
+    expected = float(pairs / (DEVIATIONS @ DEVIATIONS))
+    assert pipeline.lag1_autocorrelation(BLOCK_MEANS, gapped) == pytest.approx(expected)
+    assert pipeline.lag1_pairs(gapped) == 2
+    assert math.isnan(pipeline.lag1_autocorrelation(BLOCK_MEANS, [2001, 2003, 2005, 2007]))
+    assert pipeline.lag1_pairs([2001, 2003, 2005, 2007]) == 0
+    for bad in ([2001, 2002, 2003], [2001, 2002, 2002, 2003], [2004, 2003, 2002, 2001]):
+        with pytest.raises(ValueError, match="strictly increasing"):
+            pipeline.lag1_autocorrelation(BLOCK_MEANS, bad)
+    # WNP SON 2000 is abstained (a missing sst day), so T1 keeps 13 blocks and 11 pairs.
+    wnp = _result(main, "WNP", "SON", "T1")
+    assert wnp.eligible_season_years == (1997, 1998, 1999, *range(2001, 2011))
+    assert wnp.supported and wnp.lag1_pairs == 11
 
 
 def test_study_days_span_the_frozen_period() -> None:

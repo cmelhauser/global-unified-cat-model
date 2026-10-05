@@ -34,8 +34,21 @@ from scripts.h01.temporal import (
 
 FloatArray: TypeAlias = npt.NDArray[np.float64]
 IntArray: TypeAlias = npt.NDArray[np.integer]
+BoolArray: TypeAlias = npt.NDArray[np.bool_]
 
 _RAW, _SEASON_ADJUSTED, _DETRENDED = config.SERIES_TRANSFORMS
+
+# Excluded-support reasons of an invalid cell-month (membership rule 6; the ledger
+# coverage-diagnostic row). They are not exclusive: one cell-month can carry several.
+EXCLUDED_D1_ICE = "D1 ice"
+EXCLUDED_SST_MISSING = "sst missing on a day"
+EXCLUDED_INCOMPLETE_MONTH = "incomplete month"
+EXCLUDED_WIND_MISSING = "wind missing or fill value"
+OISST_EXCLUSION_REASONS: tuple[str, ...] = (
+    EXCLUDED_D1_ICE,
+    EXCLUDED_SST_MISSING,
+    EXCLUDED_INCOMPLETE_MONTH,
+)
 
 
 def _float_array(values: npt.ArrayLike, name: str) -> FloatArray:
@@ -163,6 +176,22 @@ class OisstMonthAccumulator:
         err_mean = np.where(err_valid, self._err_sum / n_days, np.nan)
         return sst_mean, err_mean
 
+    def exclusions(self) -> tuple[tuple[str, BoolArray], ...]:
+        """Return why each cell-month is invalid, per :data:`OISST_EXCLUSION_REASONS`.
+
+        One mask per reason (membership rule 6): any ice on any added day
+        (`D1`), ``sst`` non-finite on an added day, and an incomplete month
+        (every cell, when fewer days than the month has were added). The
+        reasons are not exclusive; their union is exactly the set of cells that
+        :meth:`finalize` leaves NaN in ``sst_mean``.
+        """
+        incomplete = self._days_added < days_in_month(self.month)
+        return (
+            (EXCLUDED_D1_ICE, self._ice.copy()),
+            (EXCLUDED_SST_MISSING, self._sst_count < self._days_added),
+            (EXCLUDED_INCOMPLETE_MONTH, np.full(self.shape, incomplete)),
+        )
+
 
 def shear(
     u200: npt.ArrayLike, u850: npt.ArrayLike, v200: npt.ArrayLike, v850: npt.ArrayLike
@@ -171,7 +200,8 @@ def shear(
 
     ΔU = U200 − U850, ΔV = V200 − V850, and |Δ| = √(ΔU² + ΔV²). A cell-month
     is invalid, and all three outputs NaN, if either level of either component
-    is missing or non-finite. No interpolation or level substitution.
+    is missing or non-finite (:data:`EXCLUDED_WIND_MISSING`; the readers give a
+    fill value as NaN). No interpolation or level substitution.
     """
     named = (("u200", u200), ("u850", u850), ("v200", v200), ("v850", v850))
     fields = [_float_array(values, name) for name, values in named]

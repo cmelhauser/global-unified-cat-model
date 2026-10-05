@@ -6,11 +6,14 @@ execution manifest (docs/GF4_DP_01_EXECUTION_MANIFEST.md, sections 3 and 4):
 
 1. static support per path: the native water set (rule 2) and the sparse
    weights of every reporting basin under every crosswalk variant (rules 1,
-   3--5), with the dropped inland components;
+   3--5), with the dropped inland components; the baseline crosswalk also
+   under the declared WGS84 ellipsoidal-area sensitivity (conventions `B`);
 2. basin-month series at native support: OISST daily-to-monthly
    (``H01-T-OISST-D2M-v1``, `D1`, `D-e1`) and wind shear (``H01-T-SHEAR-v1``),
-   with the coverage denominator (rule 6); a month below
-   ``COVERAGE_THRESHOLD`` is abstained (R4 rule 3);
+   with the coverage denominator, valid area and count, and the
+   excluded-support reasons (rule 6, the ledger coverage diagnostic); a month
+   below ``COVERAGE_THRESHOLD`` is abstained (R4 rule 3); the `C3` cross-path
+   valid-area spread per basin x month, reported with every stratum;
 3. development-only series transforms per outer fold (R4 mapping), kept as
    fold-specific manifest objects;
 4. strata (basin x season x outer fold) on eligible complete season-years
@@ -21,7 +24,9 @@ execution manifest (docs/GF4_DP_01_EXECUTION_MANIFEST.md, sections 3 and 4):
 6. `P5-d` Benjamini--Yekutieli over the 128-test primary family;
 7. the R2(b) regime check of every supported primary fold;
 8. the `P7` class of every primary stratum;
-9. the `P1-a` inner-split development diagnostic (never scored).
+9. the `P1-a` inner-split development diagnostic (never scored);
+10. the WGS84 ellipsoidal-area sensitivity of the primary family (conventions
+    `B`): an unadjusted sensitivity that never enters BY or a class.
 
 Nothing here reads a file: inputs are in-memory records as the readers return
 them; a later Stage D runner wires the readers to the frozen assets.
@@ -54,7 +59,14 @@ from scripts.h01.classify import (
     classify_stratum,
     support_reasons,
 )
-from scripts.h01.geometry import BasinWeights, DroppedComponent, RegularGrid, basin_weights
+from scripts.h01.geometry import (
+    BASELINE_AREA_MODEL,
+    WGS84_ELLIPSOIDAL,
+    BasinWeights,
+    DroppedComponent,
+    RegularGrid,
+    basin_weights,
+)
 from scripts.h01.inference import (
     MONTHS_PER_BLOCK,
     BootstrapResult,
@@ -84,6 +96,7 @@ from scripts.h01.temporal import (
     verify_calendar_counts,
 )
 from scripts.h01.transforms import (
+    EXCLUDED_WIND_MISSING,
     OisstMonthAccumulator,
     SeriesTransform,
     abstain_below_coverage,
@@ -102,6 +115,8 @@ OisstFactory = Callable[[], Iterable[OisstDay]]
 # read_merra2_constants return them.
 StaticFields = tuple[ArrayLike, ArrayLike, ArrayLike, ArrayLike]
 SeriesKey = tuple[str, str, str, str]  # path, basin, crosswalk variant, variable
+WeightKey = tuple[str, str, str]  # basin, crosswalk variant, area model
+StratumKey = tuple[str, str, str, str, str]  # basin, season, fold, crosswalk variant, area model
 # basin, season, fold, wind path, crosswalk variant, variable, series transform, measure
 ResultKey = tuple[str, str, str, str, str, str, str, str]
 
@@ -120,6 +135,16 @@ WIND_PATHS: tuple[str, ...] = (config.REFERENCE_WIND_PATH, config.SENSITIVITY_WI
 PEARSON = "pearson"
 SPEARMAN = "spearman"
 MEASURES: tuple[tuple[str, Estimator], ...] = ((PEARSON, pearson), (SPEARMAN, spearman))
+
+PATHS: tuple[str, ...] = (config.PATH_OISST, *WIND_PATHS)
+# Conventions `B`: the declared WGS84 ellipsoidal-area sensitivity. It varies the
+# area model alone, one axis away from the primary family: the baseline crosswalk
+# on the same water sets, with ellipsoidal weights.
+AREA_SENSITIVITY_MODEL = WGS84_ELLIPSOIDAL
+WEIGHT_SETS: tuple[tuple[str, str], ...] = (
+    *((variant, BASELINE_AREA_MODEL) for variant in config.CROSSWALK_VARIANTS),
+    (config.BASELINE_CROSSWALK, AREA_SENSITIVITY_MODEL),
+)
 
 SEASON_IDS: tuple[str, ...] = tuple(season_id for season_id, _ in config.SEASONS)
 FOLD_IDS: tuple[str, ...] = tuple(fold_id for fold_id, _, _ in config.OUTER_FOLDS)
@@ -149,31 +174,74 @@ class BasinSupport:
     path: str
     basin_id: str
     crosswalk_variant: str
+    area_model: str
     n_cells: int
     water_area_m2: float
     dropped_components: tuple[DroppedComponent, ...]
 
 
 @dataclass(frozen=True)
-class SupportMonth:
-    """One path x basin x variant x month: coverage and the raw basin-month means.
+class ExcludedSupport:
+    """Static water weight a basin-month loses to one reason (rule 6).
 
-    ``coverage`` is the valid share of the static water weight (rule 6); the
-    month is ``supported`` at or above ``COVERAGE_THRESHOLD`` and abstained
-    below it (R4 rule 3). ``means`` are the unabstained weighted means;
-    ``diagnostics`` holds the OISST ``err`` mean (`D-e1`), never used in a
-    rule. The wind components and magnitude share one validity mask
-    (``H01-T-SHEAR-v1``), so a wind month has one coverage.
+    Reasons are not exclusive (a cell-month with ice and a missing ``sst`` day
+    counts under both), so the excluded areas need not sum to the invalid area.
+    """
+
+    reason: str
+    area_m2: float
+    n_cells: int
+
+
+@dataclass(frozen=True)
+class SupportMonth:
+    """One path x basin x variant x area model x month: the coverage diagnostic.
+
+    ``coverage`` is the valid share of the static water weight (rule 6):
+    ``valid_area_m2 / water_area_m2``, over ``n_valid_cells`` of the
+    ``n_static_cells`` static water cells. The month is ``supported`` at or
+    above ``COVERAGE_THRESHOLD`` and abstained below it (R4 rule 3).
+    ``excluded`` lists every excluded-support reason of the path, with the
+    weight and cell count it removes (zero when it removes none). ``means`` are
+    the unabstained weighted means; ``diagnostics`` holds the OISST ``err``
+    mean (`D-e1`), never used in a rule. The wind components and magnitude
+    share one validity mask (``H01-T-SHEAR-v1``), so a wind month has one
+    coverage.
     """
 
     path: str
     basin_id: str
     crosswalk_variant: str
+    area_model: str
     month: Month
     coverage: float
     supported: bool
+    water_area_m2: float
+    n_static_cells: int
+    valid_area_m2: float
+    n_valid_cells: int
+    excluded: tuple[ExcludedSupport, ...]
     means: tuple[tuple[str, float], ...]
     diagnostics: tuple[tuple[str, float], ...]
+
+
+@dataclass(frozen=True)
+class SpreadMonth:
+    """The `C3` cross-path valid-area spread of one basin x variant x area model x month.
+
+    ``valid_area_m2`` and ``coverage`` give each path's value (OISST, ERA5,
+    MERRA-2, in that order); each spread is the largest minus the smallest of
+    the three. Reported only: `C3` attaches no abstention to the spread.
+    """
+
+    basin_id: str
+    crosswalk_variant: str
+    area_model: str
+    month: Month
+    valid_area_m2: tuple[tuple[str, float], ...]
+    coverage: tuple[tuple[str, float], ...]
+    valid_area_spread_m2: float
+    coverage_spread: float
 
 
 @dataclass(frozen=True)
@@ -183,12 +251,14 @@ class FittedTransform:
     ``transform`` is ``None`` only for a ``detrended`` fit with fewer than two
     finite development values: it cannot be fitted, and its series is NaN.
     ``values`` is the transformed series over every study month, kept apart
-    from the raw basin-month means (design-lock step 6).
+    from the raw basin-month means (design-lock step 6). ``area_model`` names
+    the weights the series was summarized with (conventions `B`).
     """
 
     path: str
     basin_id: str
     crosswalk_variant: str
+    area_model: str
     variable: str
     fold_id: str
     kind: str
@@ -222,10 +292,14 @@ class AssociationResult:
     """One stratum x path x transform x measure x crosswalk x variable result.
 
     Primary results (``PRIMARY_FAMILY_ID``) carry their BY decision and their
-    stratum's ``P7`` class, reasons, and qualifiers; every other result is an
+    stratum's ``P7`` class, reasons, and qualifiers; every other result,
+    including the WGS84 ellipsoidal-area sensitivity (``area_model``), is an
     unadjusted predeclared sensitivity that never upgrades a class (`P5`).
-    The lag-1 autocorrelations of the season-year block means are the `P3`
-    diagnostic, reported beside the effective-block count and never used.
+    The lag-1 autocorrelations of the season-year block means, over the
+    ``lag1_pairs`` pairs of consecutive eligible season-years, are the `P3`
+    diagnostic, reported beside the effective-block count and never used. The
+    largest `C3` cross-path valid-area and coverage spreads over the stratum's
+    calendar months (its scoring season-years) are reported with every result.
     """
 
     ledger_version: str
@@ -242,6 +316,7 @@ class AssociationResult:
     null_id: str
     family_id: str
     crosswalk_variant: str
+    area_model: str
     eligible_season_years: tuple[int, ...]
     effective_blocks: int
     estimate: float
@@ -255,6 +330,9 @@ class AssociationResult:
     n_degenerate_permutation: int | None
     lag1_autocorrelation_sst: float
     lag1_autocorrelation_wind: float
+    lag1_pairs: int
+    valid_area_spread_max_m2: float
+    coverage_spread_max: float
     supported: bool
     unsupported_reasons: tuple[str, ...]
     by_rejected: bool | None
@@ -309,6 +387,7 @@ class PipelineResult:
     permutation_replicates: int
     support: tuple[BasinSupport, ...]
     support_months: tuple[SupportMonth, ...]
+    support_spread: tuple[SpreadMonth, ...]
     transforms: tuple[FittedTransform, ...]
     results: tuple[AssociationResult, ...]
     regimes: tuple[RegimeRecord, ...]
@@ -332,6 +411,7 @@ class PipelineResult:
         groups: dict[str, tuple[Any, ...]] = {
             "support": self.support,
             "support_months": self.support_months,
+            "support_spread": self.support_spread,
             "transforms": self.transforms,
             "results": self.results,
             "regimes": self.regimes,
@@ -405,36 +485,37 @@ def _wind_months(path: str, winds: Iterable[WindMonth]) -> Iterator[tuple[Month,
 # --- Static support (rules 1--5) -----------------------------------------------------
 
 
-def _path_weights(
-    path: str, grid: RegularGrid, water: BoolArray
-) -> dict[tuple[str, str], BasinWeights]:
-    """Sparse weights for every reporting basin x crosswalk variant on one path."""
-    weights: dict[tuple[str, str], BasinWeights] = {}
+def _path_weights(path: str, grid: RegularGrid, water: BoolArray) -> dict[WeightKey, BasinWeights]:
+    """Sparse weights for every reporting basin x weight set (:data:`WEIGHT_SETS`) on one path.
+
+    Every crosswalk variant under the spherical baseline area, and the
+    baseline crosswalk under the WGS84 ellipsoidal sensitivity (same cells).
+    """
+    weights: dict[WeightKey, BasinWeights] = {}
     for basin_id in config.REPORTING_BASIN_IDS:
-        for variant in config.CROSSWALK_VARIANTS:
-            basin = basin_weights(grid, basin_id, water, variant)
+        for variant, area_model in WEIGHT_SETS:
+            basin = basin_weights(grid, basin_id, water, variant, area_model)
             if not basin.weights_m2.size:
                 raise ValueError(
                     f"{path}: basin {basin_id} has no static water cells under the "
                     f"{variant} crosswalk"
                 )
-            weights[(basin_id, variant)] = basin
+            weights[(basin_id, variant, area_model)] = basin
     return weights
 
 
-def _basin_support(
-    path: str, weights: Mapping[tuple[str, str], BasinWeights]
-) -> list[BasinSupport]:
+def _basin_support(path: str, weights: Mapping[WeightKey, BasinWeights]) -> list[BasinSupport]:
     return [
         BasinSupport(
             path=path,
             basin_id=basin_id,
             crosswalk_variant=variant,
+            area_model=area_model,
             n_cells=int(basin.weights_m2.size),
             water_area_m2=float(basin.weights_m2.sum()),
             dropped_components=basin.dropped_components,
         )
-        for (basin_id, variant), basin in weights.items()
+        for (basin_id, variant, area_model), basin in weights.items()
     ]
 
 
@@ -445,28 +526,71 @@ def _sparse(basin: BasinWeights) -> tuple[ArrayLike, ArrayLike, ArrayLike]:
 # --- Basin-month series (rule 6, R4 rule 3) --------------------------------------------
 
 
+def _summary(
+    path: str,
+    key: WeightKey,
+    basin: BasinWeights,
+    month: Month,
+    fields: Sequence[tuple[str, FloatArray]],
+    diagnostics: Sequence[tuple[str, FloatArray]],
+    exclusions: Sequence[tuple[str, BoolArray]],
+) -> SupportMonth:
+    """One basin-month: weighted means, coverage, valid area and count, exclusions (rule 6).
+
+    The fields share one validity mask, so the first field's coverage is the
+    month's coverage and its finite cells are the valid cells.
+    """
+    weights = _sparse(basin)
+    summaries = [basin_month_mean(field, weights) for _, field in fields]
+    coverage = summaries[0][1]
+    area = basin.weights_m2
+    valid = np.isfinite(fields[0][1][basin.rows, basin.cols])
+    excluded = []
+    for reason, mask in exclusions:
+        hit = mask[basin.rows, basin.cols]
+        excluded.append(ExcludedSupport(reason, float(area[hit].sum()), int(hit.sum())))
+    basin_id, variant, area_model = key
+    return SupportMonth(
+        path=path,
+        basin_id=basin_id,
+        crosswalk_variant=variant,
+        area_model=area_model,
+        month=month,
+        coverage=coverage,
+        supported=coverage_supported(coverage),
+        water_area_m2=float(area.sum()),
+        n_static_cells=int(area.size),
+        valid_area_m2=float(area[valid].sum()),
+        n_valid_cells=int(valid.sum()),
+        excluded=tuple(excluded),
+        means=tuple((name, mean) for (name, _), (mean, _) in zip(fields, summaries)),
+        diagnostics=tuple(
+            (name, basin_month_mean(field, weights)[0]) for name, field in diagnostics
+        ),
+    )
+
+
 def _wind_support(
     path: str,
     winds: Iterable[WindMonth],
     grid: RegularGrid,
-    weights: Mapping[tuple[str, str], BasinWeights],
+    weights: Mapping[WeightKey, BasinWeights],
 ) -> list[SupportMonth]:
-    """``H01-T-SHEAR-v1`` per native cell-month, then the basin-month summaries."""
+    """``H01-T-SHEAR-v1`` per native cell-month, then the basin-month summaries.
+
+    A wind cell-month is excluded when any level of either component is
+    missing or a fill value (the readers give both as NaN).
+    """
     rows: list[SupportMonth] = []
     for month, record in _wind_months(path, winds):
         _require_grid(record.lats, record.lons, grid, f"{path} {month}")
         du, dv, magnitude = shear(record.u200, record.u850, record.v200, record.v850)
         if du.shape != grid.shape:
             raise ValueError(f"{path} {month}: wind fields {du.shape} on a {grid.shape} grid")
-        for (basin_id, variant), basin in weights.items():
-            u_mean, coverage = basin_month_mean(du, _sparse(basin))
-            v_mean, _ = basin_month_mean(dv, _sparse(basin))
-            magnitude_mean, _ = basin_month_mean(magnitude, _sparse(basin))
-            means = tuple(zip(WIND_VARIABLES, (u_mean, v_mean, magnitude_mean)))
-            supported = coverage_supported(coverage)
-            rows.append(
-                SupportMonth(path, basin_id, variant, month, coverage, supported, means, ())
-            )
+        fields = tuple(zip(WIND_VARIABLES, (du, dv, magnitude)))
+        exclusions = ((EXCLUDED_WIND_MISSING, ~np.isfinite(du)),)
+        for key, basin in weights.items():
+            rows.append(_summary(path, key, basin, month, fields, (), exclusions))
     return rows
 
 
@@ -486,12 +610,14 @@ def _oisst_support(
     factory: OisstFactory,
     grid: RegularGrid,
     water: BoolArray,
-    weights: Mapping[tuple[str, str], BasinWeights],
+    weights: Mapping[WeightKey, BasinWeights],
 ) -> list[SupportMonth]:
     """Pass 2: ``H01-T-OISST-D2M-v1`` per month, then the basin-month summaries.
 
-    The water set is rebuilt alongside; a factory whose second pass defines
-    ``sst`` on different cells is a stop.
+    A cell-month is excluded for `D1` ice, a non-finite ``sst`` day, or an
+    incomplete month (which the completeness stop rules out). The water set is
+    rebuilt alongside; a factory whose second pass defines ``sst`` on
+    different cells is a stop.
     """
     rows: list[SupportMonth] = []
     check = OisstWaterAccumulator(grid.shape)
@@ -503,20 +629,12 @@ def _oisst_support(
         accumulator.add_day(record.day, record.sst, record.err, record.ice)
         if accumulator.days_added == days_in_month(month):
             sst_mean, err_mean = accumulator.finalize()
-            for (basin_id, variant), basin in weights.items():
-                mean, coverage = basin_month_mean(sst_mean, _sparse(basin))
-                err, _ = basin_month_mean(err_mean, _sparse(basin))
+            fields = ((SST_VARIABLE, sst_mean),)
+            diagnostics = ((ERR_DIAGNOSTIC, err_mean),)
+            exclusions = accumulator.exclusions()
+            for key, basin in weights.items():
                 rows.append(
-                    SupportMonth(
-                        path=config.PATH_OISST,
-                        basin_id=basin_id,
-                        crosswalk_variant=variant,
-                        month=month,
-                        coverage=coverage,
-                        supported=coverage_supported(coverage),
-                        means=((SST_VARIABLE, mean),),
-                        diagnostics=((ERR_DIAGNOSTIC, err),),
-                    )
+                    _summary(config.PATH_OISST, key, basin, month, fields, diagnostics, exclusions)
                 )
             month = add_months(month, 1)
             accumulator = OisstMonthAccumulator(month, grid.shape)
@@ -526,18 +644,72 @@ def _oisst_support(
 
 
 def _index_support(
-    rows: Iterable[SupportMonth],
+    rows: Iterable[SupportMonth], area_model: str
 ) -> tuple[dict[tuple[str, str, str], dict[Month, bool]], dict[SeriesKey, dict[Month, float]]]:
-    """Month support per (path, basin, variant) and the abstained series per variable."""
+    """Month support per (path, basin, variant) and the abstained series per variable.
+
+    Only the rows of ``area_model`` are indexed.
+    """
     supported: dict[tuple[str, str, str], dict[Month, bool]] = {}
     series: dict[SeriesKey, dict[Month, float]] = {}
     for row in rows:
+        if row.area_model != area_model:
+            continue
         key = (row.path, row.basin_id, row.crosswalk_variant)
         supported.setdefault(key, {})[row.month] = row.supported
         for variable, mean in row.means:
             abstained = abstain_below_coverage(mean, row.coverage)
             series.setdefault((*key, variable), {})[row.month] = abstained
     return supported, series
+
+
+def _spreads(rows: Iterable[SupportMonth]) -> list[SpreadMonth]:
+    """`C3`: each path's valid area and coverage per basin x variant x area model x month."""
+    by_key: dict[tuple[str, str, str, Month], dict[str, SupportMonth]] = {}
+    for row in rows:
+        key = (row.basin_id, row.crosswalk_variant, row.area_model, row.month)
+        by_key.setdefault(key, {})[row.path] = row
+    spreads: list[SpreadMonth] = []
+    for (basin_id, variant, area_model, month), paths in by_key.items():
+        areas = [paths[path].valid_area_m2 for path in PATHS]
+        coverages = [paths[path].coverage for path in PATHS]
+        spreads.append(
+            SpreadMonth(
+                basin_id=basin_id,
+                crosswalk_variant=variant,
+                area_model=area_model,
+                month=month,
+                valid_area_m2=tuple(zip(PATHS, areas)),
+                coverage=tuple(zip(PATHS, coverages)),
+                valid_area_spread_m2=max(areas) - min(areas),
+                coverage_spread=max(coverages) - min(coverages),
+            )
+        )
+    return spreads
+
+
+def _stratum_spreads(spreads: Sequence[SpreadMonth]) -> dict[StratumKey, tuple[float, float]]:
+    """The largest valid-area and coverage spreads over each stratum's calendar months (`C3`).
+
+    A stratum's calendar months are the three months of each of its scoring
+    season-years (`P2`), whether or not they are eligible on a path.
+    """
+    by_month = {(s.basin_id, s.crosswalk_variant, s.area_model, s.month): s for s in spreads}
+    sets = sorted({(s.basin_id, s.crosswalk_variant, s.area_model) for s in spreads})
+    largest: dict[StratumKey, tuple[float, float]] = {}
+    for (basin_id, variant, area_model), season, fold_id in itertools.product(
+        sets, SEASON_IDS, FOLD_IDS
+    ):
+        rows = [
+            by_month[(basin_id, variant, area_model, month)]
+            for year in calendar_season_years(fold_id, season)
+            for month in season_months(season, year)
+        ]
+        largest[(basin_id, season, fold_id, variant, area_model)] = (
+            max(row.valid_area_spread_m2 for row in rows),
+            max(row.coverage_spread for row in rows),
+        )
+    return largest
 
 
 # --- Series transforms (R4 mapping) ------------------------------------------------------
@@ -573,17 +745,38 @@ def _blocks(series: Mapping[Month, float], season: str, years: Sequence[int]) ->
     return np.array(values, dtype=np.float64).reshape(-1, MONTHS_PER_BLOCK)
 
 
-def lag1_autocorrelation(blocks: ArrayLike) -> float:
+def _consecutive(season_years: Sequence[int], n_blocks: int) -> BoolArray:
+    """Which adjacent blocks are one season-year apart (a lag-1 pair)."""
+    years = np.asarray(season_years, dtype=np.int64)
+    if years.shape != (n_blocks,) or np.any(np.diff(years) <= 0):
+        raise ValueError("need one strictly increasing season-year per block")
+    return np.diff(years) == 1
+
+
+def lag1_pairs(season_years: Sequence[int]) -> int:
+    """The number of consecutive season-year pairs the `P3` lag-1 diagnostic uses."""
+    return int(np.count_nonzero(_consecutive(season_years, len(season_years))))
+
+
+def lag1_autocorrelation(blocks: ArrayLike, season_years: Sequence[int]) -> float:
     """`P3` diagnostic: lag-1 autocorrelation of the season-year block means.
 
-    The sample autocorrelation of the ordered block means; NaN with fewer than
-    two blocks, zero variance, or a non-finite value. Reported only; it never
-    modifies the effective-block count.
+    ``season_years`` labels the blocks, in increasing order. Lag 1 is one
+    season-year: the cross-products run over pairs of consecutive season-years
+    only, so an abstained season-year inside a fold breaks a pair instead of
+    joining its neighbours; the mean and the variance use every block. Without
+    a gap this is the ordinary sample autocorrelation. NaN without a lag-1
+    pair, with zero variance, or with a non-finite value. Reported only; it
+    never modifies the effective-block count.
     """
     means = np.asarray(blocks, dtype=np.float64).mean(axis=1)
+    consecutive = _consecutive(season_years, means.size)
+    if not consecutive.any():
+        return math.nan
     with np.errstate(invalid="ignore", divide="ignore"):
         deviations = means - means.sum() / means.size
-        return float(deviations[:-1] @ deviations[1:] / (deviations @ deviations))
+        lagged = deviations[:-1][consecutive] @ deviations[1:][consecutive]
+        return float(lagged / (deviations @ deviations))
 
 
 def estimate_association(
@@ -642,6 +835,31 @@ class _Computed:
     x: FloatArray
     y: FloatArray
     association: Association
+
+
+@dataclass(frozen=True)
+class _Scope:
+    """The result axes one :func:`_compute_results` call covers (`P5`)."""
+
+    paths: tuple[str, ...]
+    variants: tuple[str, ...]
+    variables: tuple[str, ...]
+    kinds: tuple[str, ...]
+    measures: tuple[tuple[str, Estimator], ...]
+
+
+# Every stratum x path x transform x measure x crosswalk x variable result (step 5).
+FULL_SCOPE = _Scope(
+    WIND_PATHS, config.CROSSWALK_VARIANTS, WIND_VARIABLES, config.SERIES_TRANSFORMS, MEASURES
+)
+# The WGS84 area sensitivity: the primary family's axes, under ellipsoidal weights.
+AREA_SENSITIVITY_SCOPE = _Scope(
+    (config.REFERENCE_WIND_PATH,),
+    (config.BASELINE_CROSSWALK,),
+    config.COMPONENTS,
+    (config.PRIMARY_SERIES_TRANSFORM,),
+    ((PEARSON, pearson),),
+)
 
 
 def _is_primary(key: ResultKey) -> bool:
@@ -739,6 +957,8 @@ def _support_and_series(
 
 def _fit_transforms(
     series: Mapping[SeriesKey, Mapping[Month, float]],
+    area_model: str,
+    kinds: Sequence[str] = config.SERIES_TRANSFORMS,
 ) -> tuple[list[FittedTransform], dict[tuple[str, ...], dict[Month, float]]]:
     """Step 3: each series transform fitted on each fold's development window only.
 
@@ -750,13 +970,22 @@ def _fit_transforms(
     windows = {fold_id: development_window(fold_id) for fold_id in FOLD_IDS}
     window_months = {fold_id: month_range(*window) for fold_id, window in windows.items()}
     for (path, basin_id, variant, variable), values in series.items():
-        for fold_id, kind in itertools.product(FOLD_IDS, config.SERIES_TRANSFORMS):
+        for fold_id, kind in itertools.product(FOLD_IDS, kinds):
             fitted = _fit(values, windows[fold_id], window_months[fold_id], kind)
             applied = _apply(fitted, values)
             transformed[(path, basin_id, variant, variable, fold_id, kind)] = applied
-            ordered = tuple(applied[month] for month in STUDY_MONTHS)
             transforms.append(
-                FittedTransform(path, basin_id, variant, variable, fold_id, kind, fitted, ordered)
+                FittedTransform(
+                    path=path,
+                    basin_id=basin_id,
+                    crosswalk_variant=variant,
+                    area_model=area_model,
+                    variable=variable,
+                    fold_id=fold_id,
+                    kind=kind,
+                    transform=fitted,
+                    values=tuple(applied[month] for month in STUDY_MONTHS),
+                )
             )
     return transforms, transformed
 
@@ -766,28 +995,30 @@ def _compute_results(
     transformed: Mapping[tuple[str, ...], Mapping[Month, float]],
     bootstrap_replicates: int,
     permutation_replicates: int,
+    scope: _Scope = FULL_SCOPE,
 ) -> dict[ResultKey, _Computed]:
-    """Steps 4--5: eligible season-years per stratum, then every result.
+    """Steps 4--5: eligible season-years per stratum, then every result in ``scope``.
 
     A season-year is eligible when its three months are supported for both the
     OISST series and the wind series of the same path and crosswalk variant
     (`P2-c`, R4 rule 3); effective blocks are the eligible count (`P3-a`).
+    Each result uses the series of its own path, variant, fold, and transform.
     """
     computed: dict[ResultKey, _Computed] = {}
     for basin_id, season, fold_id, path, variant in itertools.product(
-        config.REPORTING_BASIN_IDS, SEASON_IDS, FOLD_IDS, WIND_PATHS, config.CROSSWALK_VARIANTS
+        config.REPORTING_BASIN_IDS, SEASON_IDS, FOLD_IDS, scope.paths, scope.variants
     ):
         both = _jointly_supported(
             month_supported[(config.PATH_OISST, basin_id, variant)],
             month_supported[(path, basin_id, variant)],
         )
         years = tuple(eligible_season_years(fold_id, season, both))
-        for variable, kind in itertools.product(WIND_VARIABLES, config.SERIES_TRANSFORMS):
+        for variable, kind in itertools.product(scope.variables, scope.kinds):
             sst = transformed[(config.PATH_OISST, basin_id, variant, SST_VARIABLE, fold_id, kind)]
             wind = transformed[(path, basin_id, variant, variable, fold_id, kind)]
             x = _blocks(sst, season, years)
             y = _blocks(wind, season, years)
-            for measure, estimator in MEASURES:
+            for measure, estimator in scope.measures:
                 association = estimate_association(
                     x,
                     y,
@@ -942,17 +1173,55 @@ def _inner_split(
     return diagnostics
 
 
+def _area_sensitivity(
+    months: Iterable[SupportMonth], bootstrap_replicates: int, permutation_replicates: int
+) -> tuple[list[FittedTransform], dict[ResultKey, _Computed]]:
+    """Step 10 (conventions `B`): the primary family under WGS84 ellipsoidal weights.
+
+    Only the area model changes: the baseline OISST ``sst`` and ERA5 component
+    series of the ellipsoidal weights, their own month support and
+    season-adjusted fits, and the same stratum seeds. An unadjusted
+    sensitivity: it never enters BY and never changes a class.
+    """
+    supported, series = _index_support(months, AREA_SENSITIVITY_MODEL)
+    needed = {(config.PATH_OISST, SST_VARIABLE)} | {
+        (config.REFERENCE_WIND_PATH, component) for component in config.COMPONENTS
+    }
+    primary_series = {
+        key: values
+        for key, values in series.items()
+        if key[2] == config.BASELINE_CROSSWALK and (key[0], key[3]) in needed
+    }
+    transforms, transformed = _fit_transforms(
+        primary_series, AREA_SENSITIVITY_MODEL, AREA_SENSITIVITY_SCOPE.kinds
+    )
+    computed = _compute_results(
+        supported,
+        transformed,
+        bootstrap_replicates,
+        permutation_replicates,
+        AREA_SENSITIVITY_SCOPE,
+    )
+    return transforms, computed
+
+
 def _result_record(
     key: ResultKey,
     item: _Computed,
+    area_model: str,
     ledger_version: str,
     digest: str,
     by_rejected: Mapping[ResultKey, bool],
     classes: Mapping[tuple[str, str, str], ClassifiedResult],
+    spreads: Mapping[StratumKey, tuple[float, float]],
 ) -> AssociationResult:
-    """Step 10: one result with every identifier; a primary also carries its class."""
+    """Step 10: one result with every identifier; a primary also carries its class.
+
+    ``by_rejected`` lists the primary keys; it is empty for the area sensitivity.
+    """
     basin_id, season, fold_id, path, variant, variable, kind, measure = key
     association = item.association
+    area_spread, coverage_spread = spreads[(basin_id, season, fold_id, variant, area_model)]
     result = AssociationResult(
         ledger_version=ledger_version,
         configuration_digest=digest,
@@ -968,6 +1237,7 @@ def _result_record(
         null_id=config.NULL_ID,
         family_id=SENSITIVITY_FAMILY_ID,
         crosswalk_variant=variant,
+        area_model=area_model,
         eligible_season_years=item.years,
         effective_blocks=len(item.years),
         estimate=association.estimate,
@@ -979,8 +1249,11 @@ def _result_record(
         permutation_replicates=None,
         n_degenerate_bootstrap=None,
         n_degenerate_permutation=None,
-        lag1_autocorrelation_sst=lag1_autocorrelation(item.x),
-        lag1_autocorrelation_wind=lag1_autocorrelation(item.y),
+        lag1_autocorrelation_sst=lag1_autocorrelation(item.x, item.years),
+        lag1_autocorrelation_wind=lag1_autocorrelation(item.y, item.years),
+        lag1_pairs=lag1_pairs(item.years),
+        valid_area_spread_max_m2=area_spread,
+        coverage_spread_max=coverage_spread,
         supported=association.supported,
         unsupported_reasons=association.unsupported_reasons,
         by_rejected=None,
@@ -1047,17 +1320,28 @@ def run_pipeline(
     support, months = _support_and_series(
         oisst_days, era5_invariants, era5_winds, merra2_constants, merra2_winds
     )
-    month_supported, series = _index_support(months)
-    transforms, transformed = _fit_transforms(series)
+    spread_months = _spreads(months)
+    spreads = _stratum_spreads(spread_months)
+    month_supported, series = _index_support(months, BASELINE_AREA_MODEL)
+    transforms, transformed = _fit_transforms(series, BASELINE_AREA_MODEL)
     computed = _compute_results(
         month_supported, transformed, bootstrap_replicates, permutation_replicates
     )
     by_rejected = _multiplicity(computed)
     regimes = _regime_checks(computed, by_rejected.keys(), phases)
     classes = _classify(computed, by_rejected, regimes)
+    area_transforms, area_computed = _area_sensitivity(
+        months, bootstrap_replicates, permutation_replicates
+    )
+    no_family: dict[ResultKey, bool] = {}  # the area sensitivity never enters BY
+    runs = (
+        (BASELINE_AREA_MODEL, computed, by_rejected),
+        (AREA_SENSITIVITY_MODEL, area_computed, no_family),
+    )
     results = tuple(
-        _result_record(key, item, ledger_version, digest, by_rejected, classes)
-        for key, item in computed.items()
+        _result_record(key, item, area_model, ledger_version, digest, primary, classes, spreads)
+        for area_model, results_set, primary in runs
+        for key, item in results_set.items()
     )
     return PipelineResult(
         ledger_version=ledger_version,
@@ -1066,7 +1350,8 @@ def run_pipeline(
         permutation_replicates=permutation_replicates,
         support=tuple(support),
         support_months=tuple(months),
-        transforms=tuple(transforms),
+        support_spread=tuple(spread_months),
+        transforms=tuple(transforms + area_transforms),
         results=results,
         regimes=tuple(regimes.values()),
         classifications=tuple(classes.values()),

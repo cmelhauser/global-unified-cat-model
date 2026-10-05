@@ -461,8 +461,9 @@ def test_permutation_permutes_wind_blocks_relative_to_sst() -> None:
         assert np.array_equal(wind, y[perm].ravel())
 
 
-def test_permutation_two_sided_exact_inclusive_comparison_and_degenerate_count() -> None:
-    # R1: p = (1 + #{|r*| >= |r|}) / (1 + B), exact and inclusive (no tie tolerance).
+def test_permutation_two_sided_guarded_inclusive_comparison_and_degenerate_count() -> None:
+    # R1: p = (1 + #{|r*| >= |r| - 1e-12}) / (1 + B) (spec Module D): inclusive, with a
+    # guard that counts a replicate tied with r in exact arithmetic.
     x = np.arange(18.0).reshape(6, 3)
     y = np.zeros((6, 3))
     y[:, 0] = [10.0, 20.0, 30.0, 40.0, 50.0, 60.0]
@@ -470,8 +471,8 @@ def test_permutation_two_sided_exact_inclusive_comparison_and_degenerate_count()
         10.0: 0.5,  # the observed pairing: |r*| == |r| counts
         20.0: -0.5,  # two-sided: equal magnitude, opposite sign counts
         30.0: 0.75,  # larger magnitude counts
-        40.0: float(np.nextafter(0.5, 0.0)),  # one ulp below |r| does not count
-        50.0: 0.5 - 1e-12,  # nor does a value inside any tie tolerance
+        40.0: 0.5 - 1e-12,  # the edge of the guard counts (inclusive)
+        50.0: 0.5 - 2e-12,  # beyond the guard does not count
         60.0: np.nan,  # degenerate: never extreme, counted separately
     }
 
@@ -483,11 +484,56 @@ def test_permutation_two_sided_exact_inclusive_comparison_and_degenerate_count()
     )
     reference = np.random.Generator(np.random.PCG64(3))
     leaders = np.array([reference.permutation(6)[0] for _ in range(600)])
-    extreme = int(np.count_nonzero(leaders <= 2))
+    extreme = int(np.count_nonzero(leaders <= 3))
     assert all(np.count_nonzero(leaders == block) > 0 for block in range(6))
+    assert inference.PERMUTATION_TIE_TOLERANCE == 1e-12
     assert result.observed == 0.5
     assert result.n_degenerate == int(np.count_nonzero(leaders == 5))
     assert result.pvalue == (1 + extreme) / 601
+
+
+def _exact_spearman_count(
+    x: np.ndarray, y: np.ndarray, generator: np.random.Generator, replicates: int
+) -> tuple[int, int]:
+    """R1 extreme count of Spearman rho in exact integer rank arithmetic, and its ties.
+
+    Without ties in the data, rho = 1 - 6 S / (N (N^2 - 1)) with S the integer sum of
+    squared rank differences, so |rho*| >= |rho| iff |T - 2 S*| >= |T - 2 S| with
+    T = N (N^2 - 1) / 3, an integer. Permuting wind blocks permutes their rank blocks.
+    """
+    rank_x = stats.rankdata(x.ravel()).astype(np.int64)
+    rank_y = stats.rankdata(y.ravel()).astype(np.int64).reshape(y.shape)
+    n = rank_x.size
+    total = n * (n * n - 1) // 3
+
+    def statistic(ranks: np.ndarray) -> int:
+        d = rank_x - ranks.ravel()
+        return abs(total - 2 * int(d @ d))
+
+    observed = statistic(rank_y)
+    values = [statistic(rank_y[generator.permutation(y.shape[0])]) for _ in range(replicates)]
+    extreme = sum(value >= observed for value in values)
+    ties = sum(value == observed for value in values)
+    return extreme, ties
+
+
+@pytest.mark.parametrize(("seed", "replicates"), [(1, 10_000), *((s, 2_000) for s in range(2, 8))])
+def test_spearman_permutation_counts_exact_rank_ties(seed: int, replicates: int) -> None:
+    # Regression: distinct permutations often tie the observed rho exactly, and the
+    # floating-point value of a tie can land an ulp below |rho|. Each must count.
+    rng = np.random.default_rng(seed)
+    x = rng.normal(size=(13, 3))
+    y = 0.3 * x + rng.normal(size=(13, 3))
+    result = permutation_pvalue(
+        x, y, stratum_generator("block-permutation", "NA", "DJF", "T1"), replicates, spearman
+    )
+    extreme, ties = _exact_spearman_count(
+        x, y, stratum_generator("block-permutation", "NA", "DJF", "T1"), replicates
+    )
+    assert result.pvalue == (1 + extreme) / (1 + replicates)
+    if seed == 1:
+        # Four replicates tie rho exactly; a bare floating-point comparison counted 1712.
+        assert (extreme, ties) == (1713, 4)
 
 
 @pytest.mark.parametrize("seed", [31, 32, 33])
