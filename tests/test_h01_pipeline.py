@@ -29,6 +29,7 @@ import numpy as np
 import pytest
 from numpy.typing import NDArray
 
+from scripts._config import STANDARD_GRAVITY_M_S2
 from scripts.h01 import config, geometry, pipeline
 from scripts.h01.classify import (
     EXPLORATORY,
@@ -109,6 +110,15 @@ MERRA2_LATS = np.arange(-90.0, 90.1, 5.0)
 MERRA2_LONS = np.arange(-180.0, 180.0, 7.5)
 GRIDS = {ERA5: (ERA5_LATS, ERA5_LONS), MERRA2: (MERRA2_LATS, MERRA2_LONS)}
 
+# Membership rule 2: surface geopotential (ERA5) or PHIS (MERRA-2) at the 1000 m guard
+# and just above it, on SP cells whose footprints lie wholly inside SP.
+GUARD_Z = config.ELEVATION_GUARD_M * STANDARD_GRAVITY_M_S2  # exactly 1000 m: kept
+ABOVE_GUARD_Z = GUARD_Z + 1.0  # about 1000.1 m: excluded
+ELEVATION_CELLS = {  # path: ((lat, lon) above the guard, (lat, lon) exactly at it)
+    config.PATH_ERA5: ((-20.0, 200.0), (-25.0, 200.0)),
+    config.PATH_MERRA2: ((-20.0, -157.5), (-25.0, -157.5)),
+}
+
 # Synthetic RONI episodes: a listed year is warm (cold) from its AMJ season through
 # JFM of the next year, so its JJA and SON and the next year's DJF season-year are
 # in the episode, and its MAM is not.
@@ -155,6 +165,15 @@ def _edge_cells(lats: NDArray[np.float64], lons: NDArray[np.float64]) -> NDArray
         contained = geometry.basin_weights(grid, basin, water, CONTAINMENT)
         edge[contained.rows, contained.cols] = False
     return edge
+
+
+def surface_geopotential(path: str) -> NDArray[np.float64]:
+    """Zero height but for one water cell above the elevation guard and one exactly at it."""
+    lats, lons = GRIDS[path]
+    z = np.zeros((lats.size, lons.size))
+    for (lat, lon), value in zip(ELEVATION_CELLS[path], (ABOVE_GUARD_Z, GUARD_Z)):
+        z[lat == lats, lon == lons] = value
+    return z
 
 
 def roni_table(skip_year: int | None = None) -> dict[tuple[int, str], float]:
@@ -311,9 +330,9 @@ class World:
         kwargs: dict[str, Any] = {
             "ledger_version": LEDGER,
             "oisst_days": self.oisst_days(),
-            "era5_invariants": (ERA5_LATS, ERA5_LONS, land_sea, np.zeros_like(land_sea)),
+            "era5_invariants": (ERA5_LATS, ERA5_LONS, land_sea, surface_geopotential(ERA5)),
             "era5_winds": self.winds(ERA5),
-            "merra2_constants": (MERRA2_LATS, MERRA2_LONS, frocean, np.zeros_like(frocean)),
+            "merra2_constants": (MERRA2_LATS, MERRA2_LONS, frocean, surface_geopotential(MERRA2)),
             "merra2_winds": self.winds(MERRA2),
             "roni": roni_table(),
             **FAST,
@@ -605,6 +624,42 @@ def test_benjamini_yekutieli_keeps_the_family_at_128_tests_with_missing_p_values
     assert benjamini_yekutieli([0.004] * 20).all()
 
 
+def _harmonic(m: int) -> float:
+    return sum(1.0 / i for i in range(1, m + 1))
+
+
+def test_benjamini_yekutieli_is_one_family_of_128_tests_at_q_005() -> None:
+    # P5-d: BY runs once over all 128 primaries at q = 0.05. Each case below is decided
+    # differently by one family of 128 than by any split into families of 64 or fewer
+    # (by fold, component, season, or basin) or by a looser q, so neither change passes.
+    primary = [
+        pipeline._primary_key(basin, season, fold, ERA5, BASELINE, component)
+        for basin, season, fold, component in itertools.product(
+            BASINS, pipeline.SEASON_IDS, pipeline.FOLD_IDS, config.COMPONENTS
+        )
+    ]
+    q = config.FDR_Q
+    assert q == 0.05
+
+    def decide(pvalues: Sequence[float]) -> list[bool]:
+        decisions = pipeline._multiplicity(dict(zip(primary, map(_computed, pvalues))))
+        return [decisions[key] for key in primary]
+
+    # One finite p = 1e-4 and 127 missing: k = 1 needs p <= q / (128 c(128)) = 7.2e-5. A
+    # family of 64 (1.6e-4) or q >= 0.07 (1.0e-4) would reject it.
+    assert q / (128 * _harmonic(128)) < 1e-4 < q / (64 * _harmonic(64))
+    assert 0.07 / (128 * _harmonic(128)) > 1e-4
+    assert decide([1e-4] + [math.nan] * 127) == [False] * 128
+    # Fourteen T1 U200-U850 p-values of 0.0012, the rest 1: k = 14 needs p <= 14 q / (128
+    # c(128)) = 1.0e-3, so none is rejected; one fold or one component alone (64 tests,
+    # 2.3e-3) would reject all fourteen. At 0.0010 all fourteen are rejected.
+    chosen = [k for k, key in enumerate(primary) if (key[2], key[5]) == ("T1", U_COMPONENT)][:14]
+    assert 14 * q / (128 * _harmonic(128)) < 0.0012 < 14 * q / (64 * _harmonic(64))
+    for value, rejected in ((0.0012, False), (0.0010, True)):
+        decisions = decide([value if k in chosen else 1.0 for k in range(128)])
+        assert decisions == [rejected and k in chosen for k in range(128)]
+
+
 def test_every_result_carries_complete_identifiers(main: pipeline.PipelineResult) -> None:
     assert len(main.results) == N_RESULTS + N_AREA_RESULTS == 7040
     digest = config.configuration_digest()
@@ -785,6 +840,33 @@ def test_support_record_lists_water_sets_and_dropped_components(
     winds = [m for m in main.support_months if m.path != OISST]
     assert all(dict(m.means).keys() == set(pipeline.WIND_VARIABLES) for m in winds)
     assert all(m.diagnostics == () for m in winds)
+
+
+@pytest.mark.parametrize("path", [ERA5, MERRA2])
+def test_the_elevation_guard_removes_high_reanalysis_water_from_the_run(
+    main: pipeline.PipelineResult, path: str
+) -> None:
+    # Membership rule 2: a cell above 1000 m (surface geopotential or PHIS / g0) leaves
+    # the static water set of both reanalysis paths; a cell exactly at 1000 m stays.
+    lats, lons = GRIDS[path]
+    grid = geometry.RegularGrid.from_centers(lats, lons)
+    (above, at_guard) = (
+        (int(np.flatnonzero(lats == lat)[0]), int(np.flatnonzero(lons == lon)[0]))
+        for lat, lon in ELEVATION_CELLS[path]
+    )
+    unguarded = np.zeros(grid.shape, dtype=bool)
+    unguarded[np.abs(lats) <= 80.0] = True  # SP has no other land or high ground
+    support = {(s.path, s.basin_id, s.crosswalk_variant, s.area_model): s for s in main.support}
+    for variant, area_model in pipeline.WEIGHT_SETS:
+        reference = geometry.basin_weights(grid, "SP", unguarded, variant, area_model)
+        cells = list(zip(reference.rows.tolist(), reference.cols.tolist()))
+        assert above in cells and at_guard in cells
+        weight = reference.weights_m2[cells.index(above)]
+        guarded = support[(path, "SP", variant, area_model)]
+        assert guarded.n_cells == reference.weights_m2.size - 1  # the at-guard cell is kept
+        assert guarded.water_area_m2 == pytest.approx(
+            reference.weights_m2.sum() - weight, rel=1e-12
+        )
 
 
 def test_support_months_record_valid_area_count_and_excluded_support_reasons(
@@ -1489,8 +1571,9 @@ def test_oisst_factory_must_repeat_itself_on_the_second_pass(world: World) -> No
 
     grid, water = pipeline._oisst_static(factory)
     weights = pipeline._path_weights(OISST, grid, water)
+    static = pipeline.StaticSupport({OISST: grid}, {OISST: water}, {OISST: weights})
     with pytest.raises(ValueError, match="changed between passes"):
-        pipeline._oisst_support(factory, grid, water, weights)
+        pipeline._oisst_support(factory, static)
     assert passes == [0, 1]
 
 
@@ -1510,8 +1593,8 @@ def test_wind_months_must_be_complete_and_in_order(
     months = world.winds(MERRA2)
     edit(months)
     with pytest.raises(ValueError, match=f"{MERRA2}: {message}"):
-        list(pipeline._wind_months(MERRA2, months))
-    checked = list(pipeline._wind_months(MERRA2, world.winds(MERRA2)))
+        list(pipeline.wind_months(MERRA2, months))
+    checked = list(pipeline.wind_months(MERRA2, world.winds(MERRA2)))
     assert [month for month, _ in checked] == MONTHS
 
 
@@ -1569,3 +1652,98 @@ def test_every_scored_season_year_needs_a_roni_phase(world: World) -> None:
 def test_invalid_run_parameters_are_rejected(world: World, changes: dict[str, Any]) -> None:
     with pytest.raises(ValueError, match=r"ledger_version|replicates"):
         pipeline.run_pipeline(**world.inputs(**changes))
+
+
+# --- The Stage D parts: static support, one month, analysis ---------------------------------
+
+
+@pytest.fixture(scope="module")
+def main_inputs() -> dict[str, Any]:
+    return main_world().inputs()
+
+
+@pytest.fixture(scope="module")
+def main_static(main_inputs: dict[str, Any]) -> pipeline.StaticSupport:
+    return pipeline.static_support(
+        main_inputs["oisst_days"], main_inputs["era5_invariants"], main_inputs["merra2_constants"]
+    )
+
+
+def _days_of(factory: Callable[[], Iterator[OisstDay]], month: tuple[int, int]) -> list[OisstDay]:
+    later = itertools.dropwhile(lambda d: (d.day.year, d.day.month) < month, factory())
+    return list(itertools.takewhile(lambda d: (d.day.year, d.day.month) == month, later))
+
+
+def test_static_support_gives_the_runs_support_records(
+    main: pipeline.PipelineResult, main_static: pipeline.StaticSupport
+) -> None:
+    assert main_static.records == main.support
+    assert tuple(main_static.grids) == tuple(main_static.water) == pipeline.PATHS
+    assert tuple(main_static.weights) == pipeline.PATHS
+
+
+@pytest.mark.parametrize("month", [(1985, 3), (2000, 10), (2024, 12)])
+def test_month_support_gives_the_runs_rows_for_that_month(
+    main: pipeline.PipelineResult,
+    main_inputs: dict[str, Any],
+    main_static: pipeline.StaticSupport,
+    month: tuple[int, int],
+) -> None:
+    # The Stage D resume unit: one month on every path equals that month of a whole run.
+    index = MONTHS.index(month)
+    rows = pipeline.month_support(
+        main_static,
+        month,
+        _days_of(main_inputs["oisst_days"], month),
+        main_inputs["era5_winds"][index],
+        main_inputs["merra2_winds"][index],
+    )
+    expected = [m for m in main.support_months if m.month == month]
+    assert len(rows) == 3 * N_BASINS * len(pipeline.WEIGHT_SETS)
+    assert [pipeline.plain_record(r) for r in rows] == [pipeline.plain_record(m) for m in expected]
+
+
+def test_month_support_stops_on_an_incomplete_or_mislabelled_month(
+    main_inputs: dict[str, Any], main_static: pipeline.StaticSupport
+) -> None:
+    month = (1982, 2)
+    days = _days_of(main_inputs["oisst_days"], month)
+    era5, merra2 = main_inputs["era5_winds"], main_inputs["merra2_winds"]
+    cases = [
+        ((2025, 1), days, era5[1], merra2[1], "\\(2025, 1\\) is not a study month"),
+        (month, days[:-1], era5[1], merra2[1], "27 days for a 28-day month"),
+        (month, days[1:], era5[1], merra2[1], "item 1 is"),
+        (month, [*days, _shift(days[-1], 1)], era5[1], merra2[1], "item 29 is"),
+        (month, days, era5[2], merra2[1], f"{ERA5}: the record holds month \\(1982, 3\\)"),
+        (month, days, era5[1], merra2[0], f"{MERRA2}: the record holds month \\(1982, 1\\)"),
+    ]
+    for target, oisst, era5_month, merra2_month, message in cases:
+        with pytest.raises(ValueError, match=message):
+            pipeline.month_support(main_static, target, oisst, era5_month, merra2_month)
+
+
+def test_analyze_needs_every_support_record_and_month_once(
+    main: pipeline.PipelineResult,
+) -> None:
+    kwargs: dict[str, Any] = {"ledger_version": LEDGER, "roni": roni_table(), **FAST}
+    rows = list(main.support_months)
+    with pytest.raises(ValueError, match="support records must list"):
+        pipeline.analyze(support=main.support[::-1], support_months=rows, **kwargs)
+    first = rows[0]
+    cases = [
+        (rows[:-1], "exactly once"),
+        ([*rows, dataclasses.replace(rows[-1])], "is repeated"),
+        ([*rows, dataclasses.replace(first, month=(2025, 1))], "exactly once"),
+        (
+            [dataclasses.replace(first, n_static_cells=first.n_static_cells + 1), *rows[1:]],
+            "no matching static support record",
+        ),
+        ([dataclasses.replace(first, area_model="planar"), *rows[1:]], "no matching static"),
+    ]
+    for months, message in cases:
+        with pytest.raises(ValueError, match=message):
+            pipeline.analyze(support=main.support, support_months=months, **kwargs)
+    with pytest.raises(ValueError, match="ledger_version"):
+        pipeline.analyze(
+            support=main.support, support_months=rows, **{**kwargs, "ledger_version": ""}
+        )

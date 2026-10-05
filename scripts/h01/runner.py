@@ -1,0 +1,850 @@
+"""H01 Stage D runner: the frozen analysis on verified, retained assets (manifest R5).
+
+Under the accepted R5 staged plan only Stage A writes code; Stage D runs "the
+frozen code at the bound revision and configuration digest" and produces
+"results, plus output hashes" (docs/GF4_DP_01_EXECUTION_MANIFEST.md, review
+round 1). This module is that entry point, written and tested in Stage A on
+synthetic fixtures only. It requests and downloads nothing and never uses a
+credential: it reads only files the owner retained under the approved
+location, each named by a section 4 record.
+
+A run (:func:`run_stage_d`) follows the design-lock operator order (steps
+1--7, adopted unchanged under `E`) and the section 4 resource bounds:
+
+1. Operator step 1 (:func:`verify_inputs`). Every input is a section 4 asset
+   record of the role and collection (DOI) its input needs, with disposition
+   ``verified`` and recorded vintage evidence, and its retained file still has
+   the recorded name, size, and SHA-256 ("a mismatch is a stop"; "an
+   unresolved vintage blocks execution"). OISST files carry the final name
+   ``oisst-avhrr-v02r01.YYYYMMDD.nc``, one per study day; MERRA-2 granules
+   carry ``MERRA2_<SVv>.instM_3d_asm_Np.YYYYMM.nc4`` with their month's
+   production stream, one per study month (section 1 asset rules). The frozen
+   ledger file matches the digest bound with its version.
+2. Static support (:func:`~scripts.h01.pipeline.static_support`).
+3. Basin-month records, one study month at a time
+   (:func:`~scripts.h01.pipeline.month_support`). Each month is written to
+   ``work/`` as a temporary file, renamed atomically, then given its SHA-256;
+   a run resumes at the first month without a verified record. The records of
+   each path are written as outputs and hashed in section 4 derived records,
+   and ``work/`` is then deleted.
+4. The analysis (:func:`~scripts.h01.pipeline.analyze`), its results file, and
+   a run record with the SHA-256 and size of every output, written once.
+
+Every directory lies outside the repository and under the approved retention
+location, and nothing is overwritten that a record describes.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import hashlib
+import itertools
+import json
+import math
+import os
+import re
+import tempfile
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass, fields, replace
+from datetime import date, timedelta
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from scripts._logging import get_logger
+from scripts.h01 import config, pipeline, records
+from scripts.h01.readers import (
+    OisstDay,
+    WindMonth,
+    iter_era5_winds,
+    read_era5_invariants,
+    read_merra2_constants,
+    read_merra2_month,
+    read_oisst_day,
+    read_roni_table,
+)
+from scripts.h01.records import AssetRecord
+from scripts.h01.temporal import Month
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+RUN_FORMAT = "H01-STAGE-D-RUN-v1"
+
+# Section 1 asset rules. A file without exactly the final OISST name is
+# rejected, and so is a MERRA-2 granule outside its month's production stream:
+# 100 (1982--1991), 200 (1992--2000), 300 (2001--2010), 400 (2011--2024), or
+# 401 for the reprocessed months, accepted as the current record.
+OISST_FINAL_NAME = re.compile(r"oisst-avhrr-v02r01\.([0-9]{8})\.nc")
+MERRA2_GRANULE_NAME = re.compile(r"MERRA2_([0-9]{3})\.instM_3d_asm_Np\.([0-9]{4})([0-9]{2})\.nc4")
+MERRA2_STREAMS: tuple[tuple[int, str], ...] = (
+    (1991, "100"),
+    (2000, "200"),
+    (2010, "300"),
+    (2024, "400"),
+)
+MERRA2_REPROCESSED_STREAM = "401"
+MERRA2_REPROCESSED_MONTHS: frozenset[Month] = frozenset(
+    {(2019, 4), (2020, 9), (2021, 6), (2021, 7), (2021, 8), (2021, 9)}
+)
+
+OISST_ROLE, ERA5_ROLE, MERRA2_ROLE, RONI_ROLE = records.H01_ROLES
+
+
+@dataclass(frozen=True)
+class InputKind:
+    """One kind of Stage D input: its section 4 role and section 1 collection DOI."""
+
+    label: str
+    role: str
+    doi: str | None
+
+
+OISST_DAY = InputKind("OISST daily file", OISST_ROLE, "10.25921/RE9P-PT57")
+ERA5_WINDS = InputKind("ERA5 monthly-mean winds file", ERA5_ROLE, "10.24381/cds.6860a573")
+ERA5_INVARIANTS = InputKind("ERA5 invariant-field file", ERA5_ROLE, "10.24381/cds.f17050d7")
+MERRA2_GRANULE = InputKind("MERRA-2 monthly granule", MERRA2_ROLE, "10.5067/2E096JV59PK7")
+MERRA2_CONSTANTS = InputKind("MERRA-2 constants file", MERRA2_ROLE, "10.5067/ME5QX6Q5IGGU")
+RONI_TABLE = InputKind("CPC RONI table", RONI_ROLE, None)
+
+_WORK_NAME = re.compile(r"[0-9]{4}-[0-9]{2}\.json|\.h01-.*\.tmp")
+_PATH_FIELDS = ("approved_root", "records_dir", "work_dir", "output_dir", "ledger_path")
+_LIST_FIELDS = ("oisst", "era5_winds", "merra2_winds")
+
+logger = get_logger("h01.runner")
+
+
+@dataclass(frozen=True)
+class StageDPlan:
+    """What one Stage D run reads and writes.
+
+    ``approved_root`` is the owner-approved retention location; every other
+    path lies under it and outside the repository. ``ledger_version`` and
+    ``ledger_sha256`` are the values bound at the Stage B gate for the frozen
+    ledger file ``ledger_path``. The input fields name section 4 record IDs in
+    ``records_dir``: every OISST day, the ERA5 wind files in month order, every
+    MERRA-2 month, and one file each of the static fields and the RONI table.
+    ``work_dir`` is deleted at the end of a run, so it holds nothing else.
+    """
+
+    approved_root: Path
+    records_dir: Path
+    work_dir: Path
+    output_dir: Path
+    ledger_path: Path
+    ledger_version: str
+    ledger_sha256: str
+    oisst: tuple[str, ...]
+    era5_winds: tuple[str, ...]
+    era5_invariants: str
+    merra2_winds: tuple[str, ...]
+    merra2_constants: str
+    roni: str
+
+
+def plan_from_json(text: str) -> StageDPlan:
+    """Parse a JSON object with exactly the :class:`StageDPlan` fields.
+
+    Paths and IDs are non-empty strings; ``oisst``, ``era5_winds``, and
+    ``merra2_winds`` are lists of them.
+    """
+    data = json.loads(text)
+    names = [f.name for f in fields(StageDPlan)]
+    if not isinstance(data, dict) or sorted(data) != sorted(names):
+        raise ValueError(f"a Stage D plan is a JSON object with exactly the fields {names}")
+    values: dict[str, Any] = {}
+    for name in names:
+        value = data[name]
+        items = value if name in _LIST_FIELDS else [value]
+        if not isinstance(items, list) or not all(isinstance(i, str) and i for i in items):
+            kind = "a list of non-empty strings" if name in _LIST_FIELDS else "a non-empty string"
+            raise ValueError(f"plan field {name!r} must be {kind}")
+        if name in _LIST_FIELDS:
+            values[name] = tuple(value)
+        elif name in _PATH_FIELDS:
+            values[name] = Path(value)
+        else:
+            values[name] = value
+    return StageDPlan(**values)
+
+
+@dataclass(frozen=True)
+class Readers:
+    """The provider readers a run streams. Stage D uses the defaults, the bound readers."""
+
+    oisst_day: Callable[[Path], OisstDay] = read_oisst_day
+    era5_winds: Callable[[Path], Iterable[WindMonth]] = iter_era5_winds
+    era5_invariants: Callable[[Path], pipeline.StaticFields] = read_era5_invariants
+    merra2_month: Callable[[Path], WindMonth] = read_merra2_month
+    merra2_constants: Callable[[Path], pipeline.StaticFields] = read_merra2_constants
+    roni_table: Callable[[str], Mapping[tuple[int, str], float]] = read_roni_table
+
+
+DEFAULT_READERS = Readers()
+
+
+@dataclass(frozen=True)
+class VerifiedInputs:
+    """The input records that passed operator step 1, in stream order."""
+
+    roni: AssetRecord
+    era5_invariants: AssetRecord
+    merra2_constants: AssetRecord
+    era5_winds: tuple[AssetRecord, ...]
+    merra2_winds: tuple[tuple[Month, AssetRecord], ...]
+    oisst: tuple[tuple[date, AssetRecord], ...]
+
+    def record_ids(self) -> dict[str, list[str]]:
+        """The input record IDs by plan field, as the run identity records them."""
+        return {
+            "oisst": [rec.record_id for _, rec in self.oisst],
+            "era5_winds": [rec.record_id for rec in self.era5_winds],
+            "era5_invariants": [self.era5_invariants.record_id],
+            "merra2_winds": [rec.record_id for _, rec in self.merra2_winds],
+            "merra2_constants": [self.merra2_constants.record_id],
+            "roni": [self.roni.record_id],
+        }
+
+    def sources(self, path: str) -> tuple[AssetRecord, ...]:
+        """The input records a path's basin-month records derive from."""
+        return {
+            config.PATH_OISST: tuple(rec for _, rec in self.oisst),
+            config.PATH_ERA5: (*self.era5_winds, self.era5_invariants),
+            config.PATH_MERRA2: (*(rec for _, rec in self.merra2_winds), self.merra2_constants),
+        }[path]
+
+
+@dataclass(frozen=True)
+class StageDOutcome:
+    """A completed run: its results, its run record, and every output file."""
+
+    result: pipeline.PipelineResult
+    run_record: Path
+    outputs: tuple[Path, ...]
+
+
+# --- Operator step 1 -------------------------------------------------------------------
+
+
+def _retained(rec: AssetRecord) -> Path:
+    return Path(str(rec.retention_path))
+
+
+def _resolved(plan: StageDPlan, repo_root: Path) -> StageDPlan:
+    """The plan with absolute paths, after checking every location (section 4).
+
+    The records, output, and work directories and the ledger file lie outside
+    the repository and under the approved location; the work directory lies
+    strictly below it and holds neither records nor outputs, since it is
+    deleted.
+    """
+    plan = replace(
+        plan,
+        approved_root=Path(plan.approved_root).resolve(),
+        records_dir=Path(plan.records_dir).resolve(),
+        work_dir=Path(plan.work_dir).resolve(),
+        output_dir=Path(plan.output_dir).resolve(),
+        ledger_path=Path(plan.ledger_path).resolve(),
+    )
+    for name in ("records_dir", "output_dir"):
+        directory = getattr(plan, name)
+        if not directory.is_dir():
+            raise ValueError(f"{name} must be an existing directory: {directory}")
+        records.assert_outside_repository(directory, repo_root)
+        records.assert_in_retention_location(directory, plan.approved_root)
+    for path in (plan.work_dir, plan.ledger_path):
+        records.assert_outside_repository(path, repo_root)
+        records.assert_in_retention_location(path, plan.approved_root, allow_root=False)
+    for other in (plan.records_dir, plan.output_dir):
+        if plan.work_dir == other or plan.work_dir in other.parents:
+            raise ValueError(f"work_dir {plan.work_dir} must not hold {other}: it is deleted")
+    return plan
+
+
+def _check_ledger(plan: StageDPlan) -> None:
+    """Operator step 1: the frozen ledger file has the digest bound with its version."""
+    digest, _ = records.sha256_file(plan.ledger_path)
+    if digest != plan.ledger_sha256:
+        raise ValueError(
+            f"ledger {plan.ledger_version!r}: {plan.ledger_path.name} has SHA-256 {digest}, "
+            f"not the bound {plan.ledger_sha256}"
+        )
+
+
+def _verified_asset(
+    plan: StageDPlan, repo_root: Path, record_id: str, kind: InputKind
+) -> AssetRecord:
+    """Read one input record and re-check its retained file (operator step 1)."""
+    rec = records.read_record(plan.records_dir / f"{record_id}.json")
+    where = f"input record {record_id!r}"
+    if rec.record_id != record_id:
+        raise ValueError(f"{where} holds record {rec.record_id!r}")
+    if (rec.h01_role, (rec.doi or "").casefold()) != (kind.role, (kind.doi or "").casefold()):
+        raise ValueError(
+            f"{where} is not a {kind.label}: role {rec.h01_role!r} and DOI {rec.doi!r}, "
+            f"not {kind.role!r} and {kind.doi!r}"
+        )
+    if rec.derived_from:
+        raise ValueError(f"{where} is a derived artifact, not a provider asset")
+    if rec.disposition != "verified":
+        raise ValueError(
+            f"{where} has disposition {rec.disposition!r}: only a verified asset enters H01 "
+            "(a mismatch is a stop, and an unverified asset blocks execution)"
+        )
+    if rec.vintage_evidence is None:
+        raise ValueError(
+            f"{where} records no vintage evidence: an unresolved vintage blocks execution"
+        )
+    retained = _retained(rec)
+    records.assert_outside_repository(retained, repo_root)
+    records.assert_in_retention_location(retained, plan.approved_root, allow_root=False)
+    checked = records.verify_asset(
+        rec,
+        retained,
+        verified_by=str(rec.verified_by),
+        verified_at_utc=str(rec.verified_at_utc),
+    )
+    if checked.disposition != "verified":
+        raise ValueError(
+            f"{where}: {retained} no longer has its recorded name, size, and SHA-256; "
+            "a mismatch is a stop"
+        )
+    return rec
+
+
+def _oisst_inputs(recs: Iterable[AssetRecord]) -> tuple[tuple[date, AssetRecord], ...]:
+    """Section 1 OISST asset rule: one final file per study day, nothing else."""
+    dated: dict[date, AssetRecord] = {}
+    for rec in recs:
+        name = str(rec.filename)
+        match = OISST_FINAL_NAME.fullmatch(name)
+        if match is None:
+            raise ValueError(
+                f"OISST file {name!r} is not a final file oisst-avhrr-v02r01.YYYYMMDD.nc; "
+                "a file without exactly that name is rejected"
+            )
+        stamp = match.group(1)
+        try:
+            day = date(int(stamp[:4]), int(stamp[4:6]), int(stamp[6:]))
+        except ValueError as exc:
+            raise ValueError(f"OISST file {name!r} names no calendar day") from exc
+        if dated.setdefault(day, rec) is not rec:
+            raise ValueError(f"OISST {day} has more than one input file")
+    first, last = pipeline.study_days()
+    days = [first + timedelta(days=k) for k in range((last - first).days + 1)]
+    if sorted(dated) != days:
+        raise ValueError(
+            f"OISST files cover {len(dated)} days; every day {first} -- {last} needs one"
+        )
+    return tuple((day, dated[day]) for day in days)
+
+
+def merra2_stream(month: Month) -> str:
+    """The production stream ``SVv`` the section 1 asset rule gives a study month."""
+    if month in MERRA2_REPROCESSED_MONTHS:
+        return MERRA2_REPROCESSED_STREAM
+    return next(stream for last_year, stream in MERRA2_STREAMS if month[0] <= last_year)
+
+
+def _merra2_inputs(recs: Iterable[AssetRecord]) -> tuple[tuple[Month, AssetRecord], ...]:
+    """Section 1 MERRA-2 asset rule: one granule of the right stream per study month."""
+    by_month: dict[Month, AssetRecord] = {}
+    study = set(pipeline.STUDY_MONTHS)
+    for rec in recs:
+        name = str(rec.filename)
+        match = MERRA2_GRANULE_NAME.fullmatch(name)
+        if match is None:
+            raise ValueError(
+                f"MERRA-2 file {name!r} is not a granule MERRA2_<SVv>.instM_3d_asm_Np.YYYYMM.nc4"
+            )
+        month = (int(match.group(2)), int(match.group(3)))
+        stream = merra2_stream(month) if month in study else "none (not a study month)"
+        if match.group(1) != stream:
+            raise ValueError(f"MERRA-2 file {name!r}: the stream of {month} is {stream}")
+        if by_month.setdefault(month, rec) is not rec:
+            raise ValueError(f"MERRA-2 {month} has more than one input granule")
+    if sorted(by_month) != list(pipeline.STUDY_MONTHS):
+        raise ValueError(
+            f"MERRA-2 granules cover {len(by_month)} months; every study month needs one"
+        )
+    return tuple((month, by_month[month]) for month in pipeline.STUDY_MONTHS)
+
+
+def verify_inputs(plan: StageDPlan, repo_root: Path = REPO_ROOT) -> VerifiedInputs:
+    """Operator step 1: the ledger and every input asset, before any field is read.
+
+    Checks every location, the frozen ledger digest, each input record (role,
+    collection DOI, disposition, vintage evidence, and its retained file), the
+    OISST and MERRA-2 name rules, and that each input is a distinct record of a
+    distinct file. Any failure raises ``ValueError``: nothing is skipped.
+    """
+    plan = _resolved(plan, repo_root)
+    _check_ledger(plan)
+    if not plan.era5_winds:
+        raise ValueError("the plan names no ERA5 wind file")
+    named = [
+        plan.roni,
+        plan.era5_invariants,
+        plan.merra2_constants,
+        *plan.era5_winds,
+        *plan.merra2_winds,
+        *plan.oisst,
+    ]
+    if len(set(named)) != len(named):
+        raise ValueError("the plan names an input record more than once")
+    files: set[str] = set()
+
+    def load(record_id: str, kind: InputKind) -> AssetRecord:
+        rec = _verified_asset(plan, repo_root, record_id, kind)
+        if str(rec.retention_path) in files:
+            raise ValueError(f"input record {record_id!r} names a file another input names")
+        files.add(str(rec.retention_path))
+        return rec
+
+    return VerifiedInputs(
+        roni=load(plan.roni, RONI_TABLE),
+        era5_invariants=load(plan.era5_invariants, ERA5_INVARIANTS),
+        merra2_constants=load(plan.merra2_constants, MERRA2_CONSTANTS),
+        era5_winds=tuple(load(record_id, ERA5_WINDS) for record_id in plan.era5_winds),
+        merra2_winds=_merra2_inputs(load(rid, MERRA2_GRANULE) for rid in plan.merra2_winds),
+        oisst=_oisst_inputs(load(record_id, OISST_DAY) for record_id in plan.oisst),
+    )
+
+
+# --- Files: atomic writes and the run's own outputs ---------------------------------------
+
+
+def _canonical(data: object) -> bytes:
+    """Sorted-key compact JSON with a final newline; undefined numbers are refused."""
+    text = json.dumps(
+        data, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False
+    )
+    return text.encode("ascii") + b"\n"
+
+
+def _temporary(target: Path, data: bytes) -> str:
+    """Write ``data`` to a read-only temporary file beside ``target``; return its path."""
+    descriptor, temporary = tempfile.mkstemp(dir=target.parent, prefix=".h01-", suffix=".tmp")
+    with os.fdopen(descriptor, "wb") as handle:
+        handle.write(data)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.chmod(temporary, 0o400)
+    return temporary
+
+
+def replace_atomically(target: Path, data: bytes) -> None:
+    """Write ``data`` to a temporary file, then rename it onto ``target`` (section 4)."""
+    temporary = _temporary(target, data)
+    try:
+        os.replace(temporary, target)
+    finally:
+        with contextlib.suppress(FileNotFoundError):
+            os.unlink(temporary)
+
+
+def write_once(target: Path, data: bytes) -> None:
+    """Write ``data`` to ``target`` atomically, refusing to replace an existing file."""
+    temporary = _temporary(target, data)
+    try:
+        os.link(temporary, target)
+    except FileExistsError as exc:
+        raise ValueError(f"{target} already exists and is written once") from exc
+    finally:
+        os.unlink(temporary)
+
+
+def _number(value: Any) -> float:
+    return math.nan if value is None else float(value)
+
+
+def support_month_from_record(row: Mapping[str, Any]) -> pipeline.SupportMonth:
+    """Rebuild a basin-month record from :func:`~scripts.h01.pipeline.plain_record`."""
+    year, number = row["month"]
+    return pipeline.SupportMonth(
+        path=row["path"],
+        basin_id=row["basin_id"],
+        crosswalk_variant=row["crosswalk_variant"],
+        area_model=row["area_model"],
+        month=(int(year), int(number)),
+        coverage=_number(row["coverage"]),
+        supported=bool(row["supported"]),
+        water_area_m2=_number(row["water_area_m2"]),
+        n_static_cells=int(row["n_static_cells"]),
+        valid_area_m2=_number(row["valid_area_m2"]),
+        n_valid_cells=int(row["n_valid_cells"]),
+        excluded=tuple(
+            pipeline.ExcludedSupport(e["reason"], _number(e["area_m2"]), int(e["n_cells"]))
+            for e in row["excluded"]
+        ),
+        means=tuple((name, _number(value)) for name, value in row["means"]),
+        diagnostics=tuple((name, _number(value)) for name, value in row["diagnostics"]),
+    )
+
+
+def static_support_digest(static: pipeline.StaticSupport) -> str:
+    """SHA-256 of every path's grid, water set, and basin weights (rules 1--5)."""
+    digest = hashlib.sha256()
+    for path in pipeline.PATHS:
+        grid = static.grids[path]
+        arrays: list[np.ndarray[Any, Any]] = [grid.lats, grid.lons, static.water[path]]
+        for key, basin in static.weights[path].items():
+            arrays += [basin.rows, basin.cols, basin.weights_m2]
+            digest.update("|".join((path, *key)).encode("utf-8"))
+            digest.update(repr(basin.dropped_components).encode("utf-8"))
+        for array in arrays:
+            digest.update(np.ascontiguousarray(array).tobytes())
+    return digest.hexdigest()
+
+
+@dataclass(frozen=True)
+class _Run:
+    """One run: its plan, readers, verified inputs, replicate counts, and identity."""
+
+    plan: StageDPlan
+    repo_root: Path
+    readers: Readers
+    inputs: VerifiedInputs
+    bootstrap_replicates: int
+    permutation_replicates: int
+    identity: Mapping[str, object]
+    identity_sha256: str
+
+    def name(self, what: str) -> str:
+        return f"h01-{self.identity_sha256[:16]}-{what}"
+
+    def output(self, what: str) -> Path:
+        return self.plan.output_dir / f"{self.name(what)}.json"
+
+
+def _months_name(path: str) -> str:
+    return f"basin-months-{path.replace('/', '-')}"
+
+
+def _oisst_day(readers: Readers, day: date, path: Path) -> OisstDay:
+    record = readers.oisst_day(path)
+    if record.day != day:
+        raise ValueError(f"OISST file {path.name} holds {record.day}, not the day it is named for")
+    return record
+
+
+# --- Basin-month records: work/, resume, and the hashed outputs ----------------------------
+
+
+def _work_path(work: Path, month: Month) -> Path:
+    return work / f"{month[0]:04d}-{month[1]:02d}.json"
+
+
+def _work_month(
+    work: Path, month: Month, header: Mapping[str, object]
+) -> list[pipeline.SupportMonth] | None:
+    """A month's verified work record, or ``None`` when it has none (section 4 resume).
+
+    A work record is one file, renamed into place whole: its canonical JSON
+    line, then the SHA-256 of that line. It is verified when the digest
+    matches; a mismatch, or a record of another run or month, is a stop.
+    """
+    path = _work_path(work, month)
+    if not path.exists():
+        return None
+    data, _, digest = path.read_bytes().rstrip(b"\n").rpartition(b"\n")
+    if hashlib.sha256(data + b"\n").hexdigest().encode("ascii") != digest:
+        raise ValueError(f"work/{path.name} does not match its SHA-256; a mismatch is a stop")
+    parsed = json.loads(data)
+    if (parsed["header"], parsed["month"]) != (header, list(month)):
+        raise ValueError(f"work/{path.name} belongs to another run or month; clear work/ first")
+    return [support_month_from_record(row) for row in parsed["rows"]]
+
+
+def _write_work_month(
+    work: Path, month: Month, header: Mapping[str, object], rows: Sequence[pipeline.SupportMonth]
+) -> None:
+    rows_data = [pipeline.plain_record(row) for row in rows]
+    data = _canonical({"header": header, "month": list(month), "rows": rows_data})
+    digest = hashlib.sha256(data).hexdigest().encode("ascii")
+    replace_atomically(_work_path(work, month), data + digest + b"\n")
+
+
+def _months_from_work(
+    run: _Run, static: pipeline.StaticSupport, header: Mapping[str, object]
+) -> list[pipeline.SupportMonth]:
+    """Every study month's records: verified ones from ``work/``, then the rest computed.
+
+    The run resumes at the first month without a verified record; a later
+    month with any work file is a stop.
+    """
+    work = run.plan.work_dir
+    work.mkdir(mode=0o700, exist_ok=True)
+    rows: list[pipeline.SupportMonth] = []
+    resume = len(pipeline.STUDY_MONTHS)
+    for index, month in enumerate(pipeline.STUDY_MONTHS):
+        done = _work_month(work, month, header)
+        if done is None:
+            resume = index
+            break
+        rows += done
+    later = [
+        _work_path(work, m).name
+        for m in pipeline.STUDY_MONTHS[resume + 1 :]
+        if _work_path(work, m).exists()
+    ]
+    if later:
+        raise ValueError(f"work/ holds {later} after the first month without a verified record")
+    pending = pipeline.STUDY_MONTHS[resume:]
+    if pending:
+        oisst = {
+            month: list(days)
+            for month, days in itertools.groupby(
+                run.inputs.oisst, key=lambda item: (item[0].year, item[0].month)
+            )
+        }
+        merra2 = dict(run.inputs.merra2_winds)
+        era5 = itertools.chain.from_iterable(
+            run.readers.era5_winds(_retained(rec)) for rec in run.inputs.era5_winds
+        )
+        for month, era5_month in pipeline.wind_months(config.PATH_ERA5, era5):
+            if month < pending[0]:
+                continue
+            days = (_oisst_day(run.readers, day, _retained(rec)) for day, rec in oisst[month])
+            merra2_month = run.readers.merra2_month(_retained(merra2[month]))
+            month_rows = pipeline.month_support(static, month, days, era5_month, merra2_month)
+            _write_work_month(work, month, header, month_rows)
+            rows += month_rows
+    return rows
+
+
+def _remove_work(work: Path) -> None:
+    """Delete ``work/`` once the basin-month records are hashed (section 4 cleanup).
+
+    Only files the runner writes are deleted; any other file is a stop.
+    """
+    if not work.exists():
+        return
+    entries = sorted(work.iterdir())
+    foreign = [entry.name for entry in entries if not _WORK_NAME.fullmatch(entry.name)]
+    if foreign:
+        raise ValueError(f"work/ holds {foreign}, which the runner did not write; nothing deleted")
+    for entry in entries:
+        entry.unlink()
+    work.rmdir()
+
+
+def _recorded_bytes(target: Path, rec: AssetRecord) -> bytes:
+    """The bytes of an output, which must match its section 4 record."""
+    data = target.read_bytes()
+    if (hashlib.sha256(data).hexdigest(), len(data)) != (rec.asset_sha256, rec.byte_size):
+        raise ValueError(
+            f"{target.name} does not match record {rec.record_id}; a mismatch is a stop"
+        )
+    return data
+
+
+def _months_record(run: _Run, path: str, target: Path, data: bytes) -> AssetRecord:
+    """The section 4 derived record of one path's basin-month records.
+
+    It names its input records, its transform, and the ledger version. The
+    hash is recorded unverified: verifying it is a recorded act of the review
+    of outputs.
+    """
+    parents = run.inputs.sources(path)
+    return AssetRecord(
+        record_id=run.name(_months_name(path)),
+        h01_role=parents[0].h01_role,
+        collection_id=parents[0].collection_id,
+        doi=parents[0].doi,
+        request_payload=None,
+        payload_sha256=None,
+        as_of_utc=None,
+        vintage_evidence=None,
+        asset_id=None,
+        filename=target.name,
+        asset_sha256=hashlib.sha256(data).hexdigest(),
+        byte_size=len(data),
+        retention_path=str(target),
+        verified_by=None,
+        verified_at_utc=None,
+        disposition="unresolved",
+        derived_from=tuple(rec.record_id for rec in parents),
+        transform_id=(
+            pipeline.OISST_TRANSFORM_ID
+            if path == config.PATH_OISST
+            else pipeline.SHEAR_TRANSFORM_ID
+        ),
+        ledger_version=run.plan.ledger_version,
+    )
+
+
+def _basin_months(
+    run: _Run, static: pipeline.StaticSupport, support_sha256: str
+) -> list[pipeline.SupportMonth]:
+    """Step 3: every basin-month record, hashed as an output of its path; then clean up.
+
+    When all three paths are already recorded, their outputs are read back
+    instead. Otherwise the months come from ``work/`` and computation, and an
+    output already recorded must be identical to the recomputed one.
+    """
+    header = {"identity_sha256": run.identity_sha256, "static_support_sha256": support_sha256}
+    record_files = {
+        path: run.plan.records_dir / f"{run.name(_months_name(path))}.json"
+        for path in pipeline.PATHS
+    }
+    rows: list[pipeline.SupportMonth] = []
+    if all(file.exists() for file in record_files.values()):
+        for path in pipeline.PATHS:
+            target = run.output(_months_name(path))
+            data = _recorded_bytes(target, records.read_record(record_files[path]))
+            parsed = json.loads(data)
+            if (parsed["header"], parsed["path"]) != (header, path):
+                raise ValueError(f"{target.name} belongs to another static support or path")
+            rows += [support_month_from_record(row) for row in parsed["support_months"]]
+    else:
+        rows = _months_from_work(run, static, header)
+        for path in pipeline.PATHS:
+            target = run.output(_months_name(path))
+            own = [pipeline.plain_record(row) for row in rows if row.path == path]
+            data = _canonical({"header": header, "path": path, "support_months": own})
+            if record_files[path].exists():
+                if _recorded_bytes(target, records.read_record(record_files[path])) != data:
+                    raise ValueError(f"{target.name} is recorded with other basin-month records")
+                continue
+            replace_atomically(target, data)
+            records.write_record(
+                _months_record(run, path, target, data),
+                run.plan.records_dir,
+                run.repo_root,
+                approved_root=run.plan.approved_root,
+            )
+    _remove_work(run.plan.work_dir)
+    return rows
+
+
+# --- The run ---------------------------------------------------------------------------------
+
+
+def _identify(
+    plan: StageDPlan,
+    repo_root: Path,
+    readers: Readers,
+    inputs: VerifiedInputs,
+    bootstrap_replicates: int,
+    permutation_replicates: int,
+) -> tuple[_Run, Mapping[tuple[int, str], float]]:
+    """The RONI table, the pre-flight checks, and the run identity of verified inputs.
+
+    The identity is everything that fixes a run's outputs: the configuration
+    digest, the ledger version and digest, the input record IDs, and the
+    replicate counts. Its SHA-256 names the run's outputs and records.
+    """
+    roni = readers.roni_table(_retained(inputs.roni).read_bytes().decode("utf-8"))
+    pipeline.preflight(plan.ledger_version, roni, bootstrap_replicates, permutation_replicates)
+    identity: dict[str, object] = {
+        "format": RUN_FORMAT,
+        "config_version": config.CONFIG_VERSION,
+        "configuration_digest": config.configuration_digest(),
+        "ledger_version": plan.ledger_version,
+        "ledger_sha256": plan.ledger_sha256,
+        "inputs": inputs.record_ids(),
+        "bootstrap_replicates": bootstrap_replicates,
+        "permutation_replicates": permutation_replicates,
+    }
+    run = _Run(
+        plan,
+        repo_root,
+        readers,
+        inputs,
+        bootstrap_replicates,
+        permutation_replicates,
+        identity,
+        records.payload_sha256(identity),
+    )
+    return run, roni
+
+
+def _static(run: _Run) -> pipeline.StaticSupport:
+    """Step 2: the static support, OISST pass 1 reading every verified day."""
+    readers, inputs = run.readers, run.inputs
+    return pipeline.static_support(
+        lambda: (_oisst_day(readers, day, _retained(rec)) for day, rec in inputs.oisst),
+        readers.era5_invariants(_retained(inputs.era5_invariants)),
+        readers.merra2_constants(_retained(inputs.merra2_constants)),
+    )
+
+
+def run_stage_d(
+    plan: StageDPlan,
+    *,
+    repo_root: Path = REPO_ROOT,
+    readers: Readers = DEFAULT_READERS,
+    bootstrap_replicates: int = config.BOOTSTRAP_REPLICATES,
+    permutation_replicates: int = config.PERMUTATION_REPLICATES,
+) -> StageDOutcome:
+    """Run H01 Stage D on the plan's verified assets; return the results and run record.
+
+    Operator step 1 runs first, then the pre-flight checks, so nothing is read
+    from a provider file before every input passes. A run that already wrote
+    its run record is a stop: its outputs are immutable. ``readers`` and the
+    replicate counts are test-only overrides; Stage D uses the defaults (the
+    bound readers and the frozen 10 000 replicates).
+    """
+    plan = _resolved(plan, repo_root)
+    inputs = verify_inputs(plan, repo_root)
+    run, roni = _identify(
+        plan, repo_root, readers, inputs, bootstrap_replicates, permutation_replicates
+    )
+    return _execute(run, roni)
+
+
+def _execute(run: _Run, roni: Mapping[tuple[int, str], float]) -> StageDOutcome:
+    """Steps 2--4 of a run whose inputs passed operator step 1."""
+    run_record = run.output("run-record")
+    if run_record.exists():
+        raise ValueError(
+            f"{run_record.name} exists: this run is recorded and its outputs are final"
+        )
+    static = _static(run)
+    support_sha256 = static_support_digest(static)
+    months = _basin_months(run, static, support_sha256)
+    result = pipeline.analyze(
+        ledger_version=run.plan.ledger_version,
+        support=static.records,
+        support_months=months,
+        roni=roni,
+        bootstrap_replicates=run.bootstrap_replicates,
+        permutation_replicates=run.permutation_replicates,
+    )
+    results = run.output("results")
+    replace_atomically(results, _canonical(result.to_records()))
+
+    outputs = (*(run.output(_months_name(path)) for path in pipeline.PATHS), results)
+    record_ids = (*(run.name(_months_name(path)) for path in pipeline.PATHS), None)
+    listed = []
+    for target, record_id in zip(outputs, record_ids):
+        digest, size = records.sha256_file(target)
+        listed.append(
+            {"file": target.name, "sha256": digest, "byte_size": size, "record_id": record_id}
+        )
+    summary = {
+        **run.identity,
+        "identity_sha256": run.identity_sha256,
+        "static_support_sha256": support_sha256,
+        "outputs": listed,
+    }
+    write_once(run_record, _canonical(summary))
+    return StageDOutcome(result, run_record, outputs)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Command line: ``python -m scripts.h01.runner PLAN.json`` (Stage D only)."""
+    parser = argparse.ArgumentParser(
+        description="H01 Stage D: run the frozen analysis on verified, retained assets"
+    )
+    parser.add_argument("plan", type=Path, help="JSON run plan with the StageDPlan fields")
+    args = parser.parse_args(argv)
+    plan = plan_from_json(Path(args.plan).read_text(encoding="utf-8"))
+    outcome = run_stage_d(plan)
+    logger.info("H01 Stage D run recorded: %s", outcome.run_record)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

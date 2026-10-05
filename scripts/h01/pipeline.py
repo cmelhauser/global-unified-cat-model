@@ -29,7 +29,11 @@ execution manifest (docs/GF4_DP_01_EXECUTION_MANIFEST.md, sections 3 and 4):
     `B`): an unadjusted sensitivity that never enters BY or a class.
 
 Nothing here reads a file: inputs are in-memory records as the readers return
-them; a later Stage D runner wires the readers to the frozen assets.
+them. :func:`run_pipeline` composes the whole run from in-memory streams. The
+Stage D runner (``scripts.h01.runner``) uses the same steps in three parts, so
+that a run can resume month by month (section 4 resource bounds):
+:func:`static_support` (step 1), :func:`month_support` (step 2, one study month
+on every path), and :func:`analyze` (steps 3--10 on the basin-month records).
 Completeness is a stop: a missing, repeated, or out-of-order day or month
 raises ``ValueError``, and nothing is filled or skipped.
 """
@@ -420,7 +424,7 @@ class PipelineResult:
         }
         records: dict[str, list[dict[str, object]]] = {"run": [run]}
         for name, items in groups.items():
-            records[name] = [_record(item) for item in items]
+            records[name] = [plain_record(item) for item in items]
         return records
 
 
@@ -435,8 +439,8 @@ def _plain(value: object) -> object:
     return value
 
 
-def _record(item: Any) -> dict[str, object]:
-    """One output dataclass as a plain dict (see :func:`_plain`)."""
+def plain_record(item: Any) -> dict[str, object]:
+    """One output dataclass as a plain dict: NaN/inf become ``None``, tuples lists."""
     return {f.name: _plain(getattr(item, f.name)) for f in fields(item)}
 
 
@@ -468,7 +472,7 @@ def _oisst_days(factory: OisstFactory, which: str) -> Iterator[OisstDay]:
         raise ValueError(f"OISST {which}: {count} days for the {n_days}-day study period")
 
 
-def _wind_months(path: str, winds: Iterable[WindMonth]) -> Iterator[tuple[Month, WindMonth]]:
+def wind_months(path: str, winds: Iterable[WindMonth]) -> Iterator[tuple[Month, WindMonth]]:
     """Yield every study month exactly once, in order, or raise (completeness is a stop)."""
     count = 0
     for count, record in enumerate(winds, start=1):
@@ -523,6 +527,49 @@ def _sparse(basin: BasinWeights) -> tuple[ArrayLike, ArrayLike, ArrayLike]:
     return basin.rows, basin.cols, basin.weights_m2
 
 
+@dataclass(frozen=True, eq=False)
+class StaticSupport:
+    """Step 1 on every path: native grid, static water set, and sparse basin weights.
+
+    Each mapping is keyed by path (:data:`PATHS`); ``weights`` holds a path's
+    :data:`WEIGHT_SETS` weights per reporting basin (rules 1--5).
+    """
+
+    grids: Mapping[str, RegularGrid]
+    water: Mapping[str, BoolArray]
+    weights: Mapping[str, Mapping[WeightKey, BasinWeights]]
+
+    @property
+    def records(self) -> tuple[BasinSupport, ...]:
+        """The support records, ordered OISST, ERA5, MERRA-2."""
+        return tuple(
+            itertools.chain.from_iterable(_basin_support(p, self.weights[p]) for p in PATHS)
+        )
+
+
+def static_support(
+    oisst_days: OisstFactory, era5_invariants: StaticFields, merra2_constants: StaticFields
+) -> StaticSupport:
+    """Step 1: every path's static water set and basin weights (rules 1--5).
+
+    The OISST water set needs every study day (pass 1 of ``oisst_days``). The
+    reanalysis water sets apply the rule 2 elevation guard to the surface
+    geopotential (ERA5) or ``PHIS`` (MERRA-2) of their static fields.
+    """
+    oisst_grid, oisst_water = _oisst_static(oisst_days)
+    grids = {config.PATH_OISST: oisst_grid}
+    water = {config.PATH_OISST: oisst_water}
+    reanalyses = (
+        (config.PATH_ERA5, era5_invariants, era5_water_mask),
+        (config.PATH_MERRA2, merra2_constants, merra2_water_mask),
+    )
+    for path, (lats, lons, field, height), water_mask in reanalyses:
+        grids[path] = RegularGrid.from_centers(lats, lons)
+        water[path] = water_mask(field, height)
+    weights = {path: _path_weights(path, grids[path], water[path]) for path in PATHS}
+    return StaticSupport(grids, water, weights)
+
+
 # --- Basin-month series (rule 6, R4 rule 3) --------------------------------------------
 
 
@@ -570,27 +617,34 @@ def _summary(
     )
 
 
-def _wind_support(
-    path: str,
-    winds: Iterable[WindMonth],
-    grid: RegularGrid,
-    weights: Mapping[WeightKey, BasinWeights],
+def _wind_rows(
+    path: str, month: Month, record: WindMonth, static: StaticSupport
 ) -> list[SupportMonth]:
-    """``H01-T-SHEAR-v1`` per native cell-month, then the basin-month summaries.
+    """``H01-T-SHEAR-v1`` per native cell-month, then one month's basin summaries.
 
     A wind cell-month is excluded when any level of either component is
     missing or a fill value (the readers give both as NaN).
     """
+    grid = static.grids[path]
+    _require_grid(record.lats, record.lons, grid, f"{path} {month}")
+    du, dv, magnitude = shear(record.u200, record.u850, record.v200, record.v850)
+    if du.shape != grid.shape:
+        raise ValueError(f"{path} {month}: wind fields {du.shape} on a {grid.shape} grid")
+    fields = tuple(zip(WIND_VARIABLES, (du, dv, magnitude)))
+    exclusions = ((EXCLUDED_WIND_MISSING, ~np.isfinite(du)),)
+    return [
+        _summary(path, key, basin, month, fields, (), exclusions)
+        for key, basin in static.weights[path].items()
+    ]
+
+
+def _wind_support(
+    path: str, winds: Iterable[WindMonth], static: StaticSupport
+) -> list[SupportMonth]:
+    """Every study month of one reanalysis path, in order (:func:`wind_months`)."""
     rows: list[SupportMonth] = []
-    for month, record in _wind_months(path, winds):
-        _require_grid(record.lats, record.lons, grid, f"{path} {month}")
-        du, dv, magnitude = shear(record.u200, record.u850, record.v200, record.v850)
-        if du.shape != grid.shape:
-            raise ValueError(f"{path} {month}: wind fields {du.shape} on a {grid.shape} grid")
-        fields = tuple(zip(WIND_VARIABLES, (du, dv, magnitude)))
-        exclusions = ((EXCLUDED_WIND_MISSING, ~np.isfinite(du)),)
-        for key, basin in weights.items():
-            rows.append(_summary(path, key, basin, month, fields, (), exclusions))
+    for month, record in wind_months(path, winds):
+        rows += _wind_rows(path, month, record, static)
     return rows
 
 
@@ -606,19 +660,31 @@ def _oisst_static(factory: OisstFactory) -> tuple[RegularGrid, BoolArray]:
     return grid, water.mask()
 
 
-def _oisst_support(
-    factory: OisstFactory,
-    grid: RegularGrid,
-    water: BoolArray,
-    weights: Mapping[WeightKey, BasinWeights],
+def _oisst_rows(
+    month: Month, accumulator: OisstMonthAccumulator, static: StaticSupport
 ) -> list[SupportMonth]:
-    """Pass 2: ``H01-T-OISST-D2M-v1`` per month, then the basin-month summaries.
+    """``H01-T-OISST-D2M-v1`` for one complete month, then its basin summaries.
 
     A cell-month is excluded for `D1` ice, a non-finite ``sst`` day, or an
-    incomplete month (which the completeness stop rules out). The water set is
-    rebuilt alongside; a factory whose second pass defines ``sst`` on
-    different cells is a stop.
+    incomplete month (which the completeness stops rule out).
     """
+    sst_mean, err_mean = accumulator.finalize()
+    fields = ((SST_VARIABLE, sst_mean),)
+    diagnostics = ((ERR_DIAGNOSTIC, err_mean),)
+    exclusions = accumulator.exclusions()
+    return [
+        _summary(config.PATH_OISST, key, basin, month, fields, diagnostics, exclusions)
+        for key, basin in static.weights[config.PATH_OISST].items()
+    ]
+
+
+def _oisst_support(factory: OisstFactory, static: StaticSupport) -> list[SupportMonth]:
+    """Pass 2: every study month of OISST, in order.
+
+    The water set is rebuilt alongside; a factory whose second pass defines
+    ``sst`` on different cells is a stop.
+    """
+    grid = static.grids[config.PATH_OISST]
     rows: list[SupportMonth] = []
     check = OisstWaterAccumulator(grid.shape)
     month = config.STUDY_START
@@ -628,19 +694,51 @@ def _oisst_support(
         check.add_day(record.sst)
         accumulator.add_day(record.day, record.sst, record.err, record.ice)
         if accumulator.days_added == days_in_month(month):
-            sst_mean, err_mean = accumulator.finalize()
-            fields = ((SST_VARIABLE, sst_mean),)
-            diagnostics = ((ERR_DIAGNOSTIC, err_mean),)
-            exclusions = accumulator.exclusions()
-            for key, basin in weights.items():
-                rows.append(
-                    _summary(config.PATH_OISST, key, basin, month, fields, diagnostics, exclusions)
-                )
+            rows += _oisst_rows(month, accumulator, static)
             month = add_months(month, 1)
             accumulator = OisstMonthAccumulator(month, grid.shape)
-    if not np.array_equal(check.mask(), water):
+    if not np.array_equal(check.mask(), static.water[config.PATH_OISST]):
         raise ValueError("OISST factory changed between passes: the defined-sst cells differ")
     return rows
+
+
+def month_support(
+    static: StaticSupport,
+    month: Month,
+    oisst_days: Iterable[OisstDay],
+    era5: WindMonth,
+    merra2: WindMonth,
+) -> tuple[SupportMonth, ...]:
+    """Step 2 for one study month on every path: the Stage D resume unit (section 4).
+
+    ``oisst_days`` must yield every day of ``month`` once, in order, and each
+    wind record must hold ``month``; anything else is a stop. The rows equal
+    the rows :func:`run_pipeline` computes for that month, ordered OISST, ERA5,
+    MERRA-2.
+    """
+    if month not in STUDY_MONTHS:
+        raise ValueError(f"{month!r} is not a study month")
+    grid = static.grids[config.PATH_OISST]
+    accumulator = OisstMonthAccumulator(month, grid.shape)
+    first, n_days = date(*month, 1), days_in_month(month)
+    count = 0
+    for count, record in enumerate(oisst_days, start=1):
+        expected = first + timedelta(days=count - 1)
+        if count > n_days or record.day != expected:
+            raise ValueError(
+                f"OISST {month}: item {count} is {record.day!r}; expected {expected} "
+                "(every day of the month exactly once, in order)"
+            )
+        _require_grid(record.lats, record.lons, grid, f"OISST {record.day}")
+        accumulator.add_day(record.day, record.sst, record.err, record.ice)
+    if count != n_days:
+        raise ValueError(f"OISST {month}: {count} days for a {n_days}-day month")
+    rows = _oisst_rows(month, accumulator, static)
+    for path, wind in ((config.PATH_ERA5, era5), (config.PATH_MERRA2, merra2)):
+        if wind.month != month:
+            raise ValueError(f"{path}: the record holds month {wind.month!r}, not {month!r}")
+        rows += _wind_rows(path, month, wind, static)
+    return tuple(rows)
 
 
 def _index_support(
@@ -909,10 +1007,9 @@ def _season_years_within(window: Window, season: str) -> list[int]:
     ]
 
 
-def _check_replicates(name: str, value: object) -> int:
+def _check_replicates(name: str, value: object) -> None:
     if isinstance(value, bool) or not isinstance(value, int) or value < 1:
         raise ValueError(f"{name} must be a positive integer: {value!r}")
-    return value
 
 
 def _check_roni(roni: Mapping[tuple[int, str], float]) -> dict[tuple[int, str], str]:
@@ -938,21 +1035,12 @@ def _support_and_series(
     completeness stop but a changed second pass is found early. Outputs are
     ordered OISST, ERA5, MERRA-2.
     """
-    oisst_grid, oisst_water = _oisst_static(oisst_days)
-    oisst_weights = _path_weights(config.PATH_OISST, oisst_grid, oisst_water)
-    support = _basin_support(config.PATH_OISST, oisst_weights)
+    static = static_support(oisst_days, era5_invariants, merra2_constants)
     months: list[SupportMonth] = []
-    reanalyses = (
-        (config.PATH_ERA5, era5_invariants, era5_water_mask, era5_winds),
-        (config.PATH_MERRA2, merra2_constants, merra2_water_mask, merra2_winds),
-    )
-    for path, (lats, lons, field, height), water_mask, winds in reanalyses:
-        grid = RegularGrid.from_centers(lats, lons)
-        weights = _path_weights(path, grid, water_mask(field, height))
-        support += _basin_support(path, weights)
-        months += _wind_support(path, winds, grid, weights)
-    oisst_months = _oisst_support(oisst_days, oisst_grid, oisst_water, oisst_weights)
-    return support, oisst_months + months
+    for path, winds in ((config.PATH_ERA5, era5_winds), (config.PATH_MERRA2, merra2_winds)):
+        months += _wind_support(path, winds, static)
+    oisst_months = _oisst_support(oisst_days, static)
+    return list(static.records), oisst_months + months
 
 
 def _fit_transforms(
@@ -1284,42 +1372,95 @@ def _result_record(
     return result
 
 
-def run_pipeline(
+def preflight(
+    ledger_version: str,
+    roni: Mapping[tuple[int, str], float],
+    bootstrap_replicates: int,
+    permutation_replicates: int,
+) -> dict[tuple[int, str], str]:
+    """The checks a run makes before it reads any field; return the RONI phases.
+
+    A non-empty ledger version; positive replicate counts; the frozen seed
+    tables (section 4) and 13/13/14/14 calendar (`P2`); and a RONI phase for
+    every scored season-year (R2(b)).
+    """
+    if not isinstance(ledger_version, str) or not ledger_version.strip():
+        raise ValueError(f"ledger_version must be a non-empty string: {ledger_version!r}")
+    _check_replicates("bootstrap_replicates", bootstrap_replicates)
+    _check_replicates("permutation_replicates", permutation_replicates)
+    config.verify_seed_tables()
+    verify_calendar_counts()
+    return _check_roni(roni)
+
+
+def _canonical_months(
+    support: Sequence[BasinSupport], rows: Iterable[SupportMonth]
+) -> list[SupportMonth]:
+    """The basin-month records in output order, or raise unless each appears once.
+
+    Output order is path (OISST, ERA5, MERRA-2), month, basin, weight set, as
+    :func:`run_pipeline` computes them. A row must match the static support
+    record of its path, basin, and weight set.
+    """
+    static = {(s.path, s.basin_id, s.crosswalk_variant, s.area_model): s for s in support}
+    indexed: dict[tuple[str, str, str, str, Month], SupportMonth] = {}
+    for row in rows:
+        key = (row.path, row.basin_id, row.crosswalk_variant, row.area_model)
+        record = static.get(key)
+        if record is None or (row.water_area_m2, row.n_static_cells) != (
+            record.water_area_m2,
+            record.n_cells,
+        ):
+            raise ValueError(f"support month {key} {row.month}: no matching static support record")
+        if (*key, row.month) in indexed:
+            raise ValueError(f"support month {key} {row.month} is repeated")
+        indexed[(*key, row.month)] = row
+    ordered = [
+        indexed.pop((path, basin_id, variant, area_model, month), None)
+        for path in PATHS
+        for month in STUDY_MONTHS
+        for basin_id in config.REPORTING_BASIN_IDS
+        for variant, area_model in WEIGHT_SETS
+    ]
+    complete = [row for row in ordered if row is not None]
+    if len(complete) != len(ordered) or indexed:
+        raise ValueError(
+            "support months must cover every path x basin x weight set x study month exactly once"
+        )
+    return complete
+
+
+def analyze(
     *,
     ledger_version: str,
-    oisst_days: OisstFactory,
-    era5_invariants: StaticFields,
-    era5_winds: Iterable[WindMonth],
-    merra2_constants: StaticFields,
-    merra2_winds: Iterable[WindMonth],
+    support: Iterable[BasinSupport],
+    support_months: Iterable[SupportMonth],
     roni: Mapping[tuple[int, str], float],
     bootstrap_replicates: int = config.BOOTSTRAP_REPLICATES,
     permutation_replicates: int = config.PERMUTATION_REPLICATES,
 ) -> PipelineResult:
-    """Run the H01 analysis on in-memory inputs and return every frozen output.
+    """Steps 3--10 on the static support and the basin-month records.
 
-    ``oisst_days`` is a factory iterated twice (pass 1: the water set; pass
-    2: the monthly fields); each pass must yield every day 1982-01-01 --
-    2024-12-31 once, in order, on one grid. Each wind iterable must yield every
-    study month once, in order, on the grid of its static fields:
-    ``(lats, lons, land_sea_mask, geopotential)`` for ERA5 and
-    ``(lats, lons, FROCEAN, PHIS)`` for MERRA-2, as the readers return them.
-    ``roni`` is the frozen RONI table (``read_roni_table``). The replicate
-    counts default to the frozen 10 000; a smaller count is a test-only
-    override. Identical inputs give identical outputs.
+    ``support`` must list every path x basin x weight set once, in the order
+    of :attr:`StaticSupport.records`; ``support_months`` must hold every path x
+    basin x weight set x study month once, in any order (they are put in output
+    order). :func:`run_pipeline` and the Stage D runner both end here, so the
+    same records give the same outputs. Replicate counts as in
+    :func:`run_pipeline`.
     """
-    if not isinstance(ledger_version, str) or not ledger_version.strip():
-        raise ValueError(f"ledger_version must be a non-empty string: {ledger_version!r}")
-    bootstrap_replicates = _check_replicates("bootstrap_replicates", bootstrap_replicates)
-    permutation_replicates = _check_replicates("permutation_replicates", permutation_replicates)
-    config.verify_seed_tables()  # the frozen seed scope (section 4)
-    verify_calendar_counts()  # the frozen 13/13/14/14 calendar (P2)
-    phases = _check_roni(roni)
+    phases = preflight(ledger_version, roni, bootstrap_replicates, permutation_replicates)
     digest = config.configuration_digest()
-
-    support, months = _support_and_series(
-        oisst_days, era5_invariants, era5_winds, merra2_constants, merra2_winds
-    )
+    static = tuple(support)
+    keys = [(s.path, s.basin_id, s.crosswalk_variant, s.area_model) for s in static]
+    expected = [
+        (path, basin_id, variant, area_model)
+        for path in PATHS
+        for basin_id in config.REPORTING_BASIN_IDS
+        for variant, area_model in WEIGHT_SETS
+    ]
+    if keys != expected:
+        raise ValueError("support records must list every path x basin x weight set once, in order")
+    months = _canonical_months(static, support_months)
     spread_months = _spreads(months)
     spreads = _stratum_spreads(spread_months)
     month_supported, series = _index_support(months, BASELINE_AREA_MODEL)
@@ -1348,7 +1489,7 @@ def run_pipeline(
         configuration_digest=digest,
         bootstrap_replicates=bootstrap_replicates,
         permutation_replicates=permutation_replicates,
-        support=tuple(support),
+        support=static,
         support_months=tuple(months),
         support_spread=tuple(spread_months),
         transforms=tuple(transforms + area_transforms),
@@ -1356,4 +1497,42 @@ def run_pipeline(
         regimes=tuple(regimes.values()),
         classifications=tuple(classes.values()),
         inner_split=tuple(_inner_split(month_supported, series)),
+    )
+
+
+def run_pipeline(
+    *,
+    ledger_version: str,
+    oisst_days: OisstFactory,
+    era5_invariants: StaticFields,
+    era5_winds: Iterable[WindMonth],
+    merra2_constants: StaticFields,
+    merra2_winds: Iterable[WindMonth],
+    roni: Mapping[tuple[int, str], float],
+    bootstrap_replicates: int = config.BOOTSTRAP_REPLICATES,
+    permutation_replicates: int = config.PERMUTATION_REPLICATES,
+) -> PipelineResult:
+    """Run the H01 analysis on in-memory inputs and return every frozen output.
+
+    ``oisst_days`` is a factory iterated twice (pass 1: the water set; pass
+    2: the monthly fields); each pass must yield every day 1982-01-01 --
+    2024-12-31 once, in order, on one grid. Each wind iterable must yield every
+    study month once, in order, on the grid of its static fields:
+    ``(lats, lons, land_sea_mask, geopotential)`` for ERA5 and
+    ``(lats, lons, FROCEAN, PHIS)`` for MERRA-2, as the readers return them.
+    ``roni`` is the frozen RONI table (``read_roni_table``). The replicate
+    counts default to the frozen 10 000; a smaller count is a test-only
+    override. Identical inputs give identical outputs.
+    """
+    preflight(ledger_version, roni, bootstrap_replicates, permutation_replicates)
+    support, months = _support_and_series(
+        oisst_days, era5_invariants, era5_winds, merra2_constants, merra2_winds
+    )
+    return analyze(
+        ledger_version=ledger_version,
+        support=support,
+        support_months=months,
+        roni=roni,
+        bootstrap_replicates=bootstrap_replicates,
+        permutation_replicates=permutation_replicates,
     )
