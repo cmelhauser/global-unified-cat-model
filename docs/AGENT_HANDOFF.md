@@ -114,7 +114,7 @@ choices.
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-08-22); verify its hash before use and do not mistake it for H01 approval |
-| Immediate objective | Stop. H01 Stage A is complete (gate recorded 2026-10-05). Wait for the owner's go-ahead for Stage B, in which the owner runs the static-field and RONI downloads with his own credentials using commands the AI prepares; prepare nothing that touches data before then. Owner decisions O1--O6 are due before Stage D. Keep every D2 paused |
+| Immediate objective | H01 Stage B (authorized 2026-10-05). The owner downloads the ERA5 static fields, the MERRA-2 constants, and the RONI table with their own accounts; request records are already written. The AI then hashes and verifies the files, confirms their *to verify* details, freezes the ledger with `runner.py --stage-b`, and records the Stage B gate, then stops for the owner's Stage C go-ahead. Never use a credential. Keep every D2 paused |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -171,7 +171,7 @@ GF4-A nor H01 design acceptance changes that state.
 - Do not commit secrets, credentials, downloaded source data, or generated
   artifacts. Use environment variables for credentials.
 
-## Do next — wait for the owner's Stage B go-ahead (Stage A complete 2026-10-05)
+## Do next — finish H01 Stage B (authorized 2026-10-05), then stop at its gate
 
 The next scientific action is **not** a model or a data download. GF1/GF2
 governance is already accepted, and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)

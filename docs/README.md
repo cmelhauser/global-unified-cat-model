@@ -15,8 +15,8 @@ D2--D7 work is authorized beyond H01 Stage A. The owner accepted the exact
 execution manifest on 2026-10-04 after two independent-review rounds, which
 lifts the hold for Stage A only: code on synthetic fixtures, a new
 environment lock, and the configuration digest. Stage A was completed on
-2026-10-05, and its gate record ends the manifest. Stage B waits for the
-owner's go-ahead.
+2026-10-05, and its gate record ends the manifest. Stage B (the owner's static-field
+and RONI downloads, then the ledger freeze) was authorized the same day.
 
 Five documentation-only H01 companion records now supply access, lineage,
 design-lock, basin-option, and pre-registration-option evidence for that

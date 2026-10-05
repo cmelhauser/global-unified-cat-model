@@ -2,11 +2,16 @@
 
 Status: **owner-accepted 2026-10-04** (section 5) after independent review.
 **Stage A is complete:** its gate was recorded and reviewer-accepted on
-2026-10-05 (end of this document). The hard pre-execution hold stays in force
-for Stages B--D. No provider data access, retrieval, or analysis is authorized
-until the owner gives the go-ahead for Stage B
+2026-10-05, and revised as A.1 the same day (end of this document). **Stage B
+is authorized** (owner go-ahead 2026-10-05): the owner downloads the
+static fields and the RONI table, and the AI verifies them and freezes the
+ledger. The hard pre-execution hold stays in force for Stages C and D
 Date: 2026-08-10
-Last revised: 2026-10-05 — **Stage A gate recorded and reviewer-accepted**
+Last revised: 2026-10-05 — Stage B go-ahead recorded; Stage A gate revision
+A.1 (the RONI HTML reader) recorded and reviewer-accepted, binding code
+`1fb0163`; request records written to the retention location before
+submission. Earlier the same day: **Stage A gate recorded and
+reviewer-accepted**
 (end of document). It binds code revision `61e0b7f`, lock `65d50807…1d05`,
 and configuration digest `606a9c0d…dfef`, and lists owner decisions O1--O6
 for before Stage D. 2026-10-04 — **owner accepted the exact manifest (section
@@ -1387,3 +1392,46 @@ recorded. This authorizes R5 Stage B only, and only these actions:
   ledger file and records the Stage B gate.
 
 Stages C and D stay held, and an AI never uses a credential.
+
+### Stage A gate revision A.1 (2026-10-05)
+
+**Why the code changed.** While preparing Stage B, the CPC RONI page turned
+out to link no text file: the RONI data is published only as an HTML table,
+and the span class on each value carries CPC's own episode classification.
+Reading it needed bound code to change, which under this gate is a new Stage A
+gate, not an execution-time adjustment. Revision A.1 added:
+- `readers.read_roni_html`, which rewrites the table as the whitespace table
+  that `read_roni_table` already validates;
+- `readers.read_roni_html_classes`, CPC's labels, used only for the Stage B
+  check and never feeding a result;
+- a `read_roni` dispatcher that the runner now uses.
+
+**Review.** An adversarial review used three lenses (HTML parsing, manifest
+fidelity, and test adequacy) and two skeptics per finding:
+- 10 findings were raised; the confirmed ones were fixed, with tests.
+- The parser now closes cells whose optional end tags are omitted, rejects
+  multi-column or multi-token cells, and handles character references and
+  repeated or trailing header rows.
+- One finding was refuted for the real page but hardened anyway: void
+  elements such as `<br>` inside a tooltip no longer swallow the rest of the
+  cell.
+
+**Format check.** The reader was checked on a copy of the public page fetched
+2026-10-05 for format design only. It is not the H01 asset, which the owner
+downloads. On that copy, `H01-T-RONI-PHASE-v1` reproduced CPC's published
+classes for all 920 seasons, 1950--2026:
+- 74 values lie exactly on ±0.5, and CPC classifies them with `≥`;
+- a strict `>` rule would disagree on 90 seasons.
+
+This settles the `≥` *to verify* item, pending the same check on the owner's
+downloaded asset.
+
+| Binding | A.1 value (supersedes the Stage A row) |
+|---|---|
+| Code revision | `1fb01636db378de7170e0037dd3dbc4bb38a93e8`; H01 `source_sha256` map SHA-256 `27b45d3a4c34851e1e862b3eebdf0a28c8981664b02512120504c5d1dc92ee37` |
+| Configuration digest | Unchanged: `606a9c0d1fbd749044f4dff452873f77dfed3bca2da47d74fba525b7391dfdef` |
+| Environment lock, vertex table, seed tables | Unchanged |
+| Tests and coverage | 1 474 tests pass. 100% statement and branch coverage, 3 636 statements and 1 022 branches (AWS 36/6). CI passed on Python 3.10--3.12 at the bound revision (run `37316834925`) |
+
+**Reviewer disposition (`theonlymuffinbot`, 2026-10-05): `accept`
+revision A.1.** Stage B continues on this revision.

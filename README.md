@@ -61,8 +61,9 @@ permits only Christopher Melhauser's personal Earthdata account/terms review.
 **On 2026-10-04 the owner accepted the exact H01 execution manifest; the hold
 is lifted for Stage A only** (code tested on synthetic data, a new environment
 lock, and the configuration digest). **Stage A was completed and its gate
-recorded on 2026-10-05**; Stage B waits for the owner's go-ahead. No data
-retrieval, cache, analysis,
+recorded on 2026-10-05**, and Stage B was authorized the same day. The owner
+downloads the static fields and the RONI table; Stages C and D stay held. No
+other data retrieval, cache, analysis,
 scientific result, GF5 handoff, or peril-local D2--D7 work is authorized. The
 owner-only items are complete (see below), all recorded in the
 [H01 execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) without a data

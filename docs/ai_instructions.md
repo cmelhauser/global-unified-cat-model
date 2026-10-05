@@ -70,9 +70,10 @@ AI systems as holding scientific authority, copyright, or legal rights.
    owner accepted the exact `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, which lifts
    the hold for H01 Stage A only: analysis code tested on synthetic fixtures,
    a new environment lock with NetCDF/GRIB readers, and the configuration
-   digest. Stage A was completed and its gate recorded on 2026-10-05. Stop
-   there: Stages B--D each need the owner's go-ahead and a recorded gate, and
-   an AI never uses a credential. The companion audit/lock
+   digest. Stage A was completed on 2026-10-05 (revision A.1 the same day),
+   and Stage B was authorized that day. Finish Stage B and stop at its gate:
+   Stages C and D each need the owner's go-ahead and a recorded gate, and an
+   AI never uses a credential. The companion audit/lock
    records do not accept provider terms, credentials, assets, retention, or
    execution; the owner-review ledger records choices but does not authorize
    execution. A peril science stage,

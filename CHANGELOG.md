@@ -22,6 +22,12 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   table, and peak memory (about 166 MiB traced, under 0.51 GiB resident, on
   production grids). It lists owner decisions O1--O6 for before Stage D. No
   provider data was touched.
+- **H01 Stage B authorized (2026-10-05).** Request records were written to
+  the retention location before submission.
+- Stage A gate revision A.1: a reader for CPC's RONI HTML table, after
+  adversarial review. On a format copy, `H01-T-RONI-PHASE-v1` matches CPC's
+  published episode classes for all 920 seasons, which settles the `≥`
+  threshold. It binds code `1fb0163`; the configuration digest is unchanged.
 
 - H01 Stage A environment (2026-10-04, authorized by the manifest acceptance).
   A new macOS ARM64 explicit lock, SHA-256 `65d50807…1d05`, 128 packages. It
