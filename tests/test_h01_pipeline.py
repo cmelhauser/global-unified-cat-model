@@ -204,6 +204,13 @@ class World:
         # three crosswalk variants give distinct series; drawn apart from ``rng``.
         self.edge_noise = np.random.default_rng(seed + 1).normal(scale=0.5, size=len(MONTHS))
         self.edge_ice = np.zeros(shape, dtype=bool)
+        # 850 hPa winds of their own per path, component, basin, and month (drawn apart
+        # from ``rng``); the 200 hPa winds add the planted shear to them (H01-T-SHEAR-v1).
+        lower = np.random.default_rng(seed + 2)
+        self.lower = {
+            path: (lower.normal(2.0, 1.0, size=shape), lower.normal(-1.0, 1.0, size=shape))
+            for path in pipeline.WIND_PATHS
+        }
 
     @staticmethod
     def select(
@@ -307,18 +314,19 @@ class World:
     def winds(self, path: str) -> list[WindMonth]:
         lats, lons = GRIDS[path]
         labels = _labels(lats, lons)
-        calm = np.zeros(labels.shape)
         months = []
         du = np.where(self.source_flip, -self.du, self.du) if path == MERRA2 else self.du
+        u_lower, v_lower = self.lower[path]
         # Each path has its own seasonal cycle, so a transform fitted on the other
         # path's series (manifest section 2: the paths are never combined) shows.
         u_cycle, v_cycle = ((3.0, 0.0), (5.0, 2.0))[path == MERRA2]
         for i, (year, number) in enumerate(MONTHS):
             phase = 2.0 * np.pi * (number - 1) / 12.0
-            u200 = 10.0 + u_cycle * np.cos(phase) + du[labels, i]
+            u850, v850 = u_lower[labels, i], v_lower[labels, i]
+            u200 = u850 + (10.0 + u_cycle * np.cos(phase) + du[labels, i])
             u200[self.wind_gap[path][labels, i]] = np.nan
-            v200 = 1.0 + v_cycle * np.sin(phase) + self.dv[labels, i]
-            months.append(WindMonth((year, number), lats, lons, u200, calm, v200, calm))
+            v200 = v850 + (1.0 + v_cycle * np.sin(phase) + self.dv[labels, i])
+            months.append(WindMonth((year, number), lats, lons, u200, u850, v200, v850))
         return months
 
     def inputs(self, **changes: Any) -> dict[str, Any]:
@@ -966,6 +974,7 @@ def test_the_wgs84_area_sensitivity_reestimates_the_primary_family(
     primaries = {(r.basin_id, r.season, r.fold_id, r.variable): r for r in main.primary_results}
     area = [r for r in main.results if r.area_model == WGS84]
     assert len(area) == N_AREA_RESULTS == len(primaries)
+    months = _support_months(main)
     changed = 0
     for r in area:
         primary = primaries[(r.basin_id, r.season, r.fold_id, r.variable)]
@@ -977,9 +986,10 @@ def test_the_wgs84_area_sensitivity_reestimates_the_primary_family(
         )
         assert r.family_id == pipeline.SENSITIVITY_FAMILY_ID
         assert r.by_rejected is None and r.result_class is None
-        assert r.eligible_season_years == primary.eligible_season_years
-        assert r.supported == primary.supported
-        if r.supported:
+        # Its own month support: the ellipsoidal OISST and ERA5 basin-month records.
+        stratum = (r.basin_id, r.season, r.fold_id, r.path, r.crosswalk_variant)
+        assert r.eligible_season_years == _eligible(months, stratum, WGS84)
+        if r.supported and primary.supported:
             assert r.estimate == pytest.approx(primary.estimate, abs=0.01)
             changed += r.estimate != primary.estimate
     assert changed > 0
@@ -991,6 +1001,54 @@ def test_the_wgs84_area_sensitivity_reestimates_the_primary_family(
         assert ellipsoid.dropped_components == sphere.dropped_components
         assert ellipsoid.water_area_m2 == pytest.approx(sphere.water_area_m2, rel=1e-2)
         assert ellipsoid.water_area_m2 != sphere.water_area_m2
+
+
+def _eligible(
+    months: dict[tuple[Any, ...], Any], stratum: Sequence[str], area_model: str
+) -> tuple[int, ...]:
+    """Eligible season-years of ``(basin, season, fold, path, variant)`` (`P2-c`, R4 rule 3).
+
+    Taken from one area model's basin-month records alone.
+    """
+    basin, season, fold, path, variant = stratum
+    return tuple(
+        year
+        for year in calendar_season_years(fold, season)
+        if all(
+            months[(source, basin, variant, area_model, m)].supported
+            for source in (OISST, path)
+            for m in season_months(season, year)
+        )
+    )
+
+
+def test_the_area_sensitivity_takes_eligibility_from_its_own_month_support(
+    main: pipeline.PipelineResult,
+) -> None:
+    # Conventions B: the WGS84 sensitivity has its own month support. An NA basin-month
+    # whose valid fraction is at least 0.90 under spherical weights but below it under
+    # ellipsoidal ones is abstained in the sensitivity only, and its season-year with it.
+    month, season, fold = (2005, 1), "DJF", "T1"
+    target = (ERA5, "NA", BASELINE, WGS84, month)
+    rows = []
+    for row in main.support_months:
+        if (row.path, row.basin_id, row.crosswalk_variant, row.area_model, row.month) == target:
+            coverage = float(np.nextafter(config.COVERAGE_THRESHOLD, 0.0))
+            row = dataclasses.replace(
+                row, coverage=coverage, supported=False, valid_area_m2=coverage * row.water_area_m2
+            )
+        rows.append(row)
+    sphere = _support_months(main)[(ERA5, "NA", BASELINE, SPHERICAL, month)]
+    assert sphere.supported and sphere.coverage >= config.COVERAGE_THRESHOLD
+    _, computed = pipeline._area_sensitivity(rows, 10, 10)
+    edited = {(m.path, m.basin_id, m.crosswalk_variant, m.area_model, m.month): m for m in rows}
+    for key, item in computed.items():
+        assert item.years == _eligible(edited, key[:5], WGS84), key
+    primary = _result(main, "NA", season, fold)
+    for component in config.COMPONENTS:
+        item = computed[("NA", season, fold, ERA5, BASELINE, component, ADJUSTED, pipeline.PEARSON)]
+        assert 2005 in primary.eligible_season_years and 2005 not in item.years
+        assert item.association.supported and math.isfinite(item.association.estimate)
 
 
 def test_transforms_are_fold_specific_and_fitted_on_development_only(
@@ -1124,6 +1182,7 @@ REDERIVED = [
     ("WNP", "JJA", "T2", ERA5, BASELINE, U_COMPONENT, ADJUSTED, "pearson", SPHERICAL),
     ("WNP", "JJA", "T2", ERA5, BASELINE, U_COMPONENT, ADJUSTED, "spearman", SPHERICAL),
     ("WNP", "SON", "T1", ERA5, BASELINE, V_COMPONENT, ADJUSTED, "pearson", SPHERICAL),
+    ("NA", "SON", "T2", ERA5, BASELINE, U_COMPONENT, ADJUSTED, "pearson", SPHERICAL),
     ("SA", "DJF", "T1", MERRA2, CENTROID, "shear-magnitude", "detrended", "spearman", SPHERICAL),
     ("NA", "JJA", "T2", ERA5, CONTAINMENT, V_COMPONENT, "raw", "pearson", SPHERICAL),
     ("NI", "JJA", "T1", MERRA2, CONTAINMENT, U_COMPONENT, ADJUSTED, "pearson", SPHERICAL),
@@ -1168,6 +1227,16 @@ def test_results_rederive_from_the_support_and_transform_records(
     assert result.lag1_pairs == pipeline.lag1_pairs(years)
     assert result.lag1_autocorrelation_sst == pipeline.lag1_autocorrelation(x, years)
     assert result.lag1_autocorrelation_wind == pipeline.lag1_autocorrelation(y, years)
+
+
+def test_rederived_p_values_pin_the_permutation_seeds_of_both_folds(
+    main: pipeline.PipelineResult,
+) -> None:
+    # A planted stratum's p-value sits at the 1 / 1001 floor, which every seed gives, so
+    # only a result off the floor shows its seed: REDERIVED holds one in each outer fold.
+    floor = 1.0 / (1 + FAST["permutation_replicates"])
+    off_floor = {key[2] for key in REDERIVED if _result(main, *key).pvalue > floor}
+    assert off_floor == set(pipeline.FOLD_IDS)
 
 
 def test_compute_results_uses_each_results_own_series_and_support() -> None:
@@ -1492,6 +1561,33 @@ def test_estimate_association_uses_fresh_stratum_generators() -> None:
     assert (first.lower, first.upper, first.pvalue) == (boot.lower, boot.upper, perm.pvalue)
 
 
+def test_each_strata_permutation_null_uses_its_own_seed() -> None:
+    # R1 and section 4: the permutation seed stratum is basin x season x outer fold. The
+    # blocks are weakly associated, so p stays off its 1 / (1 + replicates) floor (which
+    # every seed gives) and shows each component of the stratum, the fold and season of
+    # T2 strata included.
+    rng = np.random.default_rng(5)
+    x = rng.normal(size=(14, 3))
+    y = 0.1 * x + rng.normal(size=(14, 3))
+    replicates = 1000
+    strata = [
+        ("NA", "SON", "T1"),
+        ("NA", "SON", "T2"),
+        ("WNP", "SON", "T2"),
+        ("NA", "JJA", "T2"),
+        ("NA", "DJF", "T2"),
+    ]
+    pvalues = []
+    for stratum in strata:
+        result = pipeline.estimate_association(x, y, *stratum, pearson, 10, replicates)
+        own = permutation_pvalue(
+            x, y, stratum_generator("block-permutation", *stratum), replicates=replicates
+        )
+        assert result.pvalue == own.pvalue > 1.0 / (1 + replicates), stratum
+        pvalues.append(result.pvalue)
+    assert len(set(pvalues)) == len(strata)
+
+
 def test_estimate_association_below_the_floors_keeps_only_the_estimate() -> None:
     x, y = _blocks(11)
     association = pipeline.estimate_association(x, y, "NA", "DJF", "T1", pearson, 50, 50)
@@ -1692,6 +1788,30 @@ def test_every_scored_season_year_needs_a_roni_phase(world: World) -> None:
         pipeline.run_pipeline(**world.inputs(roni=roni_table(skip_year=2005)))
 
 
+def _refused_days() -> Iterator[OisstDay]:
+    raise AssertionError("no field may be read before the pre-flight checks pass")
+
+
+@pytest.mark.parametrize(
+    "missing", [(1997, "JJA"), (2005, "DJF"), (2016, "SON"), (2024, "MAM")], ids=str
+)
+def test_preflight_needs_a_roni_phase_for_every_scored_season_year(
+    world: World, missing: tuple[int, str]
+) -> None:
+    # R2(b): the pre-flight checks find a scored season-year without a phase before any
+    # field is read, whichever fold and season it scores in.
+    full = roni_table()
+    assert pipeline.preflight(LEDGER, full, 10, 10) == classify_episodes(full)
+    gapped = {key: value for key, value in full.items() if key != missing}
+    unscored = {key: value for key, value in full.items() if key != (missing[0], "JFM")}
+    assert pipeline.preflight(LEDGER, unscored, 10, 10) == classify_episodes(unscored)
+    message = f"no RONI phase for season-year {missing[0]} {missing[1]}"
+    with pytest.raises(ValueError, match=message):
+        pipeline.preflight(LEDGER, gapped, 10, 10)
+    with pytest.raises(ValueError, match=message):
+        pipeline.run_pipeline(**world.inputs(roni=gapped, oisst_days=_refused_days))
+
+
 @pytest.mark.parametrize(
     "changes",
     [
@@ -1770,6 +1890,66 @@ def test_month_support_gives_the_runs_rows_for_that_month(
     expected = [m for m in main.support_months if m.month == month]
     assert len(rows) == 3 * N_BASINS * len(pipeline.WEIGHT_SETS)
     assert [pipeline.plain_record(r) for r in rows] == [pipeline.plain_record(m) for m in expected]
+
+
+def test_each_shear_component_takes_its_own_850_hpa_level(
+    main_inputs: dict[str, Any], main_static: pipeline.StaticSupport
+) -> None:
+    # H01-T-SHEAR-v1: dU = U200 - U850 and dV = V200 - V850 per native cell-month, with
+    # the magnitude from both; a cell-month is invalid if either level of either component
+    # is missing or fill, and an invalid cell stays in the coverage denominator (rule 6).
+    # The world's 850 hPa winds differ by path, component, basin, and month; here two
+    # MERRA-2 NA cells also carry the below-ground fill (NaN) at 850 hPa only.
+    month = (1990, 7)
+    index = MONTHS.index(month)
+    era5 = main_inputs["era5_winds"][index]
+    merra2 = main_inputs["merra2_winds"][index]
+    inside = main_static.weights[MERRA2][("NA", CONTAINMENT, SPHERICAL)]  # in every variant
+    first, last = ((int(inside.rows[k]), int(inside.cols[k])) for k in (0, -1))
+    u850, v850 = merra2.u850.copy(), merra2.v850.copy()
+    u850[first] = np.nan
+    v850[last] = np.nan
+    merra2 = dataclasses.replace(merra2, u850=u850, v850=v850)
+    assert np.isfinite(merra2.u200[first]) and np.isfinite(merra2.v200[last])  # 850 hPa only
+    records = {ERA5: era5, MERRA2: merra2}
+    for record in records.values():
+        assert not np.array_equal(record.u850, record.v850)
+    assert not np.array_equal(era5.u850, main_inputs["era5_winds"][index + 1].u850)
+    rows = pipeline.month_support(
+        main_static, month, _days_of(main_inputs["oisst_days"], month), era5, merra2
+    )
+    gaps = 0
+    for row in rows:
+        if row.path == OISST:
+            continue
+        record = records[row.path]
+        weights = main_static.weights[row.path][
+            (row.basin_id, row.crosswalk_variant, row.area_model)
+        ]
+        cells = (weights.rows, weights.cols)
+        du = (record.u200 - record.u850)[cells]
+        dv = (record.v200 - record.v850)[cells]
+        valid = np.isfinite(du) & np.isfinite(dv)
+        w = weights.weights_m2
+        expected = {
+            U_COMPONENT: du,
+            V_COMPONENT: dv,
+            pipeline.MAGNITUDE_VARIABLE: np.sqrt(du**2 + dv**2),
+        }
+        for variable, mean in row.means:
+            if not valid.any():
+                assert math.isnan(mean)
+                continue
+            value = np.sum(w[valid] * expected[variable][valid]) / np.sum(w[valid])
+            assert mean == pytest.approx(value, rel=1e-12, abs=1e-12), (row.path, variable)
+        assert row.coverage == pytest.approx(np.sum(w[valid]) / np.sum(w), rel=1e-12)
+        assert row.n_valid_cells == int(valid.sum()) and row.n_static_cells == w.size
+        if row.basin_id == "NA":  # NA's only invalid cells are the two 850 hPa gaps
+            invalid = set(zip(weights.rows[~valid].tolist(), weights.cols[~valid].tolist()))
+            assert invalid == ({first, last} if row.path == MERRA2 else set())
+            assert (row.coverage < 1.0) == (row.path == MERRA2)
+            gaps += row.path == MERRA2
+    assert gaps == len(pipeline.WEIGHT_SETS)
 
 
 def test_month_support_stops_on_an_incomplete_or_mislabelled_month(

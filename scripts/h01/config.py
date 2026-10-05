@@ -224,6 +224,9 @@ ERA5_WATER_LAND_SEA_MASK_BELOW = 0.5
 MERRA2_WATER_FROCEAN_AT_LEAST = 0.5
 ELEVATION_GUARD_M = 1000.0
 INLAND_COMPONENT_MIN_AREA_KM2 = 100_000.0
+# MERRA-2 marks below-ground points with fill 1e15; any fill makes a cell-month
+# invalid (H01-T-SHEAR-v1 and the section 3 source-support rows).
+MERRA2_BELOW_GROUND_FILL = 1.0e15
 
 # Coverage, support, and stability (P2, P3, P7).
 COVERAGE_THRESHOLD = 0.90
@@ -336,6 +339,7 @@ def as_dict() -> dict[str, object]:
             "merra2_water_frocean_at_least": MERRA2_WATER_FROCEAN_AT_LEAST,
             "elevation_guard_m": ELEVATION_GUARD_M,
             "inland_component_min_area_km2": INLAND_COMPONENT_MIN_AREA_KM2,
+            "merra2_below_ground_fill": MERRA2_BELOW_GROUND_FILL,
             "coverage_threshold": COVERAGE_THRESHOLD,
         },
         "stability": {

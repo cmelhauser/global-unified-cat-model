@@ -33,6 +33,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from scripts.h01 import config
+from scripts.h01.regime import CPC_SEASONS
 
 Month = tuple[int, int]
 FloatArray = NDArray[np.float64]
@@ -42,29 +43,15 @@ _T = TypeVar("_T")
 # u850/v850 the lower one; the levels themselves come only from config.
 _UPPER_HPA, _LOWER_HPA = sorted(config.PRESSURE_LEVELS_HPA)
 
-# CPC overlapping three-month seasons, in table column order.
-RONI_SEASONS: tuple[str, ...] = (
-    "DJF",
-    "JFM",
-    "FMA",
-    "MAM",
-    "AMJ",
-    "MJJ",
-    "JJA",
-    "JAS",
-    "ASO",
-    "SON",
-    "OND",
-    "NDJ",
-)
+# CPC overlapping three-month seasons, in table column order: the one tuple the
+# R2(b) phase rule orders seasons by, so a parsed key always names a known season.
+RONI_SEASONS: tuple[str, ...] = CPC_SEASONS
 RONI_MISSING_VALUES: tuple[float, ...] = (-99.9, -99.99)
 # Non-numeric cells read as missing (compared case-insensitively). Any other
 # token that is not a plain decimal number raises; it is never skipped.
 RONI_PLACEHOLDERS: frozenset[str] = frozenset({"-", "--", "---", "NA", "N/A", "NAN", "M"})
 _RONI_NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)")
 _RONI_YEAR = re.compile(r"[0-9]+")
-# MERRA-2 marks below-ground points with fill 1e15 (manifest, H01-T-SHEAR-v1).
-MERRA2_FILL_VALUE = 1.0e15
 ERA5_WIND_SHORT_NAMES: tuple[str, ...] = ("u", "v")
 ERA5_INVARIANT_SHORT_NAMES: tuple[str, ...] = ("lsm", "z")
 # MARS labels of the manifest's ERA5 product: class ``ea`` (ERA5) and stream
@@ -233,9 +220,14 @@ def read_oisst_day(path: str | os.PathLike[str]) -> OisstDay:
 
 
 def _merra2_values(data: Any) -> FloatArray:
-    """Return MERRA-2 values with masked points and any 1e15 fill set to NaN."""
+    """Return MERRA-2 values with masked points and the below-ground fill set to NaN.
+
+    The fill (``config.MERRA2_BELOW_GROUND_FILL``, 1e15; H01-T-SHEAR-v1) is
+    matched even where a file declares no fill attribute.
+    """
     values = _to_float64(data)
-    values[np.isclose(values, MERRA2_FILL_VALUE, rtol=1e-6, atol=0.0)] = np.nan
+    fill = config.MERRA2_BELOW_GROUND_FILL
+    values[np.isclose(values, fill, rtol=1e-6, atol=0.0)] = np.nan
     return _frozen(values)
 
 

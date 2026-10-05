@@ -424,21 +424,69 @@ def _lies_within(target: Path, root: os.stat_result, *, include_self: bool) -> b
     return False
 
 
+def is_inside(path: str | os.PathLike[str], directory: str | os.PathLike[str]) -> bool:
+    """Return whether ``path`` is, or lies inside, ``directory``, by file identity.
+
+    Both are resolved, then compared as :func:`assert_outside_repository`
+    compares them, so a case-variant or other alias of ``directory`` also
+    counts. A ``directory`` that does not exist holds nothing, so the answer
+    is ``False``; one that cannot be examined raises ``ValueError``.
+    """
+    root = _resolve(directory, "directory")
+    try:
+        root_stat = root.stat()
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    except OSError as exc:
+        raise ValueError(f"cannot examine {root}: {exc}") from exc
+    return _lies_within(_resolve(path, "path"), root_stat, include_self=True)
+
+
+def _git_working_tree(target: Path) -> Path | None:
+    """Return the nearest existing ancestor of ``target`` (or ``target``) holding ``.git``.
+
+    A Git working tree has a ``.git`` entry at its top: a directory in the
+    main working tree, a file in a linked worktree. Missing components are
+    skipped; an ancestor that cannot be examined raises ``ValueError``.
+    """
+    for candidate in (target, *target.parents):
+        try:
+            os.lstat(candidate / ".git")
+        except (FileNotFoundError, NotADirectoryError):
+            continue
+        except OSError as exc:
+            raise ValueError(f"cannot examine {candidate}: {exc}") from exc
+        return candidate
+    return None
+
+
 def assert_outside_repository(
     path: str | os.PathLike[str], repo_root: str | os.PathLike[str]
 ) -> None:
-    """Raise ``ValueError`` if ``path`` is, or lies inside, ``repo_root``.
+    """Raise ``ValueError`` if ``path`` is, or lies inside, ``repo_root`` or any Git working tree.
 
-    Raw assets and records never enter Git (section 4). Both paths are
-    resolved (symlinks followed), then every existing ancestor of ``path`` is
-    compared with the repository root by file identity, so a case-variant or
-    other alias of the root on the same volume is also caught.
+    Raw assets and records never enter Git (section 4), and a
+    ``retention_path`` is "Never a repository path". Both paths are resolved
+    (symlinks followed), then every existing ancestor of ``path`` is compared
+    with the repository root by file identity, so a case-variant or other
+    alias of the root on the same volume is also caught. ``repo_root`` is the
+    checkout that runs the code, which may be a linked worktree (Stage D runs
+    the frozen code at its bound revision); so every existing ancestor of
+    ``path`` that holds a ``.git`` entry, the top of a Git working tree, is
+    refused too. That covers the main working tree of a linked worktree and
+    any other repository.
     """
     root, root_stat = _existing_directory(repo_root, "repository root")
     target = _resolve(path, "path")
     if _lies_within(target, root_stat, include_self=True):
         raise ValueError(
             f"{target} is inside the repository {root}; raw assets and records never enter Git"
+        )
+    tree = _git_working_tree(target)
+    if tree is not None:
+        raise ValueError(
+            f"{target} is inside the Git working tree {tree}; raw assets and records never "
+            "enter Git"
         )
 
 

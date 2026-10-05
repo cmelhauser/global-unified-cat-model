@@ -628,6 +628,124 @@ def test_unexaminable_ancestor_is_a_value_error(
         records.assert_outside_repository(tmp_path / "locked" / "record.json", repo)
 
 
+def _linked_worktree(main: Path) -> Path:
+    """A main working tree at ``main`` with a linked worktree inside it; return the worktree.
+
+    The layout this project runs code from: ``<repo>/.claude/worktrees/<name>``,
+    whose ``.git`` is a file naming its gitdir under the main ``.git``.
+    """
+    gitdir = main / ".git" / "worktrees" / "wt"
+    gitdir.mkdir(parents=True)
+    (main / "docs").mkdir()
+    worktree = main / ".claude" / "worktrees" / "wt"
+    (worktree / "docs").mkdir(parents=True)
+    (worktree / ".git").write_text(f"gitdir: {gitdir}\n")
+    return worktree
+
+
+def test_main_working_tree_of_a_linked_worktree_is_refused(tmp_path: Path) -> None:
+    # Final review round 2: code run from a linked worktree (Stage D runs the
+    # frozen code at its bound revision) has that worktree as ``repo_root``;
+    # the main working tree is a repository path all the same.
+    main = tmp_path / "main"
+    worktree = _linked_worktree(main)
+    for inside in (
+        main,
+        main / "docs",
+        main / "docs" / "x",
+        main / "new" / "deeper" / "record.json",
+        main / ".git" / "x",
+        worktree / ".." / ".." / ".." / "docs" / "x",
+    ):
+        with pytest.raises(ValueError, match=r"is inside the Git working tree .*main;"):
+            records.assert_outside_repository(inside, worktree)
+    with pytest.raises(ValueError, match="is inside the repository"):
+        records.assert_outside_repository(worktree / "docs" / "x", worktree)
+    retention = tmp_path / "retention"
+    retention.mkdir()
+    records.assert_outside_repository(retention / "records", worktree)
+    records.assert_outside_repository(tmp_path, worktree)
+
+
+def test_any_other_git_working_tree_is_refused(tmp_path: Path, repo: Path) -> None:
+    other = tmp_path / "other-checkout"
+    (other / "data").mkdir(parents=True)
+    (other / ".git").write_text("gitdir: /elsewhere/.git/worktrees/other\n")
+    with pytest.raises(ValueError, match="is inside the Git working tree"):
+        records.assert_outside_repository(other / "data" / "record.json", repo)
+    link = tmp_path / "looks-outside-git"
+    link.symlink_to(other / "data", target_is_directory=True)
+    with pytest.raises(ValueError, match="is inside the Git working tree"):
+        records.assert_outside_repository(link / "record.json", repo)
+    retention = tmp_path / "retention"
+    retention.mkdir()
+    with pytest.raises(ValueError, match="is inside the Git working tree"):
+        records.write_record(
+            _retained(retention),
+            other / "data",
+            repo,
+            approved_root=tmp_path,
+        )
+    assert list((other / "data").iterdir()) == []
+
+
+def test_unexaminable_git_entry_is_a_value_error(
+    tmp_path: Path, repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real_lstat = os.lstat
+
+    def guarded(path: str | os.PathLike[str], *args: object, **kwargs: object) -> os.stat_result:
+        if Path(path).parent.name == "locked" and Path(path).name == ".git":
+            raise PermissionError(13, "synthetic permission failure", os.fspath(path))
+        return real_lstat(path, *args, **kwargs)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(os, "lstat", guarded)
+    with pytest.raises(ValueError, match=r"cannot examine .*locked"):
+        records.assert_outside_repository(tmp_path / "locked" / "record.json", repo)
+
+
+# --- file-identity containment --------------------------------------------------------
+
+
+def test_is_inside_compares_by_file_identity(tmp_path: Path, retention: Path) -> None:
+    held = retention / "records"
+    assert records.is_inside(held, retention)
+    assert records.is_inside(str(held / "new" / "record.json"), str(held))
+    assert records.is_inside(held, held)
+    assert not records.is_inside(retention, held)
+    assert not records.is_inside(tmp_path / "retention-sibling", retention)
+    # A missing directory holds nothing; a file holds only itself.
+    assert not records.is_inside(held, tmp_path / "missing")
+    assert not records.is_inside(held, tmp_path / "missing" / "deeper")
+    note = retention / "note.txt"
+    note.write_text("x")
+    assert records.is_inside(note, note)
+    assert not records.is_inside(held, note)
+    assert not records.is_inside(held, note / "below")
+    # An alias of the directory (here a symlink) is the directory.
+    alias = tmp_path / "alias"
+    alias.symlink_to(retention, target_is_directory=True)
+    assert records.is_inside(held / "record.json", alias)
+    variant = tmp_path / "RETENTION"
+    # Case-insensitive volume (the approved one): the variant is the directory.
+    assert records.is_inside(held, variant) == variant.exists()
+
+
+def test_is_inside_an_unexaminable_directory_is_a_value_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real_stat = Path.stat
+
+    def guarded(self: Path, *args: object, **kwargs: object) -> os.stat_result:
+        if self.name == "locked":
+            raise PermissionError(13, "synthetic permission failure", str(self))
+        return real_stat(self, *args, **kwargs)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(Path, "stat", guarded)
+    with pytest.raises(ValueError, match=r"cannot examine .*locked"):
+        records.is_inside(tmp_path / "x", tmp_path / "locked")
+
+
 # --- approved retention location ------------------------------------------------------
 
 

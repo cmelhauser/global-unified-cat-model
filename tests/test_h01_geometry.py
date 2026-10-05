@@ -649,6 +649,33 @@ def test_lake_component_is_dropped_and_listed() -> None:
         assert set(_cells(ellipsoidal)) == set(_cells(weights))
 
 
+@pytest.mark.parametrize("between", [0.25, 0.5, 0.75])
+def test_rule_3_thresholds_spherical_areas_under_both_area_models(
+    monkeypatch: pytest.MonkeyPatch, between: float
+) -> None:
+    # Conventions B and rule 7: the WGS84 sensitivity runs on the spherical baseline's
+    # water set, so a component whose spherical and ellipsoidal areas lie on opposite
+    # sides of the rule 3 threshold is kept (or dropped) under both area models alike.
+    grid = _offset_grid()
+    lake = [(-17.5, 80.5), (-17.5, 81.5)]
+    water = _lake_mask(grid, lake)
+    spherical = sum(_rect_m2(lon - 0.5, lat - 0.5, lon + 0.5, lat + 0.5) for lat, lon in lake)
+    ellipsoidal = sum(
+        _wgs84_rect_m2(lon - 0.5, lat - 0.5, lon + 0.5, lat + 0.5) for lat, lon in lake
+    )
+    assert ellipsoidal < spherical  # this lake lies where the ellipsoid's cells are smaller
+    threshold_m2 = ellipsoidal + between * (spherical - ellipsoidal)
+    monkeypatch.setattr(config, "INLAND_COMPONENT_MIN_AREA_KM2", threshold_m2 / 1e6)
+    lake_cells = {_index(grid, lat, lon) for lat, lon in lake}
+    for variant in config.CROSSWALK_VARIANTS:
+        sphere = basin_weights(grid, "SI", water, variant)
+        ellipsoid = basin_weights(grid, "SI", water, variant, area_model=WGS84)
+        assert sphere.dropped_components == ellipsoid.dropped_components == ()
+        np.testing.assert_array_equal(sphere.rows, ellipsoid.rows)
+        np.testing.assert_array_equal(sphere.cols, ellipsoid.cols)
+        assert lake_cells <= set(_cells(sphere)) and lake_cells <= set(_cells(ellipsoid))
+
+
 @pytest.mark.parametrize("grid", [_integer_grid(), _offset_grid()], ids=["descending", "ascending"])
 @pytest.mark.parametrize(("dlat", "dlon"), [(1, 1), (1, -1), (-1, 1), (-1, -1)])
 def test_water_joined_only_at_a_corner_is_kept(grid: RegularGrid, dlat: int, dlon: int) -> None:

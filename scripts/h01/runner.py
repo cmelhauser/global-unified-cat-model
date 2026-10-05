@@ -44,8 +44,18 @@ A Stage D run (:func:`run_stage_d`) follows the design-lock operator order
 4. The analysis (:func:`~scripts.h01.pipeline.analyze`), its results file, and
    a run record with the SHA-256 and size of every output, written once.
 
-Every directory lies outside the repository and under the approved retention
+Every directory lies outside the repository, and outside any Git working tree
+(the code may run from a linked worktree), and under the approved retention
 location, and nothing is overwritten that a record describes.
+
+A run's identity (:func:`run_identity`) names its outputs, heads every
+``work/`` and output file, and is the body of its run record. It binds the
+code (the SHA-256 of every source file the run executes), the environment (the
+SHA-256 of the repository's environment lock and the versions of the
+libraries the run calls), the configuration digest, the ledger, the input
+records and the SHA-256 of their files, and the replicate counts. A run
+interrupted under one code or environment therefore never resumes under
+another: its ``work/`` months belong to another run, which is a stop.
 """
 
 from __future__ import annotations
@@ -57,6 +67,7 @@ import itertools
 import json
 import math
 import os
+import platform
 import re
 import tempfile
 from collections.abc import Callable, Iterable, Mapping, Sequence
@@ -64,6 +75,12 @@ from dataclasses import dataclass, fields, replace
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, TypeVar
+
+import eccodes
+import netCDF4
+import numpy as np
+import scipy
+import shapely
 
 from scripts._logging import get_logger
 from scripts.h01 import config, ledger, pipeline, records
@@ -83,6 +100,15 @@ from scripts.h01.temporal import Month
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RUN_FORMAT = "H01-STAGE-D-RUN-v1"
+# The code a run executes, as globs under the repository holding this file: every
+# module of this package and the shared modules it imports.
+SOURCE_GLOBS = (
+    "scripts/__init__.py",
+    "scripts/_config.py",
+    "scripts/_logging.py",
+    "scripts/h01/*.py",
+)
+ENVIRONMENT_LOCK = Path("environment/osx-arm64-explicit.lock")  # the R5 Stage A lock
 
 # Section 1 asset rules. A file without exactly the final OISST name is
 # rejected, and so is a MERRA-2 granule outside its month's production stream:
@@ -249,6 +275,19 @@ class VerifiedInputs:
             "roni": [self.roni.record_id],
         }
 
+    def asset_sha256(self) -> str:
+        """SHA-256 of the inputs' recorded file SHA-256s, by plan field in stream order."""
+        return records.payload_sha256(
+            {
+                "oisst": [rec.asset_sha256 for _, rec in self.oisst],
+                "era5_winds": [rec.asset_sha256 for rec in self.era5_winds],
+                "era5_invariants": [self.era5_invariants.asset_sha256],
+                "merra2_winds": [rec.asset_sha256 for _, rec in self.merra2_winds],
+                "merra2_constants": [self.merra2_constants.asset_sha256],
+                "roni": [self.roni.asset_sha256],
+            }
+        )
+
     def sources(self, path: str) -> tuple[AssetRecord, ...]:
         """The input records a path's basin-month records derive from."""
         return {
@@ -288,13 +327,51 @@ def _check_below(path: Path, approved_root: Path, repo_root: Path) -> None:
     records.assert_in_retention_location(path, approved_root, allow_root=False)
 
 
+def _check_not_in_work(work_dir: Path, path: Path, what: str) -> None:
+    """``work_dir`` is deleted at the end of a run, so it must not hold ``path``.
+
+    ``path`` is compared with ``work_dir`` by name and, when ``work_dir``
+    exists, by file identity (:func:`~scripts.h01.records.is_inside`), so a
+    case-variant or other alias of a directory that holds ``path`` is refused
+    too: the approved volume is case-insensitive.
+    """
+    if work_dir == path or work_dir in path.parents or records.is_inside(path, work_dir):
+        raise ValueError(f"work_dir {work_dir} must not hold {what} {path}: it is deleted")
+
+
+def _foreign_work(entries: Iterable[Path]) -> list[str]:
+    """The names among ``entries`` that are not files the runner writes in ``work/``."""
+    return sorted(entry.name for entry in entries if not _WORK_NAME.fullmatch(entry.name))
+
+
+def _check_work_dir(work: Path) -> None:
+    """A ``work_dir`` that already exists holds only files the runner writes there.
+
+    It is deleted at the end of a run, and its cleanup refuses anything else
+    (:func:`_remove_work`); so anything else stops the run before any field is
+    read or any month is written into it.
+    """
+    if not work.exists():
+        return
+    if not work.is_dir():
+        raise ValueError(f"work_dir {work} exists and is not a directory")
+    foreign = _foreign_work(work.iterdir())
+    if foreign:
+        raise ValueError(
+            f"work_dir {work} holds {foreign}, which the runner does not write; "
+            "it is deleted at the end of a run, so it must hold nothing else"
+        )
+
+
 def _resolved(plan: StageDPlan, repo_root: Path) -> StageDPlan:
     """The plan with absolute paths, after checking every location (section 4).
 
-    The records, output, and work directories and the ledger file lie outside
-    the repository and under the approved location; the work directory lies
-    strictly below it and holds neither records nor outputs, since it is
-    deleted.
+    The approved location lies outside the repository. The records, output,
+    and work directories and the ledger file lie outside the repository and
+    under the approved location; the work directory lies strictly below it
+    and holds no records, outputs, or ledger, since it is deleted. The records
+    and output directories differ, since an output and its derived record
+    share a file name.
     """
     plan = replace(
         plan,
@@ -304,13 +381,22 @@ def _resolved(plan: StageDPlan, repo_root: Path) -> StageDPlan:
         output_dir=Path(plan.output_dir).resolve(),
         ledger_path=Path(plan.ledger_path).resolve(),
     )
+    records.assert_outside_repository(plan.approved_root, repo_root)
     for name in ("records_dir", "output_dir"):
         _check_directory(name, getattr(plan, name), plan.approved_root, repo_root)
+    if os.path.samefile(plan.records_dir, plan.output_dir):
+        raise ValueError(
+            f"records_dir and output_dir are both {plan.output_dir}: an output and its "
+            "derived record share a file name, so they need separate directories"
+        )
     for path in (plan.work_dir, plan.ledger_path):
         _check_below(path, plan.approved_root, repo_root)
-    for other in (plan.records_dir, plan.output_dir):
-        if plan.work_dir == other or plan.work_dir in other.parents:
-            raise ValueError(f"work_dir {plan.work_dir} must not hold {other}: it is deleted")
+    for what, other in (
+        ("records_dir", plan.records_dir),
+        ("output_dir", plan.output_dir),
+        ("the ledger", plan.ledger_path),
+    ):
+        _check_not_in_work(plan.work_dir, other, what)
     return plan
 
 
@@ -440,9 +526,11 @@ def verify_inputs(plan: StageDPlan, repo_root: Path = REPO_ROOT) -> VerifiedInpu
 
     Checks every location, the frozen ledger (digest, version, configuration
     digest, and vertex table), each input record (role, collection DOI,
-    disposition, vintage evidence, and its retained file), that the static-field
-    records are the ones the ledger froze, the OISST and MERRA-2 name rules, and
-    that each input is a distinct record of a distinct file. Any failure raises
+    disposition, vintage evidence, and its retained file, which must lie
+    outside ``work_dir``), that the static-field records are the ones the
+    ledger froze, the OISST and MERRA-2 name rules, that each input is a
+    distinct record of a distinct file, and that an existing ``work_dir``
+    holds only files the runner writes there. Any failure raises
     ``ValueError``: nothing is skipped.
     """
     plan = _resolved(plan, repo_root)
@@ -463,6 +551,7 @@ def verify_inputs(plan: StageDPlan, repo_root: Path = REPO_ROOT) -> VerifiedInpu
 
     def load(record_id: str, kind: InputKind) -> AssetRecord:
         rec = _verified_asset(plan.records_dir, plan.approved_root, repo_root, record_id, kind)
+        _check_not_in_work(plan.work_dir, _retained(rec).resolve(), f"input {record_id!r}")
         if str(rec.retention_path) in files:
             raise ValueError(f"input record {record_id!r} names a file another input names")
         files.add(str(rec.retention_path))
@@ -474,7 +563,7 @@ def verify_inputs(plan: StageDPlan, repo_root: Path = REPO_ROOT) -> VerifiedInpu
         config.PATH_MERRA2: load(plan.merra2_constants, MERRA2_CONSTANTS),
     }
     frozen.check_sources(statics)
-    return VerifiedInputs(
+    inputs = VerifiedInputs(
         roni=roni,
         era5_invariants=statics[config.PATH_ERA5],
         merra2_constants=statics[config.PATH_MERRA2],
@@ -483,6 +572,8 @@ def verify_inputs(plan: StageDPlan, repo_root: Path = REPO_ROOT) -> VerifiedInpu
         oisst=_oisst_inputs(load(record_id, OISST_DAY) for record_id in plan.oisst),
         ledger=frozen,
     )
+    _check_work_dir(plan.work_dir)
+    return inputs
 
 
 # --- Files: atomic writes and the run's own outputs ---------------------------------------
@@ -680,7 +771,7 @@ def _remove_work(work: Path) -> None:
     if not work.exists():
         return
     entries = sorted(work.iterdir())
-    foreign = [entry.name for entry in entries if not _WORK_NAME.fullmatch(entry.name)]
+    foreign = _foreign_work(entries)
     if foreign:
         raise ValueError(f"work/ holds {foreign}, which the runner did not write; nothing deleted")
     for entry in entries:
@@ -780,6 +871,65 @@ def _basin_months(
 # --- The run ---------------------------------------------------------------------------------
 
 
+def source_sha256(root: Path = REPO_ROOT) -> dict[str, str]:
+    """SHA-256 of every source file a run executes (:data:`SOURCE_GLOBS`), by relative path.
+
+    Stage D runs "the frozen code at the bound revision" (R5); this is that
+    code as it runs, which the review of outputs can compare file by file with
+    the bound revision.
+    """
+    files = sorted({path for pattern in SOURCE_GLOBS for path in root.glob(pattern)})
+    if not files:
+        raise ValueError(f"no H01 source file under {root}")
+    return {path.relative_to(root).as_posix(): records.sha256_file(path)[0] for path in files}
+
+
+def environment_versions() -> dict[str, str]:
+    """The versions of the interpreter and of every library a run calls."""
+    return {
+        "python": platform.python_version(),
+        "numpy": np.__version__,
+        "scipy": scipy.__version__,
+        "shapely": shapely.__version__,
+        "geos": shapely.geos_version_string,
+        "netCDF4": netCDF4.__version__,
+        "libnetcdf": netCDF4.__netcdf4libversion__,
+        "hdf5": netCDF4.__hdf5libversion__,
+        "eccodes-python": eccodes.__version__,
+        "eccodes": eccodes.codes_get_api_version(),
+    }
+
+
+def run_identity(
+    ledger_version: str,
+    ledger_sha256: str,
+    inputs: VerifiedInputs,
+    bootstrap_replicates: int,
+    permutation_replicates: int,
+) -> dict[str, object]:
+    """Everything that fixes a run's outputs; its SHA-256 names them.
+
+    The code and environment (:func:`source_sha256`, the SHA-256 of the
+    environment lock, :func:`environment_versions`), the configuration digest,
+    the ledger version and digest, the input record IDs and the SHA-256 of
+    their files, and the replicate counts.
+    """
+    return {
+        "format": RUN_FORMAT,
+        "source_sha256": source_sha256(),
+        "environment_lock_sha256": records.sha256_file(REPO_ROOT / ENVIRONMENT_LOCK)[0],
+        "environment": environment_versions(),
+        "config_version": config.CONFIG_VERSION,
+        "configuration_digest": config.configuration_digest(),
+        "ledger_version": ledger_version,
+        "ledger_sha256": ledger_sha256,
+        "inputs": inputs.record_ids(),
+        "input_sha256": inputs.asset_sha256(),
+        "bootstrap_replicates": bootstrap_replicates,
+        "permutation_replicates": permutation_replicates,
+    }
+
+
 def _identify(
     plan: StageDPlan,
     repo_root: Path,
@@ -790,22 +940,20 @@ def _identify(
 ) -> tuple[_Run, Mapping[tuple[int, str], float]]:
     """The RONI table, the pre-flight checks, and the run identity of verified inputs.
 
-    The identity is everything that fixes a run's outputs: the configuration
-    digest, the ledger version and digest, the input record IDs, and the
-    replicate counts. Its SHA-256 names the run's outputs and records.
+    The identity (:func:`run_identity`) is everything that fixes a run's
+    outputs, the code and environment included. Its SHA-256 names the run's
+    outputs and records and heads every ``work/`` month, so a resume under
+    other code, another environment, or other input files is a stop.
     """
     roni = readers.roni_table(_retained(inputs.roni).read_bytes().decode("utf-8"))
     pipeline.preflight(plan.ledger_version, roni, bootstrap_replicates, permutation_replicates)
-    identity: dict[str, object] = {
-        "format": RUN_FORMAT,
-        "config_version": config.CONFIG_VERSION,
-        "configuration_digest": config.configuration_digest(),
-        "ledger_version": plan.ledger_version,
-        "ledger_sha256": plan.ledger_sha256,
-        "inputs": inputs.record_ids(),
-        "bootstrap_replicates": bootstrap_replicates,
-        "permutation_replicates": permutation_replicates,
-    }
+    identity = run_identity(
+        plan.ledger_version,
+        plan.ledger_sha256,
+        inputs,
+        bootstrap_replicates,
+        permutation_replicates,
+    )
     run = _Run(
         plan,
         repo_root,
@@ -857,12 +1005,14 @@ def freeze_ledger(
 ) -> str:
     """R5 Stage B: freeze the reanalysis static support in the ledger file; return its digest.
 
-    The two static-field records pass the operator step 1 checks (role,
-    collection DOI, verified disposition, vintage evidence, and the retained
-    file's name, size, and SHA-256) and name distinct files. Each reanalysis
-    path's static water set, components, and weights are then computed and
-    written once to ``ledger_path``, with the vertex table and the ledger
-    identity (:func:`~scripts.h01.ledger.ledger_document`). The returned
+    The approved location, the records directory, and the ledger's directory
+    lie outside the repository. The two static-field records pass the
+    operator step 1 checks (role, collection DOI, verified disposition,
+    vintage evidence, and the retained file's name, size, and SHA-256) and
+    name distinct files. Each reanalysis path's static water set,
+    components, and weights are then computed and written once to
+    ``ledger_path``, with the vertex table and the ledger identity
+    (:func:`~scripts.h01.ledger.ledger_document`). The returned
     SHA-256 of the file is the ledger digest the Stage B gate records and a
     Stage D plan binds. ``readers`` is a test-only override.
     """
@@ -872,6 +1022,7 @@ def freeze_ledger(
         records_dir=Path(plan.records_dir).resolve(),
         ledger_path=Path(plan.ledger_path).resolve(),
     )
+    records.assert_outside_repository(plan.approved_root, repo_root)
     _check_directory("records_dir", plan.records_dir, plan.approved_root, repo_root)
     directory = plan.ledger_path.parent
     _check_directory("the ledger's directory", directory, plan.approved_root, repo_root)
