@@ -31,9 +31,11 @@ execution manifest (docs/GF4_DP_01_EXECUTION_MANIFEST.md, sections 3 and 4):
 Nothing here reads a file: inputs are in-memory records as the readers return
 them. :func:`run_pipeline` composes the whole run from in-memory streams. The
 Stage D runner (``scripts.h01.runner``) uses the same steps in three parts, so
-that a run can resume month by month (section 4 resource bounds):
-:func:`static_support` (step 1), :func:`month_support` (step 2, one study month
-on every path), and :func:`analyze` (steps 3--10 on the basin-month records).
+that a run can resume month by month (section 4 resource bounds): step 1 path
+by path (:func:`reanalysis_static`, which Stage B freezes in the ledger, and
+:func:`oisst_static`, which :func:`static_support` combines),
+:func:`month_support` (step 2, one study month on every path), and
+:func:`analyze` (steps 3--10 on the basin-month records).
 Completeness is a stop: a missing, repeated, or out-of-order day or month
 raises ``ValueError``, and nothing is filled or skipped.
 """
@@ -528,6 +530,25 @@ def _sparse(basin: BasinWeights) -> tuple[ArrayLike, ArrayLike, ArrayLike]:
 
 
 @dataclass(frozen=True, eq=False)
+class PathStatic:
+    """Step 1 on one path: native grid, static water set, and sparse basin weights.
+
+    ``weights`` holds the path's :data:`WEIGHT_SETS` weights per reporting
+    basin (rules 1--5). Membership rule 7 freezes these with the ledger digest.
+    """
+
+    path: str
+    grid: RegularGrid
+    water: BoolArray
+    weights: Mapping[WeightKey, BasinWeights]
+
+    @property
+    def records(self) -> tuple[BasinSupport, ...]:
+        """The path's support records, basin by basin and weight set by weight set."""
+        return tuple(_basin_support(self.path, self.weights))
+
+
+@dataclass(frozen=True, eq=False)
 class StaticSupport:
     """Step 1 on every path: native grid, static water set, and sparse basin weights.
 
@@ -539,12 +560,50 @@ class StaticSupport:
     water: Mapping[str, BoolArray]
     weights: Mapping[str, Mapping[WeightKey, BasinWeights]]
 
+    @classmethod
+    def from_paths(cls, parts: Mapping[str, PathStatic]) -> StaticSupport:
+        """The static support of every path in :data:`PATHS`, from one part per path."""
+        return cls(
+            {path: parts[path].grid for path in PATHS},
+            {path: parts[path].water for path in PATHS},
+            {path: parts[path].weights for path in PATHS},
+        )
+
+    def path(self, path: str) -> PathStatic:
+        """One path's part of the static support."""
+        return PathStatic(path, self.grids[path], self.water[path], self.weights[path])
+
     @property
     def records(self) -> tuple[BasinSupport, ...]:
         """The support records, ordered OISST, ERA5, MERRA-2."""
-        return tuple(
-            itertools.chain.from_iterable(_basin_support(p, self.weights[p]) for p in PATHS)
-        )
+        return tuple(itertools.chain.from_iterable(self.path(p).records for p in PATHS))
+
+
+_REANALYSIS_WATER_MASKS: dict[str, Callable[[ArrayLike, ArrayLike], BoolArray]] = {
+    config.PATH_ERA5: era5_water_mask,
+    config.PATH_MERRA2: merra2_water_mask,
+}
+
+
+def reanalysis_static(path: str, static_fields: StaticFields) -> PathStatic:
+    """Step 1 on one reanalysis path, from its static fields alone (R5 Stage B).
+
+    The water set applies the rule 2 elevation guard to the surface
+    geopotential (ERA5) or ``PHIS`` (MERRA-2). Stage B freezes this part in the
+    ledger; Stage D recomputes it and stops unless it equals the frozen one.
+    """
+    if path not in _REANALYSIS_WATER_MASKS:
+        raise ValueError(f"{path!r} is not a reanalysis path")
+    lats, lons, field, height = static_fields
+    grid = RegularGrid.from_centers(lats, lons)
+    water = _REANALYSIS_WATER_MASKS[path](field, height)
+    return PathStatic(path, grid, water, _path_weights(path, grid, water))
+
+
+def oisst_static(oisst_days: OisstFactory) -> PathStatic:
+    """Step 1 on the OISST path: its water set needs every study day (pass 1)."""
+    grid, water = _oisst_static(oisst_days)
+    return PathStatic(config.PATH_OISST, grid, water, _path_weights(config.PATH_OISST, grid, water))
 
 
 def static_support(
@@ -552,22 +611,16 @@ def static_support(
 ) -> StaticSupport:
     """Step 1: every path's static water set and basin weights (rules 1--5).
 
-    The OISST water set needs every study day (pass 1 of ``oisst_days``). The
-    reanalysis water sets apply the rule 2 elevation guard to the surface
-    geopotential (ERA5) or ``PHIS`` (MERRA-2) of their static fields.
+    The OISST water set needs every study day (pass 1 of ``oisst_days``); the
+    reanalysis water sets come from their static fields (:func:`reanalysis_static`).
     """
-    oisst_grid, oisst_water = _oisst_static(oisst_days)
-    grids = {config.PATH_OISST: oisst_grid}
-    water = {config.PATH_OISST: oisst_water}
-    reanalyses = (
-        (config.PATH_ERA5, era5_invariants, era5_water_mask),
-        (config.PATH_MERRA2, merra2_constants, merra2_water_mask),
+    return StaticSupport.from_paths(
+        {
+            config.PATH_OISST: oisst_static(oisst_days),
+            config.PATH_ERA5: reanalysis_static(config.PATH_ERA5, era5_invariants),
+            config.PATH_MERRA2: reanalysis_static(config.PATH_MERRA2, merra2_constants),
+        }
     )
-    for path, (lats, lons, field, height), water_mask in reanalyses:
-        grids[path] = RegularGrid.from_centers(lats, lons)
-        water[path] = water_mask(field, height)
-    weights = {path: _path_weights(path, grids[path], water[path]) for path in PATHS}
-    return StaticSupport(grids, water, weights)
 
 
 # --- Basin-month series (rule 6, R4 rule 3) --------------------------------------------

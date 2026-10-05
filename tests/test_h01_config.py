@@ -105,3 +105,41 @@ def test_configuration_digest_binds_the_association_measures() -> None:
     # primary family with Pearson, and the pre-registration fixes Spearman robustness.
     text = config.canonical_json().lower()
     assert "pearson" in text and "spearman" in text
+
+
+# --- Owner decisions pending (integration review round 3) -------------------------------
+# R5 Stage A: the digest is "SHA-256 of a canonical JSON of every frozen value (basins,
+# divides, seeds, thresholds, transforms, family, null)". These frozen method choices live
+# only as code in pipeline.py, inference.py, and geometry.py, outside the digest.
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="owner decision: the P5-d procedure (Benjamini--Yekutieli) is not in the digest",
+)
+def test_configuration_digest_binds_the_multiplicity_procedure() -> None:
+    # P5: 128 tests "at q = 0.05 under Benjamini--Yekutieli". The digest binds q and the
+    # family size but not the procedure.
+    assert "yekutieli" in config.canonical_json().lower()
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="owner decision: the P4 interval method and generator are not in the digest",
+)
+def test_configuration_digest_binds_the_interval_method_and_generator() -> None:
+    # P4: "95% percentile interval computed on the Fisher z scale and back-transformed;
+    # generator PCG64". The digest binds the level and replicate counts only.
+    text = config.canonical_json().lower()
+    assert "fisher" in text and "percentile" in text and "pcg64" in text
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="owner decision: the conventions B area sensitivity is not in the digest",
+)
+def test_configuration_digest_binds_the_area_sensitivity() -> None:
+    # Conventions B: "WGS84 ellipsoidal area as a declared sensitivity"; the code uses the
+    # EPSG:7030 ellipsoid (a = 6 378 137 m, 1/f = 298.257223563).
+    text = config.canonical_json().lower()
+    assert "wgs84" in text and "298.257223563" in text

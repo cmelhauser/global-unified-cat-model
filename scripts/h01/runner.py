@@ -1,26 +1,40 @@
-"""H01 Stage D runner: the frozen analysis on verified, retained assets (manifest R5).
+"""H01 Stage B ledger freeze and Stage D runner on verified, retained assets (manifest R5).
 
-Under the accepted R5 staged plan only Stage A writes code; Stage D runs "the
-frozen code at the bound revision and configuration digest" and produces
-"results, plus output hashes" (docs/GF4_DP_01_EXECUTION_MANIFEST.md, review
-round 1). This module is that entry point, written and tested in Stage A on
-synthetic fixtures only. It requests and downloads nothing and never uses a
-credential: it reads only files the owner retained under the approved
-location, each named by a section 4 record.
+Under the accepted R5 staged plan only Stage A writes code. Stage B hashes the
+two reanalysis static-field assets, then must "compute and freeze the static
+water sets, components, weights, and vertex table; assign the ledger version
+and digest"; Stage D runs "the frozen code at the bound revision and
+configuration digest" and produces "results, plus output hashes"
+(docs/GF4_DP_01_EXECUTION_MANIFEST.md, review round 1). This module holds both
+entry points, written and tested in Stage A on synthetic fixtures only. It
+requests and downloads nothing and never uses a credential: it reads only
+files the owner retained under the approved location, each named by a
+section 4 record.
 
-A run (:func:`run_stage_d`) follows the design-lock operator order (steps
-1--7, adopted unchanged under `E`) and the section 4 resource bounds:
+Stage B (:func:`freeze_ledger`) verifies the two static-field records as
+operator step 1 does, computes each reanalysis path's static support, and
+writes the ledger file (:mod:`scripts.h01.ledger`) once; its SHA-256 is the
+ledger digest the Stage B gate records.
 
-1. Operator step 1 (:func:`verify_inputs`). Every input is a section 4 asset
-   record of the role and collection (DOI) its input needs, with disposition
-   ``verified`` and recorded vintage evidence, and its retained file still has
-   the recorded name, size, and SHA-256 ("a mismatch is a stop"; "an
-   unresolved vintage blocks execution"). OISST files carry the final name
+A Stage D run (:func:`run_stage_d`) follows the design-lock operator order
+(steps 1--7, adopted unchanged under `E`) and the section 4 resource bounds:
+
+1. Operator step 1 (:func:`verify_inputs`). The frozen ledger file matches the
+   digest bound with its version, and names that version, the current
+   configuration digest and vertex table, and the plan's two static-field
+   records ("verify ... the ledger's source-support and geometry versions").
+   Every input is a section 4 asset record of the role and collection (DOI)
+   its input needs, with disposition ``verified`` and recorded vintage
+   evidence, and its retained file still has the recorded name, size, and
+   SHA-256 ("a mismatch is a stop"; "an unresolved vintage blocks
+   execution"). OISST files carry the final name
    ``oisst-avhrr-v02r01.YYYYMMDD.nc``, one per study day; MERRA-2 granules
    carry ``MERRA2_<SVv>.instM_3d_asm_Np.YYYYMM.nc4`` with their month's
-   production stream, one per study month (section 1 asset rules). The frozen
-   ledger file matches the digest bound with its version.
-2. Static support (:func:`~scripts.h01.pipeline.static_support`).
+   production stream, one per study month (section 1 asset rules).
+2. Static support. Each reanalysis path's is recomputed and must equal the
+   ledger's frozen water set, components, and weights (rule 7), before OISST
+   pass 1 reads a day; the OISST water set, which needs every study day, is
+   then computed and its digest recorded.
 3. Basin-month records, one study month at a time
    (:func:`~scripts.h01.pipeline.month_support`). Each month is written to
    ``work/`` as a temporary file, renamed atomically, then given its SHA-256;
@@ -49,12 +63,11 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, fields, replace
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any
-
-import numpy as np
+from typing import Any, TypeVar
 
 from scripts._logging import get_logger
-from scripts.h01 import config, pipeline, records
+from scripts.h01 import config, ledger, pipeline, records
+from scripts.h01.ledger import FrozenLedger
 from scripts.h01.readers import (
     OisstDay,
     WindMonth,
@@ -142,30 +155,63 @@ class StageDPlan:
     roni: str
 
 
-def plan_from_json(text: str) -> StageDPlan:
-    """Parse a JSON object with exactly the :class:`StageDPlan` fields.
+@dataclass(frozen=True)
+class StageBPlan:
+    """What the Stage B ledger freeze reads and writes (R5 Stage B).
 
-    Paths and IDs are non-empty strings; ``oisst``, ``era5_winds``, and
-    ``merra2_winds`` are lists of them.
+    ``approved_root`` is the owner-approved retention location; the records
+    directory and the ledger file lie under it and outside the repository.
+    ``era5_invariants`` and ``merra2_constants`` name the section 4 records
+    of the two static-field assets in ``records_dir``. ``ledger_version`` and
+    ``ledger_date`` (``YYYY-MM-DD``) are the ledger identity the owner assigns;
+    ``ledger_path`` is written once.
     """
+
+    approved_root: Path
+    records_dir: Path
+    ledger_path: Path
+    ledger_version: str
+    ledger_date: str
+    era5_invariants: str
+    merra2_constants: str
+
+
+_PlanT = TypeVar("_PlanT", StageBPlan, StageDPlan)
+
+
+def _plan_from_json(text: str, kind: type[_PlanT]) -> _PlanT:
     data = json.loads(text)
-    names = [f.name for f in fields(StageDPlan)]
+    names = [f.name for f in fields(kind)]
     if not isinstance(data, dict) or sorted(data) != sorted(names):
-        raise ValueError(f"a Stage D plan is a JSON object with exactly the fields {names}")
+        raise ValueError(f"a {kind.__name__} is a JSON object with exactly the fields {names}")
     values: dict[str, Any] = {}
     for name in names:
         value = data[name]
         items = value if name in _LIST_FIELDS else [value]
         if not isinstance(items, list) or not all(isinstance(i, str) and i for i in items):
-            kind = "a list of non-empty strings" if name in _LIST_FIELDS else "a non-empty string"
-            raise ValueError(f"plan field {name!r} must be {kind}")
+            what = "a list of non-empty strings" if name in _LIST_FIELDS else "a non-empty string"
+            raise ValueError(f"plan field {name!r} must be {what}")
         if name in _LIST_FIELDS:
             values[name] = tuple(value)
         elif name in _PATH_FIELDS:
             values[name] = Path(value)
         else:
             values[name] = value
-    return StageDPlan(**values)
+    return kind(**values)
+
+
+def plan_from_json(text: str) -> StageDPlan:
+    """Parse a JSON object with exactly the :class:`StageDPlan` fields.
+
+    Paths and IDs are non-empty strings; ``oisst``, ``era5_winds``, and
+    ``merra2_winds`` are lists of them.
+    """
+    return _plan_from_json(text, StageDPlan)
+
+
+def stage_b_plan_from_json(text: str) -> StageBPlan:
+    """Parse a JSON object with exactly the :class:`StageBPlan` fields, all non-empty strings."""
+    return _plan_from_json(text, StageBPlan)
 
 
 @dataclass(frozen=True)
@@ -185,7 +231,7 @@ DEFAULT_READERS = Readers()
 
 @dataclass(frozen=True)
 class VerifiedInputs:
-    """The input records that passed operator step 1, in stream order."""
+    """The input records that passed operator step 1, in stream order, and the ledger's freeze."""
 
     roni: AssetRecord
     era5_invariants: AssetRecord
@@ -193,6 +239,7 @@ class VerifiedInputs:
     era5_winds: tuple[AssetRecord, ...]
     merra2_winds: tuple[tuple[Month, AssetRecord], ...]
     oisst: tuple[tuple[date, AssetRecord], ...]
+    ledger: FrozenLedger
 
     def record_ids(self) -> dict[str, list[str]]:
         """The input record IDs by plan field, as the run identity records them."""
@@ -230,6 +277,20 @@ def _retained(rec: AssetRecord) -> Path:
     return Path(str(rec.retention_path))
 
 
+def _check_directory(name: str, directory: Path, approved_root: Path, repo_root: Path) -> None:
+    """An existing directory outside the repository and under the approved location."""
+    if not directory.is_dir():
+        raise ValueError(f"{name} must be an existing directory: {directory}")
+    records.assert_outside_repository(directory, repo_root)
+    records.assert_in_retention_location(directory, approved_root)
+
+
+def _check_below(path: Path, approved_root: Path, repo_root: Path) -> None:
+    """A path outside the repository and strictly below the approved location."""
+    records.assert_outside_repository(path, repo_root)
+    records.assert_in_retention_location(path, approved_root, allow_root=False)
+
+
 def _resolved(plan: StageDPlan, repo_root: Path) -> StageDPlan:
     """The plan with absolute paths, after checking every location (section 4).
 
@@ -247,35 +308,43 @@ def _resolved(plan: StageDPlan, repo_root: Path) -> StageDPlan:
         ledger_path=Path(plan.ledger_path).resolve(),
     )
     for name in ("records_dir", "output_dir"):
-        directory = getattr(plan, name)
-        if not directory.is_dir():
-            raise ValueError(f"{name} must be an existing directory: {directory}")
-        records.assert_outside_repository(directory, repo_root)
-        records.assert_in_retention_location(directory, plan.approved_root)
+        _check_directory(name, getattr(plan, name), plan.approved_root, repo_root)
     for path in (plan.work_dir, plan.ledger_path):
-        records.assert_outside_repository(path, repo_root)
-        records.assert_in_retention_location(path, plan.approved_root, allow_root=False)
+        _check_below(path, plan.approved_root, repo_root)
     for other in (plan.records_dir, plan.output_dir):
         if plan.work_dir == other or plan.work_dir in other.parents:
             raise ValueError(f"work_dir {plan.work_dir} must not hold {other}: it is deleted")
     return plan
 
 
-def _check_ledger(plan: StageDPlan) -> None:
-    """Operator step 1: the frozen ledger file has the digest bound with its version."""
-    digest, _ = records.sha256_file(plan.ledger_path)
+def _check_ledger(plan: StageDPlan) -> FrozenLedger:
+    """Operator step 1: the frozen ledger file, its bound digest, and its versions.
+
+    The file must have the digest bound with its version, name that version,
+    and be a ledger of the current configuration digest and vertex table
+    (:func:`~scripts.h01.ledger.parse_ledger`).
+    """
+    data = plan.ledger_path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
     if digest != plan.ledger_sha256:
         raise ValueError(
             f"ledger {plan.ledger_version!r}: {plan.ledger_path.name} has SHA-256 {digest}, "
             f"not the bound {plan.ledger_sha256}"
         )
+    frozen = ledger.parse_ledger(data)
+    if frozen.ledger_version != plan.ledger_version:
+        raise ValueError(
+            f"{plan.ledger_path.name} is ledger {frozen.ledger_version!r}, "
+            f"not the bound {plan.ledger_version!r}"
+        )
+    return frozen
 
 
 def _verified_asset(
-    plan: StageDPlan, repo_root: Path, record_id: str, kind: InputKind
+    records_dir: Path, approved_root: Path, repo_root: Path, record_id: str, kind: InputKind
 ) -> AssetRecord:
     """Read one input record and re-check its retained file (operator step 1)."""
-    rec = records.read_record(plan.records_dir / f"{record_id}.json")
+    rec = records.read_record(records_dir / f"{record_id}.json")
     where = f"input record {record_id!r}"
     if rec.record_id != record_id:
         raise ValueError(f"{where} holds record {rec.record_id!r}")
@@ -296,8 +365,7 @@ def _verified_asset(
             f"{where} records no vintage evidence: an unresolved vintage blocks execution"
         )
     retained = _retained(rec)
-    records.assert_outside_repository(retained, repo_root)
-    records.assert_in_retention_location(retained, plan.approved_root, allow_root=False)
+    _check_below(retained, approved_root, repo_root)
     checked = records.verify_asset(
         rec,
         retained,
@@ -373,13 +441,15 @@ def _merra2_inputs(recs: Iterable[AssetRecord]) -> tuple[tuple[Month, AssetRecor
 def verify_inputs(plan: StageDPlan, repo_root: Path = REPO_ROOT) -> VerifiedInputs:
     """Operator step 1: the ledger and every input asset, before any field is read.
 
-    Checks every location, the frozen ledger digest, each input record (role,
-    collection DOI, disposition, vintage evidence, and its retained file), the
-    OISST and MERRA-2 name rules, and that each input is a distinct record of a
-    distinct file. Any failure raises ``ValueError``: nothing is skipped.
+    Checks every location, the frozen ledger (digest, version, configuration
+    digest, and vertex table), each input record (role, collection DOI,
+    disposition, vintage evidence, and its retained file), that the static-field
+    records are the ones the ledger froze, the OISST and MERRA-2 name rules, and
+    that each input is a distinct record of a distinct file. Any failure raises
+    ``ValueError``: nothing is skipped.
     """
     plan = _resolved(plan, repo_root)
-    _check_ledger(plan)
+    frozen = _check_ledger(plan)
     if not plan.era5_winds:
         raise ValueError("the plan names no ERA5 wind file")
     named = [
@@ -395,19 +465,26 @@ def verify_inputs(plan: StageDPlan, repo_root: Path = REPO_ROOT) -> VerifiedInpu
     files: set[str] = set()
 
     def load(record_id: str, kind: InputKind) -> AssetRecord:
-        rec = _verified_asset(plan, repo_root, record_id, kind)
+        rec = _verified_asset(plan.records_dir, plan.approved_root, repo_root, record_id, kind)
         if str(rec.retention_path) in files:
             raise ValueError(f"input record {record_id!r} names a file another input names")
         files.add(str(rec.retention_path))
         return rec
 
+    roni = load(plan.roni, RONI_TABLE)
+    statics = {
+        config.PATH_ERA5: load(plan.era5_invariants, ERA5_INVARIANTS),
+        config.PATH_MERRA2: load(plan.merra2_constants, MERRA2_CONSTANTS),
+    }
+    frozen.check_sources(statics)
     return VerifiedInputs(
-        roni=load(plan.roni, RONI_TABLE),
-        era5_invariants=load(plan.era5_invariants, ERA5_INVARIANTS),
-        merra2_constants=load(plan.merra2_constants, MERRA2_CONSTANTS),
+        roni=roni,
+        era5_invariants=statics[config.PATH_ERA5],
+        merra2_constants=statics[config.PATH_MERRA2],
         era5_winds=tuple(load(record_id, ERA5_WINDS) for record_id in plan.era5_winds),
         merra2_winds=_merra2_inputs(load(rid, MERRA2_GRANULE) for rid in plan.merra2_winds),
         oisst=_oisst_inputs(load(record_id, OISST_DAY) for record_id in plan.oisst),
+        ledger=frozen,
     )
 
 
@@ -480,21 +557,6 @@ def support_month_from_record(row: Mapping[str, Any]) -> pipeline.SupportMonth:
         means=tuple((name, _number(value)) for name, value in row["means"]),
         diagnostics=tuple((name, _number(value)) for name, value in row["diagnostics"]),
     )
-
-
-def static_support_digest(static: pipeline.StaticSupport) -> str:
-    """SHA-256 of every path's grid, water set, and basin weights (rules 1--5)."""
-    digest = hashlib.sha256()
-    for path in pipeline.PATHS:
-        grid = static.grids[path]
-        arrays: list[np.ndarray[Any, Any]] = [grid.lats, grid.lons, static.water[path]]
-        for key, basin in static.weights[path].items():
-            arrays += [basin.rows, basin.cols, basin.weights_m2]
-            digest.update("|".join((path, *key)).encode("utf-8"))
-            digest.update(repr(basin.dropped_components).encode("utf-8"))
-        for array in arrays:
-            digest.update(np.ascontiguousarray(array).tobytes())
-    return digest.hexdigest()
 
 
 @dataclass(frozen=True)
@@ -675,7 +737,7 @@ def _months_record(run: _Run, path: str, target: Path, data: bytes) -> AssetReco
 
 
 def _basin_months(
-    run: _Run, static: pipeline.StaticSupport, support_sha256: str
+    run: _Run, static: pipeline.StaticSupport, support_sha256: Mapping[str, str]
 ) -> list[pipeline.SupportMonth]:
     """Step 3: every basin-month record, hashed as an output of its path; then clean up.
 
@@ -683,7 +745,7 @@ def _basin_months(
     instead. Otherwise the months come from ``work/`` and computation, and an
     output already recorded must be identical to the recomputed one.
     """
-    header = {"identity_sha256": run.identity_sha256, "static_support_sha256": support_sha256}
+    header = {"identity_sha256": run.identity_sha256, "static_support_sha256": dict(support_sha256)}
     record_files = {
         path: run.plan.records_dir / f"{run.name(_months_name(path))}.json"
         for path in pipeline.PATHS
@@ -760,14 +822,85 @@ def _identify(
     return run, roni
 
 
+def _reanalysis_static(
+    readers: Readers, era5_invariants: AssetRecord, merra2_constants: AssetRecord
+) -> dict[str, pipeline.PathStatic]:
+    """The static support of both reanalysis paths, from their static-field files."""
+    return {
+        config.PATH_ERA5: pipeline.reanalysis_static(
+            config.PATH_ERA5, readers.era5_invariants(_retained(era5_invariants))
+        ),
+        config.PATH_MERRA2: pipeline.reanalysis_static(
+            config.PATH_MERRA2, readers.merra2_constants(_retained(merra2_constants))
+        ),
+    }
+
+
 def _static(run: _Run) -> pipeline.StaticSupport:
-    """Step 2: the static support, OISST pass 1 reading every verified day."""
+    """Step 2: the static support, the frozen paths checked before OISST pass 1.
+
+    Each reanalysis path's water set, components, and weights must equal the
+    ledger's (rule 7); a difference stops the run before any OISST day is read.
+    OISST pass 1 then reads every verified day for its water set.
+    """
     readers, inputs = run.readers, run.inputs
-    return pipeline.static_support(
-        lambda: (_oisst_day(readers, day, _retained(rec)) for day, rec in inputs.oisst),
-        readers.era5_invariants(_retained(inputs.era5_invariants)),
-        readers.merra2_constants(_retained(inputs.merra2_constants)),
+    parts = _reanalysis_static(readers, inputs.era5_invariants, inputs.merra2_constants)
+    inputs.ledger.check_support(parts)
+    parts[config.PATH_OISST] = pipeline.oisst_static(
+        lambda: (_oisst_day(readers, day, _retained(rec)) for day, rec in inputs.oisst)
     )
+    return pipeline.StaticSupport.from_paths(parts)
+
+
+# --- Stage B: the ledger freeze -----------------------------------------------------------------
+
+
+def freeze_ledger(
+    plan: StageBPlan, *, repo_root: Path = REPO_ROOT, readers: Readers = DEFAULT_READERS
+) -> str:
+    """R5 Stage B: freeze the reanalysis static support in the ledger file; return its digest.
+
+    The two static-field records pass the operator step 1 checks (role,
+    collection DOI, verified disposition, vintage evidence, and the retained
+    file's name, size, and SHA-256) and name distinct files. Each reanalysis
+    path's static water set, components, and weights are then computed and
+    written once to ``ledger_path``, with the vertex table and the ledger
+    identity (:func:`~scripts.h01.ledger.ledger_document`). The returned
+    SHA-256 of the file is the ledger digest the Stage B gate records and a
+    Stage D plan binds. ``readers`` is a test-only override.
+    """
+    plan = replace(
+        plan,
+        approved_root=Path(plan.approved_root).resolve(),
+        records_dir=Path(plan.records_dir).resolve(),
+        ledger_path=Path(plan.ledger_path).resolve(),
+    )
+    _check_directory("records_dir", plan.records_dir, plan.approved_root, repo_root)
+    directory = plan.ledger_path.parent
+    _check_directory("the ledger's directory", directory, plan.approved_root, repo_root)
+    if plan.ledger_path.exists():
+        raise ValueError(f"{plan.ledger_path} already exists and is written once")
+    ledger.check_identity(plan.ledger_version, plan.ledger_date)
+    era5, merra2 = (
+        _verified_asset(plan.records_dir, plan.approved_root, repo_root, record_id, kind)
+        for record_id, kind in (
+            (plan.era5_invariants, ERA5_INVARIANTS),
+            (plan.merra2_constants, MERRA2_CONSTANTS),
+        )
+    )
+    if era5.retention_path == merra2.retention_path:
+        raise ValueError("the two static-field records name the same file")
+    parts = _reanalysis_static(readers, era5, merra2)
+    sources = {config.PATH_ERA5: era5, config.PATH_MERRA2: merra2}
+    document = ledger.ledger_document(
+        plan.ledger_version, plan.ledger_date, parts.values(), sources
+    )
+    data = ledger.ledger_bytes(document)
+    write_once(plan.ledger_path, data)
+    return hashlib.sha256(data).hexdigest()
+
+
+# --- Stage D -------------------------------------------------------------------------------------
 
 
 def run_stage_d(
@@ -802,7 +935,7 @@ def _execute(run: _Run, roni: Mapping[tuple[int, str], float]) -> StageDOutcome:
             f"{run_record.name} exists: this run is recorded and its outputs are final"
         )
     static = _static(run)
-    support_sha256 = static_support_digest(static)
+    support_sha256 = ledger.support_digests(static)
     months = _basin_months(run, static, support_sha256)
     result = pipeline.analyze(
         ledger_version=run.plan.ledger_version,
@@ -834,14 +967,35 @@ def _execute(run: _Run, roni: Mapping[tuple[int, str], float]) -> StageDOutcome:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Command line: ``python -m scripts.h01.runner PLAN.json`` (Stage D only)."""
+    """Command line: ``python -m scripts.h01.runner [--stage-b] PLAN.json``.
+
+    The plan is a :class:`StageDPlan` and Stage D runs; with ``--stage-b`` it
+    is a :class:`StageBPlan` and the ledger is frozen.
+    """
     parser = argparse.ArgumentParser(
-        description="H01 Stage D: run the frozen analysis on verified, retained assets"
+        description="H01 Stage B ledger freeze, or Stage D run, on verified, retained assets"
     )
-    parser.add_argument("plan", type=Path, help="JSON run plan with the StageDPlan fields")
+    parser.add_argument(
+        "plan",
+        type=Path,
+        help="JSON plan with the StageDPlan (or, with --stage-b, StageBPlan) fields",
+    )
+    parser.add_argument(
+        "--stage-b", action="store_true", help="freeze the Stage B ledger instead of Stage D"
+    )
     args = parser.parse_args(argv)
-    plan = plan_from_json(Path(args.plan).read_text(encoding="utf-8"))
-    outcome = run_stage_d(plan)
+    text = Path(args.plan).read_text(encoding="utf-8")
+    if args.stage_b:
+        stage_b = stage_b_plan_from_json(text)
+        digest = freeze_ledger(stage_b)
+        logger.info(
+            "H01 ledger %s frozen: %s, SHA-256 %s",
+            stage_b.ledger_version,
+            stage_b.ledger_path,
+            digest,
+        )
+        return 0
+    outcome = run_stage_d(plan_from_json(text))
     logger.info("H01 Stage D run recorded: %s", outcome.run_record)
     return 0
 

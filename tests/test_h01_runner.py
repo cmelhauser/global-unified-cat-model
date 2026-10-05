@@ -3,7 +3,8 @@
 Operator step 1 runs on small synthetic files under a temporary approved
 location, each named as the section 1 asset rules require and described by a
 section 4 record; its success path uses a two-month study period, so the number
-of files stays small. Whole runs start from verified inputs held in memory: fake
+of files stays small. The Stage B ledger freeze runs on the same records, and
+its ledger is the one those runs bind. Whole runs start from verified inputs held in memory: fake
 readers build each day or month from a seeded synthetic world by file name, so a
 run over the full 1982--2024 period takes seconds. One test reads a real
 synthetic NetCDF file through the bound OISST reader; the readers themselves are
@@ -29,7 +30,7 @@ import numpy as np
 import pytest
 from numpy.typing import NDArray
 
-from scripts.h01 import config, pipeline, records, runner
+from scripts.h01 import config, ledger, pipeline, records, runner
 from scripts.h01.geometry import centre_in_basin
 from scripts.h01.readers import (
     OisstDay,
@@ -53,7 +54,7 @@ SHORT_DAYS = [d for d in DAYS if (d.year, d.month) in SHORT_MONTHS]
 BASINS = config.REPORTING_BASIN_IDS
 B, P = 10, 10  # test-only replicate counts
 LEDGER_VERSION = "H01-BASIN-MASK-LEDGER-synthetic"
-LEDGER_BYTES = b"synthetic frozen ledger\n"
+LEDGER_DATE = "2026-10-05"
 AS_OF = "2025-03-01T10:00:00Z/2025-03-01T11:00:00Z"
 VERIFIED: dict[str, Any] = {
     "disposition": "verified",
@@ -252,14 +253,29 @@ class Assets:
     plan: runner.StageDPlan
 
 
+def stage_b_plan(approved: Path, **changes: Any) -> runner.StageBPlan:
+    plan = runner.StageBPlan(
+        approved_root=approved,
+        records_dir=approved / "records",
+        ledger_path=approved / "ledger.json",
+        ledger_version=LEDGER_VERSION,
+        ledger_date=LEDGER_DATE,
+        era5_invariants="era5-invariants",
+        merra2_constants="merra2-constants",
+    )
+    return dataclasses.replace(plan, **changes)
+
+
 def build_assets(root: Path, world: World) -> Assets:
-    """Files and records of a two-month study period, plus records that must stop a run."""
+    """Files and records of a two-month study period, plus records that must stop a run.
+
+    The Stage B freeze of the two static-field records writes the ledger the
+    plan binds.
+    """
     approved, repo = root / "approved", root / "repo"
     files, source = approved / "assets", approved / "records"
     for directory in (files, source, repo, approved / "out"):
         directory.mkdir(parents=True)
-    ledger = approved / "ledger.json"
-    ledger.write_bytes(LEDGER_BYTES)
 
     def store(rec: records.AssetRecord) -> str:
         data = records.canonical_payload(records.record_to_dict(rec)) + b"\n"
@@ -314,15 +330,23 @@ def build_assets(root: Path, world: World) -> Assets:
             transform_id=config.TRANSFORM_IDS[1],
         )
     )
+    # Another verified ERA5 invariant-field file (a re-download), and a MERRA-2
+    # constants record of the ERA5 file: neither is what the ledger froze.
+    stored("era5-invariants-other", runner.ERA5_INVARIANTS, "era5-static-redownload.grib")
+    store(
+        _record("merra2-constants-same-file", runner.MERRA2_CONSTANTS, static, static.read_bytes())
+    )
+    stage_b = stage_b_plan(approved)
+    digest = runner.freeze_ledger(stage_b, repo_root=repo, readers=Reads(world).readers())
     n_merra2 = len(SHORT_MONTHS)
     plan = runner.StageDPlan(
         approved_root=approved,
         records_dir=source,
         work_dir=approved / "work",
         output_dir=approved / "out",
-        ledger_path=ledger,
+        ledger_path=stage_b.ledger_path,
         ledger_version=LEDGER_VERSION,
-        ledger_sha256=hashlib.sha256(LEDGER_BYTES).hexdigest(),
+        ledger_sha256=digest,
         roni=ids[0],
         era5_invariants=ids[1],
         merra2_constants=ids[2],
@@ -377,7 +401,13 @@ def test_operator_step_1_passes_then_the_run_executes(
         "roni": [plan.roni],
     }
     assert (run.bootstrap_replicates, run.permutation_replicates) == (10_000, 10_000)
-    assert run.identity["ledger_sha256"] == hashlib.sha256(LEDGER_BYTES).hexdigest()
+    ledger_bytes = plan.ledger_path.read_bytes()
+    assert run.identity["ledger_sha256"] == hashlib.sha256(ledger_bytes).hexdigest()
+    assert inputs.ledger == ledger.parse_ledger(ledger_bytes)
+    assert inputs.ledger.sources == {
+        ERA5: (plan.era5_invariants, inputs.era5_invariants.asset_sha256),
+        MERRA2: (plan.merra2_constants, inputs.merra2_constants.asset_sha256),
+    }
     assert run.identity_sha256 == records.payload_sha256(run.identity)
     assert run.plan.output_dir.is_absolute() and run.repo_root == assets.repo
 
@@ -386,6 +416,11 @@ def test_operator_step_1_passes_then_the_run_executes(
     ("changes", "message"),
     [
         ({"ledger_sha256": "0" * 64}, "not the bound 0000"),
+        ({"ledger_version": "H01-BASIN-MASK-LEDGER-other"}, "is ledger '.*-synthetic', not"),
+        (
+            {"era5_invariants": "era5-invariants-other"},
+            "froze the era5-monthly-200/850 static support from record 'era5-invariants'",
+        ),
         ({"era5_winds": ()}, "names no ERA5 wind file"),
         ({"era5_winds": ("era5-winds-1982-2003",) * 2}, "more than once"),
         ({"roni": "merra2-constants", "merra2_constants": "roni"}, "is not a CPC RONI table"),
@@ -432,6 +467,62 @@ def test_every_location_is_outside_git_and_under_the_approved_root(
     for changes, message in cases:
         with pytest.raises(ValueError, match=message):
             runner.verify_inputs(dataclasses.replace(plan, **changes), assets.repo)
+
+
+# --- Stage B: the ledger freeze ----------------------------------------------------------------
+
+
+def test_stage_b_freezes_the_reanalysis_static_support_once(assets: Assets) -> None:
+    plan = assets.plan
+    data = plan.ledger_path.read_bytes()
+    assert hashlib.sha256(data).hexdigest() == plan.ledger_sha256
+    assert stat.S_IMODE(plan.ledger_path.stat().st_mode) == 0o400
+    document = json.loads(data)
+    assert data == ledger.ledger_bytes(document)
+    assert (document["ledger_version"], document["ledger_date"]) == (LEDGER_VERSION, LEDGER_DATE)
+    assert document["configuration_digest"] == config.configuration_digest()
+    statics = {ERA5: plan.era5_invariants, MERRA2: plan.merra2_constants}
+    assert list(document["paths"]) == list(statics)
+    for path, record_id in statics.items():
+        rec = records.read_record(plan.records_dir / f"{record_id}.json")
+        entry = document["paths"][path]
+        assert entry["source"] == {
+            "record_id": rec.record_id,
+            "doi": rec.doi,
+            "filename": rec.filename,
+            "asset_sha256": rec.asset_sha256,
+        }
+        part = pipeline.reanalysis_static(path, World.statics(path))
+        assert entry["static_support_sha256"] == ledger.support_sha256(part)
+        assert entry["support"] == [pipeline.plain_record(r) for r in part.records]
+    with pytest.raises(ValueError, match="already exists and is written once"):
+        runner.freeze_ledger(stage_b_plan(assets.approved), repo_root=assets.repo, readers=REFUSE)
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"records_dir": Path("missing")}, "records_dir must be an existing directory"),
+        ({"ledger_path": Path("ledger.json")}, "not under the approved retention location"),
+        ({"ledger_path": Path("missing/ledger.json")}, "the ledger's directory must be an exist"),
+        ({"ledger_version": " "}, "ledger_version must be a non-empty string"),
+        ({"ledger_date": "2026-10-5"}, "ledger_date must be a YYYY-MM-DD date"),
+        ({"era5_invariants": "roni"}, "is not a ERA5 invariant-field file"),
+        ({"era5_invariants": "era5-invariants-derived"}, "derived artifact"),
+        ({"merra2_constants": "merra2-198201"}, "is not a MERRA-2 constants file"),
+        ({"merra2_constants": "missing"}, "cannot read record"),
+        ({"merra2_constants": "merra2-constants-same-file"}, "name the same file"),
+    ],
+)
+def test_stage_b_stops_before_any_static_field_is_read(
+    assets: Assets, tmp_path: Path, changes: dict[str, Any], message: str
+) -> None:
+    where = {"records_dir": assets.approved, "ledger_path": tmp_path}
+    moved = {k: where[k] / v if k in where else v for k, v in changes.items()}
+    plan = stage_b_plan(assets.approved, **{"ledger_path": assets.approved / "new.json", **moved})
+    with pytest.raises(ValueError, match=message):
+        runner.freeze_ledger(plan, repo_root=assets.repo, readers=REFUSE)
+    assert not plan.ledger_path.exists()
 
 
 def _named(rec: records.AssetRecord, filename: str) -> records.AssetRecord:
@@ -552,6 +643,15 @@ def test_the_bound_readers_are_the_defaults_and_read_a_real_file(tmp_path: Path)
 # --- Whole runs from verified inputs ---------------------------------------------------------
 
 
+def memory_ledger(approved: Path) -> bytes:
+    """The Stage B ledger of the world's static fields and the memory records."""
+    recs = _memory_records(approved / "assets")
+    parts = [pipeline.reanalysis_static(path, World.statics(path)) for path in (ERA5, MERRA2)]
+    sources = {ERA5: recs["era5-invariants"], MERRA2: recs["merra2-constants"]}
+    document = ledger.ledger_document(LEDGER_VERSION, LEDGER_DATE, parts, sources)
+    return ledger.ledger_bytes(document)
+
+
 @pytest.fixture(scope="module")
 def full(tmp_path_factory: pytest.TempPathFactory, world: World) -> Assets:
     """An approved location with the RONI file and ledger; the inputs live in memory."""
@@ -560,6 +660,7 @@ def full(tmp_path_factory: pytest.TempPathFactory, world: World) -> Assets:
     (approved / "assets").mkdir(parents=True)
     repo.mkdir()
     (approved / "assets" / "roni.txt").write_text(world.roni_text(), encoding="utf-8")
+    (approved / "ledger.json").write_bytes(memory_ledger(approved))
     return Assets(approved, repo, build_plan_fields(approved))
 
 
@@ -573,7 +674,7 @@ def build_plan_fields(approved: Path) -> runner.StageDPlan:
         output_dir=approved / "out",
         ledger_path=approved / "ledger.json",
         ledger_version=LEDGER_VERSION,
-        ledger_sha256=hashlib.sha256(LEDGER_BYTES).hexdigest(),
+        ledger_sha256=hashlib.sha256((approved / "ledger.json").read_bytes()).hexdigest(),
         roni=ids[0],
         era5_invariants=ids[1],
         merra2_constants=ids[2],
@@ -592,6 +693,7 @@ def memory_inputs(approved: Path) -> runner.VerifiedInputs:
         era5_winds=tuple(recs[name.removesuffix(".grib")] for name in ERA5_FILES),
         merra2_winds=tuple((m, recs[f"merra2-{m[0]}{m[1]:02d}"]) for m in MONTHS),
         oisst=tuple((d, recs[f"oisst-{d:%Y%m%d}"]) for d in DAYS),
+        ledger=ledger.parse_ledger((approved / "ledger.json").read_bytes()),
     )
 
 
@@ -679,7 +781,11 @@ def test_the_run_record_lists_the_identity_and_every_output_hash(
     assert summary["identity_sha256"] == records.payload_sha256(identity)
     run_id = summary["identity_sha256"][:16]
     assert run_record.name == f"h01-{run_id}-run-record.json"
-    assert summary["static_support_sha256"] == prepared.support_sha256  # the same world
+    # The same world: the static support of every path, the frozen ones as frozen.
+    assert summary["static_support_sha256"] == prepared.support_sha256
+    assert list(prepared.support_sha256) == list(pipeline.PATHS)
+    frozen = resumed.run.inputs.ledger.support_sha256
+    assert {path: prepared.support_sha256[path] for path in frozen} == frozen
     names = [f"basin-months-{path.replace('/', '-')}" for path in pipeline.PATHS]
     assert [o["file"] for o in summary["outputs"]] == [
         *(f"h01-{run_id}-{name}.json" for name in names),
@@ -698,16 +804,17 @@ def test_the_run_record_lists_the_identity_and_every_output_hash(
         )
 
 
-def test_static_support_digest_changes_with_any_weight(prepared: Prepared) -> None:
+def test_static_support_digests_are_per_path(prepared: Prepared) -> None:
     static = prepared.static
-    digest = runner.static_support_digest(static)
-    assert digest == prepared.support_sha256
+    digests = ledger.support_digests(static)
+    assert digests == prepared.support_sha256
     weights = {path: dict(static.weights[path]) for path in pipeline.PATHS}
     key = next(iter(weights[ERA5]))
     basin = weights[ERA5][key]
     weights[ERA5][key] = dataclasses.replace(basin, weights_m2=basin.weights_m2 * (1 + 1e-12))
-    changed = dataclasses.replace(static, weights=weights)
-    assert runner.static_support_digest(changed) != digest
+    changed = ledger.support_digests(dataclasses.replace(static, weights=weights))
+    assert changed[ERA5] != digests[ERA5]
+    assert {p: changed[p] for p in (OISST, MERRA2)} == {p: digests[p] for p in (OISST, MERRA2)}
 
 
 def test_each_paths_basin_months_are_an_output_with_a_derived_record(
@@ -746,6 +853,54 @@ def test_a_recorded_run_is_a_stop(resumed: Resumed) -> None:
         runner._execute(run, resumed.roni)
 
 
+def _moved_coast(path: Path) -> tuple[Any, ...]:
+    """The ERA5 static fields with one more land cell, read from the frozen record's file."""
+    lats, lons, field, height = World.statics(ERA5)
+    field = field.copy()
+    field[18, 0] = 1.0
+    return lats, lons, field, height
+
+
+def test_static_support_other_than_the_frozen_one_is_a_stop(
+    full: Assets, world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Rule 7: the run stops before OISST pass 1 unless each frozen path matches its freeze."""
+    pattern = r"the {} static support has SHA-256 .*, not the .* that ledger '.*' froze"
+    # The frozen record's file read as other fields (a reader or decoding change).
+    reads = Reads(world)
+    readers = dataclasses.replace(reads.readers(), era5_invariants=_moved_coast)
+    run, roni = full_run(full, "recoasted", readers)
+    with pytest.raises(ValueError, match=pattern.format(ERA5)):
+        runner._execute(run, roni)
+    assert reads.oisst == [] and not run.plan.work_dir.exists()
+    # Every weight moved by a part in 10^12 (an intersection-area change in GEOS).
+    basin_weights = pipeline.basin_weights
+
+    def nudged(*args: Any, **kwargs: Any) -> Any:
+        weights = basin_weights(*args, **kwargs)
+        return dataclasses.replace(weights, weights_m2=weights.weights_m2 * (1 + 1e-12))
+
+    monkeypatch.setattr(pipeline, "basin_weights", nudged)
+    reads = Reads(world)
+    run, roni = full_run(full, "reweighted", reads.readers())
+    with pytest.raises(ValueError, match=pattern.format(ERA5)):
+        runner._execute(run, roni)
+    assert reads.oisst == [] and not run.plan.work_dir.exists()
+    # A MERRA-2 freeze of other fields: its digest alone differs.
+    monkeypatch.setattr(pipeline, "basin_weights", basin_weights)
+    frozen = memory_inputs(full.approved).ledger
+    other = {**frozen.support_sha256, MERRA2: "0" * 64}
+    inputs = dataclasses.replace(
+        memory_inputs(full.approved), ledger=dataclasses.replace(frozen, support_sha256=other)
+    )
+    reads = Reads(world)
+    run, roni = full_run(full, "refrozen", reads.readers())
+    run = dataclasses.replace(run, inputs=inputs)
+    with pytest.raises(ValueError, match=pattern.format(MERRA2)):
+        runner._execute(run, roni)
+    assert reads.oisst == [] and not run.plan.work_dir.exists()
+
+
 # --- Resume and the hashed basin-month outputs ----------------------------------------------
 
 
@@ -753,8 +908,8 @@ def test_a_recorded_run_is_a_stop(resumed: Resumed) -> None:
 class Prepared:
     run: Any
     static: pipeline.StaticSupport
-    support_sha256: str
-    header: dict[str, str]
+    support_sha256: dict[str, str]
+    header: dict[str, Any]
     template: Path
     rows: dict[tuple[Any, ...], dict[str, object]]
 
@@ -773,7 +928,7 @@ def prepared(full: Assets, world: World) -> Prepared:
     """A run's static support, and a ``work/`` template with every month verified."""
     run, _ = full_run(full, "prepared", Reads(world).readers())
     static = runner._static(run)
-    support_sha256 = runner.static_support_digest(static)
+    support_sha256 = ledger.support_digests(static)
     header = {"identity_sha256": run.identity_sha256, "static_support_sha256": support_sha256}
     rows = runner._months_from_work(run, static, header)
     return Prepared(run, static, support_sha256, header, run.plan.work_dir, _keyed(rows))
@@ -873,7 +1028,7 @@ def test_recorded_basin_month_outputs_are_reused_and_checked(prepared: Prepared)
     again = runner._basin_months(run, prepared.static, prepared.support_sha256)
     assert _keyed(again) == prepared.rows
     with pytest.raises(ValueError, match="belongs to another static support or path"):
-        runner._basin_months(run, prepared.static, "f" * 64)
+        runner._basin_months(run, prepared.static, {**prepared.support_sha256, OISST: "f" * 64})
     # Only the OISST record survives an interruption: it is checked, the others written.
     for path in (ERA5, MERRA2):
         record_files[path].unlink()
@@ -959,6 +1114,12 @@ def test_a_plan_file_names_exactly_the_plan_fields(assets: Assets) -> None:
             runner.plan_from_json(json.dumps(value))
     with pytest.raises(ValueError, match="Expecting property name"):
         runner.plan_from_json("{not json")
+    stage_b = stage_b_plan(assets.approved)
+    assert runner.stage_b_plan_from_json(json.dumps(_plan_json(stage_b))) == stage_b
+    with pytest.raises(ValueError, match="a StageBPlan is a JSON object with exactly the fields"):
+        runner.stage_b_plan_from_json(json.dumps(data))
+    with pytest.raises(ValueError, match="a StageDPlan is a JSON object with exactly the fields"):
+        runner.plan_from_json(json.dumps(_plan_json(stage_b)))
 
 
 def test_the_command_line_reads_the_plan_and_runs_stage_d(
@@ -973,5 +1134,24 @@ def test_the_command_line_reads_the_plan_and_runs_stage_d(
         return runner.StageDOutcome(None, tmp_path / "run-record.json", ())  # type: ignore[arg-type]
 
     monkeypatch.setattr(runner, "run_stage_d", fake_run)
+    monkeypatch.setattr(runner, "freeze_ledger", _refuse)
     assert runner.main([str(plan_file)]) == 0
     assert seen == [assets.plan]
+
+
+def test_the_command_line_freezes_the_stage_b_ledger(
+    assets: Assets, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    plan = stage_b_plan(assets.approved)
+    plan_file = tmp_path / "stage-b.json"
+    plan_file.write_text(json.dumps(_plan_json(plan)), encoding="utf-8")
+    seen: list[runner.StageBPlan] = []
+
+    def fake_freeze(stage_b: runner.StageBPlan) -> str:
+        seen.append(stage_b)
+        return "0" * 64
+
+    monkeypatch.setattr(runner, "freeze_ledger", fake_freeze)
+    monkeypatch.setattr(runner, "run_stage_d", _refuse)
+    assert runner.main(["--stage-b", str(plan_file)]) == 0
+    assert seen == [plan]

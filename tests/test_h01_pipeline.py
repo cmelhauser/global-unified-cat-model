@@ -310,10 +310,14 @@ class World:
         calm = np.zeros(labels.shape)
         months = []
         du = np.where(self.source_flip, -self.du, self.du) if path == MERRA2 else self.du
+        # Each path has its own seasonal cycle, so a transform fitted on the other
+        # path's series (manifest section 2: the paths are never combined) shows.
+        u_cycle, v_cycle = ((3.0, 0.0), (5.0, 2.0))[path == MERRA2]
         for i, (year, number) in enumerate(MONTHS):
-            u200 = 10.0 + 3.0 * np.cos(2.0 * np.pi * (number - 1) / 12.0) + du[labels, i]
+            phase = 2.0 * np.pi * (number - 1) / 12.0
+            u200 = 10.0 + u_cycle * np.cos(phase) + du[labels, i]
             u200[self.wind_gap[path][labels, i]] = np.nan
-            v200 = 1.0 + self.dv[labels, i]
+            v200 = 1.0 + v_cycle * np.sin(phase) + self.dv[labels, i]
             months.append(WindMonth((year, number), lats, lons, u200, calm, v200, calm))
         return months
 
@@ -1020,6 +1024,51 @@ def test_transforms_are_fold_specific_and_fitted_on_development_only(
     assert t1 is not None and t2 is not None and t1.climatology != t2.climatology
 
 
+def test_every_transform_is_refitted_from_its_own_series(main: pipeline.PipelineResult) -> None:
+    """Spec G step 3: one fit per path x basin x variant x variable x fold, on its own series.
+
+    Every fitted object is refitted from the emitted basin-month records of its
+    own series, on that fold's supported development months only, and its
+    values re-applied. A fit on another path's series (manifest section 2: the
+    paths are never combined) or another crosswalk variant's fails here.
+    """
+    series: dict[tuple[str, ...], dict[tuple[int, int], float]] = {}
+    for row in main.support_months:
+        for variable, mean in row.means:
+            key = (row.path, row.basin_id, row.crosswalk_variant, row.area_model, variable)
+            series.setdefault(key, {})[row.month] = abstain_below_coverage(mean, row.coverage)
+    unfittable = 0
+    for t in main.transforms:
+        own = series[(t.path, t.basin_id, t.crosswalk_variant, t.area_model, t.variable)]
+        window = development_window(t.fold_id)
+        development = {m: own[m] for m in month_range(*window)}
+        if t.transform is None:
+            unfittable += 1
+            assert t.kind == "detrended" and np.isfinite(list(development.values())).sum() < 2
+            assert all(math.isnan(v) for v in t.values)
+            continue
+        refit = fit_series_transform(development, window, t.kind)
+        assert repr(t.transform) == repr(refit), t
+        applied = apply_series_transform(refit, own)
+        np.testing.assert_array_equal(t.values, [applied[m] for m in MONTHS])
+    assert 0 < unfittable < len(main.transforms)
+    # The world makes every mix-up visible: the paths have their own seasonal cycles,
+    # and OISST edge noise sets the crosswalk variants apart.
+    fitted = {
+        (t.path, t.basin_id, t.crosswalk_variant, t.variable, t.fold_id, t.kind): t.transform
+        for t in main.transforms
+        if t.area_model == SPHERICAL
+    }
+    for fold, variable in itertools.product(pipeline.FOLD_IDS, config.COMPONENTS):
+        era5, merra2 = (fitted[(p, "NA", BASELINE, variable, fold, ADJUSTED)] for p in GRIDS)
+        assert era5 is not None and merra2 is not None
+        assert era5.climatology != merra2.climatology
+        variants = [
+            fitted[(OISST, "NA", v, "sst", fold, ADJUSTED)] for v in config.CROSSWALK_VARIANTS
+        ]
+        assert len({repr(v) for v in variants}) == len(variants)
+
+
 def _rederive(
     run: pipeline.PipelineResult, key: tuple[str, ...]
 ) -> tuple[tuple[int, ...], NDArray[np.float64], NDArray[np.float64]]:
@@ -1039,14 +1088,19 @@ def _rederive(
             == (source, basin, variant, area_model, name)
             and (t.fold_id, t.kind) == (fold, kind)
         ]
+        window = development_window(fold)
         assert record.transform is not None
-        assert record.transform.dev_window == development_window(fold)
+        assert record.transform.dev_window == window
         abstained = {
             m: abstain_below_coverage(
                 dict(rows[(source, m)].means)[name], rows[(source, m)].coverage
             )
             for m in MONTHS
         }
+        # Refit on this series' own development months (spec G step 3), so the
+        # check does not take the pipeline's fitted object on trust.
+        refit = fit_series_transform({m: abstained[m] for m in month_range(*window)}, window, kind)
+        assert repr(record.transform) == repr(refit)
         series[source] = apply_series_transform(record.transform, abstained)
         np.testing.assert_array_equal(record.values, [series[source][m] for m in MONTHS])
     years = tuple(
@@ -1680,6 +1734,21 @@ def test_static_support_gives_the_runs_support_records(
     assert main_static.records == main.support
     assert tuple(main_static.grids) == tuple(main_static.water) == pipeline.PATHS
     assert tuple(main_static.weights) == pipeline.PATHS
+
+
+def test_each_reanalysis_paths_static_support_needs_only_its_static_fields(
+    main_inputs: dict[str, Any], main_static: pipeline.StaticSupport
+) -> None:
+    # R5 Stage B freezes these parts before any OISST day exists.
+    for path, name in ((ERA5, "era5_invariants"), (MERRA2, "merra2_constants")):
+        part = pipeline.reanalysis_static(path, main_inputs[name])
+        whole = main_static.path(path)
+        assert part.path == whole.path == path
+        np.testing.assert_array_equal(part.water, whole.water)
+        np.testing.assert_array_equal(part.grid.lats, whole.grid.lats)
+        assert part.records == tuple(r for r in main_static.records if r.path == path)
+    with pytest.raises(ValueError, match="'oisst-daily' is not a reanalysis path"):
+        pipeline.reanalysis_static(OISST, main_inputs["era5_invariants"])
 
 
 @pytest.mark.parametrize("month", [(1985, 3), (2000, 10), (2024, 12)])
