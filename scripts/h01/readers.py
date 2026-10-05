@@ -707,6 +707,24 @@ _RONI_PLACEHOLDER = "-"
 
 # Tags that end an open cell even when its optional </td> or </th> is omitted,
 # as HTML's "in cell" parsing rules close it: these start tags, and these end tags.
+# HTML void elements have no end tag; inside a cell they never open anything.
+_VOID_TAGS: frozenset[str] = frozenset(
+    {
+        "area",
+        "base",
+        "br",
+        "col",
+        "embed",
+        "hr",
+        "img",
+        "input",
+        "link",
+        "meta",
+        "source",
+        "track",
+        "wbr",
+    }
+)
 _CELL_ENDING_START_TAGS = frozenset(
     {"caption", "col", "colgroup", "tbody", "td", "tfoot", "th", "thead", "tr"}
 )
@@ -777,6 +795,8 @@ class _TableCollector(HTMLParser):
                 table.rows.append([])
             elif tag in ("td", "th") and table.rows:
                 table.cell = _OpenCell(_cell_span(attrs))
+        elif tag in _VOID_TAGS:
+            return  # never opened, so it must not deepen the tooltip skip
         elif table.cell is not None:
             cell = table.cell
             classes = (dict(attrs).get("class") or "").split()
@@ -786,8 +806,15 @@ class _TableCollector(HTMLParser):
                 cell.classes.extend(c for c in classes if c in RONI_HTML_CLASSES)
             cell.open.append(tag)
 
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        # A self-closing tag (``<br/>``, ``<col/>``, ``<span/>``) opens nothing that
+        # stays open; a void one still ends a cell where HTML says so (``<col>``).
+        self.handle_starttag(tag, attrs)
+        if tag not in _VOID_TAGS:
+            self.handle_endtag(tag)
+
     def handle_endtag(self, tag: str) -> None:
-        if not self._stack:
+        if not self._stack or tag in _VOID_TAGS:
             return
         table = self._stack[-1]
         if tag in _CELL_ENDING_END_TAGS:

@@ -1429,3 +1429,22 @@ def test_roni_html_non_breaking_space_cell_is_missing() -> None:
     cells[2] = _roni_cell("&nbsp;")
     values = readers.read_roni_html(_roni_html([(1990, cells), _full_row(1991)]))
     assert (1990, "FMA") not in values and values[(1990, "MAM")] == 0.1
+
+
+@pytest.mark.parametrize(
+    "inner",
+    [
+        '<span class="tooltip">Jul Aug<br>Sep</span>0.3',
+        '<span class="tooltip">a<img src="x.png">b</span>0.3',
+        '<span class="tooltip">a<br/>b</span>0.3',
+        '<span class="tooltip">a<wbr></span>0.3</br>',
+        '0.3<span class="tooltip">a<span/>b</span>',
+    ],
+)
+def test_roni_html_void_and_self_closing_tags_keep_cell_text(inner: str) -> None:
+    # Review A.1: a void element never closes, so it must not deepen the tooltip skip.
+    cells = [_roni_cell("0.1") for _ in readers.RONI_SEASONS]
+    cells[7] = f'<td><span class="roni-normal">{inner}</span></td>'
+    text = _roni_html([(1990, cells), _full_row(1991)])
+    assert readers.read_roni_html(text)[(1990, "JAS")] == 0.3
+    assert readers.read_roni_html_classes(text)[(1990, "JAS")] == "neutral"
