@@ -1371,3 +1371,19 @@ of them.
   rather than raising.
 - The analysis-results record ID is to be registered before Stage D.
 - The RONI `≥` threshold and the table format are *to verify* at Stage B.
+
+### Stage B go-ahead (2026-10-05)
+
+> Go ahead with Stage B
+
+Given by Christopher Melhauser on 2026-10-05, after the Stage A gate was
+recorded. This authorizes R5 Stage B only, and only these actions:
+- **The owner** downloads, with his own accounts, the ERA5 static fields
+  (`land_sea_mask`, `geopotential`), the MERRA-2 constants file, and the CPC
+  RONI table, into `/Volumes/WD/gucm-h01/`. He uses commands and request
+  payloads the AI prepares and records first.
+- **The AI** hashes and verifies those files and confirms their *to verify*
+  details. It then computes and freezes the reanalysis static support in the
+  ledger file and records the Stage B gate.
+
+Stages C and D stay held, and an AI never uses a credential.
