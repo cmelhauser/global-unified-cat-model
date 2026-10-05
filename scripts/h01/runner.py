@@ -44,7 +44,8 @@ A Stage D run (:func:`run_stage_d`) follows the design-lock operator order
 4. The analysis (:func:`~scripts.h01.pipeline.analyze`), its results file, and
    a run record with the SHA-256 and size of every output, written once.
 
-Every directory lies outside the repository and under the approved retention
+Every directory lies outside the repository, and outside any Git working tree
+(the code may run from a linked worktree), and under the approved retention
 location, and nothing is overwritten that a record describes.
 
 A run's identity (:func:`run_identity`) names its outputs, heads every
@@ -327,19 +328,50 @@ def _check_below(path: Path, approved_root: Path, repo_root: Path) -> None:
 
 
 def _check_not_in_work(work_dir: Path, path: Path, what: str) -> None:
-    """``work_dir`` is deleted at the end of a run, so it must not hold ``path``."""
-    if work_dir == path or work_dir in path.parents:
+    """``work_dir`` is deleted at the end of a run, so it must not hold ``path``.
+
+    ``path`` is compared with ``work_dir`` by name and, when ``work_dir``
+    exists, by file identity (:func:`~scripts.h01.records.is_inside`), so a
+    case-variant or other alias of a directory that holds ``path`` is refused
+    too: the approved volume is case-insensitive.
+    """
+    if work_dir == path or work_dir in path.parents or records.is_inside(path, work_dir):
         raise ValueError(f"work_dir {work_dir} must not hold {what} {path}: it is deleted")
+
+
+def _foreign_work(entries: Iterable[Path]) -> list[str]:
+    """The names among ``entries`` that are not files the runner writes in ``work/``."""
+    return sorted(entry.name for entry in entries if not _WORK_NAME.fullmatch(entry.name))
+
+
+def _check_work_dir(work: Path) -> None:
+    """A ``work_dir`` that already exists holds only files the runner writes there.
+
+    It is deleted at the end of a run, and its cleanup refuses anything else
+    (:func:`_remove_work`); so anything else stops the run before any field is
+    read or any month is written into it.
+    """
+    if not work.exists():
+        return
+    if not work.is_dir():
+        raise ValueError(f"work_dir {work} exists and is not a directory")
+    foreign = _foreign_work(work.iterdir())
+    if foreign:
+        raise ValueError(
+            f"work_dir {work} holds {foreign}, which the runner does not write; "
+            "it is deleted at the end of a run, so it must hold nothing else"
+        )
 
 
 def _resolved(plan: StageDPlan, repo_root: Path) -> StageDPlan:
     """The plan with absolute paths, after checking every location (section 4).
 
-    The records, output, and work directories and the ledger file lie outside
-    the repository and under the approved location; the work directory lies
-    strictly below it and holds no records, outputs, or ledger, since it is
-    deleted. The records and output directories differ, since an output and
-    its derived record share a file name.
+    The approved location lies outside the repository. The records, output,
+    and work directories and the ledger file lie outside the repository and
+    under the approved location; the work directory lies strictly below it
+    and holds no records, outputs, or ledger, since it is deleted. The records
+    and output directories differ, since an output and its derived record
+    share a file name.
     """
     plan = replace(
         plan,
@@ -349,6 +381,7 @@ def _resolved(plan: StageDPlan, repo_root: Path) -> StageDPlan:
         output_dir=Path(plan.output_dir).resolve(),
         ledger_path=Path(plan.ledger_path).resolve(),
     )
+    records.assert_outside_repository(plan.approved_root, repo_root)
     for name in ("records_dir", "output_dir"):
         _check_directory(name, getattr(plan, name), plan.approved_root, repo_root)
     if os.path.samefile(plan.records_dir, plan.output_dir):
@@ -495,9 +528,10 @@ def verify_inputs(plan: StageDPlan, repo_root: Path = REPO_ROOT) -> VerifiedInpu
     digest, and vertex table), each input record (role, collection DOI,
     disposition, vintage evidence, and its retained file, which must lie
     outside ``work_dir``), that the static-field records are the ones the
-    ledger froze, the OISST and MERRA-2 name rules, and that each input is a
-    distinct record of a distinct file. Any failure raises ``ValueError``:
-    nothing is skipped.
+    ledger froze, the OISST and MERRA-2 name rules, that each input is a
+    distinct record of a distinct file, and that an existing ``work_dir``
+    holds only files the runner writes there. Any failure raises
+    ``ValueError``: nothing is skipped.
     """
     plan = _resolved(plan, repo_root)
     frozen = _check_ledger(plan)
@@ -529,7 +563,7 @@ def verify_inputs(plan: StageDPlan, repo_root: Path = REPO_ROOT) -> VerifiedInpu
         config.PATH_MERRA2: load(plan.merra2_constants, MERRA2_CONSTANTS),
     }
     frozen.check_sources(statics)
-    return VerifiedInputs(
+    inputs = VerifiedInputs(
         roni=roni,
         era5_invariants=statics[config.PATH_ERA5],
         merra2_constants=statics[config.PATH_MERRA2],
@@ -538,6 +572,8 @@ def verify_inputs(plan: StageDPlan, repo_root: Path = REPO_ROOT) -> VerifiedInpu
         oisst=_oisst_inputs(load(record_id, OISST_DAY) for record_id in plan.oisst),
         ledger=frozen,
     )
+    _check_work_dir(plan.work_dir)
+    return inputs
 
 
 # --- Files: atomic writes and the run's own outputs ---------------------------------------
@@ -735,7 +771,7 @@ def _remove_work(work: Path) -> None:
     if not work.exists():
         return
     entries = sorted(work.iterdir())
-    foreign = [entry.name for entry in entries if not _WORK_NAME.fullmatch(entry.name)]
+    foreign = _foreign_work(entries)
     if foreign:
         raise ValueError(f"work/ holds {foreign}, which the runner did not write; nothing deleted")
     for entry in entries:
@@ -969,12 +1005,14 @@ def freeze_ledger(
 ) -> str:
     """R5 Stage B: freeze the reanalysis static support in the ledger file; return its digest.
 
-    The two static-field records pass the operator step 1 checks (role,
-    collection DOI, verified disposition, vintage evidence, and the retained
-    file's name, size, and SHA-256) and name distinct files. Each reanalysis
-    path's static water set, components, and weights are then computed and
-    written once to ``ledger_path``, with the vertex table and the ledger
-    identity (:func:`~scripts.h01.ledger.ledger_document`). The returned
+    The approved location, the records directory, and the ledger's directory
+    lie outside the repository. The two static-field records pass the
+    operator step 1 checks (role, collection DOI, verified disposition,
+    vintage evidence, and the retained file's name, size, and SHA-256) and
+    name distinct files. Each reanalysis path's static water set,
+    components, and weights are then computed and written once to
+    ``ledger_path``, with the vertex table and the ledger identity
+    (:func:`~scripts.h01.ledger.ledger_document`). The returned
     SHA-256 of the file is the ledger digest the Stage B gate records and a
     Stage D plan binds. ``readers`` is a test-only override.
     """
@@ -984,6 +1022,7 @@ def freeze_ledger(
         records_dir=Path(plan.records_dir).resolve(),
         ledger_path=Path(plan.ledger_path).resolve(),
     )
+    records.assert_outside_repository(plan.approved_root, repo_root)
     _check_directory("records_dir", plan.records_dir, plan.approved_root, repo_root)
     directory = plan.ledger_path.parent
     _check_directory("the ledger's directory", directory, plan.approved_root, repo_root)

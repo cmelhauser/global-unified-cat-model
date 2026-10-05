@@ -493,10 +493,102 @@ def test_every_location_is_outside_git_and_under_the_approved_root(
             "must not hold the ledger",
         ),
         ({"work_dir": approved / "assets"}, "must not hold input 'roni'"),
+        # The approved location itself lies outside the repository (final review round 2).
+        ({"approved_root": assets.repo}, f"{re.escape(str(assets.repo))} is inside the repo"),
     ]
     for changes, message in cases:
         with pytest.raises(ValueError, match=message):
             runner.verify_inputs(dataclasses.replace(plan, **changes), assets.repo)
+
+
+def test_a_run_from_a_linked_worktree_refuses_the_main_working_tree(assets: Assets) -> None:
+    # Final review round 2: Stage D runs the frozen code from a linked worktree,
+    # so ``repo_root`` is that checkout. An approved location that holds the
+    # main working tree must still not let an output, the records, work/, the
+    # ledger, or an input into it.
+    main = assets.approved / "main-checkout"
+    gitdir = main / ".git" / "worktrees" / "wt"
+    gitdir.mkdir(parents=True)
+    (main / "out").mkdir()
+    worktree = main / ".claude" / "worktrees" / "wt"
+    worktree.mkdir(parents=True)
+    (worktree / ".git").write_text(f"gitdir: {gitdir}\n")
+    plan = assets.plan
+    for changes in (
+        {"output_dir": main / "out"},
+        {"records_dir": main},
+        {"work_dir": main / "work"},
+        {"ledger_path": main / "ledger.json"},
+        {"approved_root": main, "output_dir": main / "out"},
+    ):
+        with pytest.raises(ValueError, match="is inside the Git working tree"):
+            runner.verify_inputs(dataclasses.replace(plan, **changes), worktree)
+    for stage_b in (
+        stage_b_plan(assets.approved, ledger_path=main / "ledger.json"),
+        stage_b_plan(main, records_dir=plan.records_dir, ledger_path=main / "ledger.json"),
+    ):
+        with pytest.raises(ValueError, match=r"is inside the Git working tree .*main-checkout;"):
+            runner.freeze_ledger(stage_b, repo_root=worktree, readers=REFUSE)
+    assert not (main / "ledger.json").exists()
+
+
+def test_work_dir_is_compared_with_what_it_must_not_hold_by_file_identity(
+    tmp_path: Path,
+) -> None:
+    # Final review round 2: compared by name only, an alias of the records
+    # directory (on the case-insensitive approved volume, a case variant)
+    # passed as work_dir, and the run then wrote its work months into it.
+    held = tmp_path / "records"
+    held.mkdir()
+    alias = tmp_path / "alias"
+    alias.symlink_to(held, target_is_directory=True)
+    with pytest.raises(ValueError, match="must not hold records_dir"):
+        runner._check_not_in_work(alias, held, "records_dir")
+    with pytest.raises(ValueError, match="must not hold the ledger"):
+        runner._check_not_in_work(alias, held / "frozen" / "ledger.json", "the ledger")
+    runner._check_not_in_work(tmp_path / "work", held, "records_dir")  # not yet created
+
+
+def test_a_case_variant_work_dir_is_refused(assets: Assets, short_period: None) -> None:
+    # Final review round 2: the approved volume is case-insensitive, so there a
+    # case variant of the records, output, or assets directory is that directory.
+    approved, plan = assets.approved, assets.plan
+    for name, message in (
+        ("RECORDS", "must not hold records_dir"),
+        ("OUT", "must not hold output_dir"),
+        ("ASSETS", "must not hold input 'roni'"),
+    ):
+        changed = dataclasses.replace(plan, work_dir=approved / name)
+        if (approved / name).exists():  # case-insensitive volume: the same directory
+            with pytest.raises(ValueError, match=message):
+                runner.run_stage_d(changed, repo_root=assets.repo, readers=REFUSE)
+        else:  # case-sensitive volume: another directory, which does not exist yet
+            assert runner.verify_inputs(changed, assets.repo).roni.record_id == plan.roni
+
+
+def test_an_existing_work_dir_holding_other_files_stops_the_run(
+    assets: Assets, short_period: None
+) -> None:
+    # Final review round 2: work/ is deleted at the end of a run and its cleanup
+    # refuses any file the runner did not write, so such a file stops the run
+    # before any field is read, not after every month is written.
+    work = assets.approved / "occupied-work"
+    (work / "sub").mkdir(parents=True)
+    (work / "notes.txt").write_text("not the runner's\n")
+    plan = dataclasses.replace(assets.plan, work_dir=work)
+    with pytest.raises(ValueError, match=r"holds \['notes.txt', 'sub'\], which the runner does"):
+        runner.run_stage_d(plan, repo_root=assets.repo, readers=REFUSE)
+    assert sorted(entry.name for entry in work.iterdir()) == ["notes.txt", "sub"]
+    not_a_directory = assets.approved / "work-file"
+    not_a_directory.write_text("x")
+    with pytest.raises(ValueError, match="exists and is not a directory"):
+        runner.verify_inputs(dataclasses.replace(plan, work_dir=not_a_directory), assets.repo)
+    # The files a run writes there are a resume, not a stop.
+    (work / "notes.txt").unlink()
+    (work / "sub").rmdir()
+    (work / "1982-01.json").write_bytes(b"{}\n")
+    (work / ".h01-interrupted.tmp").write_bytes(b"")
+    assert runner.verify_inputs(plan, assets.repo).roni.record_id == plan.roni
 
 
 # --- Stage B: the ledger freeze ----------------------------------------------------------------
