@@ -73,13 +73,12 @@ import tempfile
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, fields, replace
 from datetime import date, timedelta
+from importlib import metadata
 from pathlib import Path
 from typing import Any, TypeVar
 
 import eccodes
 import netCDF4
-import numpy as np
-import scipy
 import shapely
 
 from scripts._logging import get_logger
@@ -885,17 +884,23 @@ def source_sha256(root: Path = REPO_ROOT) -> dict[str, str]:
 
 
 def environment_versions() -> dict[str, str]:
-    """The versions of the interpreter and of every library a run calls."""
+    """The versions of the interpreter and of every library a run calls.
+
+    Python packages report their installed distribution version
+    (``importlib.metadata``): a module's ``__version__`` attribute can differ
+    from it, as ``eccodes`` does when its bindings run over a system ecCodes
+    library. Native libraries report their own runtime versions.
+    """
     return {
         "python": platform.python_version(),
-        "numpy": np.__version__,
-        "scipy": scipy.__version__,
-        "shapely": shapely.__version__,
+        "numpy": metadata.version("numpy"),
+        "scipy": metadata.version("scipy"),
+        "shapely": metadata.version("shapely"),
         "geos": shapely.geos_version_string,
-        "netCDF4": netCDF4.__version__,
+        "netCDF4": metadata.version("netCDF4"),
         "libnetcdf": netCDF4.__netcdf4libversion__,
         "hdf5": netCDF4.__hdf5libversion__,
-        "eccodes-python": eccodes.__version__,
+        "eccodes-python": metadata.version("eccodes"),
         "eccodes": eccodes.codes_get_api_version(),
     }
 
