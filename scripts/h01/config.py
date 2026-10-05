@@ -162,7 +162,7 @@ EXCLUSIONS: tuple[Exclusion, ...] = (
     Exclusion(
         "BAY_OF_BISCAY",
         "MED",
-        ((-6.0, 40.0), (-0.5, 40.0), (-0.5, 46.0), (-6.0, 46.0)),
+        ((-6.0, 40.0), (0.0, 40.0), (0.0, 46.0), (-6.0, 46.0)),
         (1, 2, 3),
     ),
     Exclusion(
@@ -265,6 +265,39 @@ BASELINE_CROSSWALK = "fractional-overlap"
 COMPONENTS = ("U200-U850", "V200-V850")
 RESULT_CLASSES = ("unsupported", "exploratory", "replicated descriptive")
 
+# Frozen method choices (P4, P5, conventions B) and output identifiers. They are
+# manifest values transcribed here so that the configuration digest binds them.
+PRIMARY_MEASURE = "pearson"  # P5-a primary association measure
+ROBUSTNESS_MEASURE = "spearman"  # pre-registered rank robustness measure
+MEASURES = (PRIMARY_MEASURE, ROBUSTNESS_MEASURE)
+MULTIPLICITY_PROCEDURE = "benjamini-yekutieli"  # P5-d, at FDR_Q over the primary family
+INTERVAL_METHOD = "percentile on the Fisher z scale, back-transformed"  # P4
+BIT_GENERATOR = "PCG64"  # P4 / section 4 seed scope
+BOOTSTRAP_DRAW = "integers(0, n, size=(replicates, n))"  # section 4 draw shape
+PERMUTATION_DRAW = "permutation(n) once per replicate, in order"  # R1
+PRIMARY_FAMILY_ID = "H01-FAMILY-PRIMARY-v1"
+SENSITIVITY_FAMILY_ID = "unadjusted-sensitivity"
+SST_VARIABLE = "sst"
+ERR_DIAGNOSTIC = "err"
+MAGNITUDE_VARIABLE = "shear-magnitude"  # secondary diagnostic, never replaces a component
+WIND_VARIABLES = (*COMPONENTS, MAGNITUDE_VARIABLE)
+AREA_MODEL_BASELINE = "spherical"  # conventions B
+AREA_MODEL_SENSITIVITY = "wgs84-ellipsoidal"  # conventions B declared sensitivity
+WGS84_SEMI_MAJOR_AXIS_M = 6_378_137.0  # EPSG:7030
+WGS84_INVERSE_FLATTENING = 298.257223563  # EPSG:7030
+
+# Section 1 asset rules and collection DOIs.
+OISST_FINAL_FILENAME_PATTERN = r"oisst-avhrr-v02r01\.([0-9]{8})\.nc"
+MERRA2_GRANULE_FILENAME_PATTERN = r"MERRA2_([0-9]{3})\.instM_3d_asm_Np\.([0-9]{4})([0-9]{2})\.nc4"
+MERRA2_STREAMS = ((1991, "100"), (2000, "200"), (2010, "300"), (2024, "400"))  # last year
+MERRA2_REPROCESSED_STREAM = "401"
+MERRA2_REPROCESSED_MONTHS = ((2019, 4), (2020, 9), (2021, 6), (2021, 7), (2021, 8), (2021, 9))
+DOI_OISST = "10.25921/RE9P-PT57"
+DOI_ERA5_PRESSURE_LEVELS_MONTHLY = "10.24381/cds.6860a573"
+DOI_ERA5_SINGLE_LEVELS_MONTHLY = "10.24381/cds.f17050d7"
+DOI_MERRA2_M2IMNPASM = "10.5067/2E096JV59PK7"
+DOI_MERRA2_M2C0NXASM = "10.5067/ME5QX6Q5IGGU"
+
 
 def as_dict() -> dict[str, object]:
     """Return every frozen value as a JSON-serializable dictionary."""
@@ -328,7 +361,40 @@ def as_dict() -> dict[str, object]:
             "min_consecutive_seasons": REGIME_MIN_CONSECUTIVE_SEASONS,
             "min_remaining_season_years": REGIME_MIN_REMAINING_SEASON_YEARS,
         },
+        "methods": {
+            "primary_measure": PRIMARY_MEASURE,
+            "robustness_measure": ROBUSTNESS_MEASURE,
+            "measures": MEASURES,
+            "multiplicity_procedure": MULTIPLICITY_PROCEDURE,
+            "interval_method": INTERVAL_METHOD,
+            "bit_generator": BIT_GENERATOR,
+            "bootstrap_draw": BOOTSTRAP_DRAW,
+            "permutation_draw": PERMUTATION_DRAW,
+            "area_model_baseline": AREA_MODEL_BASELINE,
+            "area_model_sensitivity": AREA_MODEL_SENSITIVITY,
+            "wgs84_semi_major_axis_m": WGS84_SEMI_MAJOR_AXIS_M,
+            "wgs84_inverse_flattening": WGS84_INVERSE_FLATTENING,
+        },
+        "assets": {
+            "oisst_final_filename_pattern": OISST_FINAL_FILENAME_PATTERN,
+            "merra2_granule_filename_pattern": MERRA2_GRANULE_FILENAME_PATTERN,
+            "merra2_streams": MERRA2_STREAMS,
+            "merra2_reprocessed_stream": MERRA2_REPROCESSED_STREAM,
+            "merra2_reprocessed_months": MERRA2_REPROCESSED_MONTHS,
+            "dois": {
+                "oisst": DOI_OISST,
+                "era5_pressure_levels_monthly": DOI_ERA5_PRESSURE_LEVELS_MONTHLY,
+                "era5_single_levels_monthly": DOI_ERA5_SINGLE_LEVELS_MONTHLY,
+                "merra2_m2imnpasm": DOI_MERRA2_M2IMNPASM,
+                "merra2_m2c0nxasm": DOI_MERRA2_M2C0NXASM,
+            },
+        },
         "identifiers": {
+            "primary_family_id": PRIMARY_FAMILY_ID,
+            "sensitivity_family_id": SENSITIVITY_FAMILY_ID,
+            "sst_variable": SST_VARIABLE,
+            "err_diagnostic": ERR_DIAGNOSTIC,
+            "wind_variables": WIND_VARIABLES,
             "transform_ids": TRANSFORM_IDS,
             "series_transforms": SERIES_TRANSFORMS,
             "primary_series_transform": PRIMARY_SERIES_TRANSFORM,

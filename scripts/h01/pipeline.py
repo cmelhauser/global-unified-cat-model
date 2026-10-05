@@ -130,16 +130,16 @@ OISST_TRANSFORM_ID, SHEAR_TRANSFORM_ID, RONI_PHASE_TRANSFORM_ID = config.TRANSFO
 DATA_TRANSFORM_IDS: tuple[str, ...] = (OISST_TRANSFORM_ID, SHEAR_TRANSFORM_ID)
 BOOTSTRAP_SEED_KIND, PERMUTATION_SEED_KIND = config.SEED_KINDS
 
-# Pipeline identifiers. They name outputs and are not in the configuration digest.
-PRIMARY_FAMILY_ID = "H01-FAMILY-PRIMARY-v1"
-SENSITIVITY_FAMILY_ID = "unadjusted-sensitivity"
-SST_VARIABLE = "sst"
-ERR_DIAGNOSTIC = "err"
-MAGNITUDE_VARIABLE = "shear-magnitude"  # the secondary |(U200-U850, V200-V850)| diagnostic
-WIND_VARIABLES: tuple[str, ...] = (*config.COMPONENTS, MAGNITUDE_VARIABLE)
+# Output identifiers and measure names, bound by the configuration digest.
+PRIMARY_FAMILY_ID = config.PRIMARY_FAMILY_ID
+SENSITIVITY_FAMILY_ID = config.SENSITIVITY_FAMILY_ID
+SST_VARIABLE = config.SST_VARIABLE
+ERR_DIAGNOSTIC = config.ERR_DIAGNOSTIC
+MAGNITUDE_VARIABLE = config.MAGNITUDE_VARIABLE  # the secondary |(dU, dV)| diagnostic
+WIND_VARIABLES: tuple[str, ...] = config.WIND_VARIABLES
 WIND_PATHS: tuple[str, ...] = (config.REFERENCE_WIND_PATH, config.SENSITIVITY_WIND_PATH)
-PEARSON = "pearson"
-SPEARMAN = "spearman"
+PEARSON = config.PRIMARY_MEASURE
+SPEARMAN = config.ROBUSTNESS_MEASURE
 MEASURES: tuple[tuple[str, Estimator], ...] = ((PEARSON, pearson), (SPEARMAN, spearman))
 
 PATHS: tuple[str, ...] = (config.PATH_OISST, *WIND_PATHS)

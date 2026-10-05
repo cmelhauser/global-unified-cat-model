@@ -88,18 +88,11 @@ RUN_FORMAT = "H01-STAGE-D-RUN-v1"
 # rejected, and so is a MERRA-2 granule outside its month's production stream:
 # 100 (1982--1991), 200 (1992--2000), 300 (2001--2010), 400 (2011--2024), or
 # 401 for the reprocessed months, accepted as the current record.
-OISST_FINAL_NAME = re.compile(r"oisst-avhrr-v02r01\.([0-9]{8})\.nc")
-MERRA2_GRANULE_NAME = re.compile(r"MERRA2_([0-9]{3})\.instM_3d_asm_Np\.([0-9]{4})([0-9]{2})\.nc4")
-MERRA2_STREAMS: tuple[tuple[int, str], ...] = (
-    (1991, "100"),
-    (2000, "200"),
-    (2010, "300"),
-    (2024, "400"),
-)
-MERRA2_REPROCESSED_STREAM = "401"
-MERRA2_REPROCESSED_MONTHS: frozenset[Month] = frozenset(
-    {(2019, 4), (2020, 9), (2021, 6), (2021, 7), (2021, 8), (2021, 9)}
-)
+OISST_FINAL_NAME = re.compile(config.OISST_FINAL_FILENAME_PATTERN)
+MERRA2_GRANULE_NAME = re.compile(config.MERRA2_GRANULE_FILENAME_PATTERN)
+MERRA2_STREAMS: tuple[tuple[int, str], ...] = config.MERRA2_STREAMS
+MERRA2_REPROCESSED_STREAM = config.MERRA2_REPROCESSED_STREAM
+MERRA2_REPROCESSED_MONTHS: frozenset[Month] = frozenset(config.MERRA2_REPROCESSED_MONTHS)
 
 OISST_ROLE, ERA5_ROLE, MERRA2_ROLE, RONI_ROLE = records.H01_ROLES
 
@@ -113,11 +106,15 @@ class InputKind:
     doi: str | None
 
 
-OISST_DAY = InputKind("OISST daily file", OISST_ROLE, "10.25921/RE9P-PT57")
-ERA5_WINDS = InputKind("ERA5 monthly-mean winds file", ERA5_ROLE, "10.24381/cds.6860a573")
-ERA5_INVARIANTS = InputKind("ERA5 invariant-field file", ERA5_ROLE, "10.24381/cds.f17050d7")
-MERRA2_GRANULE = InputKind("MERRA-2 monthly granule", MERRA2_ROLE, "10.5067/2E096JV59PK7")
-MERRA2_CONSTANTS = InputKind("MERRA-2 constants file", MERRA2_ROLE, "10.5067/ME5QX6Q5IGGU")
+OISST_DAY = InputKind("OISST daily file", OISST_ROLE, config.DOI_OISST)
+ERA5_WINDS = InputKind(
+    "ERA5 monthly-mean winds file", ERA5_ROLE, config.DOI_ERA5_PRESSURE_LEVELS_MONTHLY
+)
+ERA5_INVARIANTS = InputKind(
+    "ERA5 invariant-field file", ERA5_ROLE, config.DOI_ERA5_SINGLE_LEVELS_MONTHLY
+)
+MERRA2_GRANULE = InputKind("MERRA-2 monthly granule", MERRA2_ROLE, config.DOI_MERRA2_M2IMNPASM)
+MERRA2_CONSTANTS = InputKind("MERRA-2 constants file", MERRA2_ROLE, config.DOI_MERRA2_M2C0NXASM)
 RONI_TABLE = InputKind("CPC RONI table", RONI_ROLE, None)
 
 _WORK_NAME = re.compile(r"[0-9]{4}-[0-9]{2}\.json|\.h01-.*\.tmp")

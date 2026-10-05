@@ -174,7 +174,8 @@ def stratum_generator(kind: str, basin: str, season: str, fold: str) -> np.rando
     if fold not in OUTER_FOLD_IDS:
         raise ValueError(f"unknown outer fold: {fold!r}")
     seed = config.stratum_seed(kind, basin, season, fold)
-    return np.random.Generator(np.random.PCG64(np.random.SeedSequence(seed)))
+    bit_generator = getattr(np.random, config.BIT_GENERATOR)
+    return np.random.Generator(bit_generator(np.random.SeedSequence(seed)))
 
 
 def bootstrap_interval(

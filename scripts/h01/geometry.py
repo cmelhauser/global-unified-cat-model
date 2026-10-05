@@ -45,13 +45,13 @@ CENTROID_NUDGE_NORTH_DEG = 1e-12
 
 # Area models (conventions `B`): the spherical baseline and the declared WGS84
 # ellipsoidal sensitivity.
-SPHERICAL = "spherical"
-WGS84_ELLIPSOIDAL = "wgs84-ellipsoidal"
+SPHERICAL = config.AREA_MODEL_BASELINE
+WGS84_ELLIPSOIDAL = config.AREA_MODEL_SENSITIVITY
 AREA_MODELS = (SPHERICAL, WGS84_ELLIPSOIDAL)
 BASELINE_AREA_MODEL = SPHERICAL
 # WGS84 defining parameters (EPSG:7030; NIMA TR8350.2, 3rd ed., table 3.1).
-WGS84_SEMI_MAJOR_AXIS_M = 6_378_137.0
-WGS84_INVERSE_FLATTENING = 298.257223563
+WGS84_SEMI_MAJOR_AXIS_M = config.WGS84_SEMI_MAJOR_AXIS_M
+WGS84_INVERSE_FLATTENING = config.WGS84_INVERSE_FLATTENING
 _WGS84_E2 = (2.0 - 1.0 / WGS84_INVERSE_FLATTENING) / WGS84_INVERSE_FLATTENING  # f (2 - f)
 _WGS84_E = math.sqrt(_WGS84_E2)
 # Eight-point Gauss-Legendre rule on [0, 1] for the ellipsoidal edge integral.
