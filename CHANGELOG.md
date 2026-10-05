@@ -8,6 +8,21 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Added
 
+- **H01 Stage A complete (2026-10-05).** The `scripts/h01/` analysis package:
+  - geometry, support, readers, temporal, transforms, inference, regime,
+    classify, records, ledger, pipeline, and the Stage D runner;
+  - about 7 100 lines of code with about 10 700 lines of synthetic tests,
+    1 421 tests, at 100% statement and branch coverage;
+  - built and reviewed adversarially by orchestrated agents: six module
+    reviews, three integration review rounds, and a final review that
+    converged with no confirmed critical or major finding.
+
+  The gate record at the end of the manifest binds code revision `8872f64`,
+  lock `65d50807…1d05`, configuration digest `606a9c0d…dfef`, the vertex
+  table, and peak memory (about 166 MiB traced, under 0.51 GiB resident, on
+  production grids). It lists owner decisions O1--O6 for before Stage D. No
+  provider data was touched.
+
 - H01 Stage A environment (2026-10-04, authorized by the manifest acceptance).
   A new macOS ARM64 explicit lock, SHA-256 `65d50807…1d05`, 128 packages. It
   adds netCDF4 `1.7.4`, ecCodes and `python-eccodes` `2.49.0`, and shapely

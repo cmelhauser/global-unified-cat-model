@@ -45,7 +45,9 @@ review round 1 returned `revise`. The owner then decided R1 (adopted), R2
 (2026-10-04), and round 2 accepted. **On 2026-10-04 the owner accepted the exact
 manifest (section 5): the hold is lifted for Stage A only.** Stage A covers
 code and synthetic tests, a new environment lock, and the configuration digest.
-Stages B--D each need a recorded gate and the owner's go-ahead. An agent must not make those
+Stages B--D each need a recorded gate and the owner's go-ahead. **Stage A was
+completed and its gate recorded on 2026-10-05** (end of the manifest). It
+lists owner decisions O1--O6 for before Stage D. An agent must not make those
 choices. An agent may prepare supporting documentation or option
 sets for either, but must not make the choice or perform the action itself. Settled
 on 2026-09-15: release `v0.1.0` (see [RELEASE_PROCESS.md](RELEASE_PROCESS.md)),
@@ -112,7 +114,7 @@ choices.
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-08-22); verify its hash before use and do not mistake it for H01 approval |
-| Immediate objective | H01 Stage A, authorized by the owner's 2026-10-04 acceptance of the exact manifest: write the H01 analysis code and test it on synthetic fixtures at 100% coverage; prepare a new environment lock with NetCDF/GRIB readers; compute the configuration digest; record the Stage A gate in the manifest, then stop for the owner's Stage B go-ahead. No data access; keep every D2 paused |
+| Immediate objective | Stop. H01 Stage A is complete (gate recorded 2026-10-05). Wait for the owner's go-ahead for Stage B, in which the owner runs the static-field and RONI downloads with his own credentials using commands the AI prepares; prepare nothing that touches data before then. Owner decisions O1--O6 are due before Stage D. Keep every D2 paused |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -169,7 +171,7 @@ GF4-A nor H01 design acceptance changes that state.
 - Do not commit secrets, credentials, downloaded source data, or generated
   artifacts. Use environment variables for credentials.
 
-## Do next — H01 Stage A (authorized 2026-10-04), then stop at its gate
+## Do next — wait for the owner's Stage B go-ahead (Stage A complete 2026-10-05)
 
 The next scientific action is **not** a model or a data download. GF1/GF2
 governance is already accepted, and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)

@@ -46,7 +46,8 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| — | None outstanding. The owner accepted the exact manifest on 2026-10-04. The next owner action is the Stage B go-ahead, after Stage A's gate is recorded | — |
+| 1 | Give, or withhold, the go-ahead for H01 Stage B (the owner runs the static-field and RONI downloads with his own credentials, using commands the AI prepares). The Stage A gate was recorded 2026-10-05 | H01 Stage B |
+| 2 | Decide O1--O6 in the manifest's Stage A gate record: OISST ledger freeze timing, the no-BY-survival class, detrend form, the C3 spread statistic, the WGS84 sensitivity scope, and a Stage D start-time source check | H01 Stage D |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 
@@ -54,7 +55,7 @@ Settled 2026-09-22 by the owner: release `v0.1.1`; the full H01 statistical pre-
 
 Settled 2026-10-01 by the owner: release `v0.1.2`; the H01 basin/ocean-mask selection (owner choice 3), made by delegation to the AI contributor from the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3, awaiting independent review (the divides passed a coastline check on 2026-10-02).
 
-Settled 2026-10-04 by the owner: **the exact H01 execution manifest accepted (section 5); Stage A only is authorized.**
+Settled 2026-10-04 by the owner: **the exact H01 execution manifest accepted (section 5); Stage A only is authorized.** Stage A is complete: its gate (code `8872f64`, lock `65d50807…1d05`, configuration digest `606a9c0d…dfef`, peak memory under 0.5 GiB) was recorded and reviewer-accepted on 2026-10-05.
 
 Settled 2026-10-03 by the owner: the OISST, ERA5, and MERRA-2 terms rows (product line, licence review, attribution, and H01-only use, private five-year retention, and no redistribution for all three), a storage cap of 1 TB on the WD drive so full MERRA-2 granules are kept; the WD retention volume re-secured (encrypted, ownership enabled, `gucm-h01` mode `700`) and re-verified; the Decision 0011 Earthdata evidence (ESDIS Earthdata Login Guidelines v1.2, accepted 2026-10-03, no restrictions), which closes that exception; and the reviewer's acceptance of the review plan; recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) sections 1 and 4.
 
@@ -198,10 +199,9 @@ control record supplies no H01 execution authority. Decision 0010
 accepts the H01 research design with a hard pre-execution hold; its candidate
 source roles are proposed within H01 only and are not a global source or product
 acceptance. Decision 0011 permits only the owner's Earthdata account/terms
-review. On 2026-10-04 the owner accepted the exact H01 execution manifest on 2026-10-04 (section 5), lifting the hard pre-execution hold for Stage A only: H01 analysis code tested on synthetic fixtures, a new environment lock with NetCDF/GRIB readers, and the configuration digest. Every provider request, credential use, retrieval, cache, and analysis stays held until Stage A's gate is recorded in the manifest and the owner gives the go-ahead for Stage B. An AI agent never uses a credential. No GF5 handoff or
-peril D2--D7 work is authorized. The next bounded task is H01 Stage A as
-defined in `docs/GF4_DP_01_EXECUTION_MANIFEST.md` (review R5), stopping at its
-gate. Every later regional or
+review. On 2026-10-04 the owner accepted the exact H01 execution manifest on 2026-10-04 (section 5), lifting the hard pre-execution hold for Stage A only: H01 analysis code tested on synthetic fixtures, a new environment lock with NetCDF/GRIB readers, and the configuration digest. Stage A is complete: its gate (code `8872f64`, lock `65d50807…1d05`, configuration digest `606a9c0d…dfef`, peak memory under 0.5 GiB) was recorded and reviewer-accepted on 2026-10-05. Every provider request, credential use, retrieval, cache, and analysis stays held until the owner gives the go-ahead for Stage B. An AI agent never uses a credential. No GF5 handoff or
+peril D2--D7 work is authorized. The next bounded task is to stop: wait for
+the owner's Stage B go-ahead before preparing any download commands. Every later regional or
 peril package must declare its applicable Global Context Contract and
 dependency-map boundaries. Only GF5 plus a compatible accepted D2--D7 package
 authorizes a peril science implementation.

@@ -60,7 +60,9 @@ H01-only owner terms decisions for OISST and ERA5 are recorded, while
 permits only Christopher Melhauser's personal Earthdata account/terms review.
 **On 2026-10-04 the owner accepted the exact H01 execution manifest; the hold
 is lifted for Stage A only** (code tested on synthetic data, a new environment
-lock, and the configuration digest). No data retrieval, cache, analysis,
+lock, and the configuration digest). **Stage A was completed and its gate
+recorded on 2026-10-05**; Stage B waits for the owner's go-ahead. No data
+retrieval, cache, analysis,
 scientific result, GF5 handoff, or peril-local D2--D7 work is authorized. The
 owner-only items are complete (see below), all recorded in the
 [H01 execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) without a data
@@ -88,8 +90,10 @@ The owner decided all three on 2026-10-03: R1 adopted, R2 option (b), and R5
 accepted. The RONI regime-sensitivity specifics were confirmed the same day.
 The RONI terms row was confirmed on 2026-10-04, and
 [review round 2](docs/GF4_DP_01_EXECUTION_MANIFEST.md#independent-review--round-2-2026-10-03)
-accepts the manifest. The remaining owner step is the section 5 decision; an
-acceptance authorizes Stage A (code on synthetic data) only.
+accepted the manifest, and the owner accepted it under section 5 on
+2026-10-04. Stage A is complete (2026-10-05). The owner's next steps are the
+Stage B go-ahead, and decisions O1--O6 before Stage D (listed in the
+manifest's Stage A gate record).
 
 The OISST/ERA5/MERRA-2 terms rows were drafted and the owner's entries recorded
 on 2026-10-03. The same day the WD retention volume was re-secured and

@@ -102,7 +102,7 @@ GF3: accepted — Decision 0005; descriptive governance only
 GF4-A: accepted — Decision 0006; [synthetic control record passed](GF4_A_SYNTHETIC_REHEARSAL.md); no data-bearing authority
 GF4-DP-01-H01: study design accepted — Decision 0010; execution held pending a separately accepted execution manifest
 GF4-DP-01-H01 Earthdata review: accepted — Decision 0011; owner-only account/terms review, no data action
-GF4-DP-01-H01 execution manifest: accept exact manifest — 2026-10-04; Stage A only (code on synthetic fixtures, new lock, configuration digest); Stages B--D gated
+GF4-DP-01-H01 execution manifest: accept exact manifest — 2026-10-04; Stage A only (code on synthetic fixtures, new lock, configuration digest), completed 2026-10-05; Stages B--D gated
 D2: every regional/peril endpoint decision paused until GF5
 D8: decline for pilot | evaluate ML only after validated baseline  # optional
 ```

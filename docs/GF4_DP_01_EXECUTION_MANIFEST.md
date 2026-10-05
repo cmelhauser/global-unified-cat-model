@@ -1,13 +1,16 @@
 # GF4-DP-01 H01 execution manifest — required pre-execution template
 
 Status: **owner-accepted 2026-10-04** (section 5) after independent review.
-The hard pre-execution hold is lifted for **Stage A only**: code and synthetic
-tests, a new environment lock, and the configuration digest. No provider data
-access, retrieval, or analysis is authorized until each later stage's gate is
-recorded and the owner gives the go-ahead
+**Stage A is complete:** its gate was recorded and reviewer-accepted on
+2026-10-05 (end of this document). The hard pre-execution hold stays in force
+for Stages B--D. No provider data access, retrieval, or analysis is authorized
+until the owner gives the go-ahead for Stage B
 Date: 2026-08-10
-Last revised: 2026-10-04 — **owner accepted the exact manifest (section 5);
-Stage A authorized.** Earlier that day: RONI terms row confirmed; review round 2 outcome
+Last revised: 2026-10-05 — **Stage A gate recorded and reviewer-accepted**
+(end of document). It binds code revision `8872f64`, lock `65d50807…1d05`,
+and configuration digest `606a9c0d…dfef`, and lists owner decisions O1--O6
+for before Stage D. 2026-10-04 — **owner accepted the exact manifest (section
+5); Stage A authorized.** Earlier that day: RONI terms row confirmed; review round 2 outcome
 `accept`; ready for the section 5 decision. 2026-10-03 — review round 2: R1 adopted (block-permutation
 null); R2 option (b), a RONI regime sensitivity, with its specifics owner-confirmed
 and the RONI terms row awaiting confirmation; R5 staged plan accepted. Earlier that
@@ -1289,3 +1292,82 @@ pre-execution hold **for Stage A only**:
   rule.
 - **Never authorized:** an AI agent using a credential. The owner runs every
   provider request himself.
+
+### Stage A gate record (2026-10-05)
+
+Stage A was authorized by the owner's 2026-10-04 section 5 acceptance: H01
+analysis code tested on synthetic fixtures only, a new environment lock, and
+the configuration digest. No provider data was requested, read, or cached, no
+credential was used, and `.env` was never read. Every test builds its inputs
+synthetically.
+
+**Bindings.** Any change to a bound value is a new Stage A gate, not an
+execution-time adjustment.
+
+| Binding | Recorded value |
+|---|---|
+| Code revision | `8872f64766b645bcc9e79f911d98e7d4f09dcfc9` (`develop`). The H01 sources it holds are the 17 files of `runner.SOURCE_GLOBS`, whose `source_sha256` map has SHA-256 `bccb1994aef12e44d7e293ec9225303fb3e6c2be92c6b8411418d68dce153b41`. That map is part of every Stage D run identity, so a run cannot resume under different code |
+| Environment lock | `environment/osx-arm64-explicit.lock`, SHA-256 `65d50807839b707b34f1de9019c5b08ec284b2673f68b6c093a6f30780cd1d05`, 128 packages. Python 3.12.14; NumPy 2.5.3; SciPy 1.18.1; shapely 2.1.2 (GEOS 3.14.1); netCDF4 1.7.4 (libnetcdf 4.10.1); ecCodes 2.49.0. See [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md). This supersedes the section 4 rehearsal binding's 2026-08-22 lock for H01 execution |
+| Configuration digest | `606a9c0d1fbd749044f4dff452873f77dfed3bca2da47d74fba525b7391dfdef`, the SHA-256 of `scripts/h01/config.py`'s canonical JSON. It covers every frozen value: basins, divides, exclusions, calendar, thresholds, seeds, transforms, family, null, measures, procedures, area models, asset rules, and DOIs |
+| Vertex table | `56fc78d1513d4ab724a8d79f1bca405850f4773d332d728ccd49ffc3bad4d369`. The basin, divide, and exclusion vertices are pinned in tests |
+| Seed tables | Both match the section 4 digests (`ff7ad931…0be6` bootstrap, `ebdeac57…1373` permutation), checked at every run start |
+| GF4-A rehearsal | Module SHA-256 `d554d66b…05da` unchanged; control digest `c67c2b8a…3c2c` reproduced byte-identically under the new lock |
+| Peak memory | Production grids (OISST 720 × 1440, ERA5 721 × 1440, MERRA-2 361 × 576), streaming one day or month at a time: about 166 MiB traced peak and 460--510 MiB process maximum resident set, against the 2 GiB ceiling. The probe is a test that fails above the ceiling |
+| Tests and coverage | 1 421 tests pass. 100% statement and branch coverage: 3 512 statements and 966 branches over `scripts` and `run_pipeline`, plus 36/6 for the AWS adapter. Ruff and mypy are clean. CI on Python 3.10--3.12 is recorded with the gate commit |
+
+**Additional Stage A deliverables.**
+- Three exclusion polygons, checked against the Natural Earth coastline: Red
+  Sea, Persian Gulf, and Black Sea/Marmara/Azov. The Bay of Biscay exclusion
+  was corrected to the manifest's "west of 0°".
+- A Stage D runner (`runner.py`). It verifies every record and checksum, the
+  frozen ledger, the approved retention location, and the source and
+  configuration digests before any read.
+- A ledger freezer for Stage B (`ledger.py`).
+
+**Review history.** Every review was adversarial, and each finding was checked
+by two independent skeptics before anyone fixed it.
+- **Module reviews:** one per module, six in all. They found 1 critical and
+  about 10 major defects, all fixed. The critical one: the ERA5 reader would
+  have held about 16 GB in memory.
+- **Integration reviews:** three rounds, with 13, 3, and 3 confirmed majors,
+  all fixed.
+- **Final review:** two rounds. Round 1 confirmed 9 findings, all downgraded
+  to minor; round 2 confirmed 2 minor, with every candidate major refuted.
+  It converged with no confirmed critical or major finding.
+
+The local gate had been running under a stray `.venv`; that was found and fixed
+on 2026-10-04 (see [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md)).
+
+**Reviewer disposition (`theonlymuffinbot`, 2026-10-05; disclosed conflict:
+the reviewer wrote the specification and orchestrated the code): `accept`
+Stage A.**
+
+The Stage A deliverables are complete as bound above. Stage B may begin when
+the owner gives the go-ahead.
+
+Six items need the owner before Stage D. None blocks Stage B, and the code
+keeps the conservative behaviour until each is decided:
+
+| # | Decision | Code's current behaviour | Reviewer recommendation |
+|---|---|---|---|
+| O1 | When the OISST static water set is frozen. It needs every OISST day, so it cannot be frozen at Stage B as R5 says | Stage D recomputes OISST support from the verified Stage C days and records it | Amend R5: freeze the OISST support as a ledger revision at the Stage C gate, before Stage D |
+| O2 | `P7` does not cover a supported stratum whose association survives BY in neither fold | Classed `unsupported`, with reason "no BY-surviving association" | Confirm |
+| O3 | The detrended transform is season-adjusted first, then a linear trend is fitted, as the R4 mapping states. A joint fit would remove the small residual trend this sequence leaves in the month means | Sequential, per the manifest | Keep the sequential form; a joint fit would change the estimand |
+| O4 | The `C3` cross-path spread statistic is undefined | Max−min across paths of the coverage fraction and of the valid area, per basin × variant × month; all per-path values are emitted | Confirm the coverage-fraction max−min as the reported spread |
+| O5 | The WGS84 area sensitivity has no defined scope | Support records for all paths at the baseline crosswalk, and the 128 primaries re-estimated as unadjusted sensitivities | Confirm |
+| O6 | Whether Stage D should also refuse to start unless the running sources match the gate-recorded source digest. A resume across a code change is already refused through the run identity | No start-time check | Add the start-time check before Stage D |
+
+**Accepted by the reviewer as interpretations.** These are diagnostic or
+engineering choices with no scientific consequence; the owner may revise any
+of them.
+- The ledger machine format `H01-LEDGER-STATIC-SUPPORT-v1`.
+- Inputs must cover exactly the study period, and an empty water set is a
+  stop.
+- The lag-1 autocorrelation diagnostic uses consecutive season-year pairs
+  only.
+- The inner-split diagnostic definition.
+- Excluded-support reasons are non-exclusive.
+- A detrend fit with fewer than two development values is recorded as `NaN`
+  rather than raising.
+- The analysis-results record ID is to be registered before Stage D.
+- The RONI `≥` threshold and the table format are *to verify* at Stage B.
