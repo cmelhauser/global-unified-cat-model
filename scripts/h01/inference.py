@@ -33,6 +33,12 @@ Estimator = Callable[[FloatArray, FloatArray], float]
 # in the configuration digest; recorded for review).
 MIN_POINTS = 3  # fewer paired months than this leaves a correlation undefined
 FISHER_Z_CLIP = 1e-12  # r* is clipped to [-1 + clip, 1 - clip] before arctanh
+# R1 counts |r*| >= |r_obs| in exact arithmetic. A replicate that ties r_obs
+# mathematically can land a few ulps below it in floating point (Spearman rho on
+# block-permuted ranks is discrete, so such ties are common), so the comparison
+# is |r*| >= |r_obs| - tolerance. Distinct Spearman values on at most 42 months
+# differ by about 1e-5 or more, so the guard counts exactly the ties.
+PERMUTATION_TIE_TOLERANCE = 1e-12
 
 MONTHS_PER_BLOCK = len(config.SEASONS[0][1])
 SEASON_IDS: tuple[str, ...] = tuple(season for season, _ in config.SEASONS)
@@ -232,11 +238,11 @@ def permutation_pvalue(
     For each replicate in order, ``perm = generator.permutation(n)`` (one call
     per replicate) reorders the wind series' season-year blocks relative to SST
     and ``r* = estimator(x_blocks.ravel(), y_blocks[perm].ravel())``. Then
-    ``p = (1 + #{|r*| >= |r_obs|}) / (1 + replicates)`` with the exact, inclusive
-    comparison of the manifest (no tie tolerance). For the built-in estimators
-    ``r_obs`` and every ``r*`` use the same arithmetic, so a permutation that
-    restores the observed pairing reproduces ``r_obs`` bit for bit and counts
-    as extreme. Non-finite ``r*`` never count as extreme and are reported in
+    ``p = (1 + #{|r*| >= |r_obs| - 1e-12}) / (1 + replicates)``: the manifest's
+    inclusive count, with the specification's guard
+    (:data:`PERMUTATION_TIE_TOLERANCE`) so that a replicate tied with ``r_obs``
+    in exact arithmetic still counts when its floating-point value lands a few
+    ulps below. Non-finite ``r*`` never count as extreme and are reported in
     ``n_degenerate``. An undefined observed estimate gives a NaN p-value.
     """
     xb, yb = _as_blocks(x_blocks, y_blocks)
@@ -254,7 +260,7 @@ def permutation_pvalue(
     n_degenerate = int(r_star.size - np.count_nonzero(np.isfinite(r_star)))
     pvalue = float("nan")
     if np.isfinite(observed):
-        extreme = np.count_nonzero(np.abs(r_star) >= abs(observed))
+        extreme = np.count_nonzero(np.abs(r_star) >= abs(observed) - PERMUTATION_TIE_TOLERANCE)
         pvalue = (1.0 + float(extreme)) / (1.0 + float(replicates))
     return PermutationResult(
         observed=observed, pvalue=pvalue, n_degenerate=n_degenerate, replicates=replicates

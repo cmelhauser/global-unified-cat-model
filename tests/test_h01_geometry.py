@@ -649,6 +649,23 @@ def test_lake_component_is_dropped_and_listed() -> None:
         assert set(_cells(ellipsoidal)) == set(_cells(weights))
 
 
+@pytest.mark.parametrize("grid", [_integer_grid(), _offset_grid()], ids=["descending", "ascending"])
+@pytest.mark.parametrize(("dlat", "dlon"), [(1, 1), (1, -1), (-1, 1), (-1, -1)])
+def test_water_joined_only_at_a_corner_is_kept(grid: RegularGrid, dlat: int, dlon: int) -> None:
+    # Rule 3 groups water into 8-connected components: a one-cell bay that meets the
+    # open sea only diagonally belongs to the main component and keeps its weight.
+    lat, lon = (-20.0, 60.0) if grid.lats[0] > 0 else (-20.5, 60.5)
+    water = _lake_mask(grid, [(lat, lon)])
+    assert basin_weights(grid, "SI", water, BASELINE).dropped_components  # isolated: dropped
+    water[_index(grid, lat + dlat, lon + dlon)] = True  # reopen one corner only
+    bay = _index(grid, lat, lon)
+    full = cell_area_m2(grid)[bay]
+    for variant in config.CROSSWALK_VARIANTS:
+        weights = basin_weights(grid, "SI", water, variant)
+        assert weights.dropped_components == ()
+        assert _cells(weights)[bay] == pytest.approx(full, rel=1e-12)
+
+
 @pytest.mark.parametrize("area_model", [SPHERICAL, WGS84])
 def test_variants_share_the_kept_water_set(area_model: str) -> None:
     grid = _integer_grid()

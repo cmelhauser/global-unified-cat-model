@@ -16,6 +16,10 @@ import pytest
 from scripts.h01 import config, temporal
 from scripts.h01.temporal import Month
 from scripts.h01.transforms import (
+    EXCLUDED_D1_ICE,
+    EXCLUDED_INCOMPLETE_MONTH,
+    EXCLUDED_SST_MISSING,
+    OISST_EXCLUSION_REASONS,
     OisstMonthAccumulator,
     SeriesTransform,
     abstain_below_coverage,
@@ -138,6 +142,49 @@ def test_any_ice_on_any_day_invalidates_the_cell_month() -> None:
     assert np.isnan(err_mean[iced]).all()
     # Zero, negative, and missing (NaN) ice values are "no ice".
     np.testing.assert_array_equal(sst_mean[~iced], _expected_mean(_sst, 28)[~iced])
+
+
+def _reasons(acc: OisstMonthAccumulator) -> dict[str, npt.NDArray[np.bool_]]:
+    reasons = dict(acc.exclusions())
+    assert tuple(reasons) == OISST_EXCLUSION_REASONS
+    assert all(mask.dtype == np.bool_ and mask.shape == SHAPE for mask in reasons.values())
+    return reasons
+
+
+def test_exclusions_name_every_reason_a_cell_month_is_invalid() -> None:
+    # Rule 6 reasons: D1 ice, a non-finite sst day, an incomplete month; not exclusive.
+    def sst(day: int) -> npt.NDArray[np.float64]:
+        field = _sst(day)
+        if day == 5:
+            field[0, 1] = field[1, 1] = np.nan
+        return field
+
+    def ice(day: int) -> npt.NDArray[np.float64]:
+        field = _no_ice(day)
+        if day == 20:
+            field[0, 2] = field[1, 1] = 0.4
+        return field
+
+    acc = OisstMonthAccumulator(FEB_2023, SHAPE)
+    _fill(acc, sst=sst, ice=ice)
+    reasons = _reasons(acc)
+    np.testing.assert_array_equal(reasons[EXCLUDED_D1_ICE], [[0, 0, 1], [0, 1, 0]])
+    np.testing.assert_array_equal(reasons[EXCLUDED_SST_MISSING], [[0, 1, 0], [0, 1, 0]])
+    assert not reasons[EXCLUDED_INCOMPLETE_MONTH].any()
+    union = np.logical_or.reduce(list(reasons.values()))
+    np.testing.assert_array_equal(union, np.isnan(acc.finalize()[0]))
+    reasons[EXCLUDED_D1_ICE][:] = False  # a fresh copy: the accumulator is unchanged
+    assert _reasons(acc)[EXCLUDED_D1_ICE].sum() == 2
+
+
+@pytest.mark.parametrize("days", [[], [1, 2, 3]])
+def test_an_incomplete_month_is_excluded_everywhere(days: list[int]) -> None:
+    acc = OisstMonthAccumulator(FEB_2023, SHAPE)
+    _fill(acc, days=days)
+    reasons = _reasons(acc)
+    assert reasons[EXCLUDED_INCOMPLETE_MONTH].all()
+    assert not reasons[EXCLUDED_D1_ICE].any() and not reasons[EXCLUDED_SST_MISSING].any()
+    assert np.isnan(acc.finalize()[0]).all()
 
 
 def test_non_finite_err_only_affects_the_error_diagnostic() -> None:
