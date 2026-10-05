@@ -20,14 +20,18 @@ import json
 import os
 import re
 import stat
+import sys
 from collections.abc import Iterable, Iterator
 from datetime import date, timedelta
+from importlib import metadata
 from pathlib import Path
 from typing import Any
 
+import eccodes
 import netCDF4
 import numpy as np
 import pytest
+import shapely
 from numpy.typing import NDArray
 
 from scripts.h01 import config, ledger, pipeline, records, runner
@@ -45,6 +49,7 @@ from scripts.h01.readers import (
 from scripts.h01.regime import CPC_SEASONS
 from scripts.h01.temporal import Month, month_range
 
+ROOT = Path(__file__).resolve().parents[1]
 OISST, ERA5, MERRA2 = pipeline.PATHS
 MONTHS = list(pipeline.STUDY_MONTHS)
 FIRST_DAY, LAST_DAY = pipeline.study_days()
@@ -93,6 +98,10 @@ class World:
         rng = np.random.default_rng(20261005)
         shape = (len(BASINS) + 1, len(MONTHS))
         self.sst, self.du, self.dv = (rng.normal(size=shape) for _ in range(3))
+        # 850 hPa winds of their own per path, component, basin, and month.
+        self.lower = {
+            path: (rng.normal(size=shape), rng.normal(size=shape)) for path in (ERA5, MERRA2)
+        }
         self.labels = {path: _labels(*GRIDS[path]) for path in pipeline.PATHS}
         self.iced = np.ones(len(BASINS) + 1, dtype=bool)
         self.iced[[BASINS.index("NA"), len(BASINS)]] = False
@@ -108,9 +117,9 @@ class World:
 
     def wind(self, path: str, month: Month) -> WindMonth:
         labels, i = self.labels[path], _index(month)
-        calm = np.zeros(labels.shape)
-        u200, v200 = 10.0 + self.du[labels, i], 1.0 + self.dv[labels, i]
-        return WindMonth(month, *GRIDS[path], u200, calm, v200, calm)
+        u850, v850 = (2.0 + level[labels, i] for level in self.lower[path])
+        u200, v200 = u850 + 10.0 + self.du[labels, i], v850 + 1.0 + self.dv[labels, i]
+        return WindMonth(month, *GRIDS[path], u200, u850, v200, v850)
 
     @staticmethod
     def statics(path: str) -> tuple[Any, ...]:
@@ -447,6 +456,18 @@ def test_operator_step_1_stops_before_any_field_is_read(
         runner.run_stage_d(plan, repo_root=assets.repo, readers=REFUSE)
 
 
+def test_a_roni_table_without_a_scored_season_year_stops_before_any_field_is_read(
+    assets: Assets, short_period: None
+) -> None:
+    # R2(b): the pre-flight checks run on the RONI table before any provider file is read.
+    def gapped(text: str) -> dict[tuple[int, str], float]:
+        return {k: v for k, v in read_roni_table(text).items() if k != (2016, "SON")}
+
+    readers = dataclasses.replace(REFUSE, roni_table=gapped)
+    with pytest.raises(ValueError, match="no RONI phase for season-year 2016 SON"):
+        runner.run_stage_d(assets.plan, repo_root=assets.repo, readers=readers)
+
+
 def test_every_location_is_outside_git_and_under_the_approved_root(
     assets: Assets, tmp_path: Path
 ) -> None:
@@ -463,6 +484,15 @@ def test_every_location_is_outside_git_and_under_the_approved_root(
         ({"ledger_path": tmp_path / "ledger.json"}, "not under the approved retention location"),
         ({"work_dir": plan.output_dir}, "must not hold"),
         ({"work_dir": nested.parent, "output_dir": nested}, "must not hold"),
+        # An output and its derived record share a file name (final review round 1).
+        ({"output_dir": plan.records_dir}, "records_dir and output_dir are both"),
+        ({"records_dir": plan.output_dir}, "records_dir and output_dir are both"),
+        # work/ is deleted, so it holds neither the ledger nor any input file.
+        (
+            {"work_dir": approved / "frozen", "ledger_path": approved / "frozen" / "ledger.json"},
+            "must not hold the ledger",
+        ),
+        ({"work_dir": approved / "assets"}, "must not hold input 'roni'"),
     ]
     for changes, message in cases:
         with pytest.raises(ValueError, match=message):
@@ -778,6 +808,13 @@ def test_the_run_record_lists_the_identity_and_every_output_hash(
     plan = resumed.run.plan
     assert identity["inputs"]["oisst"] == list(plan.oisst)
     assert identity["inputs"]["merra2_winds"] == list(plan.merra2_winds)
+    # R5 Stage D runs the frozen code at the bound revision: the record names that code
+    # file by file, the environment lock, and the library versions it ran under.
+    assert identity["source_sha256"] == _expected_sources()
+    lock = (ROOT / "environment" / "osx-arm64-explicit.lock").read_bytes()
+    assert identity["environment_lock_sha256"] == hashlib.sha256(lock).hexdigest()
+    assert identity["environment"] == _expected_environment()
+    assert identity["input_sha256"] == _expected_input_sha256(resumed.run.inputs)
     assert summary["identity_sha256"] == records.payload_sha256(identity)
     run_id = summary["identity_sha256"][:16]
     assert run_record.name == f"h01-{run_id}-run-record.json"
@@ -802,6 +839,110 @@ def test_the_run_record_lists_the_identity_and_every_output_hash(
             hashlib.sha256(data).hexdigest(),
             len(data),
         )
+
+
+def _expected_sources() -> dict[str, str]:
+    """SHA-256 of every module a run executes, hashed here file by file."""
+    names = ["scripts/__init__.py", "scripts/_config.py", "scripts/_logging.py"]
+    names += [f"scripts/h01/{path.name}" for path in (ROOT / "scripts" / "h01").glob("*.py")]
+    return {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in sorted(names)}
+
+
+def _expected_environment() -> dict[str, str]:
+    """The interpreter, each library's installed version, and each native library's own."""
+    packages = {"numpy": "numpy", "scipy": "scipy", "shapely": "shapely", "netCDF4": "netCDF4"}
+    return {
+        "python": ".".join(str(part) for part in sys.version_info[:3]),
+        **{key: metadata.version(name) for key, name in packages.items()},
+        "geos": shapely.geos_version_string,
+        "libnetcdf": netCDF4.__netcdf4libversion__,
+        "hdf5": netCDF4.__hdf5libversion__,
+        "eccodes-python": metadata.version("eccodes"),
+        "eccodes": eccodes.codes_get_api_version(),
+    }
+
+
+def _expected_input_sha256(inputs: runner.VerifiedInputs) -> str:
+    hashes = {
+        field: [rec.asset_sha256 for rec in recs]
+        for field, recs in (
+            ("oisst", [rec for _, rec in inputs.oisst]),
+            ("era5_winds", list(inputs.era5_winds)),
+            ("era5_invariants", [inputs.era5_invariants]),
+            ("merra2_winds", [rec for _, rec in inputs.merra2_winds]),
+            ("merra2_constants", [inputs.merra2_constants]),
+            ("roni", [inputs.roni]),
+        )
+    }
+    return records.payload_sha256(hashes)
+
+
+def test_the_run_identity_binds_the_code_the_environment_and_the_input_files(
+    full: Assets, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    inputs = memory_inputs(full.approved)
+    identity = runner.run_identity(LEDGER_VERSION, "0" * 64, inputs, B, P)
+    assert identity["source_sha256"] == runner.source_sha256() == _expected_sources()
+    assert {"scripts/h01/runner.py", "scripts/h01/transforms.py"} <= set(_expected_sources())
+    assert identity["environment"] == runner.environment_versions() == _expected_environment()
+    assert identity["input_sha256"] == _expected_input_sha256(inputs)
+    # Each part changes the identity, and with it every output name and work/ header.
+    copy = tmp_path / "copy"
+    for name in _expected_sources():
+        (copy / name).parent.mkdir(parents=True, exist_ok=True)
+        (copy / name).write_bytes((ROOT / name).read_bytes())
+    assert runner.source_sha256(copy) == identity["source_sha256"]
+    with (copy / "scripts" / "h01" / "transforms.py").open("a", encoding="utf-8") as handle:
+        handle.write("# a code change\n")
+    changed_code = runner.source_sha256(copy)
+    assert {k for k in changed_code if changed_code[k] != _expected_sources()[k]} == {
+        "scripts/h01/transforms.py"
+    }
+    with pytest.raises(ValueError, match="no H01 source file under"):
+        runner.source_sha256(tmp_path / "empty")
+    other_lock = tmp_path / "other.lock"  # an absolute path replaces the repository's
+    other_lock.write_text("@EXPLICIT\n", encoding="utf-8")
+    versions = {**runner.environment_versions(), "geos": "0.0.0"}
+    changes: list[tuple[str, str, object]] = [
+        ("source_sha256", "source_sha256", lambda: changed_code),
+        ("environment_lock_sha256", "ENVIRONMENT_LOCK", other_lock),
+        ("environment", "environment_versions", lambda: versions),
+    ]
+    for key, name, value in changes:
+        with monkeypatch.context() as patch:
+            patch.setattr(runner, name, value)
+            other = runner.run_identity(LEDGER_VERSION, "0" * 64, inputs, B, P)
+        assert {k for k in identity if other[k] != identity[k]} == {key}
+    first = inputs.oisst[0][1]
+    redownloaded = dataclasses.replace(
+        inputs,
+        oisst=((DAYS[0], dataclasses.replace(first, asset_sha256="f" * 64)), *inputs.oisst[1:]),
+    )
+    other = runner.run_identity(LEDGER_VERSION, "0" * 64, redownloaded, B, P)
+    assert {k for k in identity if other[k] != identity[k]} == {"input_sha256"}
+
+
+def test_a_run_never_resumes_under_other_code(
+    full: Assets, world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Section 4 resume and R5 Stage D: a ``work/`` month of other code is a stop.
+
+    A run is interrupted, a source file then changes (a fix in a reader or a
+    transform, say), and the run is started again: the identity differs, so the
+    finished months belong to another run and nothing is mixed into one record.
+    """
+    run, roni = full_run(full, "recoded", Reads(world, interrupt=(1982, 3)).readers())
+    with pytest.raises(Interrupted):
+        runner._execute(run, roni)
+    assert sorted(p.name for p in run.plan.work_dir.iterdir()) == ["1982-01.json", "1982-02.json"]
+    sources = runner.source_sha256()
+    fixed = {**sources, "scripts/h01/transforms.py": hashlib.sha256(b"fixed").hexdigest()}
+    monkeypatch.setattr(runner, "source_sha256", lambda: fixed)
+    again, _ = runner._identify(run.plan, full.repo, Reads(world).readers(), run.inputs, B, P)
+    assert again.identity_sha256 != run.identity_sha256
+    with pytest.raises(ValueError, match=r"1982-01\.json belongs to another run or month"):
+        runner._execute(again, roni)
+    assert not again.output("run-record").exists() and not run.output("run-record").exists()
 
 
 def test_static_support_digests_are_per_path(prepared: Prepared) -> None:

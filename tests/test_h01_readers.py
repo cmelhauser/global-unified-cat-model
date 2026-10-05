@@ -15,7 +15,7 @@ import netCDF4
 import numpy as np
 import pytest
 
-from scripts.h01 import config, readers
+from scripts.h01 import config, readers, regime
 from scripts.h01.readers import ERA5TError, WindMonth
 
 # The configured levels; WindMonth's u200/v200 hold UPPER and u850/v850 LOWER.
@@ -375,6 +375,28 @@ def test_read_merra2_month_treats_1e15_as_fill_without_fill_attributes(tmp_path:
     wind = readers.read_merra2_month(path)
     assert np.isnan(wind.u850[0, 0])
     assert np.isfinite(wind.u850[0, 1])
+
+
+def test_the_merra2_below_ground_fill_is_the_configured_value(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # H01-T-SHEAR-v1: "MERRA-2 marks below-ground points as fill 1e15". The value is
+    # frozen in config, so the configuration digest binds it; the reader uses only it.
+    assert config.MERRA2_BELOW_GROUND_FILL == 1.0e15
+    support = config.as_dict()["support"]
+    assert isinstance(support, dict) and support["merra2_below_ground_fill"] == 1.0e15
+    assert not hasattr(readers, "MERRA2_FILL_VALUE")
+    path = _write_merra2(tmp_path / "m2.nc", u_attrs={"_FillValue": False})
+    monkeypatch.setattr(config, "MERRA2_BELOW_GROUND_FILL", 300.0)  # U at 200 hPa, (0, 0)
+    wind = readers.read_merra2_month(path)
+    assert np.isnan(wind.u200[0, 0]) and np.isfinite(wind.u200[0, 1])
+    assert wind.u850[0, 0] == pytest.approx(1.0e15, rel=1e-6)  # no longer the fill
+
+
+def test_the_roni_columns_are_the_season_order_of_the_phase_rule() -> None:
+    # One tuple of CPC's 12 overlapping seasons serves the parser and the R2(b) phase
+    # rule, so a parsed key can never name a season the rule orders differently.
+    assert readers.RONI_SEASONS is regime.CPC_SEASONS
 
 
 def test_read_merra2_month_applies_scale_and_offset(tmp_path: Path) -> None:
@@ -975,7 +997,7 @@ def test_read_era5_invariants_rejects_malformed_files(
         readers.read_era5_invariants(_write_grib(tmp_path / "i.grib", messages()))
 
 
-def test_readers_take_pressure_levels_only_from_config() -> None:
+def test_readers_take_pressure_levels_and_the_fill_only_from_config() -> None:
     # Spec hard rule: frozen values are imported from config, never re-typed.
     tree = ast.parse(Path(readers.__file__).read_text(encoding="utf-8"))
     numbers = {
@@ -983,7 +1005,7 @@ def test_readers_take_pressure_levels_only_from_config() -> None:
         for node in ast.walk(tree)
         if isinstance(node, ast.Constant) and isinstance(node.value, int | float)
     }
-    assert numbers.isdisjoint(config.PRESSURE_LEVELS_HPA)
+    assert numbers.isdisjoint({*config.PRESSURE_LEVELS_HPA, config.MERRA2_BELOW_GROUND_FILL})
 
 
 # --- RONI --------------------------------------------------------------------
