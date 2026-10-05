@@ -7,7 +7,7 @@ for Stages B--D. No provider data access, retrieval, or analysis is authorized
 until the owner gives the go-ahead for Stage B
 Date: 2026-08-10
 Last revised: 2026-10-05 — **Stage A gate recorded and reviewer-accepted**
-(end of document). It binds code revision `8872f64`, lock `65d50807…1d05`,
+(end of document). It binds code revision `61e0b7f`, lock `65d50807…1d05`,
 and configuration digest `606a9c0d…dfef`, and lists owner decisions O1--O6
 for before Stage D. 2026-10-04 — **owner accepted the exact manifest (section
 5); Stage A authorized.** Earlier that day: RONI terms row confirmed; review round 2 outcome
@@ -1306,14 +1306,14 @@ execution-time adjustment.
 
 | Binding | Recorded value |
 |---|---|
-| Code revision | `8872f64766b645bcc9e79f911d98e7d4f09dcfc9` (`develop`). The H01 sources it holds are the 17 files of `runner.SOURCE_GLOBS`, whose `source_sha256` map has SHA-256 `bccb1994aef12e44d7e293ec9225303fb3e6c2be92c6b8411418d68dce153b41`. That map is part of every Stage D run identity, so a run cannot resume under different code |
+| Code revision | `61e0b7f835d72169e818cec59cb3b688d540e330` (`develop`). The H01 sources it holds are the 17 files of `runner.SOURCE_GLOBS`, whose `source_sha256` map has SHA-256 `42eb67c83c220db37c6d0c1a522aba4693e52799072f28ff50b76c852c00d707`. That map is part of every Stage D run identity, so a run cannot resume under different code |
 | Environment lock | `environment/osx-arm64-explicit.lock`, SHA-256 `65d50807839b707b34f1de9019c5b08ec284b2673f68b6c093a6f30780cd1d05`, 128 packages. Python 3.12.14; NumPy 2.5.3; SciPy 1.18.1; shapely 2.1.2 (GEOS 3.14.1); netCDF4 1.7.4 (libnetcdf 4.10.1); ecCodes 2.49.0. See [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md). This supersedes the section 4 rehearsal binding's 2026-08-22 lock for H01 execution |
 | Configuration digest | `606a9c0d1fbd749044f4dff452873f77dfed3bca2da47d74fba525b7391dfdef`, the SHA-256 of `scripts/h01/config.py`'s canonical JSON. It covers every frozen value: basins, divides, exclusions, calendar, thresholds, seeds, transforms, family, null, measures, procedures, area models, asset rules, and DOIs |
 | Vertex table | `56fc78d1513d4ab724a8d79f1bca405850f4773d332d728ccd49ffc3bad4d369`. The basin, divide, and exclusion vertices are pinned in tests |
 | Seed tables | Both match the section 4 digests (`ff7ad931…0be6` bootstrap, `ebdeac57…1373` permutation), checked at every run start |
 | GF4-A rehearsal | Module SHA-256 `d554d66b…05da` unchanged; control digest `c67c2b8a…3c2c` reproduced byte-identically under the new lock |
 | Peak memory | Production grids (OISST 720 × 1440, ERA5 721 × 1440, MERRA-2 361 × 576), streaming one day or month at a time: about 166 MiB traced peak and 460--510 MiB process maximum resident set, against the 2 GiB ceiling. The probe is a test that fails above the ceiling |
-| Tests and coverage | 1 421 tests pass. 100% statement and branch coverage: 3 512 statements and 966 branches over `scripts` and `run_pipeline`, plus 36/6 for the AWS adapter. Ruff and mypy are clean. CI on Python 3.10--3.12 is recorded with the gate commit |
+| Tests and coverage | 1 421 tests pass. 100% statement and branch coverage: 3 511 statements and 966 branches over `scripts` and `run_pipeline`, plus 36/6 for the AWS adapter. Ruff and mypy are clean. CI passed on Python 3.10, 3.11, and 3.12 at the bound revision (run `37275064001`). The first gate commit (`8872f64`) failed on Python 3.10: the run identity read `eccodes.__version__`, which differs from the installed distribution when the pip bindings run over a system ecCodes. `61e0b7f` reads distribution metadata instead |
 
 **Additional Stage A deliverables.**
 - Three exclusion polygons, checked against the Natural Earth coastline: Red

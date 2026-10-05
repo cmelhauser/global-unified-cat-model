@@ -17,7 +17,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
     reviews, three integration review rounds, and a final review that
     converged with no confirmed critical or major finding.
 
-  The gate record at the end of the manifest binds code revision `8872f64`,
+  The gate record at the end of the manifest binds code revision `61e0b7f`,
   lock `65d50807…1d05`, configuration digest `606a9c0d…dfef`, the vertex
   table, and peak memory (about 166 MiB traced, under 0.51 GiB resident, on
   production grids). It lists owner decisions O1--O6 for before Stage D. No
