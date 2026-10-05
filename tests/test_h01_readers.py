@@ -1130,3 +1130,302 @@ def test_read_roni_table_keeps_a_row_of_missing_codes() -> None:
     row = _roni_row(1950, ["-99.9", "-99.99"] * 6)
     values = readers.read_roni_table(f"{RONI_HEADER}\n{row}\n1951 0.3")
     assert values == {(1951, "DJF"): 0.3}
+
+
+# --- RONI HTML table (Stage A.1, 2026-10-05) -----------------------------------------------
+
+
+def _roni_header_row(seasons: tuple[str, ...] = readers.RONI_SEASONS) -> str:
+    cells = "".join(
+        f'<th scope="col"><abbr>{s} <span class="tooltip" role="tooltip">tip {s}</span></abbr></th>'
+        for s in seasons
+    )
+    return (
+        '<tr><th class="year-cell" scope="col"><p>Year '
+        '<span class="tooltip tooltip-right" role="tooltip">The year</span></p></th>'
+        f"{cells}</tr>"
+    )
+
+
+def _roni_cell(value: str, cls: str | None = "roni-normal") -> str:
+    if cls is None:
+        return f"<td>{value}</td>"
+    return f'<td><span class="{cls}" aria-describedby="x">{value}</span></td>'
+
+
+def _roni_table(
+    rows: list[tuple[int, list[str]]],
+    *,
+    header: str | None = None,
+    trailing_header: bool = True,
+) -> str:
+    body = "".join(
+        f'<tr><th scope="row"><p>{year}</p></th>{"".join(cells)}</tr>' for year, cells in rows
+    )
+    trailer = _roni_header_row() if trailing_header else ""
+    return (
+        '<table id="roni-v5-table2"><caption><b>RONI</b></caption><tbody>'
+        f"{header or _roni_header_row()}{body}{trailer}</tbody></table>"
+    )
+
+
+def _roni_html(
+    rows: list[tuple[int, list[str]]],
+    *,
+    extra: str = "",
+    header: str | None = None,
+    trailing_header: bool = True,
+) -> str:
+    table = _roni_table(rows, header=header, trailing_header=trailing_header)
+    return (
+        # A spanning cell in another table is no concern of the RONI reader.
+        "<html><body><table id='layout'><tr><td colspan=\"3\">banner</td></tr></table>"
+        '<table id="roni-v5-table" style="display:none;"><tbody></tbody></table>'
+        f"{table}{extra}</body></html>"
+    )
+
+
+def _full_row(year: int, value: str = "0.1", cls: str = "roni-normal") -> tuple[int, list[str]]:
+    return year, [_roni_cell(value, cls) for _ in readers.RONI_SEASONS]
+
+
+def test_roni_html_values_and_classes() -> None:
+    warm = [_roni_cell("0.5", "roni-warm") for _ in readers.RONI_SEASONS]
+    last = [_roni_cell("-0.6", "roni-cold"), _roni_cell("", None), _roni_cell("", "roni-normal")]
+    text = _roni_html([_full_row(1981), (1982, warm), (1983, last)])
+    assert text.count('<th scope="row">') == 3  # the table also ends with a header row
+    values = readers.read_roni_html(text)
+    assert values[(1981, "DJF")] == 0.1
+    assert values[(1982, "NDJ")] == 0.5
+    assert values[(1983, "DJF")] == -0.6
+    assert (1983, "JFM") not in values  # trailing empty cells of the last row are dropped
+    assert readers.read_roni(text) == values
+    # CPC's page starts with blank lines before its doctype; it is still HTML.
+    assert readers.read_roni("\r\n\r\n<!DOCTYPE html>" + text) == values
+    labels = readers.read_roni_html_classes(text)
+    assert labels[(1981, "MAM")] == "neutral"
+    assert labels[(1982, "SON")] == "el_nino"
+    assert labels[(1983, "DJF")] == "la_nina"
+    assert set(labels) == set(values)
+
+
+def test_roni_html_interior_empty_cell_is_missing() -> None:
+    cells = [_roni_cell("0.2") for _ in readers.RONI_SEASONS]
+    cells[3] = _roni_cell("")
+    text = _roni_html([(1990, cells), _full_row(1991)])
+    values = readers.read_roni_html(text)
+    assert (1990, "MAM") not in values
+    assert values[(1990, "AMJ")] == 0.2
+    assert (1990, "MAM") not in readers.read_roni_html_classes(text)
+
+
+def test_roni_dispatch_reads_text_tables_too() -> None:
+    text = "Year " + " ".join(readers.RONI_SEASONS) + "\n2000 " + " ".join(["0.3"] * 12)
+    assert readers.read_roni(text) == readers.read_roni_table(text)
+
+
+@pytest.mark.parametrize(
+    ("html", "message"),
+    [
+        ("<html><table><tr><td>no RONI here</td></tr></table></html>", "found 0"),
+        (_roni_html([_full_row(1990)]) + _roni_html([_full_row(1991)]), "found 2"),
+    ],
+)
+def test_roni_html_needs_exactly_one_table(html: str, message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        readers.read_roni_html(html)
+
+
+@pytest.mark.parametrize(
+    "seasons",
+    [
+        readers.RONI_SEASONS[1:] + readers.RONI_SEASONS[:1],
+        readers.RONI_SEASONS[:-1],
+        tuple("JAJ" if s == "JJA" else s for s in readers.RONI_SEASONS),
+    ],
+    ids=["rotated", "one-short", "misspelled"],
+)
+def test_roni_html_header_must_name_every_season_in_order(seasons: tuple[str, ...]) -> None:
+    # The rewritten table always gets the canonical header, so this check of the
+    # HTML header is what stops a column from being read as another season.
+    text = _roni_html([_full_row(1990), _full_row(1991)], header=_roni_header_row(seasons))
+    with pytest.raises(ValueError, match="found 0"):
+        readers.read_roni_html(text)
+
+
+@pytest.mark.parametrize(
+    "cell",
+    [
+        _roni_cell("0.1", None),
+        _roni_cell("0.6", "roni-warm roni-cold"),
+        '<td><span class="roni-warm">0.</span><span class="roni-warm">6</span></td>',
+    ],
+    ids=["no-class", "two-classes-on-one-span", "two-spans"],
+)
+def test_roni_html_class_must_be_unique(cell: str) -> None:
+    cells = [cell] + [_roni_cell("0.1") for _ in readers.RONI_SEASONS[1:]]
+    text = _roni_html([(1990, cells)])
+    assert (1990, "DJF") in readers.read_roni_html(text)
+    with pytest.raises(ValueError, match="exactly one episode class"):
+        readers.read_roni_html_classes(text)
+
+
+def test_roni_html_class_ignores_other_span_classes() -> None:
+    cells = [_roni_cell("0.6", "bold roni-warm extra")]
+    cells += [_roni_cell("0.1") for _ in readers.RONI_SEASONS[1:]]
+    assert readers.read_roni_html_classes(_roni_html([(1990, cells)]))[(1990, "DJF")] == "el_nino"
+
+
+def test_roni_html_ignores_stray_markup() -> None:
+    stray = "</table><tr><td>orphan</td></tr><td>loose</td><p>text</p>"
+    nested = _roni_cell("<b>0.1</b>")
+    cells = [nested] + [_roni_cell("0.1") for _ in readers.RONI_SEASONS[1:]]
+    text = stray + _roni_html([(1990, cells), _full_row(1991)], extra=stray)
+    assert readers.read_roni_html(text)[(1990, "DJF")] == 0.1
+
+
+def test_roni_html_rejects_bad_tokens_like_the_text_reader() -> None:
+    cells = [_roni_cell("0.1") for _ in readers.RONI_SEASONS]
+    cells[5] = _roni_cell("1,2")
+    with pytest.raises(ValueError):
+        readers.read_roni_html(_roni_html([(1990, cells), _full_row(1991)]))
+
+
+def test_roni_html_short_final_row_before_a_trailing_header() -> None:
+    # A final year with fewer cells, followed by the repeated header CPC prints.
+    text = _roni_html([_full_row(2024), (2025, [_roni_cell("0.4"), _roni_cell("0.2")])])
+    values = readers.read_roni_html(text)
+    assert values[(2025, "JFM")] == 0.2
+    assert (2025, "FMA") not in values
+    assert readers.read_roni_html_classes(text)[(2025, "DJF")] == "neutral"
+
+
+def test_roni_html_interior_header_row_is_skipped() -> None:
+    header_mid = _roni_html([_full_row(1990)]).replace(
+        '</tr><tr><th class="year-cell"',
+        "</tr>" + _roni_header_row() + '<tr><th class="year-cell"',
+        1,
+    )
+    text = header_mid.replace(
+        _roni_header_row() + "</tbody>",
+        _roni_header_row()
+        + '<tr><th scope="row"><p>1991</p></th>'
+        + "".join(_roni_cell("0.1") for _ in readers.RONI_SEASONS)
+        + "</tr></tbody>",
+    )
+    values = readers.read_roni_html(text)
+    labels = readers.read_roni_html_classes(text)
+    assert values[(1991, "NDJ")] == 0.1 and set(labels) == set(values)
+
+
+def test_roni_html_final_row_without_its_end_tag() -> None:
+    # CPC's page ends its latest year's row with no </tr>, straight into </tbody></table>.
+    last = (2026, [_roni_cell("-0.9", "roni-cold"), _roni_cell("1.7")])
+    text = _roni_html([_full_row(2025), last], trailing_header=False)
+    text = text.replace("</td></tr></tbody>", "</td></tbody>")
+    assert "1.7</span></td></tbody></table>" in text
+    values = readers.read_roni_html(text)
+    assert (values[(2026, "DJF")], values[(2026, "JFM")]) == (-0.9, 1.7)
+    assert (2026, "FMA") not in values
+    labels = readers.read_roni_html_classes(text)
+    assert labels[(2026, "DJF")] == "la_nina" and set(labels) == set(values)
+
+
+def _unclosed(cell: str) -> str:
+    return cell.removesuffix("</td>")
+
+
+_CELL_ENDINGS = [
+    # How the last cell of the short final row ends. Text after a tag that closes
+    # the cell is outside every cell (a browser moves it out of the table); were
+    # the cell still open, it would join the cell and fail the one-value rule.
+    pytest.param("</tr>" + _roni_header_row() + "</tbody></table>", id="trailing-header"),
+    "</tbody></table>",  # as on CPC's page
+    "<td></table>",  # an empty cell is a missing value
+    "<th></table>",
+    "<tr></table>",
+    *(f"<{tag}>stray</table>" for tag in ("caption", "col", "colgroup", "tbody", "tfoot", "thead")),
+    *(f"</{tag}>stray</table>" for tag in ("td", "th", "tr", "tbody", "tfoot", "thead")),
+    "</table>",
+]
+
+
+@pytest.mark.parametrize("ending", _CELL_ENDINGS)
+def test_roni_html_cells_without_end_tags_keep_their_seasons(ending: str) -> None:
+    # </td>, </th> and </tr> are optional in HTML: a browser closes a cell at the
+    # next cell or row, or at the end of its row, section, or table. A lost cell
+    # would move the short final row's later values into earlier seasons.
+    tokens = [f"{i / 10:.1f}" for i in range(12)]
+    full = "".join(_unclosed(_roni_cell(token)) for token in tokens)
+    last = "".join(_unclosed(_roni_cell(v, "roni-warm")) for v in ("-0.9", "-0.8", "1.7"))
+    text = (
+        "<html><body><table><caption>RONI</caption><tbody>"
+        f'{_roni_header_row()}<tr><th scope="row"><p>2025</p>{full}'
+        f'<tr><th scope="row"><p>2026</p>{last}{ending}</body></html>'
+    )
+    values = readers.read_roni_html(text)
+    assert [values[(2025, s)] for s in readers.RONI_SEASONS] == [float(t) for t in tokens]
+    assert [values.get((2026, s)) for s in readers.RONI_SEASONS[:4]] == [-0.9, -0.8, 1.7, None]
+    labels = readers.read_roni_html_classes(text)
+    assert set(labels) == set(values)
+    assert (labels[(2025, "NDJ")], labels[(2026, "FMA")]) == ("neutral", "el_nino")
+
+
+def test_roni_html_table_nested_in_an_open_layout_cell() -> None:
+    # CPC nests the RONI table in a page-layout cell. That outer cell, left open
+    # here, must not take or close any cell of the RONI table.
+    rows = [_full_row(1990), _full_row(1991, "0.7", "roni-warm")]
+    text = (
+        "<html><body><table id='page'><tr><td>menu<td>"
+        f"{_roni_table(rows)}footer</table></body></html>"
+    )
+    values = readers.read_roni_html(text)
+    assert len(values) == 24 and values[(1991, "NDJ")] == 0.7
+    assert readers.read_roni_html_classes(text)[(1991, "DJF")] == "el_nino"
+
+
+@pytest.mark.parametrize("value", ["- 0.9", "0.1 0.2", "0.1&nbsp;0.2"])
+def test_roni_html_cell_must_hold_one_value(value: str) -> None:
+    # In the short final row no count check would catch a split cell: its later
+    # values would move into other seasons, and '- 0.9' would lose its sign.
+    text = _roni_html([_full_row(1990), (1991, [_roni_cell(value), _roni_cell("0.3")])])
+    with pytest.raises(ValueError, match="must hold one value or be empty"):
+        readers.read_roni_html(text)
+    with pytest.raises(ValueError, match="must hold one value or be empty"):
+        readers.read_roni_html_classes(text)
+
+
+@pytest.mark.parametrize(
+    "attrs", ['colspan="2"', 'rowspan="2"', "colspan", 'colspan="1" rowspan="3"']
+)
+def test_roni_html_rejects_spanning_cells(attrs: str) -> None:
+    # One cell shown over two seasons would be counted once, moving every later
+    # value of the short final row one season early.
+    spanned = f'<td {attrs}><span class="roni-normal">0.5</span></td>'
+    row = [_roni_cell("0.2"), spanned, _roni_cell("1.0")]
+    text = _roni_html([_full_row(1990), (1991, row)])
+    with pytest.raises(ValueError, match="span one column and one row"):
+        readers.read_roni_html(text)
+
+
+def test_roni_html_accepts_spans_of_one() -> None:
+    one = '<td colspan="1" rowspan=" 1 "><span class="roni-normal">0.5</span></td>'
+    text = _roni_html([_full_row(1990), (1991, [_roni_cell("0.2"), one])])
+    assert readers.read_roni_html(text)[(1991, "JFM")] == 0.5
+
+
+@pytest.mark.parametrize("minus", ["&minus;", "&#8722;", "&#x2212;"])
+def test_roni_html_entity_minus_raises_like_a_unicode_minus(minus: str) -> None:
+    # Character references are decoded before the strict-number check; a dropped
+    # entity would silently flip the value's sign.
+    cells = [_roni_cell(f"{minus}0.6", "roni-cold")]
+    cells += [_roni_cell("0.1") for _ in readers.RONI_SEASONS[1:]]
+    with pytest.raises(ValueError, match="neither a number nor a listed placeholder"):
+        readers.read_roni_html(_roni_html([(1990, cells), _full_row(1991)]))
+
+
+def test_roni_html_non_breaking_space_cell_is_missing() -> None:
+    cells = [_roni_cell("0.1") for _ in readers.RONI_SEASONS]
+    cells[2] = _roni_cell("&nbsp;")
+    values = readers.read_roni_html(_roni_html([(1990, cells), _full_row(1991)]))
+    assert (1990, "FMA") not in values and values[(1990, "MAM")] == 0.1

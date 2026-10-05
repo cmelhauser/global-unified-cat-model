@@ -22,8 +22,9 @@ import math
 import os
 import re
 from collections.abc import Callable, Iterator, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
+from html.parser import HTMLParser
 from itertools import pairwise
 from typing import Any, BinaryIO, TypeVar
 
@@ -690,3 +691,227 @@ def read_roni_table(text: str) -> dict[tuple[int, str], float]:
             if value is not None:
                 values[(year, season)] = value
     return values
+
+
+# CPC publishes RONI only as an HTML table (no text file is linked from its page,
+# checked 2026-10-05 at Stage B). Each value sits in a span whose class is CPC's
+# own episode classification, which the Stage B check compares with
+# `H01-T-RONI-PHASE-v1`.
+RONI_HTML_CLASSES: Mapping[str, str] = {
+    "roni-warm": "el_nino",
+    "roni-cold": "la_nina",
+    "roni-normal": "neutral",
+}
+_RONI_PLACEHOLDER = "-"
+
+
+# Tags that end an open cell even when its optional </td> or </th> is omitted,
+# as HTML's "in cell" parsing rules close it: these start tags, and these end tags.
+_CELL_ENDING_START_TAGS = frozenset(
+    {"caption", "col", "colgroup", "tbody", "td", "tfoot", "th", "thead", "tr"}
+)
+_CELL_ENDING_END_TAGS = frozenset({"table", "tbody", "td", "tfoot", "th", "thead", "tr"})
+
+
+@dataclass(frozen=True)
+class _HtmlCell:
+    text: str
+    classes: tuple[str, ...]
+    span: str  # the cell's colspan/rowspan attributes that are not 1, or ""
+
+
+@dataclass
+class _OpenCell:
+    span: str
+    parts: list[str] = field(default_factory=list)
+    classes: list[str] = field(default_factory=list)
+    open: list[str] = field(default_factory=list)
+    skip_depth: int = 0
+
+
+@dataclass
+class _OpenTable:
+    rows: list[list[_HtmlCell]] = field(default_factory=list)
+    cell: _OpenCell | None = None
+
+    def close_cell(self) -> None:
+        """Add the open cell, if any, to the current row."""
+        if self.cell is not None:
+            text = " ".join("".join(self.cell.parts).split())
+            self.rows[-1].append(_HtmlCell(text, tuple(self.cell.classes), self.cell.span))
+            self.cell = None
+
+
+def _cell_span(attrs: list[tuple[str, str | None]]) -> str:
+    return " ".join(
+        f"{name}={value!r}"
+        for name, value in attrs
+        if name in ("colspan", "rowspan") and (value or "").strip() != "1"
+    )
+
+
+class _TableCollector(HTMLParser):
+    """Collect every HTML table as rows of cells, ignoring tooltip text.
+
+    Each table, nested ones included, keeps its own open cell. A cell whose
+    optional ``</td>`` or ``</th>`` is omitted closes where a browser closes
+    it: at the next cell or row, or at the end of its row, section, or table.
+    So no cell is lost and no later cell takes its column.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.tables: list[list[list[_HtmlCell]]] = []
+        self._stack: list[_OpenTable] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "table":
+            self._stack.append(_OpenTable())
+            return
+        if not self._stack:
+            return
+        table = self._stack[-1]
+        if tag in _CELL_ENDING_START_TAGS:
+            table.close_cell()
+            if tag == "tr":
+                table.rows.append([])
+            elif tag in ("td", "th") and table.rows:
+                table.cell = _OpenCell(_cell_span(attrs))
+        elif table.cell is not None:
+            cell = table.cell
+            classes = (dict(attrs).get("class") or "").split()
+            if cell.skip_depth or "tooltip" in classes:
+                cell.skip_depth += 1
+            elif tag == "span":
+                cell.classes.extend(c for c in classes if c in RONI_HTML_CLASSES)
+            cell.open.append(tag)
+
+    def handle_endtag(self, tag: str) -> None:
+        if not self._stack:
+            return
+        table = self._stack[-1]
+        if tag in _CELL_ENDING_END_TAGS:
+            table.close_cell()
+            if tag == "table":
+                self.tables.append(self._stack.pop().rows)
+        elif table.cell is not None and table.cell.open:
+            table.cell.open.pop()
+            if table.cell.skip_depth:
+                table.cell.skip_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        cell = self._stack[-1].cell if self._stack else None
+        if cell is not None and not cell.skip_depth:
+            cell.parts.append(data)
+
+
+def _roni_html_table(text: str) -> list[list[_HtmlCell]]:
+    """The one HTML table with a ``Year DJF ... NDJ`` header and data rows."""
+    collector = _TableCollector()
+    collector.feed(text)
+    collector.close()
+    header = ["YEAR", *RONI_SEASONS]
+    found = [
+        [row for row in rows if row]
+        for rows in collector.tables
+        if rows and [cell.text.split(" ")[0].upper() for cell in rows[0]] == header
+    ]
+    found = [rows for rows in found if len(rows) > 1]
+    if len(found) != 1:
+        raise ValueError(
+            f"RONI HTML must hold exactly one 'Year DJF ... NDJ' table with data; found {len(found)}"
+        )
+    return found[0]
+
+
+def _is_html_header(row: list[_HtmlCell]) -> bool:
+    return row[0].text.split(" ")[0].upper() == "YEAR"
+
+
+def _roni_html_data_rows(text: str) -> list[list[_HtmlCell]]:
+    """The table's rows after its header, without trailing repeated headers.
+
+    Every cell of the table must span one column and one row, and every cell
+    returned must hold one token or none. Each cell is then exactly one token
+    of the table :func:`read_roni_html` rewrites, so no cell can move a value
+    into another season, even in the short final row.
+    """
+    table = _roni_html_table(text)
+    for row in table:
+        for cell in row:
+            if cell.span:
+                raise ValueError(
+                    f"RONI HTML cell {cell.text!r} in the row starting {row[0].text!r} has "
+                    f"{cell.span}; every cell must span one column and one row"
+                )
+    rows = table[1:]
+    while rows and _is_html_header(rows[-1]):
+        rows.pop()
+    for row in rows:
+        for cell in row:
+            if " " in cell.text:
+                raise ValueError(
+                    f"RONI HTML cell {cell.text!r} in the row starting {row[0].text!r} "
+                    "must hold one value or be empty"
+                )
+    return rows
+
+
+def _read_roni_html_cells(
+    text: str,
+) -> tuple[dict[tuple[int, str], float], dict[tuple[int, str], _HtmlCell]]:
+    """The RONI values, and the HTML cell of every ``(year, season3)``."""
+    rows = _roni_html_data_rows(text)
+    lines = ["Year " + " ".join(RONI_SEASONS)]
+    lines += [" ".join(cell.text or _RONI_PLACEHOLDER for cell in row) for row in rows]
+    values = read_roni_table("\n".join(lines))
+    cells = {
+        (int(row[0].text), season): cell
+        for row in rows
+        if not _is_html_header(row)  # a repeated header row, as read_roni_table allows
+        for season, cell in zip(RONI_SEASONS, row[1:])
+    }
+    return values, cells
+
+
+def read_roni_html(text: str) -> dict[tuple[int, str], float]:
+    """Parse CPC's RONI HTML table into ``{(year, season3): value}``.
+
+    The table is rewritten as the whitespace table :func:`read_roni_table`
+    reads, one token per cell, so every rule of that parser applies: header
+    (repeats allowed), years increasing by one, full rows except the last,
+    and strict numbers. An empty cell is a missing value. Trailing repeated
+    header rows are dropped first, so the final data row is the table's last
+    row. A cell holding more than one token, or spanning more than one column
+    or row, raises.
+    """
+    return _read_roni_html_cells(text)[0]
+
+
+def read_roni_html_classes(text: str) -> dict[tuple[int, str], str]:
+    """CPC's own episode label per ``(year, season3)``, from each value's span class.
+
+    Used only to check `H01-T-RONI-PHASE-v1` against CPC's published
+    classification at Stage B; it never feeds a result. The labels are keyed
+    by exactly the keys :func:`read_roni_html` returns, each read from the
+    cell that holds that value. A value cell with no or several RONI classes
+    raises.
+    """
+    values, cells = _read_roni_html_cells(text)
+    labels: dict[tuple[int, str], str] = {}
+    for year, season in values:
+        classes = cells[(year, season)].classes
+        if len(classes) != 1:
+            raise ValueError(
+                f"RONI cell {year} {season} must carry exactly one episode class, "
+                f"got {list(classes)}"
+            )
+        labels[(year, season)] = RONI_HTML_CLASSES[classes[0]]
+    return labels
+
+
+def read_roni(text: str) -> dict[tuple[int, str], float]:
+    """Read a RONI asset: CPC's HTML table page, or the whitespace text table."""
+    if text.lstrip().startswith("<"):
+        return read_roni_html(text)
+    return read_roni_table(text)

@@ -92,7 +92,7 @@ from scripts.h01.readers import (
     read_merra2_constants,
     read_merra2_month,
     read_oisst_day,
-    read_roni_table,
+    read_roni,
 )
 from scripts.h01.records import AssetRecord
 from scripts.h01.temporal import Month
@@ -245,7 +245,7 @@ class Readers:
     era5_invariants: Callable[[Path], pipeline.StaticFields] = read_era5_invariants
     merra2_month: Callable[[Path], WindMonth] = read_merra2_month
     merra2_constants: Callable[[Path], pipeline.StaticFields] = read_merra2_constants
-    roni_table: Callable[[str], Mapping[tuple[int, str], float]] = read_roni_table
+    roni_table: Callable[[str], Mapping[tuple[int, str], float]] = read_roni
 
 
 DEFAULT_READERS = Readers()

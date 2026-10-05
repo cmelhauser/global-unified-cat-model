@@ -44,6 +44,7 @@ from scripts.h01.readers import (
     read_merra2_constants,
     read_merra2_month,
     read_oisst_day,
+    read_roni,
     read_roni_table,
 )
 from scripts.h01.regime import CPC_SEASONS
@@ -748,7 +749,7 @@ def test_the_bound_readers_are_the_defaults_and_read_a_real_file(tmp_path: Path)
     assert (readers.merra2_month, readers.merra2_constants, readers.roni_table) == (
         read_merra2_month,
         read_merra2_constants,
-        read_roni_table,
+        read_roni,
     )
     defaults = inspect.signature(runner.run_stage_d).parameters
     assert defaults["readers"].default is readers
