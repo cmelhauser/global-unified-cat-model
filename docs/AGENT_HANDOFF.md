@@ -114,7 +114,7 @@ choices.
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-08-22); verify its hash before use and do not mistake it for H01 approval |
-| Immediate objective | H01 Stage B (authorized 2026-10-05). The owner downloads the ERA5 static fields, the MERRA-2 constants, and the RONI table with their own accounts; request records are already written. The AI then hashes and verifies the files, confirms their *to verify* details, freezes the ledger with `runner.py --stage-b`, and records the Stage B gate, then stops for the owner's Stage C go-ahead. Never use a credential. Keep every D2 paused |
+| Immediate objective | Finish H01 Stage B (authorized 2026-10-05). All three assets are retained and verified; the RONI and MERRA-2 records are written; see the manifest's "Stage B progress record (2026-10-11)". Waiting on the owner: the CDS job details for the ERA5 record, the ledger version and date, decision O1, and the RONI scratch copies. Then write `era5-invariants-v1`, freeze with `runner.py --stage-b`, record the gate, and stop for Stage C. Never use a credential |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
