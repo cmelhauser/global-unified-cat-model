@@ -1435,3 +1435,136 @@ downloaded asset.
 
 **Reviewer disposition (`theonlymuffinbot`, 2026-10-05): `accept`
 revision A.1.** Stage B continues on this revision.
+
+### Stage B progress record (2026-10-11)
+
+This records the Stage B facts established so far. It is not the Stage B gate:
+the ERA5 asset record, the ledger freeze, and the gate wait on the owner
+items listed at the end.
+
+**Retained assets.** Every file is under `/Volumes/WD/gucm-h01/assets/stage-b/`,
+mode 0400, and hashed before any transform.
+
+| Asset | File | Bytes | SHA-256 | As of (UTC) | Record |
+|---|---|---|---|---|---|
+| ERA5 `z`, `lsm` | `era5/aa4c2d8a1831df56bb763f66c0294b95.grib` | 6 229 656 | `59317e948faa5063071658327793fc193b3ccdf59ebdd46822b680002c3bab1a` | Submission: owner to supply from the CDS. The file was written 2026-10-05T17:16:03Z | `era5-invariants-v1` **not yet written** |
+| MERRA-2 constants | `merra2/MERRA2_101.const_2d_asm_Nx.00000000.nc4` | 1 230 995 | `64e8820c2ebb97b38b1d4fc6263c159b49a53fae840326e55459734f8661e953` | 2026-10-07T17:58:09Z / 17:58:13Z | `merra2-constants-v1`, verified |
+| CPC RONI table | `roni/cpc-roni.html` | 97 820 | `c3a07a7f28a7d69acef4fe03eb91482b062d1a1d63f462c181b0f5d5d4f23ff8` | 2026-10-05T17:17:02Z / 17:17:08Z | `roni-table-v1`, verified |
+
+***To verify* items now confirmed on the owner's assets.**
+- **ERA5.** The file holds exactly two GRIB1 messages, `z` (129) and `lsm`
+  (172):
+  - both are `class ea`, `stream moda`, `type an`, `expver 0001`, surface,
+    `dataDate 19820101`, with no ERA5T field;
+  - the grid is regular 0.25°, 721 × 1440, with centres on whole quarter
+    degrees and longitudes 0--359.75;
+  - the content matches every key of `era5-invariants-request-v1`. That
+    recorded payload is the authoritative form of the manifest's draft
+    "Request payload 2".
+- **MERRA-2.**
+  - **Filename:** `MERRA2_101.const_2d_asm_Nx.00000000.nc4`, the only granule
+    of `M2C0NXASM` 5.12.4. NASA CMR shows granule `G1277560809-GES_DISC`,
+    revision 7 of 2025-04-01. Its listed size, 1.173968315124512 MB, is
+    exactly the retained 1 230 995 bytes; no checksum is published. Here
+    `101` is the constants file's own stream token; `config.MERRA2_STREAMS`
+    covers the wind granules only.
+  - **Fields:** `FROCEAN` (units `1`) and `PHIS` (`m+2 s-2`), with fill
+    `1e15` and no fill points. The grid is 361 × 576 at 0.5° × 0.625°, with
+    longitudes from −180°.
+  - **Metadata:** the global attributes `RangeEndingDate 2020-12-31` and
+    others are generation metadata of a time-invariant file, not a coverage
+    limit for 2021--2024.
+- **RONI.**
+  - **Data file:** CPC publishes no separate data file. The data-file URL is
+    the page itself,
+    `https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/`,
+    and `cpc-roni.html` is the name the prepared `curl -o` command gave it
+    before hashing.
+  - **Coverage:** the table holds 920 seasons, DJF 1950 -- JAS 2026, and
+    every 1982--2024 season is present and settled.
+  - **Labels:** on this asset `H01-T-RONI-PHASE-v1` reproduces CPC's
+    published episode classes for all 920 seasons. A strict `>` rule would
+    disagree on 90 seasons; 74 values lie exactly on ±0.5. CPC's prose
+    states strict `>`, but its published labels follow `≥`, and H01 follows
+    the labels. This choice decides 11 of the 108 H01 season-year labels.
+
+**Ledger preview.** The ledger was computed in memory only and not frozen.
+For version `1.0.0` dated 2026-10-07, its bytes have SHA-256
+`c28a5e98…488a`; the digest changes with the identity the owner assigns.
+
+| Path | Grid | Static water cells | Support SHA-256 |
+|---|---|---|---|
+| ERA5 | 721 × 1440 | 686 235 | `493f18f5af64…` |
+| MERRA-2 | 361 × 576 | 136 938 | `57d4599b2fb1…` |
+
+- **Agreement:** the two paths' basin water areas agree within 1.0% for
+  every basin and variant.
+- **Rule 3:** every dropped component is below 100 000 km². The ledger
+  lists them by centroid, area, and cell count; place names here are
+  approximate.
+  - On ERA5, the drops are inland or mask-isolated water. The largest are
+    Tanganyika (39 cells) and Malawi (38).
+  - On MERRA-2, only one component near Lake Maracaibo (3 cells) is dropped.
+  - On ERA5, Lake Nicaragua joins the ENP main component through
+    8-connectivity across the Rivas isthmus. It is retained as the rule
+    requires; only a 3 km² split-cell sliver is dropped in NA.
+- **Elevation guard (rule 2):**
+  - It removes 157 ERA5 water cells, all inland lakes and none ocean or
+    coastal. Within the basins these are Lake Victoria, Kivu, and parts of
+    Tanganyika and Mweru in SI, and Qinghai in WNP. Lake Victoria is
+    therefore absent from the dropped-component list: the guard removes it
+    before rule 3.
+  - It leaves every basin weight set byte-identical. The highest retained
+    water cell is 531 m.
+  - On MERRA-2 it removes nothing.
+
+**Pre-freeze review (2026-10-07).** The review ran five independent lenses
+(ERA5, MERRA-2, RONI, ledger, governance), with one or two refuting skeptics
+per finding.
+- **Blocking finding:** the draft ERA5 `as_of_utc` cited a download
+  quarantine stamp of 17:16:04Z. That stamp is not reproducible; the
+  retained file's stamp now reads 17:17:54Z, after the move. The ERA5 record
+  will instead use the CDS job times read by the owner.
+- **Other confirmed findings:** each is either recorded here or listed
+  under "Owner items" below.
+- **Ledger computation:** reproduced independently, with no defect.
+
+**Deviations and process facts.**
+- **ERA5 route:** ERA5 came through the CDS web form into `~/Downloads`. The
+  AI hashed it there, moved it into the retention location, and re-hashed it;
+  the two hashes are identical.
+- **MERRA-2 attempts:**
+  - Three owner attempts from 2026-10-05T17:16:52Z returned HTTP 500 and
+    retained no bytes. The bearer value was empty because the AI-prepared
+    command named `EARTHDATA_TOKEN`, while `.env` defines `EARTH_DATA_TOKEN`.
+  - The successful request at 2026-10-07T17:58:09Z used the same payload.
+  - A repeated request at 2026-10-07T18:01:46Z could not write: the retained
+    file is read-only. Its SHA-256 is unchanged.
+- **AI network actions:**
+  - One unauthenticated HTTP HEAD request to the GES DISC file URL, which
+    returned a 303 and no data. This is outside the listed Stage B actions.
+  - Public NASA CMR metadata queries.
+  - RONI page fetches on 2026-10-04 16:37Z and 2026-10-05 12:21Z, for
+    format design. The 2026-10-04 fetch was omitted from the A.1 record.
+    Both copies are byte-identical to the owner's asset and sit in an AI
+    scratch directory outside the retention location.
+- **Credentials:** no credential was used by an AI, and `.env` was never
+  read by an AI.
+- **Verification:** `verified_by` `theonlymuffinbot` is the same AI that
+  prepared the commands and reviews the gate, under the disclosed-conflict
+  arrangement.
+
+**Owner items before the Stage B gate.**
+1. **ERA5 job details.** From the CDS "Your requests" page, the submission
+   and completion times, the request ID, and whether its API request equals
+   `era5-invariants-request-v1`. Any difference needs a new request record
+   first.
+2. **Ledger identity.** The ledger version and date.
+3. **O1.** Freezing the OISST support at Stage B is impossible, because it
+   needs every OISST day. The reviewer recommends a new ledger version at
+   the Stage C gate. Until O1 is decided, `L-OI-04` stays open and ledger
+   1.0.0 covers the two reanalysis paths only.
+4. **Scratch copies.** Where the two AI scratch copies of the RONI page go.
+   The recommendation is to move them under `/Volumes/WD/gucm-h01/`.
+5. **Open RONI items.** The ERSST.v6 attribution details and `L-RONI-01` are
+   still open. Record them at the gate or carry them to Stage C.
