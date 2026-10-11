@@ -1568,3 +1568,8 @@ per finding.
    The recommendation is to move them under `/Volumes/WD/gucm-h01/`.
 5. **Open RONI items.** The ERSST.v6 attribution details and `L-RONI-01` are
    still open. Record them at the gate or carry them to Stage C.
+
+*Annotation (2026-10-11):* owner item 4 is moot. The AI scratch directory was
+cleared by the system's temporary-file cleanup, and a search on 2026-10-11
+found no file there with the RONI page's size or content. The owner's
+retained asset is the only copy.
