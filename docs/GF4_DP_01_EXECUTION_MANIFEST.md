@@ -1573,3 +1573,22 @@ per finding.
 cleared by the system's temporary-file cleanup, and a search on 2026-10-11
 found no file there with the RONI page's size or content. The owner's
 retained asset is the only copy.
+
+### Owner decisions for Stage B (2026-10-11)
+
+> 1.0.0, today's date, and go with your O1 recommendation
+
+Given by Christopher Melhauser on 2026-10-11.
+- **Ledger identity:** version `1.0.0`, date `2026-10-11`. This is the
+  identity the owner assigned; the freeze uses it even if it runs on a
+  later day.
+- **O1, accepted as the reviewer recommended.** R5 is amended:
+  - The OISST static water set is frozen as a new ledger version at the
+    Stage C gate, before Stage D, under the ledger identity row's "new version
+    requiring review" rule.
+  - Ledger `1.0.0` freezes the two reanalysis paths only.
+  - `L-OI-04` stays open until the Stage C gate. This is a decided
+    amendment, not a deviation.
+
+The ERA5 asset record, the freeze, and the Stage B gate still wait on owner
+item 1 of the progress record: the CDS job details.
