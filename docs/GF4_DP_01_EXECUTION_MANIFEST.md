@@ -3,11 +3,15 @@
 Status: **owner-accepted 2026-10-04** (section 5) after independent review.
 **Stage A is complete:** its gate was recorded and reviewer-accepted on
 2026-10-05, and revised as A.1 the same day (end of this document). **Stage B
-is authorized** (owner go-ahead 2026-10-05): the owner downloads the
-static fields and the RONI table, and the AI verifies them and freezes the
-ledger. The hard pre-execution hold stays in force for Stages C and D
+is authorized** (owner go-ahead 2026-10-05). All three Stage B assets are
+retained and verified; the RONI and MERRA-2 records are written. The ERA5
+record, the ledger `1.0.0` freeze, and the Stage B gate wait on the owner's
+CDS job details. O1 is decided. The hard pre-execution hold stays in force
+for Stages C and D
 Date: 2026-08-10
-Last revised: 2026-10-05 — Stage B go-ahead recorded; Stage A gate revision
+Last revised: 2026-10-11 — Stage B progress record, ledger identity
+`1.0.0` (2026-10-11), and the O1 decision recorded. 2026-10-05 — Stage B
+go-ahead recorded; Stage A gate revision
 A.1 (the RONI HTML reader) recorded and reviewer-accepted, binding code
 `1fb0163`; request records written to the retention location before
 submission. Earlier the same day: **Stage A gate recorded and

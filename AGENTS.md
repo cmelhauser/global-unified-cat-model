@@ -46,8 +46,8 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| 1 | Run the Stage B downloads (ERA5 static fields, MERRA-2 constants, RONI table) into `/Volumes/WD/gucm-h01/assets/stage-b/` with the AI-prepared commands, then send the timestamps and the ledger version and date. Go-ahead given 2026-10-05 | H01 Stage B gate |
-| 2 | Decide O1--O6 in the manifest's Stage A gate record: OISST ledger freeze timing, the no-BY-survival class, detrend form, the C3 spread statistic, the WGS84 sensitivity scope, and a Stage D start-time source check | H01 Stage D |
+| 1 | Send the ERA5 request's CDS job details (submission and completion times, request ID, and whether its API request equals `era5-invariants-request-v1`). Downloads are done and verified; the ledger identity `1.0.0` (2026-10-11) and O1 were decided 2026-10-11 | H01 Stage B gate |
+| 2 | Decide O2--O6 in the manifest's Stage A gate record (O1 was decided 2026-10-11): the no-BY-survival class, detrend form, the C3 spread statistic, the WGS84 sensitivity scope, and a Stage D start-time source check | H01 Stage D |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 
@@ -199,10 +199,11 @@ control record supplies no H01 execution authority. Decision 0010
 accepts the H01 research design with a hard pre-execution hold; its candidate
 source roles are proposed within H01 only and are not a global source or product
 acceptance. Decision 0011 permits only the owner's Earthdata account/terms
-review. On 2026-10-04 the owner accepted the exact H01 execution manifest on 2026-10-04 (section 5), lifting the hard pre-execution hold for Stage A only: H01 analysis code tested on synthetic fixtures, a new environment lock with NetCDF/GRIB readers, and the configuration digest. Stage A is complete: its gate (code `61e0b7f`, lock `65d50807…1d05`, configuration digest `606a9c0d…dfef`, peak memory under 0.5 GiB) was recorded and reviewer-accepted on 2026-10-05. Every provider request, credential use, retrieval, cache, and analysis stays held until the owner gives the go-ahead for Stage B. An AI agent never uses a credential. No GF5 handoff or
-peril D2--D7 work is authorized. Stage B was authorized on 2026-10-05; the
-next bounded task is to verify the owner's Stage B downloads, freeze the ledger,
-and record the Stage B gate, then stop for the Stage C go-ahead. Every later regional or
+review. On 2026-10-04 the owner accepted the exact H01 execution manifest (section 5), lifting the hard pre-execution hold for Stage A only: H01 analysis code tested on synthetic fixtures, a new environment lock with NetCDF/GRIB readers, and the configuration digest. Stage A is complete: its gate (code `61e0b7f`, lock `65d50807…1d05`, configuration digest `606a9c0d…dfef`, peak memory under 0.5 GiB) was recorded and reviewer-accepted on 2026-10-05. Beyond the authorized Stage B downloads, every provider request, credential use, retrieval, cache, and analysis stays held. An AI agent never uses a credential. No GF5 handoff or
+peril D2--D7 work is authorized. Stage B was authorized on 2026-10-05, and its files are retained and
+verified. The next bounded task: on the owner's CDS job details, write the
+ERA5 record, freeze ledger `1.0.0`, and record the Stage B gate, then stop for
+the Stage C go-ahead. Every later regional or
 peril package must declare its applicable Global Context Contract and
 dependency-map boundaries. Only GF5 plus a compatible accepted D2--D7 package
 authorizes a peril science implementation.

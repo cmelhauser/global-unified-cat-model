@@ -22,8 +22,16 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   table, and peak memory (about 166 MiB traced, under 0.51 GiB resident, on
   production grids). It lists owner decisions O1--O6 for before Stage D. No
   provider data was touched.
-- **H01 Stage B authorized (2026-10-05).** Request records were written to
-  the retention location before submission.
+- **H01 Stage B authorized (2026-10-05) and in progress.** Request records
+  were written to the retention location before submission. The owner then
+  downloaded the ERA5 static fields, the MERRA-2 constants file and the CPC
+  RONI table, and all three are hashed, verified, and retained read-only. The
+  RONI and MERRA-2 asset records are written. An adversarial pre-freeze
+  review checked the files and the ledger preview: one blocking item, the
+  ERA5 response timestamp, is resolved by using the CDS job times. The
+  ledger identity `1.0.0` (2026-10-11) and the O1 amendment were recorded:
+  the OISST support is frozen at the Stage C gate. The ERA5 record, the
+  freeze, and the gate wait on the owner's CDS job details.
 - Stage A gate revision A.1: a reader for CPC's RONI HTML table, after
   adversarial review. On a format copy, `H01-T-RONI-PHASE-v1` matches CPC's
   published episode classes for all 920 seasons, which settles the `≥`

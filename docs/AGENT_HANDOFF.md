@@ -173,26 +173,26 @@ GF4-A nor H01 design acceptance changes that state.
 
 ## Do next — finish H01 Stage B (authorized 2026-10-05), then stop at its gate
 
-The next scientific action is **not** a model or a data download. GF1/GF2
-governance is already accepted, and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
-accepts the [GF4-DP-01-H01 research design](GF4_DP_01_REVIEW_PACKAGE.md) with
-a hard pre-execution hold. The immediate actions are
-the independent review, the owner-only evidence having been recorded on
-2026-10-03. The Decision 0011 review must record the named holder,
-then-current terms evidence, review/acceptance date, attribution, and stated
-restrictions in [the execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md),
-without requesting, browsing, enumerating, downloading, or otherwise accessing
-data assets. After those items are recorded, complete and obtain owner approval
-for the execution manifest using the existing corpus, public metadata, protocols, data audits,
-[owner review](GF4_DP_01_H01_OWNER_REVIEW.md),
-[access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
-[lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md),
-[pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), the
-[pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) whose
-selections the owner recorded on 2026-09-22, and the
-[peril dependency map](PERIL_DEPENDENCY_MAP.md), then stop. It records scoped
-owner choices but does not authorize data retrieval or analysis, or turn an
-H01-scoped candidate source role into global source acceptance.
+The next action is **not** a model or a new data download. All three Stage B
+assets (ERA5 static fields, MERRA-2 constants, CPC RONI table) are retained
+under `/Volumes/WD/gucm-h01/assets/stage-b/` and verified, and the RONI and
+MERRA-2 asset records are written. The pre-freeze adversarial review is
+recorded in the [manifest](GF4_DP_01_EXECUTION_MANIFEST.md)'s "Stage B
+progress record (2026-10-11)". The owner set the ledger identity to `1.0.0`
+dated 2026-10-11 and accepted the O1 amendment.
+
+When the owner sends the ERA5 job details from the CDS "Your requests" page,
+do this:
+1. Write `era5-invariants-v1`, using the CDS times as the `as_of_utc` pair,
+   never the download quarantine stamp. If the CDS request differs from
+   `era5-invariants-request-v1`, write a new request record first.
+2. Run `python -m scripts.h01.runner --stage-b PLAN.json`.
+3. Check the digest against the reviewed preview.
+4. Record the Stage B gate, with the items listed in the progress record.
+5. Stop for the Stage C go-ahead.
+
+Never use a credential or read `.env`. Every other workstream below stays
+held.
 
 | Workstream | Required deliverable | Must not do |
 |---|---|---|
