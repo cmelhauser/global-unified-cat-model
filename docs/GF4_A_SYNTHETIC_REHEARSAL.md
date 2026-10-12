@@ -72,10 +72,10 @@ or authorize H01 execution. The separate dated development lock is documented
 in [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md); it remains only one input to a
 future completed H01 manifest.
 
-The remaining H01 owner-only actions are the narrow Earthdata account/terms
-review permitted by [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md)
-and the exact OISST/ERA5/MERRA-2 terms rows; the basin/ocean-mask selection was
-recorded on 2026-10-01.
-After those are recorded, the execution manifest still needs every
+The H01 owner-only evidence, including the Earthdata account/terms review
+permitted by [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md),
+was recorded on 2026-10-03. The basin/ocean-mask selection was
+recorded on 2026-10-01 and the terms rows on 2026-10-03.
+The execution manifest still needs every
 remaining exact field and independent review before a separate owner decision
 can be requested.

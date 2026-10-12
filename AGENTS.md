@@ -46,14 +46,18 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| 1 | Create the Earthdata Login and record the Decision 0011 account/terms evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | H01 execution manifest completion |
-| 2 | Resolve the exact OISST/ERA5/MERRA-2 terms rows: asset lists, vintage state, and attribution (checksum values follow an authorized request) | H01 execution manifest completion |
+| 1 | Send the ERA5 request's CDS job details (submission and completion times, request ID, and whether its API request equals `era5-invariants-request-v1`). Downloads are done and verified; the ledger identity `1.0.0` (2026-10-11) and O1 were decided 2026-10-11 | H01 Stage B gate |
+| 2 | Decide O2--O6 in the manifest's Stage A gate record (O1 was decided 2026-10-11): the no-BY-survival class, detrend form, the C3 spread statistic, the WGS84 sensitivity scope, and a Stage D start-time source check | H01 Stage D |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 
 Settled 2026-09-22 by the owner: release `v0.1.1`; the full H01 statistical pre-registration (inner split, season-year block unit and eligibility, effective-support rule, resampling and interval method, multiplicity family and Benjamini--Yekutieli procedure, climate regimes out of scope, and the stability and result-class criteria), recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and awaiting independent review.
 
-Settled 2026-10-01 by the owner: release `v0.1.2`; the H01 basin/ocean-mask selection (owner choice 3), made by delegation to the AI contributor from the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3, awaiting the divide coastline check and independent review.
+Settled 2026-10-01 by the owner: release `v0.1.2`; the H01 basin/ocean-mask selection (owner choice 3), made by delegation to the AI contributor from the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3, awaiting independent review (the divides passed a coastline check on 2026-10-02).
+
+Settled 2026-10-04 by the owner: **the exact H01 execution manifest accepted (section 5); Stage A only is authorized.** Stage A is complete: its gate (code `61e0b7f`, lock `65d50807…1d05`, configuration digest `606a9c0d…dfef`, peak memory under 0.5 GiB) was recorded and reviewer-accepted on 2026-10-05.
+
+Settled 2026-10-03 by the owner: the OISST, ERA5, and MERRA-2 terms rows (product line, licence review, attribution, and H01-only use, private five-year retention, and no redistribution for all three), a storage cap of 1 TB on the WD drive so full MERRA-2 granules are kept; the WD retention volume re-secured (encrypted, ownership enabled, `gucm-h01` mode `700`) and re-verified; the Decision 0011 Earthdata evidence (ESDIS Earthdata Login Guidelines v1.2, accepted 2026-10-03, no restrictions), which closes that exception; and the reviewer's acceptance of the review plan; recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) sections 1 and 4.
 
 ## What this project is
 
@@ -195,10 +199,11 @@ control record supplies no H01 execution authority. Decision 0010
 accepts the H01 research design with a hard pre-execution hold; its candidate
 source roles are proposed within H01 only and are not a global source or product
 acceptance. Decision 0011 permits only the owner's Earthdata account/terms
-review. No data retrieval, cache, analysis, scientific result, GF5 handoff, or
-peril D2--D7 work is authorized. The next bounded task is to complete and obtain owner approval
-for `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, using its companion access/lineage/
-design-lock and owner-review documents only as evidence, then stop. Every later regional or
+review. On 2026-10-04 the owner accepted the exact H01 execution manifest (section 5), lifting the hard pre-execution hold for Stage A only: H01 analysis code tested on synthetic fixtures, a new environment lock with NetCDF/GRIB readers, and the configuration digest. Stage A is complete: its gate (code `61e0b7f`, lock `65d50807…1d05`, configuration digest `606a9c0d…dfef`, peak memory under 0.5 GiB) was recorded and reviewer-accepted on 2026-10-05. Beyond the authorized Stage B downloads, every provider request, credential use, retrieval, cache, and analysis stays held. An AI agent never uses a credential. No GF5 handoff or
+peril D2--D7 work is authorized. Stage B was authorized on 2026-10-05, and its files are retained and
+verified. The next bounded task: on the owner's CDS job details, write the
+ERA5 record, freeze ledger `1.0.0`, and record the Stage B gate, then stop for
+the Stage C go-ahead. Every later regional or
 peril package must declare its applicable Global Context Contract and
 dependency-map boundaries. Only GF5 plus a compatible accepted D2--D7 package
 authorizes a peril science implementation.

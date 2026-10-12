@@ -27,14 +27,20 @@ esac
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 cd "$ROOT"
 
-if [[ -x "$ROOT/.venv/bin/python" ]]; then
+# Interpreter order: an active conda/micromamba environment (the documented
+# locked setup in docs/ENVIRONMENT_LOCK.md), then a repository .venv, then the
+# first python3 on PATH.
+if [[ -n "${CONDA_PREFIX:-}" && -x "$CONDA_PREFIX/bin/python" ]]; then
+  PYTHON="$CONDA_PREFIX/bin/python"
+elif [[ -x "$ROOT/.venv/bin/python" ]]; then
   PYTHON="$ROOT/.venv/bin/python"
 elif command -v python3 >/dev/null 2>&1; then
   PYTHON="$(command -v python3)"
 else
-  echo "ERROR: no Python interpreter found (.venv/bin/python or python3)" >&2
+  echo "ERROR: no Python interpreter found (conda env, .venv/bin/python, or python3)" >&2
   exit 1
 fi
+echo "Using Python: $PYTHON"
 
 stamp_payload() {
   git ls-files -co --exclude-standard -z | sort -z | while IFS= read -r -d '' f; do

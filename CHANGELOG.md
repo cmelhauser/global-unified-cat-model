@@ -6,6 +6,189 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Added
+
+- **H01 Stage A complete (2026-10-05).** The `scripts/h01/` analysis package:
+  - geometry, support, readers, temporal, transforms, inference, regime,
+    classify, records, ledger, pipeline, and the Stage D runner;
+  - about 7 100 lines of code with about 10 700 lines of synthetic tests,
+    1 421 tests, at 100% statement and branch coverage;
+  - built and reviewed adversarially by orchestrated agents: six module
+    reviews, three integration review rounds, and a final review that
+    converged with no confirmed critical or major finding.
+
+  The gate record at the end of the manifest binds code revision `61e0b7f`,
+  lock `65d50807…1d05`, configuration digest `606a9c0d…dfef`, the vertex
+  table, and peak memory (about 166 MiB traced, under 0.51 GiB resident, on
+  production grids). It lists owner decisions O1--O6 for before Stage D. No
+  provider data was touched.
+- **H01 Stage B authorized (2026-10-05) and in progress.** Request records
+  were written to the retention location before submission. The owner then
+  downloaded the ERA5 static fields, the MERRA-2 constants file and the CPC
+  RONI table, and all three are hashed, verified, and retained read-only. The
+  RONI and MERRA-2 asset records are written. An adversarial pre-freeze
+  review checked the files and the ledger preview: one blocking item, the
+  ERA5 response timestamp, is resolved by using the CDS job times. The
+  ledger identity `1.0.0` (2026-10-11) and the O1 amendment were recorded:
+  the OISST support is frozen at the Stage C gate. The ERA5 record, the
+  freeze, and the gate wait on the owner's CDS job details.
+- Stage A gate revision A.1: a reader for CPC's RONI HTML table, after
+  adversarial review. On a format copy, `H01-T-RONI-PHASE-v1` matches CPC's
+  published episode classes for all 920 seasons, which settles the `≥`
+  threshold. It binds code `1fb0163`; the configuration digest is unchanged.
+
+- H01 Stage A environment (2026-10-04, authorized by the manifest acceptance).
+  A new macOS ARM64 explicit lock, SHA-256 `65d50807…1d05`, 128 packages. It
+  adds netCDF4 `1.7.4`, ecCodes and `python-eccodes` `2.49.0`, and shapely
+  `2.1.2`, re-resolved latest-compatible with Python unchanged at `3.12.14`.
+  - It reproduces identically from the lock, passes the full gate, reproduces
+    the GF4-A control digest byte-identically, and keeps both seed test vectors.
+  - A new `h01` optional dependency group.
+  - CI installs the system ecCodes library with `apt`, because the pip
+    `eccodeslib` wheels skip Python 3.10, and then installs `.[dev,h01]`.
+  - `cfgrib` was left out: GRIB is read directly with ecCodes so that each
+    message's `expver` key can be checked.
+- `scripts/h01/config.py`: the frozen H01 configuration (every
+  manifest-frozen value) with its configuration digest and seed-table
+  verification. It adds coastline-checked exclusion polygons for the Red Sea,
+  Persian Gulf, Black Sea/Marmara/Azov, and Bay of Biscay; earth radius and g0
+  go in `scripts/_config.py`.
+
+### Fixed
+
+- `scripts/quality_gate.sh` used a git-ignored repository `.venv` (Homebrew
+  Python) ahead of the active environment. Local gate runs therefore did not
+  test the locked `gucm` environment. It now uses an active conda/micromamba
+  environment first and prints the interpreter it chose. The 2026-10-04 lock
+  record is corrected accordingly.
+
+- Drafted documentary lineage evidence for H01 arrows `L-OI-01`, `L-E5-01`, and
+  `L-M2-01` in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 2, from
+  public provider documentation and papers only. The evidence covers:
+  - OISST input streams, bias adjustment, and sea-ice proxy rules by period,
+    and its v2.1/v2.1a/v2.1b branches;
+  - ERA5 final versus ERA5T `expver`, the ERA5.1 scope, production splices,
+    and its HadISST2/OSTIA boundary;
+  - MERRA-2 streams, reprocessed `401` months, and its prescribed SST.
+- Proposed a `dependent` OISST ↔ MERRA-2 verdict for 1982-01 -- 2006-03.
+  MERRA-2's prescribed SST in that span was NOAA OISST itself. OISST ↔ ERA5
+  stays `unproven`, with a documented partial overlap.
+- Proposed transform IDs `H01-T-OISST-D2M-v1` and `H01-T-SHEAR-v1` for arrows
+  `L-OI-03`, `L-E5-03`, and `L-M2-02`. The ERA5 path needs a declared
+  below-ground rule, because ERA5 extrapolates below-surface values instead of
+  masking them.
+- Proposed an execution seed scope in manifest section 4: 64 per-stratum
+  PCG64 seeds (basin × season × outer fold), each derived from its stratum
+  label by SHA-256, with a table digest and a test vector.
+
+All four items need owner confirmation and independent review, and none
+authorizes execution.
+- On 2026-10-02 the owner confirmed the seed scope, the transform IDs, and the
+  `dependent` verdict, and asked the independent reviewer to assess how much
+  the MERRA-2 path contributes in the dependent span.
+- The land-path divides passed a coastline check against Natural Earth 1:10m
+  land (v5.1.1, held outside the repository), after one vertex was added to
+  each divide. The 2026-10-01 vertices had crossed about 0.005° of the Bay of
+  Panama and about 0.1° of Bandon Bay.
+- Recorded the H01 source-support rows and membership rules in manifest
+  section 3 (2026-10-03). The owner delegated these non-owner-only ledger
+  decisions to the AI contributor. They comprise:
+  - per-path native grids, calendars, variables, and missing semantics;
+  - static water definitions: OISST defined `sst`, ERA5 `land_sea_mask` <
+    0.5, MERRA-2 `FROCEAN` ≥ 0.5;
+  - a 1000 m surface-height guard for both reanalyses, which closes the ERA5
+    below-ground-extrapolation gap;
+  - removal of inland or isolated water components under 100 000 km² inside
+    basin polygons (Lake Victoria is about 69 000 km²);
+  - fractional-overlap weights with antimeridian splitting and an
+    invalid-in-denominator coverage rule.
+
+  The two reanalysis static-field assets join the owner's terms-row asset
+  lists. These records await independent review.
+- Drafted the OISST, ERA5, and MERRA-2 terms rows in manifest section 1 from
+  public documentation, with owner-only fields marked. The drafts cover:
+  - asset rules: 15 706 final OISST daily files; 516 MERRA-2 monthly
+    granules with `401` reprocessed months;
+  - unsubmitted ERA5 request payloads;
+  - final-vintage rules;
+  - licence evidence: CC-BY 4.0 on the CDS pages, and the NCEI CDR Use
+    Agreement;
+  - verbatim citations.
+
+  They flag that 516 full MERRA-2 granules (about 620 GB) exceed the recorded
+  250 GiB storage envelope; the owner must choose a provider-side subset or an
+  envelope change.
+- Recorded the owner's 2026-10-03 entries in the terms rows:
+  - OISST: v2.1, v2.1a, and v2.1b accepted as one product line; the Use
+    Agreement and attribution confirmed;
+  - ERA5: the CC-BY 4.0 licence reviewed;
+  - MERRA-2: H01-only use, private five-year retention, and no
+    redistribution, as for the others;
+  - the Earthdata account created 2026-10-03.
+
+  The owner chose to keep full MERRA-2 granules on the WD drive, so the
+  storage cap rises from 250 GiB to 1 TB. A 2026-10-03 re-check found the WD
+  volume unencrypted, with ownership disabled and the H01 directory missing.
+  The retention box was reopened. The owner then re-enabled encryption and
+  ownership and recreated `/Volumes/WD/gucm-h01/`. A read-only re-verification
+  the same day passed (`FileVault: Yes`, `Owners: Enabled`, empty, mode `700`,
+  `melhauserc:staff`), so the box is checked again. One owner-only item
+  remains: the Decision 0011 terms details.
+- Recorded the Decision 0011 Earthdata evidence (2026-10-03): account holder
+  Christopher Melhauser; ESDIS Earthdata Login Guidelines v1.2, accepted
+  2026-10-03; no stated restrictions; no conflict with the H01 use intent.
+  This closes the Decision 0011 exception. Also recorded the reviewer's
+  acceptance of the review plan; the review itself is not yet performed.
+- Independent review round 1 (2026-10-03) recorded in the manifest. Overall
+  disposition `revise`. Owner decisions:
+  - **R1:** the null and p-value calibration for BY, which the manifest never
+    defined (proposed: a season-year block permutation);
+  - **R2:** `P6-a` deviates from GF3 protocol step 5 (Decision 0005), so a
+    scoped deviation is recommended;
+  - **R5:** a staged execution plan (A code with a new NetCDF/GRIB environment
+    lock, B owner-run static fields with the ledger freeze, C owner-run data,
+    D analysis), because no H01 analysis code or readers exist.
+
+  Resolved under delegation:
+  - **R3:** a centroid tie-break for cell centres on shared basin edges;
+  - **R4:** the transform mapping, the vacuous spatial-transfer condition, the
+    coverage and eligibility link, and a superseded-table note;
+  - **R6:** execution-time fields assigned to stages.
+
+  Resource bounds were drafted, and the MERRA-2 question was answered: keep
+  the path and flag T1 through 2006-03.
+- Owner decisions on round 1 (2026-10-03):
+  - **R1 adopted:** the `H01-NULL-BLOCKPERM-v1` block-permutation null feeds
+    BY. It has its own 64-seed stream with a table digest and a test vector.
+  - **R2 option (b):** a downgrade-only regime sensitivity using NOAA CPC's
+    **Relative ONI** (ERSST.v6, 1991--2020 base), which CPC has used
+    officially since NWS PIS 26-05, in preference to ONI. It replaces
+    `P6-a`. It adds a fourth source, three lineage arrows, and an
+    `ENP`/`SP` circularity flag.
+  - **R5 accepted.**
+
+  Review round 2 accepts, conditional on the owner confirming the RONI
+  specifics and the RONI terms row. The owner confirmed the RONI specifics on
+  2026-10-03; the terms row remains.
+- Filled two of the RONI terms row's *to verify* items from official pages
+  (2026-10-04):
+  - the NWS public-domain disclaimer;
+  - the ERSST v6 citations, J. Climate 38(4), doi:10.1175/JCLI-D-23-0707.1
+    and doi:10.1175/JCLI-D-24-0185.1.
+
+  The owner confirmed the RONI terms row on 2026-10-04, and review round 2
+  accepted the manifest.
+- **The owner accepted the exact H01 execution manifest (section 5) on
+  2026-10-04.** The acceptance binds commit `0a47a02`, manifest SHA-256
+  `40787248…f6c`, and lifts the hard pre-execution hold for **Stage A only**:
+  - analysis code tested on synthetic fixtures;
+  - a new environment lock with NetCDF/GRIB readers;
+  - the configuration digest.
+
+  Stages B--D (owner-run static fields, owner-run data, analysis) each need
+  their gate recorded and the owner's go-ahead. An AI agent never uses a
+  credential.
+
 ## [0.1.2] - 2026-10-01
 
 ### Added

@@ -44,7 +44,7 @@ H01 option sets added on 2026-09-20 and 2026-09-22.
 |---|---|
 | Decision boundary | GF0/GF1/GF2/GF3 governance and synthetic-only GF4-A are accepted; the H01 design is accepted under a hard pre-execution hold. |
 | H01 non-actions | No H01 data retrieval, cache, analysis, result, GF5 handoff, or peril-local D2--D7 work is authorized. |
-| Owner-only items | Three at review time: the Decision 0011 Earthdata account/terms evidence; the exact OISST/ERA5/MERRA-2 terms rows; and the basin/ocean-mask selection. *Update 2026-10-01:* the basin/ocean-mask selection was recorded by owner delegation, leaving two. |
+| Owner-only items | Three at review time: the Decision 0011 Earthdata account/terms evidence; the exact OISST/ERA5/MERRA-2 terms rows; and the basin/ocean-mask selection. *Update 2026-10-01:* the basin/ocean-mask selection was recorded by owner delegation, leaving two. *Update 2026-10-03:* the terms rows were recorded; the WD retention volume was re-secured and re-verified the same day, leaving one owner-only item, the Decision 0011 evidence. That was recorded the same day, so none remains. |
 | Statistical lock | Owner choice 4 was answered on 2026-09-22 and is recorded in manifest section 3; it awaits independent review. It makes an execution seed scope mandatory; the per-stratum seeds are not yet recorded. |
 | Reproducibility | Manifest section 4 bindings were re-verified on 2026-09-29: rehearsal module SHA-256 `d554d66b…05da`, control digest `c67c2b8a…3c2c`, and lock SHA-256 `bb115841…0c74` are unchanged. |
 | Licensing and attribution | The Unlicense dedication, courtesy-credit record, and composite AI model-provenance statement agree across `LICENSE`, `AUTHORS.md`, `CITATION.cff`, `.zenodo.json`, `docs/MANUSCRIPT_ATTRIBUTION.md`, and every agent entry point. |
@@ -176,12 +176,15 @@ historical green CI is not evidence for a newer SHA.
 
 - The owner-only items: the Decision 0011 Earthdata evidence, and the exact
   OISST/ERA5/MERRA-2 asset lists, vintage state, and attribution. The
-  basin/ocean-mask selection (owner choice 3) was recorded on 2026-10-01; its
-  divide coastline check remains.
-- The completed ledger: source-support rows, the membership partial-cell rule,
-  and the ledger digest. The sea-ice/error rule and the operator order were
-  selected on 2026-10-01.
-- Resolution of all 11 lineage-DAG arrows, each currently `unresolved`.
+  basin/ocean-mask selection (owner choice 3) was recorded on 2026-10-01, and
+  its divides passed a coastline check on 2026-10-02.
+- The completed ledger: the frozen static water sets and the ledger digest.
+  The sea-ice/error rule and the operator order were selected on 2026-10-01,
+  and the source-support rows and membership rules were recorded on
+  2026-10-03.
+- Resolution of all 11 lineage-DAG arrows, each `unresolved` at review time.
+  *Update 2026-10-01:* evidence was drafted for six; all eleven still await
+  review.
 - The execution per-stratum seeds and the manifest configuration digest.
 - The named reviewer's (`theonlymuffinbot`) acceptance of the review plan, and
   a completed independent review. The review covers the recorded statistical

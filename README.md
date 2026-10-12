@@ -58,9 +58,15 @@ within that design only; this is not a global source or product acceptance.
 H01-only owner terms decisions for OISST and ERA5 are recorded, while
 [Decision 0011](docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md)
 permits only Christopher Melhauser's personal Earthdata account/terms review.
-No data retrieval, cache, analysis, scientific result, GF5 handoff, or
-peril-local D2--D7 work is authorized. The immediate actions are the two
-owner-only items below, recorded in the
+**On 2026-10-04 the owner accepted the exact H01 execution manifest; the hold
+is lifted for Stage A only** (code tested on synthetic data, a new environment
+lock, and the configuration digest). **Stage A was completed and its gate
+recorded on 2026-10-05**, and Stage B was authorized the same day. The
+Stage B files are downloaded and verified. The ledger freeze waits on the
+owner's ERA5 request details. Stages C and D stay held. No
+other data retrieval, cache, analysis,
+scientific result, GF5 handoff, or peril-local D2--D7 work is authorized. The
+owner-only items are complete (see below), all recorded in the
 [H01 execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) without a data
 action; then complete and obtain owner approval for that manifest using its
 documentation-only [owner review](docs/GF4_DP_01_H01_OWNER_REVIEW.md),
@@ -78,13 +84,27 @@ available; neither changes H01 authorization.
 
 ### Owner-only next steps
 
-These require Christopher Melhauser personally and cannot be performed by an
-AI agent:
+The evidence items are complete: the Decision 0011 Earthdata evidence was
+recorded on 2026-10-03, closing that exception. The same day, independent
+[review round 1](docs/GF4_DP_01_EXECUTION_MANIFEST.md#independent-review--round-1-2026-10-03) returned `revise` with three owner decisions:
 
-1. Create the Earthdata Login and record the Decision 0011 account/terms
-   evidence in the [execution manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md).
-2. Resolve the exact OISST/ERA5/MERRA-2 terms rows (asset lists, vintage
-   state, attribution); checksum values follow an authorized request.
+The owner decided all three on 2026-10-03: R1 adopted, R2 option (b), and R5
+accepted. The RONI regime-sensitivity specifics were confirmed the same day.
+The RONI terms row was confirmed on 2026-10-04, and
+[review round 2](docs/GF4_DP_01_EXECUTION_MANIFEST.md#independent-review--round-2-2026-10-03)
+accepted the manifest, and the owner accepted it under section 5 on
+2026-10-04. Stage A is complete (2026-10-05) and Stage B is in progress. The owner's next
+steps are:
+- the ERA5 request details from the CDS for the last Stage B record;
+- the Stage C go-ahead;
+- decisions O2--O6 before Stage D.
+
+O1 was decided on 2026-10-11; the decisions are listed in the manifest's
+Stage A gate record.
+
+The OISST/ERA5/MERRA-2 terms rows were drafted and the owner's entries recorded
+on 2026-10-03. The same day the WD retention volume was re-secured and
+re-verified. Checksum values follow an authorized request.
 
 Settled 2026-09-15: release `v0.1.0` (see [release process](docs/RELEASE_PROCESS.md));
 SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer
@@ -163,7 +183,7 @@ the platform boundary, and how to create a new lock.
 | [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | All-peril GF0 sequence, accepted GF1/GF2/GF3 governance and GF4-A controls, and the H01 pre-execution hold |
 | [`docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md`](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the H01 design decision |
 | [`docs/GF4_DP_01_REVIEW_PACKAGE.md`](docs/GF4_DP_01_REVIEW_PACKAGE.md) | Accepted H01 research design; candidate sources have H01-scoped proposed roles only |
-| [`docs/GF4_DP_01_EXECUTION_MANIFEST.md`](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete pre-execution manifest: the owner's 2026-09-22 statistical pre-registration and 2026-10-01 basin/ocean-mask selection are recorded; the two owner-only items remain, then complete and obtain owner approval |
+| [`docs/GF4_DP_01_EXECUTION_MANIFEST.md`](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete pre-execution manifest: the owner's 2026-09-22 statistical pre-registration and 2026-10-01 basin/ocean-mask selection are recorded; the owner-only items are complete and the independent review is next, then complete and obtain owner approval |
 | [`docs/GF4_DP_01_H01_OWNER_REVIEW.md`](docs/GF4_DP_01_H01_OWNER_REVIEW.md) | Owner pre-execution review ledger: recorded owner choices and the remaining evidence actions; not an execution acceptance |
 | [`docs/GF4_DP_01_H01_ACCESS_AUDIT.md`](docs/GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [`docs/GF4_DP_01_H01_LINEAGE_AUDIT.md`](docs/GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance/pairwise-restriction evidence; no validation or execution conclusion |

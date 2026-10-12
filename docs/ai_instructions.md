@@ -66,11 +66,15 @@ AI systems as holding scientific authority, copyright, or legal rights.
    credentials, retrieve data, create a cache, analyze data, claim a scientific
    result, advance GF5, or begin peril-local D2--D7 work. Decision 0011 permits
    only Christopher Melhauser's personal Earthdata account/terms review; an AI
-   must not perform it or use its credentials. The next task is
-   to complete and obtain owner approval for
-   `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, using its documentation-only owner-review,
-   access, lineage, design-lock, and development-environment evidence, then
-   stop. The companion audit/lock
+   must not perform it or use its credentials. On 2026-10-04 the
+   owner accepted the exact `docs/GF4_DP_01_EXECUTION_MANIFEST.md`, which lifts
+   the hold for H01 Stage A only: analysis code tested on synthetic fixtures,
+   a new environment lock with NetCDF/GRIB readers, and the configuration
+   digest. Stage A was completed on 2026-10-05 (revision A.1 the same day),
+   and Stage B was authorized that day; its files are verified and the ledger
+   freeze waits on the owner's ERA5 request details. Finish Stage B and stop at its gate:
+   Stages C and D each need the owner's go-ahead and a recorded gate, and an
+   AI never uses a credential. The companion audit/lock
    records do not accept provider terms, credentials, assets, retention, or
    execution; the owner-review ledger records choices but does not authorize
    execution. A peril science stage,

@@ -16,6 +16,10 @@ AI_COLLABORATOR = "theonlymuffinbot"
 GRID_RESOLUTION_DEG: float | None = None
 SPARSE_EVENT_KEYS = ("rows", "cols", "vals")
 
+# Physical constants (manifest section 3, conventions `B`).
+EARTH_RADIUS_M = 6_371_008.8  # mean Earth radius for analytic spherical cell area
+STANDARD_GRAVITY_M_S2 = 9.80665  # g0, converts surface geopotential to height
+
 # No random seed is defined here. The substrate and the GF4-A rehearsal are
 # deterministic, and the H01 block bootstrap's per-stratum PCG64 seeds must be
 # recorded in the execution manifest before execution, never defaulted in code.

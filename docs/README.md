@@ -11,12 +11,13 @@ candidate sources have proposed H01-scoped roles only, not global source or
 product acceptance. Owner H01-only terms decisions for OISST/ERA5 are recorded,
 and Decision 0011 permits only the owner's Earthdata account/terms review; no
 data retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local
-D2--D7 work is authorized. Christopher's immediate owner-only actions are the
-Decision 0011 Earthdata account/terms evidence and the exact OISST/ERA5/MERRA-2
-terms rows; then complete and obtain owner approval for the execution
-manifest, then stop. The owner's 2026-09-22 statistical pre-registration and
-2026-10-01 basin/ocean-mask selection are recorded in the manifest and await
-independent review.
+D2--D7 work is authorized beyond H01 Stage A. The owner accepted the exact
+execution manifest on 2026-10-04 after two independent-review rounds, which
+lifts the hold for Stage A only: code on synthetic fixtures, a new
+environment lock, and the configuration digest. Stage A was completed on
+2026-10-05, and its gate record ends the manifest. Stage B was authorized the same day. Its files are downloaded and verified;
+the ledger freeze waits on the owner's ERA5 request details (see the
+manifest's Stage B progress record).
 
 Five documentation-only H01 companion records now supply access, lineage,
 design-lock, basin-option, and pre-registration-option evidence for that
