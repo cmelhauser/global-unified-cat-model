@@ -47,7 +47,8 @@ manifest (section 5): the hold is lifted for Stage A only.** Stage A covers
 code and synthetic tests, a new environment lock, and the configuration digest.
 Stages B--D each need a recorded gate and the owner's go-ahead. **Stage A was
 completed and its gate recorded on 2026-10-05** (end of the manifest). It
-lists owner decisions O1--O6 for before Stage D. An agent must not make those
+listed owner decisions O1--O6 for before Stage D; all six were decided by
+2026-10-12 and are recorded in the manifest. An agent must not change those
 choices. An agent may prepare supporting documentation or option
 sets for either, but must not make the choice or perform the action itself. Settled
 on 2026-09-15: release `v0.1.0` (see [RELEASE_PROCESS.md](RELEASE_PROCESS.md)),
@@ -181,15 +182,17 @@ recorded in the [manifest](GF4_DP_01_EXECUTION_MANIFEST.md)'s "Stage B
 progress record (2026-10-11)". The owner set the ledger identity to `1.0.0`
 dated 2026-10-11 and accepted the O1 amendment.
 
-When the owner sends the ERA5 job details from the CDS "Your requests" page,
-do this:
+The ERA5 job details come from the CDS "Your requests" page. Either the owner
+pastes them, or the owner signs in to CDS in their own Chrome and an agent
+reads that page read-only; an agent never enters a login or uses the CDS API
+key. When they arrive, do this:
 1. Write `era5-invariants-v1`, using the CDS times as the `as_of_utc` pair,
    never the download quarantine stamp. If the CDS request differs from
    `era5-invariants-request-v1`, write a new request record first.
 2. Run `python -m scripts.h01.runner --stage-b PLAN.json`.
 3. Check the digest against the reviewed preview.
-4. Record the Stage B gate, with the items listed in the progress record.
-5. Stop for the Stage C go-ahead.
+4. Record the Stage B gate from the manifest's "Stage B gate record — draft", filling its pending values.
+5. Stop for the Stage C go-ahead. The manifest's "Stage C plan — draft" is the plan to review with the owner.
 
 Never use a credential or read `.env`. Every other workstream below stays
 held.

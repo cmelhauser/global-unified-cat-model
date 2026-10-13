@@ -96,11 +96,11 @@ accepted the manifest, and the owner accepted it under section 5 on
 2026-10-04. Stage A is complete (2026-10-05) and Stage B is in progress. The owner's next
 steps are:
 - the ERA5 request details from the CDS for the last Stage B record;
-- the Stage C go-ahead;
-- decisions O2--O6 before Stage D.
+- the Stage C go-ahead, then the Stage D go-ahead.
 
-O1 was decided on 2026-10-11; the decisions are listed in the manifest's
-Stage A gate record.
+Owner decisions O1--O6 are all made (O1 on 2026-10-11, O2--O6 on 2026-10-12);
+they are recorded in the manifest. O6 added a start-time source check to the
+Stage D runner, recorded as Stage A gate revision A.2.
 
 The OISST/ERA5/MERRA-2 terms rows were drafted and the owner's entries recorded
 on 2026-10-03. The same day the WD retention volume was re-secured and

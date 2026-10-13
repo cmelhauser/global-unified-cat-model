@@ -32,6 +32,13 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   ledger identity `1.0.0` (2026-10-11) and the O1 amendment were recorded:
   the OISST support is frozen at the Stage C gate. The ERA5 record, the
   freeze, and the gate wait on the owner's CDS job details.
+- **Stage A gate revision A.2 (2026-10-12).** Owner decision O6: a Stage D
+  run refuses to start unless the running H01 sources match the digest bound
+  at the gate. `StageDPlan` has a new `source_sha256` field, checked before
+  any path or file is read and again after the identity is built. Owner
+  decisions O2--O5 were confirmed as the reviewer recommended, so O1--O6 are
+  all decided. The manifest also holds drafts of the Stage B gate text and
+  the Stage C plan; neither is a gate and nothing was requested.
 - Stage A gate revision A.1: a reader for CPC's RONI HTML table, after
   adversarial review. On a format copy, `H01-T-RONI-PHASE-v1` matches CPC's
   published episode classes for all 920 seasons, which settles the `≥`
