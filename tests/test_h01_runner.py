@@ -477,6 +477,32 @@ def test_a_run_stops_unless_the_running_sources_match_the_bound_digest(
         runner.run_stage_d(unresolvable, repo_root=assets.repo, readers=REFUSE)
 
 
+def test_a_source_change_during_input_verification_stops_the_run(
+    assets: Assets, short_period: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real = runner.source_sha256()
+    changed = {**real, "scripts/h01/runner.py": "f" * 64}
+    maps = iter([real, changed])
+    monkeypatch.setattr(runner, "source_sha256", lambda: next(maps))
+    plan = dataclasses.replace(assets.plan, source_sha256=records.payload_sha256(real))
+    readers = dataclasses.replace(REFUSE, roni_table=read_roni_table)
+    with pytest.raises(ValueError, match="bound at the gate"):
+        runner.run_stage_d(plan, repo_root=assets.repo, readers=readers)
+
+
+def test_a_changed_source_map_is_refused_and_the_bound_map_is_accepted(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    real = runner.source_sha256()
+    bound = records.payload_sha256(real)
+    runner._check_source_digest(bound)
+    monkeypatch.setattr(
+        runner, "source_sha256", lambda: {**real, "scripts/h01/config.py": "0" * 64}
+    )
+    with pytest.raises(ValueError, match="bound at the gate"):
+        runner._check_source_digest(bound)
+
+
 def test_a_roni_table_without_a_scored_season_year_stops_before_any_field_is_read(
     assets: Assets, short_period: None
 ) -> None:
@@ -1052,7 +1078,9 @@ def test_a_run_never_resumes_under_other_code(
     sources = runner.source_sha256()
     fixed = {**sources, "scripts/h01/transforms.py": hashlib.sha256(b"fixed").hexdigest()}
     monkeypatch.setattr(runner, "source_sha256", lambda: fixed)
-    again, _ = runner._identify(run.plan, full.repo, Reads(world).readers(), run.inputs, B, P)
+    # A changed code bound at a new gate is the only way past the start-time check.
+    rebound = dataclasses.replace(run.plan, source_sha256=records.payload_sha256(fixed))
+    again, _ = runner._identify(rebound, full.repo, Reads(world).readers(), run.inputs, B, P)
     assert again.identity_sha256 != run.identity_sha256
     with pytest.raises(ValueError, match=r"1982-01\.json belongs to another run or month"):
         runner._execute(again, roni)
