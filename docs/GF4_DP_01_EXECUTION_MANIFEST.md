@@ -2,14 +2,14 @@
 
 Status: **owner-accepted 2026-10-04** (section 5) after independent review.
 **Stage A is complete:** its gate was recorded and reviewer-accepted on
-2026-10-05, and revised as A.1 the same day (end of this document). **Stage B
+2026-10-05, revised as A.1 the same day and as A.2 on 2026-10-12 (end of this document). **Stage B
 is authorized** (owner go-ahead 2026-10-05). All three Stage B assets are
 retained and verified; the RONI and MERRA-2 records are written. The ERA5
 record, the ledger `1.0.0` freeze, and the Stage B gate wait on the owner's
 CDS job details. O1 is decided. The hard pre-execution hold stays in force
 for Stages C and D
 Date: 2026-08-10
-Last revised: 2026-10-11 — Stage B progress record, ledger identity
+Last revised: 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
 `1.0.0` (2026-10-11), and the O1 decision recorded. 2026-10-05 — Stage B
 go-ahead recorded; Stage A gate revision
 A.1 (the RONI HTML reader) recorded and reviewer-accepted, binding code
@@ -1596,3 +1596,136 @@ Given by Christopher Melhauser on 2026-10-11.
 
 The ERA5 asset record, the freeze, and the Stage B gate still wait on owner
 item 1 of the progress record: the CDS job details.
+
+### Owner decisions O2--O6 and process choices (2026-10-12)
+
+Given by Christopher Melhauser on 2026-10-12 as selections among the options
+the AI listed, each with the reviewer's recommendation first:
+
+| Item | Decision |
+|---|---|
+| O2 | Confirm: a supported stratum with no BY-surviving association in either fold is `unsupported`, reason "no BY-surviving association" |
+| O3 | Keep the sequential detrend (season-adjust, then fit the trend), as the R4 mapping states |
+| O4 | Confirm the coverage-fraction max−min as the reported `C3` cross-path spread; valid-area max−min and per-path values are also emitted |
+| O5 | Confirm the WGS84 sensitivity scope: support records for all paths at the baseline crosswalk, and the 128 primaries re-estimated as unadjusted sensitivities |
+| O6 | Add the start-time source check. Implemented as revision A.2 below |
+| `L-RONI-01`, ERSST.v6 attribution | Carried to the Stage C gate; the Stage B gate records them as open |
+| Release tag | None for now; `main` and `develop` share the tip without a tag |
+| Drafts | The Stage B gate text and the Stage C plan are kept in this manifest as dated drafts, below |
+| ERA5 CDS details | The owner will sign in to CDS in Chrome so the AI can read the job page read-only; the AI never enters a login. The built-in browser and Chrome were both signed out on 2026-10-12, and nothing was read |
+
+O1 to O6 are now all decided. Stage D still needs the Stage B and C gates and
+the owner's go-ahead.
+
+### Stage A gate revision A.2 (2026-10-12)
+
+**Why the code changed.** Owner decision O6: a Stage D run must refuse to
+start unless the running H01 sources match the digest bound at the gate. A
+resume across a code change was already refused through the run identity;
+this adds a start-time check. It is a bound-code change, so it is a new
+Stage A gate.
+
+**What changed (`scripts/h01/runner.py`).**
+- `StageDPlan` has a new field `source_sha256`: the SHA-256 of the canonical
+  JSON of the `source_sha256` map. The plan file and the owner copy it from
+  this gate record.
+- `source_digest()` computes it. `run_stage_d` compares it before resolving
+  any path or reading any file, and `_identify` compares it again after the
+  identity is built, so the recorded identity describes the code that passed.
+- The check hashes the files on disk when it runs, not the modules already
+  imported; the CLI window between check and import is a few milliseconds.
+
+**Review.** An independent adversarial agent reviewed the commit. It found no
+critical or major issue and six minor ones. Fixed: the second check after
+input verification (a source edited during verification), the docstring
+wording, and tests that demonstrate a changed source map is refused. Noted:
+the bound value is only as good as the owner's copy into the plan, which is
+the design of O6.
+
+| Binding | A.2 value (supersedes A.1 for the code rows) |
+|---|---|
+| Code revision | `79842df26ec519f74ad185a1107fabeed09105f4`; H01 `source_sha256` map (17 files) SHA-256 `bd8c8a92d29b95b5386b5a251f53cfb59229de369ec366e8fab363f73387475c`. The A.1 value `27b45d3a…2ee37` is superseded |
+| Configuration digest, environment lock, vertex table, seed tables | Unchanged |
+| Tests and coverage | 1 478 tests pass. 100% statement and branch coverage: 3 646 statements and 1 024 branches (AWS 36/6). Ruff and mypy are clean. CI passed on Python 3.10--3.12 at the bound revision (run `38333406908`) |
+
+**Reviewer disposition (`theonlymuffinbot`, 2026-10-12): `accept` revision
+A.2.** The same AI wrote the change and gives this disposition; the
+independent agent's review is the check, and the conflict is the one the owner
+accepted on 2026-09-15.
+
+### Stage B gate record — draft (2026-10-12), not a gate
+
+This is the text the Stage B gate will carry. It is **not** the gate: the ERA5
+asset record is not written, the ledger is not frozen, and nothing below binds
+until the gate is recorded with the values marked `‹pending›`.
+
+**Bindings to fill at the gate.**
+
+| Binding | Value |
+|---|---|
+| Stage A code revision | A.2: see the revision A.2 record; source digest `bd8c8a92…475c` |
+| Configuration digest | `606a9c0d…dfef`, unchanged |
+| Environment lock | `65d50807…1d05`, unchanged |
+| Ledger | version `1.0.0`, date `2026-10-11`, covering ERA5 and MERRA-2 only; SHA-256 `‹pending›` (compare with the preview before recording) |
+| ERA5 record | `era5-invariants-v1`; `as_of_utc` `‹CDS submission›/‹CDS completion›`; CDS request ID `‹pending›` |
+| Assets | The three files of the progress record, with their SHA-256 values |
+
+**Disclosures the gate must state.**
+1. The ERA5 response time comes from the CDS job page, not from any file
+   stamp; the quarantine stamp 17:16:04Z was rejected.
+2. ERA5 came through the CDS web form into `~/Downloads`, then was moved and
+   re-hashed (identical hashes).
+3. The three MERRA-2 HTTP 500 attempts and the failed repeat, as recorded in
+   the progress record; no bytes were retained or changed.
+4. One unauthenticated HTTP HEAD request by the AI to the GES DISC file URL,
+   and two RONI page fetches (2026-10-04 and 2026-10-05), all outside the
+   listed Stage B actions.
+5. Lake Nicaragua is retained on the ERA5 path through 8-connectivity; Lake
+   Victoria is absent from the dropped list because the elevation guard
+   removes it first.
+6. The RONI `≥` rule decides 11 of the 108 season-year labels.
+7. The AI that verified the assets prepared the commands and reviews the gate,
+   under the disclosed-conflict arrangement.
+8. `L-OI-04` stays open until the Stage C gate (O1); `L-RONI-01` and the
+   ERSST.v6 attribution details stay open until the Stage C gate.
+
+**Reviewer disposition at the gate:** `‹pending›`. The reviewer will not
+record `accept` unless the ledger digest is reproduced by a second computation
+and the ERA5 job details match `era5-invariants-request-v1`.
+
+### Stage C plan — draft (2026-10-12), not a gate
+
+Nothing here is requested, authorized, or run. It lists what the Stage C
+go-ahead would cover, so the owner can review it before giving that go-ahead.
+Stage C is "dynamic data" under R5: the owner downloads, an AI hashes and
+verifies, and the OISST static water set is frozen as ledger `1.1.0` at the
+Stage C gate (O1).
+
+| Source | Scope | Count and size (estimates, to verify) | Access |
+|---|---|---|---|
+| OISST v2.1 | Final daily files `oisst-avhrr-v02r01.YYYYMMDD.nc`, 1982-01-01 -- 2024-12-31 | 15 706 files; tens of GB | Public NCEI HTTPS; no credential |
+| ERA5 winds | Request payload 1 of section 1: `u_component_of_wind`, `v_component_of_wind`, 200/850 hPa, 1982--2024, `time 00:00`, GRIB | 516 months × 4 fields; about 4 GB | CDS, the owner's account; the owner runs the request |
+| MERRA-2 winds | `M2IMNPASM` 5.12.4 granules, 516 months, highest `SVv` per month | About 620 GB (owner decision: retain full granules on the WD volume) | GES DISC, owner's Earthdata token (`.env`, `EARTH_DATA_TOKEN`); the owner runs every request |
+
+**Before the go-ahead.**
+1. The AI writes a request record for every request, to the retention
+   location, before submission (a changed payload is a new `record_id`).
+2. Re-check the WD volume: `FileVault: Yes`, `Owners: Enabled`, free space
+   against the 1 TB cap, directory mode `700`. A breach of the cap is a stop.
+3. The AI prepares the commands: a resumable loop with one file per request,
+   atomic rename on success, no overwrite of a retained file, and no
+   credential in the command text (the token is read from `.env` inside the
+   owner's subshell only).
+4. Pre-verification list: exact OISST URL rule and final-versus-preliminary
+   name check; ERA5 `expver 0001` on every message; MERRA-2 `SVv` per month
+   including the `401` reprocessed months (2019-04, 2020-09, 2021-06 -- 2021-09).
+
+**At the Stage C gate.** The AI hashes every file, writes the asset records,
+runs the step 1 checks against the study period, computes the OISST static
+water set, and freezes ledger `1.1.0` with it. Open items to close or carry:
+`L-OI-04`, `L-RONI-01`, the ERSST.v6 attribution details. The gate then waits
+for the owner's Stage D go-ahead.
+
+Stage D stays held. It also needs the run plan with the ledger digest and the
+source digest of revision A.2 (or later), the `StageDPlan` `source_sha256`
+field, and the owner's go-ahead.

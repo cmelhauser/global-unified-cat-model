@@ -75,7 +75,7 @@ from dataclasses import dataclass, fields, replace
 from datetime import date, timedelta
 from importlib import metadata
 from pathlib import Path
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 import eccodes
 import netCDF4
@@ -156,7 +156,10 @@ class StageDPlan:
     ``approved_root`` is the owner-approved retention location; every other
     path lies under it and outside the repository. ``ledger_version`` and
     ``ledger_sha256`` are the values bound at the Stage B gate for the frozen
-    ledger file ``ledger_path``. The input fields name section 4 record IDs in
+    ledger file ``ledger_path``. ``source_sha256`` is the digest of the H01
+    sources (:func:`source_digest`) that the owner copies from the Stage A
+    gate record into the plan: a run whose sources, on disk, differ from it
+    does not start. The input fields name section 4 record IDs in
     ``records_dir``: every OISST day, the ERA5 wind files in month order, every
     MERRA-2 month, and one file each of the static fields and the RONI table.
     ``work_dir`` is deleted at the end of a run, so it holds nothing else.
@@ -169,6 +172,7 @@ class StageDPlan:
     ledger_path: Path
     ledger_version: str
     ledger_sha256: str
+    source_sha256: str
     oisst: tuple[str, ...]
     era5_winds: tuple[str, ...]
     era5_invariants: str
@@ -883,6 +887,24 @@ def source_sha256(root: Path = REPO_ROOT) -> dict[str, str]:
     return {path.relative_to(root).as_posix(): records.sha256_file(path)[0] for path in files}
 
 
+def source_digest() -> str:
+    """SHA-256 of the :func:`source_sha256` map: the code digest the Stage A gate binds."""
+    return records.payload_sha256(source_sha256())
+
+
+def _check_source_digest(bound: str, running: str | None = None) -> None:
+    """Stop unless the sources about to run are the ones the Stage A gate bound (O6).
+
+    ``running`` is the digest of the sources as hashed by the caller, by default
+    :func:`source_digest` now. The hash covers the files on disk when it is taken.
+    """
+    running = source_digest() if running is None else running
+    if running != bound:
+        raise ValueError(
+            f"the running H01 sources have SHA-256 {running}, not the {bound} bound at the gate"
+        )
+
+
 def environment_versions() -> dict[str, str]:
     """The versions of the interpreter and of every library a run calls.
 
@@ -959,6 +981,10 @@ def _identify(
         bootstrap_replicates,
         permutation_replicates,
     )
+    # The sources are hashed again here, after the long input verification: the
+    # recorded identity must describe the code that passed the start-time check.
+    identified = cast(Mapping[str, object], identity["source_sha256"])
+    _check_source_digest(plan.source_sha256, records.payload_sha256(identified))
     run = _Run(
         plan,
         repo_root,
@@ -1067,11 +1093,13 @@ def run_stage_d(
     """Run H01 Stage D on the plan's verified assets; return the results and run record.
 
     Operator step 1 runs first, then the pre-flight checks, so nothing is read
-    from a provider file before every input passes. A run that already wrote
+    from a provider file before every input passes; before either, the running
+    sources must match the plan's bound ``source_sha256``. A run that already wrote
     its run record is a stop: its outputs are immutable. ``readers`` and the
     replicate counts are test-only overrides; Stage D uses the defaults (the
     bound readers and the frozen 10 000 replicates).
     """
+    _check_source_digest(plan.source_sha256)
     plan = _resolved(plan, repo_root)
     inputs = verify_inputs(plan, repo_root)
     run, roni = _identify(

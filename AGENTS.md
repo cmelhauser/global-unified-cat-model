@@ -47,7 +47,7 @@ documentation but must not perform the action itself.
 | # | Item | Blocks |
 |---|------|--------|
 | 1 | Send the ERA5 request's CDS job details (submission and completion times, request ID, and whether its API request equals `era5-invariants-request-v1`). Downloads are done and verified; the ledger identity `1.0.0` (2026-10-11) and O1 were decided 2026-10-11 | H01 Stage B gate |
-| 2 | Decide O2--O6 in the manifest's Stage A gate record (O1 was decided 2026-10-11): the no-BY-survival class, detrend form, the C3 spread statistic, the WGS84 sensitivity scope, and a Stage D start-time source check | H01 Stage D |
+| 2 | Give the Stage C go-ahead after the Stage B gate (O1--O6 were all decided by 2026-10-12; the Stage C plan is drafted in the manifest) | H01 Stage C |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 
