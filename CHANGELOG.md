@@ -6,6 +6,19 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Changed
+
+- **CI trimmed (2026-10-13).** The workflow had a lint job and a three-version
+  test matrix, about 25 runner-minutes per push, nearly all of it the unit
+  tests under coverage tracing. It is now one two-version matrix job:
+  - Python 3.12 runs the policy check, Ruff, mypy, the 100% coverage gates, and
+    the dry-runs; Python 3.10, the oldest supported version, runs the same
+    tests without coverage. Python 3.11 is dropped from CI: it lies between two
+    versions that pass. No job waits on another.
+  - A push or pull request that changes only Markdown or `docs/` runs the
+    policy check and skips installs and tests; `main` and tags always run
+    everything. The local quality gate is unchanged.
+
 ### Added
 
 - **H01 Stage A complete (2026-10-05).** The `scripts/h01/` analysis package:

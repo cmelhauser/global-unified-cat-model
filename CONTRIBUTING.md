@@ -40,7 +40,9 @@ procedure and the five version sources that must move together.
 That script mirrors the GitHub Actions CI validation surface: policy/docs
 consistency, syntax check, ruff lint/format, mypy static type check, 100%
 statement and branch coverage on the substrate + AWS stub, and dry-runs. CI runs
-static checks once in a `lint` job, then a Python 3.10--3.12 test matrix.
+static checks and the coverage gates once, on Python 3.12, and runs the same
+tests without coverage on Python 3.10, the oldest supported version. A change
+that touches only Markdown or `docs/` runs just the policy check.
 Do not use `--no-verify` unless the maintainer explicitly orders it.
 
 For an additional local guard after installing the development dependencies, run

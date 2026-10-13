@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Mandatory repository quality gate — validation surface matches CI
-# (.github/workflows/tests.yml: lint job + Python 3.10--3.12 test matrix).
+# (.github/workflows/tests.yml: Python 3.12 runs the static checks and the
+# coverage gates; Python 3.10 runs the same tests without coverage).
 # Run before every git commit. Writes .git/quality-gate.stamp on success.
 set -euo pipefail
 
