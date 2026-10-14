@@ -10,15 +10,17 @@ import os
 import re
 import stat
 import subprocess
+from collections.abc import Iterator
 from dataclasses import replace
 from datetime import date
 from itertools import pairwise
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from scripts import h01_stage_c as stage_c
-from scripts.h01 import config, pipeline, records, runner
+from scripts.h01 import config, pipeline, readers, records, runner
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "h01_stage_c_fetch.sh"
@@ -201,6 +203,15 @@ def test_the_fetch_script_retains_each_file_read_only_and_never_overwrites(tmp_p
         assert final.read_bytes() == f"bytes of {name}".encode()
         assert stat.S_IMODE(final.stat().st_mode) == 0o400
     assert not list(target.rglob("*.part"))
+    # One log line per retained file: destination, then request and response UTC times.
+    log = (tmp_path / "list.txt.log").read_text(encoding="utf-8").splitlines()
+    assert sorted(line.split(" ")[0] for line in log) == sorted(
+        str(target / "sub" / name) for name in ("a.nc", "b.nc")
+    )
+    for line in log:
+        assert re.fullmatch(
+            r"\S+ \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", line
+        )
     # A second run skips retained files: a changed source would not replace them.
     (tmp_path / "source" / "a.nc").write_bytes(b"changed")
     again = _run("open", str(listing))
@@ -231,3 +242,212 @@ def test_the_fetch_script_rejects_a_bad_mode_or_list(tmp_path: Path) -> None:
     assert _run("nonsense", "x").returncode == 2
     done = _run("open", str(tmp_path / "no-such-list"))
     assert done.returncode == 2 and "no such list" in done.stderr
+
+
+# --- After the downloads: verify and record -------------------------------------------------
+
+START, END = "2026-10-14T10:00:00Z", "2026-10-14T10:00:05Z"
+SMALL = (2, 3)
+
+
+class Setup:
+    """A tiny study period, retained fake files, a fetch log, and the readers that open them."""
+
+    def __init__(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        self.days = (date(1982, 1, 1), date(1982, 1, 2), date(1982, 2, 1))
+        self.months = [(1982, 1), (1982, 2)]
+        monkeypatch.setattr(stage_c, "oisst_days", lambda: self.days)
+        monkeypatch.setattr(pipeline, "STUDY_MONTHS", tuple(self.months))
+        monkeypatch.setattr(stage_c, "OISST_SHAPE", SMALL)
+        monkeypatch.setattr(stage_c, "MERRA2_SHAPE", SMALL)
+        self.repo = tmp_path / "repo"
+        self.retention = tmp_path / "retention"
+        self.records = self.retention / "records"
+        self.assets = self.retention / stage_c.ASSETS
+        for directory in (self.repo, self.records):
+            directory.mkdir(parents=True)
+        self.log = tmp_path / "fetch.log"
+        self.bad_day: dict[date, date] = {}
+        self.bad_shape = False
+        monkeypatch.setattr(readers, "read_oisst_day", self.read_oisst)
+        monkeypatch.setattr(readers, "read_merra2_month", self.read_merra2)
+        monkeypatch.setattr(readers, "iter_era5_winds", self.era5_months)
+        self.era5_months_read: list[tuple[int, int]] = list(self.months)
+
+    def retain(self, kind: str, name: str, *, logged: bool = True) -> Path:
+        path = stage_c.fetch_destination(kind, self.assets, name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(f"bytes of {name}".encode())
+        if logged:
+            with self.log.open("a", encoding="utf-8") as handle:
+                handle.write(f"{path} {START} {END}\n")
+        return path
+
+    def retain_all(self) -> None:
+        for day in self.days:
+            self.retain("oisst", stage_c.oisst_filename(day))
+        for month in self.months:
+            self.retain("merra2", stage_c.merra2_filename(month))
+
+    def read_oisst(self, path: Path) -> readers.OisstDay:
+        day = date(int(path.name[-11:-7]), int(path.name[-7:-5]), int(path.name[-5:-3]))
+        grid = np.zeros(SMALL if not self.bad_shape else (1, 1))
+        return readers.OisstDay(self.bad_day.get(day, day), grid[0], grid[0], grid, grid, grid)
+
+    def read_merra2(self, path: Path) -> readers.WindMonth:
+        stamp = path.name.split(".")[-2]
+        month = (int(stamp[:4]), int(stamp[4:]))
+        grid = np.zeros(SMALL if not self.bad_shape else (1, 1))
+        return readers.WindMonth(month, grid[0], grid[0], grid, grid, grid, grid)
+
+    def era5_months(self, path: Path) -> Iterator[readers.WindMonth]:
+        grid = np.zeros(SMALL)
+        for month in self.era5_months_read:
+            yield readers.WindMonth(month, grid[0], grid[0], grid, grid, grid, grid)
+
+
+@pytest.fixture
+def setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Setup:
+    return Setup(tmp_path, monkeypatch)
+
+
+def test_the_fetch_log_is_read_by_destination(tmp_path: Path) -> None:
+    log = tmp_path / "log"
+    log.write_text(f"/a {START} {END}\n/b {START} {END}\n", encoding="utf-8")
+    assert stage_c.read_log(log) == {"/a": (START, END), "/b": (START, END)}
+    for text in ("/a only-two\n", f"/a {START} {END}\n/a {START} {END}\n"):
+        log.write_text(text, encoding="utf-8")
+        with pytest.raises(ValueError, match="is not a new 'DESTINATION START END'"):
+            stage_c.read_log(log)
+
+
+def test_a_retained_file_must_hold_its_own_day_and_grid(setup: Setup) -> None:
+    day = setup.days[0]
+    path = setup.retain("oisst", stage_c.oisst_filename(day))
+    assert "final file oisst-avhrr-v02r01.19820101.nc" in stage_c.inspect_oisst(path, day)
+    setup.bad_day[day] = date(1990, 1, 1)
+    with pytest.raises(ValueError, match="holds 1990-01-01, not 1982-01-01"):
+        stage_c.inspect_oisst(path, day)
+    setup.bad_day.clear()
+    setup.bad_shape = True
+    with pytest.raises(ValueError, match=r"is on a .* grid, not"):
+        stage_c.inspect_oisst(path, day)
+    month = setup.months[0]
+    granule = setup.retain("merra2", stage_c.merra2_filename(month))
+    setup.bad_shape = False
+    assert "production stream 100" in stage_c.inspect_merra2(granule, month)
+    with pytest.raises(ValueError, match=r"holds \(1982, 1\), not \(1982, 2\)"):
+        stage_c.inspect_merra2(granule, (1982, 2))
+    setup.bad_shape = True
+    with pytest.raises(ValueError, match=r"is on a .* grid, not"):
+        stage_c.inspect_merra2(granule, month)
+
+
+def test_every_retained_file_gets_a_verified_record_once(setup: Setup) -> None:
+    setup.retain_all()
+    for kind, count in (("oisst", 3), ("merra2", 2)):
+        done = stage_c.verify_kind(
+            kind, setup.assets, setup.records, setup.log, setup.repo, approved_root=setup.retention
+        )
+        assert (done.written, done.existing, done.missing) == (count, 0, ())
+        again = stage_c.verify_kind(
+            kind, setup.assets, setup.records, setup.log, setup.repo, approved_root=setup.retention
+        )
+        assert (again.written, again.existing) == (0, count)
+    rec = records.read_record(setup.records / "oisst-19820102.json")
+    retained = stage_c.fetch_destination("oisst", setup.assets, "oisst-avhrr-v02r01.19820102.nc")
+    assert rec.disposition == "verified" and rec.verified_by == stage_c.VERIFIER
+    assert rec.as_of_utc == f"{START}/{END}" and rec.retention_path == str(retained)
+    assert rec.asset_sha256 == records.sha256_file(retained)[0]
+    assert (
+        rec.request_payload
+        == stage_c.request_records()["oisst-19820102-request-v1"].request_payload
+    )
+    assert rec.asset_id == f"{stage_c.OISST_COLLECTION}:oisst-avhrr-v02r01.19820102.nc"
+    assert stat.S_IMODE((setup.records / "oisst-19820102.json").stat().st_mode) == 0o400
+
+
+def test_a_missing_unlogged_changed_or_unknown_file_is_reported_or_a_stop(
+    setup: Setup, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def verify(kind: str = "oisst") -> stage_c.Verified:
+        return stage_c.verify_kind(
+            kind, setup.assets, setup.records, setup.log, setup.repo, approved_root=setup.retention
+        )
+
+    setup.log.write_text("", encoding="utf-8")
+    assert verify().missing == tuple(stage_c.oisst_filename(d) for d in setup.days)
+    unlogged = setup.retain("oisst", stage_c.oisst_filename(setup.days[0]), logged=False)
+    with pytest.raises(ValueError, match=r"has no line for"):
+        verify()
+    with setup.log.open("a", encoding="utf-8") as handle:
+        handle.write(f"{unlogged} {START} {END}\n")
+    assert verify().written == 1
+    # A record that describes another file under the same ID is a stop, not an overwrite.
+    unlogged.chmod(0o600)
+    unlogged.write_bytes(b"another file")
+    with pytest.raises(ValueError, match="exists and describes another file"):
+        verify()
+    # A file that no longer matches its own hash at verification is a stop.
+    real = records.verify_asset
+    monkeypatch.setattr(
+        records, "verify_asset", lambda *a, **k: replace(real(*a, **k), disposition="mismatch")
+    )
+    setup.retain("merra2", stage_c.merra2_filename(setup.months[0]))
+    with pytest.raises(ValueError, match="does not match its own hash"):
+        verify("merra2")
+    with pytest.raises(ValueError, match="kind must be one of"):
+        verify("era5")
+
+
+def test_the_era5_file_must_hold_exactly_the_study_months(setup: Setup) -> None:
+    path = setup.retain("era5", "winds.grib")
+    sub, done, rid = "2026-10-14T09:00:00Z", "2026-10-14T09:30:00Z", "cds-request-id"
+
+    def verify() -> bool:
+        return stage_c.verify_era5(
+            path, sub, done, rid, setup.records, setup.repo, approved_root=setup.retention
+        )
+
+    assert verify() is True and verify() is False
+    rec = records.read_record(setup.records / "era5-winds-v1.json")
+    assert rec.as_of_utc == f"{sub}/{done}" and rec.disposition == "verified"
+    assert rec.vintage_evidence is not None
+    assert "expver 0001" in rec.vintage_evidence and rid in rec.vintage_evidence
+    assert rec.doi == config.DOI_ERA5_PRESSURE_LEVELS_MONTHLY
+    setup.era5_months_read = setup.months[:1]
+    with pytest.raises(ValueError, match="the study period is 2 months"):
+        verify()
+
+
+def test_the_stage_c_plan_names_every_oisst_record(
+    setup: Setup, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setattr(stage_c, "APPROVED_ROOT", setup.retention)
+    out = tmp_path / "plan.json"
+    stage_c.write_plan(out)
+    plan = runner.stage_c_plan_from_json(out.read_text(encoding="utf-8"))
+    assert plan.oisst == ("oisst-19820101", "oisst-19820102", "oisst-19820201")
+    assert plan.ledger_path == setup.retention / "ledger" / "h01-basin-mask-ledger-1.1.0.json"
+    assert (plan.ledger_version, plan.era5_invariants) == ("1.1.0", "era5-invariants-v1")
+    assert plan.ledger_date == stage_c._now()[:10]
+
+
+def test_the_command_line_verifies_and_plans(
+    setup: Setup,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    monkeypatch.setattr(stage_c, "APPROVED_ROOT", setup.retention)
+    monkeypatch.setattr(runner, "REPO_ROOT", setup.repo)
+    setup.log.write_text("", encoding="utf-8")
+    assert stage_c.main(["verify", "oisst", str(setup.log)]) == 1  # files still missing
+    setup.retain_all()
+    assert stage_c.main(["verify", "oisst", str(setup.log)]) == 0
+    assert stage_c.main(["verify", "merra2", str(setup.log)]) == 0
+    era5 = setup.retain("era5", "winds.grib")
+    arguments = ["verify-era5", str(era5), "--request-id", "id"]
+    assert stage_c.main([*arguments, "--submitted", START, "--completed", END]) == 0
+    assert stage_c.main([*arguments, "--submitted", START, "--completed", END]) == 0
+    plan = tmp_path / "plan.json"
+    assert stage_c.main(["plan", str(plan)]) == 0 and plan.exists()

@@ -1,4 +1,4 @@
-"""H01 Stage B ledger freeze and Stage D runner on verified, retained assets (manifest R5).
+"""H01 ledger freezes (Stages B and C) and the Stage D runner on verified, retained assets (R5).
 
 Under the accepted R5 staged plan only Stage A writes code. Stage B hashes the
 two reanalysis static-field assets, then must "compute and freeze the static
@@ -14,15 +14,19 @@ section 4 record.
 Stage B (:func:`freeze_ledger`) verifies the two static-field records as
 operator step 1 does, computes each reanalysis path's static support, and
 writes the ledger file (:mod:`scripts.h01.ledger`) once; its SHA-256 is the
-ledger digest the Stage B gate records.
+ledger digest the Stage B gate records. The Stage C gate (:func:`freeze_stage_c_ledger`,
+owner decision O1) verifies every OISST day as well, computes the OISST static
+support from all of them, and writes a new ledger version that freezes all three
+paths; Stage D runs under that one.
 
 A Stage D run (:func:`run_stage_d`) follows the design-lock operator order
 (steps 1--7, adopted unchanged under `E`) and the section 4 resource bounds:
 
 1. Operator step 1 (:func:`verify_inputs`). The frozen ledger file matches the
-   digest bound with its version, and names that version, the current
-   configuration digest and vertex table, and the plan's two static-field
-   records ("verify ... the ledger's source-support and geometry versions").
+   digest bound with its version, freezes all three paths, and names that
+   version, the current configuration digest and vertex table, the plan's two
+   static-field records, and its OISST files ("verify ... the ledger's
+   source-support and geometry versions").
    Every input is a section 4 asset record of the role and collection (DOI)
    its input needs, with disposition ``verified`` and recorded vintage
    evidence, and its retained file still has the recorded name, size, and
@@ -34,7 +38,7 @@ A Stage D run (:func:`run_stage_d`) follows the design-lock operator order
 2. Static support. Each reanalysis path's is recomputed and must equal the
    ledger's frozen water set, components, and weights (rule 7), before OISST
    pass 1 reads a day; the OISST water set, which needs every study day, is
-   then computed and its digest recorded.
+   then computed and must equal the ledger's too.
 3. Basin-month records, one study month at a time
    (:func:`~scripts.h01.pipeline.month_support`). Each month is written to
    ``work/`` as a temporary file, renamed atomically, then given its SHA-256;
@@ -155,8 +159,8 @@ class StageDPlan:
 
     ``approved_root`` is the owner-approved retention location; every other
     path lies under it and outside the repository. ``ledger_version`` and
-    ``ledger_sha256`` are the values bound at the Stage B gate for the frozen
-    ledger file ``ledger_path``. ``source_sha256`` is the digest of the H01
+    ``ledger_sha256`` are the values bound at the Stage C gate for the frozen
+    ledger file ``ledger_path`` (a ledger of all three paths). ``source_sha256`` is the digest of the H01
     sources (:func:`source_digest`) that the owner copies from the Stage A
     gate record into the plan: a run whose sources, on disk, differ from it
     does not start. The input fields name section 4 record IDs in
@@ -202,7 +206,19 @@ class StageBPlan:
     merra2_constants: str
 
 
-_PlanT = TypeVar("_PlanT", StageBPlan, StageDPlan)
+@dataclass(frozen=True)
+class StageCPlan(StageBPlan):
+    """What the Stage C ledger freeze reads and writes (R5 Stage C gate, owner decision O1).
+
+    The :class:`StageBPlan` fields, and ``oisst``: the record IDs of every
+    final OISST daily file, one per study day. ``ledger_version`` is a new
+    version, since the Stage B ledger froze the two reanalysis paths only.
+    """
+
+    oisst: tuple[str, ...]
+
+
+_PlanT = TypeVar("_PlanT", StageBPlan, StageCPlan, StageDPlan)
 
 
 def _plan_from_json(text: str, kind: type[_PlanT]) -> _PlanT:
@@ -238,6 +254,14 @@ def plan_from_json(text: str) -> StageDPlan:
 def stage_b_plan_from_json(text: str) -> StageBPlan:
     """Parse a JSON object with exactly the :class:`StageBPlan` fields, all non-empty strings."""
     return _plan_from_json(text, StageBPlan)
+
+
+def stage_c_plan_from_json(text: str) -> StageCPlan:
+    """Parse a JSON object with exactly the :class:`StageCPlan` fields.
+
+    The Stage B fields are non-empty strings, and ``oisst`` is a list of them.
+    """
+    return _plan_from_json(text, StageCPlan)
 
 
 @dataclass(frozen=True)
@@ -407,8 +431,8 @@ def _check_ledger(plan: StageDPlan) -> FrozenLedger:
     """Operator step 1: the frozen ledger file, its bound digest, and its versions.
 
     The file must have the digest bound with its version, name that version,
-    and be a ledger of the current configuration digest and vertex table
-    (:func:`~scripts.h01.ledger.parse_ledger`).
+    and be a ledger of the current configuration digest and vertex table that
+    freezes all three paths (:func:`~scripts.h01.ledger.parse_ledger`).
     """
     data = plan.ledger_path.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
@@ -423,6 +447,7 @@ def _check_ledger(plan: StageDPlan) -> FrozenLedger:
             f"{plan.ledger_path.name} is ledger {frozen.ledger_version!r}, "
             f"not the bound {plan.ledger_version!r}"
         )
+    frozen.require_all_paths()
     return frozen
 
 
@@ -527,11 +552,12 @@ def _merra2_inputs(recs: Iterable[AssetRecord]) -> tuple[tuple[Month, AssetRecor
 def verify_inputs(plan: StageDPlan, repo_root: Path = REPO_ROOT) -> VerifiedInputs:
     """Operator step 1: the ledger and every input asset, before any field is read.
 
-    Checks every location, the frozen ledger (digest, version, configuration
-    digest, and vertex table), each input record (role, collection DOI,
-    disposition, vintage evidence, and its retained file, which must lie
-    outside ``work_dir``), that the static-field records are the ones the
-    ledger froze, the OISST and MERRA-2 name rules, that each input is a
+    Checks every location, the frozen ledger (digest, version, all three
+    paths frozen, configuration digest, and vertex table), each input record
+    (role, collection DOI, disposition, vintage evidence, and its retained
+    file, which must lie outside ``work_dir``), that the static-field records
+    and the OISST files are the ones the ledger froze, the OISST and MERRA-2
+    name rules, that each input is a
     distinct record of a distinct file, and that an existing ``work_dir``
     holds only files the runner writes there. Any failure raises
     ``ValueError``: nothing is skipped.
@@ -575,6 +601,7 @@ def verify_inputs(plan: StageDPlan, repo_root: Path = REPO_ROOT) -> VerifiedInpu
         oisst=_oisst_inputs(load(record_id, OISST_DAY) for record_id in plan.oisst),
         ledger=frozen,
     )
+    frozen.check_oisst_source(inputs.oisst)
     _check_work_dir(plan.work_dir)
     return inputs
 
@@ -1017,18 +1044,21 @@ def _static(run: _Run) -> pipeline.StaticSupport:
 
     Each reanalysis path's water set, components, and weights must equal the
     ledger's (rule 7); a difference stops the run before any OISST day is read.
-    OISST pass 1 then reads every verified day for its water set.
+    OISST pass 1 then reads every verified day for its water set, which must
+    equal the ledger's as well.
     """
     readers, inputs = run.readers, run.inputs
     parts = _reanalysis_static(readers, inputs.era5_invariants, inputs.merra2_constants)
     inputs.ledger.check_support(parts)
-    parts[config.PATH_OISST] = pipeline.oisst_static(
+    oisst = pipeline.oisst_static(
         lambda: (_oisst_day(readers, day, _retained(rec)) for day, rec in inputs.oisst)
     )
+    inputs.ledger.check_support({config.PATH_OISST: oisst})
+    parts[config.PATH_OISST] = oisst
     return pipeline.StaticSupport.from_paths(parts)
 
 
-# --- Stage B: the ledger freeze -----------------------------------------------------------------
+# --- Stages B and C: the ledger freeze -----------------------------------------------------------------
 
 
 def freeze_ledger(
@@ -1047,6 +1077,31 @@ def freeze_ledger(
     SHA-256 of the file is the ledger digest the Stage B gate records and a
     Stage D plan binds. ``readers`` is a test-only override.
     """
+    return _freeze(plan, None, repo_root, readers)
+
+
+def freeze_stage_c_ledger(
+    plan: StageCPlan, *, repo_root: Path = REPO_ROOT, readers: Readers = DEFAULT_READERS
+) -> str:
+    """R5 Stage C gate (O1): freeze all three paths in a new ledger version; return its digest.
+
+    As :func:`freeze_ledger`, and every OISST record passes the same operator
+    step 1 checks, carries the final name of a distinct file, and the records
+    cover every study day exactly. The OISST static water set, components,
+    and weights are computed from all of those days (pass 1) and frozen with
+    the reanalysis paths; the OISST entry's source is one digest of every
+    day's record and SHA-256 (:func:`~scripts.h01.ledger.oisst_source`).
+    """
+    return _freeze(plan, plan.oisst, repo_root, readers)
+
+
+def _freeze(
+    plan: StageBPlan,
+    oisst_ids: Sequence[str] | None,
+    repo_root: Path,
+    readers: Readers,
+) -> str:
+    """The ledger freeze of Stage B (``oisst_ids`` is ``None``) or of the Stage C gate."""
     plan = replace(
         plan,
         approved_root=Path(plan.approved_root).resolve(),
@@ -1069,14 +1124,41 @@ def freeze_ledger(
     )
     if era5.retention_path == merra2.retention_path:
         raise ValueError("the two static-field records name the same file")
+    oisst_days = (
+        None if oisst_ids is None else _stage_c_oisst(plan, oisst_ids, (era5, merra2), repo_root)
+    )
     parts = _reanalysis_static(readers, era5, merra2)
     sources = {config.PATH_ERA5: era5, config.PATH_MERRA2: merra2}
+    if oisst_days is not None:
+        days = oisst_days
+        parts[config.PATH_OISST] = pipeline.oisst_static(
+            lambda: (_oisst_day(readers, day, _retained(rec)) for day, rec in days)
+        )
     document = ledger.ledger_document(
-        plan.ledger_version, plan.ledger_date, parts.values(), sources
+        plan.ledger_version, plan.ledger_date, parts.values(), sources, oisst_days
     )
     data = ledger.ledger_bytes(document)
     write_once(plan.ledger_path, data)
     return hashlib.sha256(data).hexdigest()
+
+
+def _stage_c_oisst(
+    plan: StageBPlan,
+    oisst_ids: Sequence[str],
+    statics: Sequence[AssetRecord],
+    repo_root: Path,
+) -> tuple[tuple[date, AssetRecord], ...]:
+    """The verified OISST records of a Stage C freeze, in study-day order."""
+    if len(set(oisst_ids)) != len(oisst_ids):
+        raise ValueError("the plan names an OISST record more than once")
+    recs = [
+        _verified_asset(plan.records_dir, plan.approved_root, repo_root, record_id, OISST_DAY)
+        for record_id in oisst_ids
+    ]
+    files = [str(rec.retention_path) for rec in (*statics, *recs)]
+    if len(set(files)) != len(files):
+        raise ValueError("an OISST record names a file another input names")
+    return _oisst_inputs(recs)
 
 
 # --- Stage D -------------------------------------------------------------------------------------
@@ -1147,34 +1229,45 @@ def _execute(run: _Run, roni: Mapping[tuple[int, str], float]) -> StageDOutcome:
     return StageDOutcome(result, run_record, outputs)
 
 
+def _log_frozen(plan: StageBPlan, digest: str) -> None:
+    logger.info(
+        "H01 ledger %s frozen: %s, SHA-256 %s", plan.ledger_version, plan.ledger_path, digest
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
-    """Command line: ``python -m scripts.h01.runner [--stage-b] PLAN.json``.
+    """Command line: ``python -m scripts.h01.runner [--stage-b | --stage-c] PLAN.json``.
 
     The plan is a :class:`StageDPlan` and Stage D runs; with ``--stage-b`` it
-    is a :class:`StageBPlan` and the ledger is frozen.
+    is a :class:`StageBPlan` and the reanalysis ledger is frozen; with
+    ``--stage-c`` it is a :class:`StageCPlan` and the three-path ledger is
+    frozen.
     """
     parser = argparse.ArgumentParser(
-        description="H01 Stage B ledger freeze, or Stage D run, on verified, retained assets"
+        description="H01 ledger freeze (Stage B or C), or Stage D run, on verified, retained assets"
     )
     parser.add_argument(
         "plan",
         type=Path,
-        help="JSON plan with the StageDPlan (or, with --stage-b, StageBPlan) fields",
+        help="JSON plan with the StageDPlan (or, with --stage-b or --stage-c, "
+        "StageBPlan or StageCPlan) fields",
     )
-    parser.add_argument(
+    stage = parser.add_mutually_exclusive_group()
+    stage.add_argument(
         "--stage-b", action="store_true", help="freeze the Stage B ledger instead of Stage D"
+    )
+    stage.add_argument(
+        "--stage-c", action="store_true", help="freeze the Stage C ledger instead of Stage D"
     )
     args = parser.parse_args(argv)
     text = Path(args.plan).read_text(encoding="utf-8")
     if args.stage_b:
         stage_b = stage_b_plan_from_json(text)
-        digest = freeze_ledger(stage_b)
-        logger.info(
-            "H01 ledger %s frozen: %s, SHA-256 %s",
-            stage_b.ledger_version,
-            stage_b.ledger_path,
-            digest,
-        )
+        _log_frozen(stage_b, freeze_ledger(stage_b))
+        return 0
+    if args.stage_c:
+        stage_c = stage_c_plan_from_json(text)
+        _log_frozen(stage_c, freeze_stage_c_ledger(stage_c))
         return 0
     outcome = run_stage_d(plan_from_json(text))
     logger.info("H01 Stage D run recorded: %s", outcome.run_record)

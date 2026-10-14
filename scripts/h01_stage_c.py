@@ -9,7 +9,10 @@ This module is what an AI prepares *before* the owner runs anything:
 * a plain list of ``URL DESTINATION`` pairs for the owner's fetch script
   (:func:`fetch_list`), so the owner reviews exactly which files are asked for.
 
-It makes no network request and reads no credential. The MERRA-2 request
+After the owner's downloads it also verifies what was retained: it hashes every
+file, checks it with the bound readers, and writes the section 4 asset records
+(:func:`verify_kind`, :func:`verify_era5`). It makes no network request and reads
+no credential. The MERRA-2 request
 records name the owner's Earthdata bearer token without recording it, as the
 Stage B records did. The module is not part of the bound H01 source set
 (:data:`scripts.h01.runner.SOURCE_GLOBS`): it prepares records and lists, and
@@ -19,12 +22,16 @@ runs none of the analysis.
 from __future__ import annotations
 
 import argparse
-from collections.abc import Sequence
-from datetime import date, timedelta
+import json
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, replace
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import numpy as np
+
 from scripts._logging import get_logger
-from scripts.h01 import config, pipeline, records, runner
+from scripts.h01 import config, pipeline, readers, records, runner
 from scripts.h01.records import AssetRecord
 from scripts.h01.temporal import Month
 
@@ -44,8 +51,11 @@ MERRA2_BASE = "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2_MONTHLY/M2IMN
 MERRA2_AUTH = "Earthdata Login bearer token (owner's; never recorded)"
 
 ERA5_REQUEST_ID = "era5-winds-request-v1"
-ERA5_ASSET_ID = "era5-winds-v1"
+ERA5_RECORD_ID = "era5-winds-v1"
 KINDS = ("oisst", "merra2")
+VERIFIER = "theonlymuffinbot"
+OISST_SHAPE = (720, 1440)
+MERRA2_SHAPE = (361, 576)
 
 
 def oisst_days() -> tuple[date, ...]:
@@ -174,6 +184,12 @@ def write_requests(
     return written, existing
 
 
+def fetch_destination(kind: str, assets_root: Path, name: str) -> Path:
+    """Where the fetch list puts a file: a folder per month (OISST) or year (MERRA-2)."""
+    stamp = name.split(".")[-2]
+    return assets_root / kind / (stamp[:6] if kind == "oisst" else stamp[:4]) / name
+
+
 def fetch_list(kind: str, assets_root: Path) -> list[str]:
     """``URL DESTINATION`` lines for the owner's fetch script, one file per line.
 
@@ -183,37 +199,280 @@ def fetch_list(kind: str, assets_root: Path) -> list[str]:
     """
     if kind == "oisst":
         return [
-            f"{oisst_url(day)} {assets_root / 'oisst' / f'{day:%Y%m}' / oisst_filename(day)}"
+            f"{oisst_url(day)} {fetch_destination(kind, assets_root, oisst_filename(day))}"
             for day in oisst_days()
         ]
     if kind == "merra2":
         return [
-            f"{merra2_url(m)} {assets_root / 'merra2' / f'{m[0]:04d}' / merra2_filename(m)}"
+            f"{merra2_url(m)} {fetch_destination(kind, assets_root, merra2_filename(m))}"
             for m in pipeline.STUDY_MONTHS
         ]
     raise ValueError(f"kind must be one of {KINDS}: {kind!r}")
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    """Command line: ``requests`` writes the request records; ``list KIND`` prints a fetch list."""
-    parser = argparse.ArgumentParser(
-        description="H01 Stage C preparation (no network, no credential)"
+# --- After the owner's downloads: verify and record ----------------------------------------
+
+
+def read_log(path: Path) -> dict[str, tuple[str, str]]:
+    """The fetch script's log: destination to the ``(start, end)`` UTC times of its download."""
+    times: dict[str, tuple[str, str]] = {}
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        fields = line.split(" ")
+        if len(fields) != 3 or fields[0] in times:
+            raise ValueError(f"{path.name} line {number} is not a new 'DESTINATION START END'")
+        times[fields[0]] = (fields[1], fields[2])
+    return times
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def inspect_oisst(path: Path, day: date) -> str:
+    """Read a retained OISST file with the bound reader; return the vintage evidence."""
+    data = readers.read_oisst_day(path)
+    if data.day != day:
+        raise ValueError(f"{path.name} holds {data.day}, not {day}")
+    if data.sst.shape != OISST_SHAPE:
+        raise ValueError(f"{path.name} is on a {data.sst.shape} grid, not {OISST_SHAPE}")
+    return (
+        f"final file {path.name} (not a preliminary file); the bound reader read sst, err, and "
+        f"ice for {day} on the {OISST_SHAPE[0]} x {OISST_SHAPE[1]} grid, "
+        f"{int(np.isfinite(data.sst).sum())} finite sst cells"
     )
+
+
+def inspect_merra2(path: Path, month: Month) -> str:
+    """Read a retained MERRA-2 granule with the bound reader; return the vintage evidence."""
+    data = readers.read_merra2_month(path)
+    if data.month != month:
+        raise ValueError(f"{path.name} holds {data.month}, not {month}")
+    if data.u200.shape != MERRA2_SHAPE:
+        raise ValueError(f"{path.name} is on a {data.u200.shape} grid, not {MERRA2_SHAPE}")
+    stream = runner.merra2_stream(month)
+    return (
+        f"M2IMNPASM 5.12.4 granule of production stream {stream} for {month[0]:04d}-"
+        f"{month[1]:02d} (the stream the section 1 asset rule gives that month); the bound reader "
+        f"read U and V at 200 and 850 hPa on the {MERRA2_SHAPE[0]} x {MERRA2_SHAPE[1]} grid"
+    )
+
+
+def asset_record(
+    request: AssetRecord, record_id: str, retained: Path, evidence: str, as_of: str
+) -> AssetRecord:
+    """The section 4 asset record of one retained file, from its request record and its hash.
+
+    The file's SHA-256 and size are those of the provider-native bytes, hashed
+    before anything else touched them. The record is ``unresolved`` here; the
+    verification act (:func:`records.verify_asset`) makes it ``verified``.
+    """
+    digest, size = records.sha256_file(retained)
+    return replace(
+        request,
+        record_id=record_id,
+        as_of_utc=as_of,
+        vintage_evidence=evidence,
+        asset_id=f"{request.collection_id}:{retained.name}",
+        filename=retained.name,
+        asset_sha256=digest,
+        byte_size=size,
+        retention_path=str(retained),
+    )
+
+
+@dataclass(frozen=True)
+class Verified:
+    """The result of :func:`verify_kind`: records written, records already there, files missing."""
+
+    written: int
+    existing: int
+    missing: tuple[str, ...]
+
+
+def _write_verified(
+    rec: AssetRecord, retained: Path, records_dir: Path, repo_root: Path, approved_root: Path
+) -> bool:
+    """Verify ``rec`` against its retained file and write it once; ``False`` if it was there."""
+    target = records_dir / f"{rec.record_id}.json"
+    verified = records.verify_asset(rec, retained, verified_by=VERIFIER, verified_at_utc=_now())
+    if verified.disposition != "verified":
+        raise ValueError(f"{rec.record_id}: {retained} does not match its own hash")
+    if target.exists():
+        held = records.read_record(target)
+        if (held.asset_sha256, held.retention_path, held.disposition) != (
+            rec.asset_sha256,
+            rec.retention_path,
+            "verified",
+        ):
+            raise ValueError(f"{target} exists and describes another file")
+        return False
+    records.write_record(verified, records_dir, repo_root, approved_root=approved_root)
+    return True
+
+
+def _items(kind: str) -> list[tuple[str, str, Callable[[Path], str]]]:
+    """``(record ID, file name, inspector)`` of every expected file of a kind, in study order."""
+    if kind == "oisst":
+        return [
+            (oisst_record_id(d), oisst_filename(d), lambda p, d=d: inspect_oisst(p, d))  # type: ignore[misc]
+            for d in oisst_days()
+        ]
+    if kind == "merra2":
+        return [
+            (merra2_record_id(m), merra2_filename(m), lambda p, m=m: inspect_merra2(p, m))  # type: ignore[misc]
+            for m in pipeline.STUDY_MONTHS
+        ]
+    raise ValueError(f"kind must be one of {KINDS}: {kind!r}")
+
+
+def verify_kind(
+    kind: str,
+    assets_root: Path,
+    records_dir: Path,
+    log: Path,
+    repo_root: Path,
+    *,
+    approved_root: Path = APPROVED_ROOT,
+) -> Verified:
+    """Hash, check, and record every retained file of a kind; list the files still missing.
+
+    Each file needs a line in the fetch script's log (its download times), a
+    request record, and a readable, correctly named, correctly dated body
+    (:func:`inspect_oisst`, :func:`inspect_merra2`). Any failure raises: a
+    mismatch is a stop, and no record of a file is written until it passes.
+    """
+    requests = request_records()
+    times = read_log(log)
+    written = existing = 0
+    missing: list[str] = []
+    for record_id, name, inspect in _items(kind):
+        retained = fetch_destination(kind, assets_root, name)
+        if not retained.exists():
+            missing.append(name)
+            continue
+        if str(retained) not in times:
+            raise ValueError(f"{log.name} has no line for {retained}")
+        request = requests[f"{record_id}-request-v1"]
+        as_of = "/".join(times[str(retained)])
+        rec = asset_record(request, record_id, retained, inspect(retained), as_of)
+        if _write_verified(rec, retained, records_dir, repo_root, approved_root):
+            written += 1
+        else:
+            existing += 1
+    return Verified(written, existing, tuple(missing))
+
+
+def verify_era5(
+    retained: Path,
+    submitted: str,
+    completed: str,
+    request_id: str,
+    records_dir: Path,
+    repo_root: Path,
+    *,
+    approved_root: Path = APPROVED_ROOT,
+) -> bool:
+    """Record the owner's ERA5 wind file; return whether the record was newly written.
+
+    ``submitted`` and ``completed`` are the CDS job times in UTC and
+    ``request_id`` the CDS request ID, read from the owner's "Your requests"
+    page. The bound reader streams the whole file (every message must be
+    ``expver`` 0001) and it must hold exactly the study months, in order.
+    """
+    months = [wind.month for wind in readers.iter_era5_winds(retained)]
+    if months != list(pipeline.STUDY_MONTHS):
+        raise ValueError(
+            f"{retained.name} holds {len(months)} months, {months[:1]} .. {months[-1:]}; "
+            f"the study period is {len(pipeline.STUDY_MONTHS)} months"
+        )
+    evidence = (
+        f"expver 0001 (final ERA5) on every message (the bound reader refuses any other), class "
+        f"ea, stream moda; u and v at 200 and 850 hPa for exactly the {len(months)} months "
+        f"{months[0][0]}-{months[0][1]:02d} .. {months[-1][0]}-{months[-1][1]:02d}; CDS request "
+        f"ID {request_id}"
+    )
+    request = request_records()[ERA5_REQUEST_ID]
+    rec = asset_record(request, ERA5_RECORD_ID, retained, evidence, f"{submitted}/{completed}")
+    return _write_verified(rec, retained, records_dir, repo_root, approved_root)
+
+
+def write_plan(path: Path) -> None:
+    """Write the Stage C ledger plan (JSON) for ledger 1.1.0 once, from the OISST records."""
+    ledger_dir = APPROVED_ROOT / "ledger"
+    plan = {
+        "approved_root": str(APPROVED_ROOT),
+        "records_dir": str(APPROVED_ROOT / "records"),
+        "ledger_path": str(ledger_dir / "h01-basin-mask-ledger-1.1.0.json"),
+        "ledger_version": "1.1.0",
+        "ledger_date": _now()[:10],
+        "era5_invariants": "era5-invariants-v1",
+        "merra2_constants": "merra2-constants-v1",
+        "oisst": [oisst_record_id(day) for day in oisst_days()],
+    }
+    path.write_text(json.dumps(plan, indent=1) + "\n", encoding="utf-8")
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Command line: write the request records, print a fetch list, or verify what was fetched."""
+    parser = argparse.ArgumentParser(description="H01 Stage C preparation and verification")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("requests", help="write every request record, once, to the records directory")
     listing = sub.add_parser("list", help="print URL DESTINATION lines for the fetch script")
     listing.add_argument("kind", choices=KINDS)
+    check = sub.add_parser("verify", help="hash, check, and record every retained file of a kind")
+    check.add_argument("kind", choices=KINDS)
+    check.add_argument("log", type=Path, help="the fetch script's log of download times")
+    era5 = sub.add_parser("verify-era5", help="record the owner's ERA5 wind file")
+    era5.add_argument("file", type=Path)
+    era5.add_argument("--submitted", required=True, help="CDS job submission, UTC")
+    era5.add_argument("--completed", required=True, help="CDS job completion, UTC")
+    era5.add_argument("--request-id", required=True, help="the CDS request ID")
+    plan = sub.add_parser("plan", help="write the Stage C ledger plan JSON")
+    plan.add_argument("out", type=Path)
     args = parser.parse_args(argv)
+    records_dir = APPROVED_ROOT / "records"
     if args.command == "requests":
         written, existing = write_requests(
-            APPROVED_ROOT / "records", runner.REPO_ROOT, approved_root=APPROVED_ROOT
+            records_dir, runner.REPO_ROOT, approved_root=APPROVED_ROOT
         )
         logger.info(
             "H01 Stage C request records: %d written, %d already present", written, existing
         )
-        return 0
-    for line in fetch_list(args.kind, APPROVED_ROOT / ASSETS):
-        print(line)
+    elif args.command == "list":
+        for line in fetch_list(args.kind, APPROVED_ROOT / ASSETS):
+            print(line)
+    elif args.command == "verify":
+        result = verify_kind(
+            args.kind,
+            APPROVED_ROOT / ASSETS,
+            records_dir,
+            args.log,
+            runner.REPO_ROOT,
+            approved_root=APPROVED_ROOT,
+        )
+        logger.info(
+            "H01 Stage C %s: %d records written, %d already present, %d files missing",
+            args.kind,
+            result.written,
+            result.existing,
+            len(result.missing),
+        )
+        return 0 if not result.missing else 1
+    elif args.command == "verify-era5":
+        new = verify_era5(
+            args.file,
+            args.submitted,
+            args.completed,
+            args.request_id,
+            records_dir,
+            runner.REPO_ROOT,
+            approved_root=APPROVED_ROOT,
+        )
+        logger.info(
+            "H01 Stage C ERA5 record %s: %s", ERA5_RECORD_ID, "written" if new else "present"
+        )
+    else:
+        write_plan(args.out)
     return 0
 
 
