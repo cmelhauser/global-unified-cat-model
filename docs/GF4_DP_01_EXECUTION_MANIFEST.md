@@ -1987,3 +1987,16 @@ same code and inputs, and a recorded run is immutable.
    `theonlymuffinbot` is the author, a disclosed conflict) and what happens if
    the owner wants a human or another party instead.
 4. Whether `L-RONI-01` and the ERSST.v6 details are closed first.
+
+*Annotation (2026-10-14), after an independent review of the Stage C tools,
+before any download:* the fetch script now also refuses an empty reply or one
+that does not start with a NetCDF or HDF5 signature (a login page, say), sends
+the token only to `https://data.gesdisc.earthdata.nasa.gov/`, through a pipe
+and not the command line, sets connect and stall timeouts, and takes 1 to 16
+jobs. A bad file is deleted by the owner and fetched again; the log then has
+two lines for it and the last one counts. `verify` no longer re-reads files
+that already have a record beyond one hash, `plan` is written once, and a
+changed ERA5 argument on a rerun is a stop. The ERA5 request carries
+`download_format: unarchived`, which payload 1 of section 1 does not list but
+the Stage B request also carried; the owner confirms the CDS form's "Show API
+request" matches `era5-winds-request-v1` before submitting.
