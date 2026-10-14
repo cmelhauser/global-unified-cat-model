@@ -97,6 +97,9 @@ jobs:
 
       - name: Install
         if: steps.scope.outputs.code == 'true'
+        # pytest-xdist is a CI-only speed-up for the Python 3.10 job, so it stays
+        # out of the development lock. Under coverage it was slower (9.4 min against
+        # 5.5), so the 3.12 job does not use it.
         run: uv pip install -e ".[dev,h01]" "pytest-xdist==3.8.0"
 
       - name: Policy / documentation consistency
@@ -123,7 +126,6 @@ jobs:
         run: |
           pytest -q tests \
             -m "not integration and not regression and not slow" \
-            -p xdist.plugin -n 2 --dist loadfile \
             -p pytest_cov \
             --cov=scripts \
             --cov=run_pipeline \

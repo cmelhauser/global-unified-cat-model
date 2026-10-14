@@ -18,6 +18,10 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   - A push or pull request that changes only Markdown or `docs/` runs the
     policy check and skips installs and tests; `main` and tags always run
     everything. The local quality gate is unchanged.
+  - Python 3.10 runs its tests on two `pytest-xdist` workers, installed in CI
+    only so the development lock and its digest stay untouched. That cut its job from about 6 to 4
+    minutes. Under coverage the same setting was
+    slower (9.4 against 5.5 minutes), so the 3.12 job does not use it.
 
 ### Added
 
