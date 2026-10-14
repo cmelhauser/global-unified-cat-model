@@ -95,8 +95,9 @@ The RONI terms row was confirmed on 2026-10-04, and
 accepted the manifest, and the owner accepted it under section 5 on
 2026-10-04. Stages A (2026-10-05) and B (2026-10-14) are complete. The owner's next
 steps are:
-- review the Stage C plan draft in the manifest and give the Stage C go-ahead;
-- after the Stage C gate, the Stage D go-ahead.
+- run the Stage C downloads, which the owner authorized on 2026-10-14 (the AI
+  has prepared the request records and fetch lists);
+- after the Stage C gate, give the Stage D go-ahead.
 
 Owner decisions O1--O6 are all made (O1 on 2026-10-11, O2--O6 on 2026-10-12);
 they are recorded in the manifest. O6 added a start-time source check to the

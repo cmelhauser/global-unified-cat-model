@@ -115,7 +115,7 @@ choices.
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-08-22); verify its hash before use and do not mistake it for H01 approval |
-| Immediate objective | H01 Stage B is complete (gate recorded 2026-10-14; ledger `1.0.0` frozen). Wait for the owner's review of the manifest's "Stage C plan — draft" and the Stage C go-ahead. Do not request, download, or analyse anything before it. Never use a credential |
+| Immediate objective | H01 Stage C (authorized 2026-10-14). Request records and fetch lists are prepared; the owner runs the downloads. Then verify, freeze ledger `1.1.0`, record the Stage C gate, and stop for the Stage D go-ahead. Never use a credential |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -172,24 +172,24 @@ GF4-A nor H01 design acceptance changes that state.
 - Do not commit secrets, credentials, downloaded source data, or generated
   artifacts. Use environment variables for credentials.
 
-## Do next — wait for the owner's Stage C go-ahead
+## Do next — H01 Stage C (authorized 2026-10-14): the owner downloads, then verify
 
-H01 Stage B is complete: its gate was recorded and reviewer-accepted on
-2026-10-14 (the manifest's "Stage B gate record (2026-10-14)"). The three
-assets are retained and verified under `/Volumes/WD/gucm-h01/assets/stage-b/`,
-the three asset records are written, and ledger `1.0.0` is frozen at
-`/Volumes/WD/gucm-h01/ledger/h01-basin-mask-ledger-1.0.0.json`
-(SHA-256 `ed13a38b…99b3`).
-
-The next action is **not** a model or a data download. The owner reviews the
-manifest's "Stage C plan — draft" and gives the Stage C go-ahead, or revises
-it. Until then an agent may only prepare documentation. After the go-ahead:
-write the request records first, prepare owner-run commands (the owner runs
-every provider request), then hash and verify, and freeze ledger `1.1.0` with
-the OISST support (O1). Open at the Stage C gate: `L-OI-04`, `L-RONI-01`, and
-the ERSST.v6 attribution details. Stage D then needs its own gate and
-go-ahead, and a plan whose `source_sha256` is copied from the Stage A gate
-record (revision A.2).
+Stage C was authorized on 2026-10-14 (the manifest's "Stage C go-ahead"). The
+AI has written all 16 223 request records and prepared the fetch lists and
+script (the manifest's "Stage C progress record"). Now:
+1. **The owner downloads** into `/Volumes/WD/gucm-h01/assets/stage-c/`: OISST
+   and MERRA-2 with `scripts/h01_stage_c_fetch.sh`, and the ERA5 winds through
+   the CDS web form (request payload 1, record `era5-winds-request-v1`). An
+   AI never uses a credential and runs no provider request.
+2. **The AI then** hashes and verifies every retained file, writes the asset
+   records (ERA5 needs the CDS job details as at Stage B), checks that every
+   ERA5 message is `expver 0001`, runs the operator step 1 checks over the
+   study period, computes the OISST static water set, and records the Stage C
+   gate with ledger `1.1.0`. Tooling for the verification and for the `1.1.0`
+   freeze is bound Stage A code, so it needs a Stage A gate revision (A.3)
+   before it is used.
+3. Stop for the Stage D go-ahead. Open at the Stage C gate: `L-OI-02`,
+   `L-E5-02`, `L-OI-04`, `L-RONI-01`, and the ERSST.v6 attribution details.
 
 The owner's CDS session is still signed in in the built-in browser pane. An
 agent never signs out, and the owner may.

@@ -1822,3 +1822,36 @@ recorded. This authorizes R5 Stage C only, and only these actions:
 
 The Stage C plan draft above stands as the plan. Stage D stays held, and an
 AI never uses a credential.
+
+### Stage C progress record (2026-10-14)
+
+**Prepared by the AI, before any request.** No provider request, credential,
+or download was made by an AI.
+- **Request records.** 16 223 section 4 records, written once and read-only to
+  `/Volumes/WD/gucm-h01/records/` by `python -m scripts.h01_stage_c requests`
+  (module `scripts/h01_stage_c.py`, outside the bound H01 source set):
+  - 15 706 OISST days, `oisst-YYYYMMDD-request-v1`, each a GET of the final
+    file `oisst-avhrr-v02r01.YYYYMMDD.nc` from the NCEI HTTPS directory of its
+    month;
+  - 516 MERRA-2 months, `merra2-YYYYMM-request-v1`, each a GET of the
+    granule `MERRA2_<SVv>.instM_3d_asm_Np.YYYYMM.nc4` from GES DISC, with
+    `401` for 2019-04, 2020-09, and 2021-06 -- 2021-09; the bearer token is
+    named, never recorded;
+  - one ERA5 request, `era5-winds-request-v1`: request payload 1 of
+    section 1, payload SHA-256
+    `35b05b1a631e371a3d9200b16bd886797870d04fa4eb2ea0d3b621fa36e31c20`. If
+    the CDS refuses it as too large, the owner stops; a split is a new payload
+    and new records first.
+- **Owner-run fetch.** `scripts/h01_stage_c_fetch.sh` reads a `URL DESTINATION`
+  list and writes each file to `.part`, makes it read-only, then renames it, so
+  a file at its final name is complete; a destination that exists is never
+  touched. The lists are `/Volumes/WD/gucm-h01/stage-c-oisst.list` (15 706
+  lines) and `stage-c-merra2.list` (516 lines).
+- **Volume re-check (2026-10-14):** `FileVault: Yes`, `Owners: Enabled`,
+  2.0 TB free against the 1 TB cap, `/Volumes/WD/gucm-h01` mode 700.
+- **Tests:** the module and the script are covered at 100% statement and
+  branch coverage; the script is tested against `file://` URLs.
+
+The URL rules are the owner's to confirm on the first file of each list: a
+404 on the first OISST or MERRA-2 file means the rule is wrong, and nothing
+else is fetched until the record and list are corrected first.

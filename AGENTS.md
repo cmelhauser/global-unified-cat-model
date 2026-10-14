@@ -46,7 +46,7 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| 1 | Give the Stage C go-ahead (the Stage B gate was recorded 2026-10-14 and O1--O6 were all decided by 2026-10-12; the Stage C plan is drafted in the manifest; the owner may also sign out of the CDS in the built-in browser pane) | H01 Stage C |
+| 1 | Run the Stage C downloads (OISST and MERRA-2 with `scripts/h01_stage_c_fetch.sh`; the ERA5 winds through the CDS form) and send the ERA5 job details; the owner may also sign out of the CDS in the built-in browser pane | H01 Stage C gate |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository remains private.
 
@@ -131,6 +131,8 @@ stages are implemented.
 |-- scripts/_io.py
 |-- scripts/check_policy_consistency.py
 |-- scripts/gf4a_synthetic_rehearsal.py  # Decision 0006 synthetic control; hash bound in the H01 manifest
+|-- scripts/h01_stage_c.py         # H01 Stage C request records and fetch lists (no network, no credential)
+|-- scripts/h01_stage_c_fetch.sh   # the owner-run Stage C fetch script
 |-- scripts/setup_git_remotes.sh
 |-- scripts/quality_gate.sh
 |-- .pre-commit-config.yaml        # optional hooks; the installed set runs the full quality gate
@@ -201,8 +203,8 @@ acceptance. Decision 0011 permits only the owner's Earthdata account/terms
 review. On 2026-10-04 the owner accepted the exact H01 execution manifest (section 5), lifting the hard pre-execution hold for Stage A only: H01 analysis code tested on synthetic fixtures, a new environment lock with NetCDF/GRIB readers, and the configuration digest. Stage A is complete: its gate (code `61e0b7f`, lock `65d50807…1d05`, configuration digest `606a9c0d…dfef`, peak memory under 0.5 GiB) was recorded and reviewer-accepted on 2026-10-05. Beyond the authorized Stage B downloads, every provider request, credential use, retrieval, cache, and analysis stays held. An AI agent never uses a credential. No GF5 handoff or
 peril D2--D7 work is authorized. Stage B was authorized on 2026-10-05 and completed on 2026-10-14: its files
 are retained and verified, ledger `1.0.0` is frozen, and its gate is recorded.
-The next step is the owner's review of the Stage C plan draft and the Stage C
-go-ahead; until then nothing further is requested. Every later regional or
+Stage C was authorized on 2026-10-14: the AI has prepared the request records
+and fetch lists, and the owner runs the downloads. Every later regional or
 peril package must declare its applicable Global Context Contract and
 dependency-map boundaries. Only GF5 plus a compatible accepted D2--D7 package
 authorizes a peril science implementation.
