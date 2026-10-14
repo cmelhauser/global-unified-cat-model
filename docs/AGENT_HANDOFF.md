@@ -115,7 +115,7 @@ choices.
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only; no peril science exists |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-08-22); verify its hash before use and do not mistake it for H01 approval |
-| Immediate objective | Finish H01 Stage B (authorized 2026-10-05). All three assets are retained and verified; the RONI and MERRA-2 records are written; see the manifest's "Stage B progress record (2026-10-11)". Waiting on the owner: the CDS job details for the ERA5 record, the ledger version and date, decision O1, and the RONI scratch copies. Then write `era5-invariants-v1`, freeze with `runner.py --stage-b`, record the gate, and stop for Stage C. Never use a credential |
+| Immediate objective | H01 Stage B is complete (gate recorded 2026-10-14; ledger `1.0.0` frozen). Wait for the owner's review of the manifest's "Stage C plan — draft" and the Stage C go-ahead. Do not request, download, or analyse anything before it. Never use a credential |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -172,27 +172,27 @@ GF4-A nor H01 design acceptance changes that state.
 - Do not commit secrets, credentials, downloaded source data, or generated
   artifacts. Use environment variables for credentials.
 
-## Do next — finish H01 Stage B (authorized 2026-10-05), then stop at its gate
+## Do next — wait for the owner's Stage C go-ahead
 
-The next action is **not** a model or a new data download. All three Stage B
-assets (ERA5 static fields, MERRA-2 constants, CPC RONI table) are retained
-under `/Volumes/WD/gucm-h01/assets/stage-b/` and verified, and the RONI and
-MERRA-2 asset records are written. The pre-freeze adversarial review is
-recorded in the [manifest](GF4_DP_01_EXECUTION_MANIFEST.md)'s "Stage B
-progress record (2026-10-11)". The owner set the ledger identity to `1.0.0`
-dated 2026-10-11 and accepted the O1 amendment.
+H01 Stage B is complete: its gate was recorded and reviewer-accepted on
+2026-10-14 (the manifest's "Stage B gate record (2026-10-14)"). The three
+assets are retained and verified under `/Volumes/WD/gucm-h01/assets/stage-b/`,
+the three asset records are written, and ledger `1.0.0` is frozen at
+`/Volumes/WD/gucm-h01/ledger/h01-basin-mask-ledger-1.0.0.json`
+(SHA-256 `ed13a38b…99b3`).
 
-The ERA5 job details come from the CDS "Your requests" page. Either the owner
-pastes them, or the owner signs in to CDS in their own Chrome and an agent
-reads that page read-only; an agent never enters a login or uses the CDS API
-key. When they arrive, do this:
-1. Write `era5-invariants-v1`, using the CDS times as the `as_of_utc` pair,
-   never the download quarantine stamp. If the CDS request differs from
-   `era5-invariants-request-v1`, write a new request record first.
-2. Run `python -m scripts.h01.runner --stage-b PLAN.json`.
-3. Check the digest against the reviewed preview.
-4. Record the Stage B gate from the manifest's "Stage B gate record — draft", filling its pending values.
-5. Stop for the Stage C go-ahead. The manifest's "Stage C plan — draft" is the plan to review with the owner.
+The next action is **not** a model or a data download. The owner reviews the
+manifest's "Stage C plan — draft" and gives the Stage C go-ahead, or revises
+it. Until then an agent may only prepare documentation. After the go-ahead:
+write the request records first, prepare owner-run commands (the owner runs
+every provider request), then hash and verify, and freeze ledger `1.1.0` with
+the OISST support (O1). Open at the Stage C gate: `L-OI-04`, `L-RONI-01`, and
+the ERSST.v6 attribution details. Stage D then needs its own gate and
+go-ahead, and a plan whose `source_sha256` is copied from the Stage A gate
+record (revision A.2).
+
+The owner's CDS session is still signed in in the built-in browser pane. An
+agent never signs out, and the owner may.
 
 Never use a credential or read `.env`. Every other workstream below stays
 held.

@@ -8,6 +8,13 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- **H01 Stage B complete (2026-10-14).** The ERA5 job details were read from
+  the owner's signed-in CDS page, read-only: request `30b90352-…6ce9`, run
+  17:11:51Z to 17:12:14Z, with parameters equal to `era5-invariants-request-v1`.
+  `era5-invariants-v1` is written and verified, and ledger `1.0.0` is frozen
+  for the ERA5 and MERRA-2 paths (SHA-256 `ed13a38b…99b3`, 686 235 and 136 938
+  water cells). A second computation reproduced the preview. The gate is
+  recorded and reviewer-accepted. Stage C stays held for the owner's go-ahead.
 - **CI trimmed (2026-10-13).** The workflow had a lint job and a three-version
   test matrix, about 25 runner-minutes per push, nearly all of it the unit
   tests under coverage tracing. It is now one two-version matrix job:
@@ -18,6 +25,10 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   - A push or pull request that changes only Markdown or `docs/` runs the
     policy check and skips installs and tests; `main` and tags always run
     everything. The local quality gate is unchanged.
+  - Python 3.10 runs its tests on two `pytest-xdist` workers, installed in CI
+    only so the development lock and its digest stay untouched. That cut its job from about 6 to 4
+    minutes. Under coverage the same setting was
+    slower (9.4 against 5.5 minutes), so the 3.12 job does not use it.
 
 ### Added
 
@@ -35,7 +46,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   table, and peak memory (about 166 MiB traced, under 0.51 GiB resident, on
   production grids). It lists owner decisions O1--O6 for before Stage D. No
   provider data was touched.
-- **H01 Stage B authorized (2026-10-05) and in progress.** Request records
+- **H01 Stage B authorized (2026-10-05); complete 2026-10-14.** Request records
   were written to the retention location before submission. The owner then
   downloaded the ERA5 static fields, the MERRA-2 constants file and the CPC
   RONI table, and all three are hashed, verified, and retained read-only. The
@@ -44,7 +55,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   ERA5 response timestamp, is resolved by using the CDS job times. The
   ledger identity `1.0.0` (2026-10-11) and the O1 amendment were recorded:
   the OISST support is frozen at the Stage C gate. The ERA5 record, the
-  freeze, and the gate wait on the owner's CDS job details.
+  freeze, and the gate followed on 2026-10-14 (see Changed).
 - **Stage A gate revision A.2 (2026-10-12).** Owner decision O6: a Stage D
   run refuses to start unless the running H01 sources match the digest bound
   at the gate. `StageDPlan` has a new `source_sha256` field, checked before

@@ -71,8 +71,8 @@ AI systems as holding scientific authority, copyright, or legal rights.
    the hold for H01 Stage A only: analysis code tested on synthetic fixtures,
    a new environment lock with NetCDF/GRIB readers, and the configuration
    digest. Stage A was completed on 2026-10-05 (revision A.1 the same day; A.2 on 2026-10-12),
-   and Stage B was authorized that day; its files are verified and the ledger
-   freeze waits on the owner's ERA5 request details. Finish Stage B and stop at its gate:
+   and Stage B was authorized that day and completed on 2026-10-14 (files
+   verified, ledger `1.0.0` frozen, gate recorded). Stop at that gate:
    Stages C and D each need the owner's go-ahead and a recorded gate, and an
    AI never uses a credential. The companion audit/lock
    records do not accept provider terms, credentials, assets, retention, or

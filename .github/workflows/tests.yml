@@ -97,7 +97,10 @@ jobs:
 
       - name: Install
         if: steps.scope.outputs.code == 'true'
-        run: uv pip install -e ".[dev,h01]"
+        # pytest-xdist is a CI-only speed-up for the Python 3.10 job, so it stays
+        # out of the development lock. Under coverage it was slower (9.4 min against
+        # 5.5), so the 3.12 job does not use it.
+        run: uv pip install -e ".[dev,h01]" "pytest-xdist==3.8.0"
 
       - name: Policy / documentation consistency
         if: matrix.python-version == '3.12'
@@ -149,5 +152,6 @@ jobs:
       - name: Unit tests and AWS adapter tests (oldest supported Python, no coverage)
         if: matrix.python-version != '3.12' && steps.scope.outputs.code == 'true'
         run: |
-          pytest -q tests -m "not integration and not regression and not slow"
+          pytest -q tests -m "not integration and not regression and not slow" \
+            -p xdist.plugin -n 2 --dist loadfile
           PYTHONPATH=aws pytest -q aws/tests -m "not localstack"

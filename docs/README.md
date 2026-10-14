@@ -15,9 +15,9 @@ D2--D7 work is authorized beyond H01 Stage A. The owner accepted the exact
 execution manifest on 2026-10-04 after two independent-review rounds, which
 lifts the hold for Stage A only: code on synthetic fixtures, a new
 environment lock, and the configuration digest. Stage A was completed on
-2026-10-05, and its gate record ends the manifest. Stage B was authorized the same day. Its files are downloaded and verified;
-the ledger freeze waits on the owner's ERA5 request details (see the
-manifest's Stage B progress record).
+2026-10-05, and its gate record ends the manifest. Stage B was authorized the same day and completed on 2026-10-14: its files are
+verified, ledger `1.0.0` is frozen, and the Stage B gate record is in the
+manifest.
 
 Five documentation-only H01 companion records now supply access, lineage,
 design-lock, basin-option, and pre-registration-option evidence for that

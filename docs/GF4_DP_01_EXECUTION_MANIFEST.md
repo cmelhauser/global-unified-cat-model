@@ -3,13 +3,13 @@
 Status: **owner-accepted 2026-10-04** (section 5) after independent review.
 **Stage A is complete:** its gate was recorded and reviewer-accepted on
 2026-10-05, revised as A.1 the same day and as A.2 on 2026-10-12 (end of this document). **Stage B
-is authorized** (owner go-ahead 2026-10-05). All three Stage B assets are
-retained and verified; the RONI and MERRA-2 records are written. The ERA5
-record, the ledger `1.0.0` freeze, and the Stage B gate wait on the owner's
-CDS job details. O1 is decided. The hard pre-execution hold stays in force
-for Stages C and D
+was authorized** (owner go-ahead 2026-10-05) **and is complete:** its gate
+was recorded and reviewer-accepted on 2026-10-14 (end of this document). The
+three assets and their records are verified, and ledger `1.0.0` is frozen
+(SHA-256 `ed13a38b…99b3`). O1 to O6 are decided. The hard pre-execution hold
+stays in force for Stages C and D, which each need the owner's go-ahead
 Date: 2026-08-10
-Last revised: 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
+Last revised: 2026-10-14 — **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
 `1.0.0` (2026-10-11), and the O1 decision recorded. 2026-10-05 — Stage B
 go-ahead recorded; Stage A gate revision
 A.1 (the RONI HTML reader) recorded and reviewer-accepted, binding code
@@ -1729,3 +1729,76 @@ for the owner's Stage D go-ahead.
 Stage D stays held. It also needs the run plan with the ledger digest and the
 source digest of revision A.2 (or later), the `StageDPlan` `source_sha256`
 field, and the owner's go-ahead.
+
+### Stage B gate record (2026-10-14)
+
+Stage B was authorized by the owner's 2026-10-05 go-ahead: the owner downloads
+the ERA5 static fields, the MERRA-2 constants file, and the CPC RONI table; an
+AI hashes and verifies them, freezes the reanalysis static support in the
+ledger, and records this gate. This record fills in the draft above. No
+credential was used by an AI, and `.env` was never read.
+
+**ERA5 job details.** The owner signed in to the CDS in the built-in browser
+pane on 2026-10-14, and an AI read the "Your requests" page read-only. It
+entered no login, used no API key, and downloaded nothing, including the
+receipt.
+- **Request ID:** `30b90352-fe05-406b-a998-41a2e67f6ce9`; status Successful,
+  duration 00:00:22.
+- **Times:** submitted 2026-10-05 1:11:51 pm, ended 1:12:14 pm, in the
+  browser's `America/New_York` time (UTC−4). In UTC: **17:11:51Z and
+  17:12:14Z**. The page shows no zone label. The conversion is consistent
+  with the file: it was written 17:16:03Z, four minutes after the job ended,
+  and the RONI download followed at 17:17Z. Read as UTC, the job would have
+  ended four hours before the file existed.
+- **Request:** the page lists dataset "ERA5 monthly averaged data on single
+  levels", time 00:00, year 1982, month January, variables geopotential and
+  land-sea mask, GRIB, monthly averaged reanalysis, unarchived. It equals
+  `era5-invariants-request-v1` on every field, so no new request record was
+  needed.
+
+**Records written (read-only, `/Volumes/WD/gucm-h01/records/`).**
+
+| Record | State |
+|---|---|
+| `era5-invariants-v1` | Written 2026-10-14T12:34:05Z, `verified`; `as_of_utc` `2026-10-05T17:11:51Z/2026-10-05T17:12:14Z`; asset `aa4c2d8a…grib`, 6 229 656 bytes, SHA-256 `59317e94…3bab1a`, re-hashed at verification |
+| `merra2-constants-v1`, `roni-table-v1` | As in the progress record |
+
+**Ledger.** `/Volumes/WD/gucm-h01/ledger/h01-basin-mask-ledger-1.0.0.json`,
+written once, mode 0400, 2026-10-14T12:34:59Z by
+`python -m scripts.h01.runner --stage-b`.
+
+| Binding | Value |
+|---|---|
+| Ledger | `H01-BASIN-MASK-LEDGER` version `1.0.0`, ledger date `2026-10-11` (the owner's identity), SHA-256 `ed13a38b1723dc9694110ccf69901fd6c877ee83359a495a6bfd05ba23fb99b3`, 32 858 bytes |
+| Paths | ERA5 721 × 1440, 686 235 static water cells, support SHA-256 `493f18f5af64a4e18f91ef98b0ce2705a45be061a82cdb9c92c4e778f82d41e8`; MERRA-2 361 × 576, 136 938 cells, support SHA-256 `57d4599b2fb1ab4ca86f2ffb2b24122c8ed6d1fd9f4bbc6f9a4e59a2693ca29d`. OISST is not in this version (O1) |
+| Vertex table, configuration digest | `56fc78d1…d369`, `606a9c0d…dfef`, unchanged |
+| Code at the freeze | `131645b8233bcaeaff321e49b98079cb9e8bc5a2` (`develop`); `source_sha256` map digest `bd8c8a92d29b95b5386b5a251f53cfb59229de369ec366e8fab363f73387475c` (revision A.2); environment lock `65d50807…1d05` |
+
+**Reproduction.** A second computation from the retained records, run
+independently of the freeze, reproduced the progress record's preview:
+- the ledger for the 2026-10-07 identity has SHA-256 `c28a5e98…488a`, as
+  previewed;
+- the water-cell counts and both support digests equal the preview;
+- the frozen ledger parses and `check_support` accepts both paths' support
+  recomputed from the retained files.
+
+**Disclosures.** All of the draft's items stand, and these are added:
+1. The CDS times were read from a signed-in browser session by an AI, not by
+   the owner, as the owner chose on 2026-10-12. This differs from "the owner
+   runs every provider request" only in being a read of the owner's own job
+   page; no request was submitted. The session remains signed in in the
+   built-in browser pane until the owner signs out; an AI never signs out.
+2. The time zone is inferred from the browser, as stated above.
+3. The earlier attempts to read the CDS (2026-10-12 to 2026-10-14) found it
+   signed out and read nothing.
+4. The AI verifier is the AI that prepared the commands (disclosed conflict).
+5. Open, carried to the Stage C gate: `L-OI-04` (the OISST support, O1),
+   `L-RONI-01`, and the ERSST.v6 attribution details.
+
+**Reviewer disposition (`theonlymuffinbot`, 2026-10-14): `accept` Stage B.**
+The conditions in the draft are met: the ledger digest was reproduced by a
+second computation, and the ERA5 job matches `era5-invariants-request-v1`.
+
+Stage B is complete. Stage C, the OISST, ERA5 wind, and MERRA-2 wind
+downloads, stays held until the owner gives the go-ahead. The Stage C plan
+draft above is the plan to review.
