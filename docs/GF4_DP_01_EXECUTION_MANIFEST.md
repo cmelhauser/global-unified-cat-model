@@ -1904,3 +1904,86 @@ the three-path requirement make harmless for Stage D.
 A.3**, under the same disclosed conflict as A.2 (the author gives it; the
 independent agent's review is the check). A Stage D plan binds the A.3
 `source_sha256` digest, not the A.2 one.
+
+### Stage C gate record — draft (2026-10-14), not a gate
+
+The text the Stage C gate will carry. It binds nothing until the gate is
+recorded with the `‹pending›` values. Nothing below has happened yet: the
+downloads are the owner's, and not one Stage C file is retained.
+
+**Bindings to fill at the gate.**
+
+| Binding | Value |
+|---|---|
+| Code | Stage A revision A.3 (`e12fedd…`, source digest `6bf6e452…f470`), or a later revision recorded first |
+| Request records | 16 223, written 2026-10-14 before any request; plus any new record a changed request needed |
+| OISST | 15 706 files, `‹count›` verified records `oisst-YYYYMMDD`; download times from the fetch log |
+| MERRA-2 | 516 granules, `‹count›` verified records `merra2-YYYYMM`; streams as the section 1 rule; total bytes `‹pending›` |
+| ERA5 winds | `era5-winds-v1`, CDS request ID `‹pending›`, job times `‹pending›` (UTC, with the zone basis stated as at Stage B); `expver 0001` on every message |
+| Ledger `1.1.0` | SHA-256 `‹pending›`, dated the day of the freeze; ERA5 and MERRA-2 entries equal ledger `1.0.0`'s, which the gate states as checked; OISST water cells `‹pending›`, support SHA-256 `‹pending›`, dropped components listed |
+| Retention | Volume re-check: FileVault, ownership, free space against the 1 TB cap, directory mode |
+
+**Items the gate closes or carries.** `L-OI-02` and `L-E5-02` (request and
+checksum records) close when every record is verified. `L-OI-04` closes with
+ledger `1.1.0`. `L-RONI-01` and the ERSST.v6 attribution details close here
+or are carried to the Stage D go-ahead, as the owner decides. The *to verify*
+items to confirm on the files: the OISST `ice` convention for `D1` (the
+reader's note says "*to verify* against the asset at Stage C"), the OISST
+`err` field, and the MERRA-2 `401` months.
+
+**Disclosures to state.**
+1. The URL rules were prepared from public documentation and confirmed by the
+   owner's first-file checks; any file that needed a second attempt is named.
+2. Download times come from the owner's computer clock through the fetch log,
+   not from the providers.
+3. The AI verifier is the AI that prepared the commands (disclosed conflict).
+4. Any AI network action. None is planned.
+5. Ledger version `1.1.0` was proposed by the AI; the owner chose the date
+   rule. A plan cannot be stopped from reusing a version string, but the bound
+   ledger digest makes that harmless.
+
+**Reviewer disposition:** `‹pending›`. `accept` needs every record verified, no
+mismatch, a clean second computation of the ledger, and the ERA5 job matching
+`era5-winds-request-v1`.
+
+### Stage D plan and runbook — draft (2026-10-14), not a gate
+
+Nothing here is authorized or run. Stage D needs the Stage C gate and the
+owner's separate go-ahead.
+
+**What Stage D is.** It runs the frozen code at the bound revision and
+configuration digest on the verified, retained assets, and writes the results
+and the output hashes under `/Volumes/WD/gucm-h01/`. It reads no provider
+site and uses no credential. The results then go to the independent review of
+outputs before any report; no result is a finding until then.
+
+**The plan** is a JSON file of exactly the `StageDPlan` fields:
+
+| Field | Value |
+|---|---|
+| `approved_root`, `records_dir` | `/Volumes/WD/gucm-h01`, `/Volumes/WD/gucm-h01/records` |
+| `work_dir`, `output_dir` | Empty directories under the approved root (`work` is deleted at the end; at most 10 GiB) |
+| `ledger_path`, `ledger_version`, `ledger_sha256` | Ledger `1.1.0` and its digest, from the Stage C gate record |
+| `source_sha256` | The Stage A source digest of the bound revision (A.3: `6bf6e452…f470`) |
+| `oisst`, `era5_winds`, `merra2_winds` | Record IDs: 15 706 `oisst-YYYYMMDD`, `era5-winds-v1`, 516 `merra2-YYYYMM` |
+| `era5_invariants`, `merra2_constants`, `roni` | `era5-invariants-v1`, `merra2-constants-v1`, `roni-table-v1` |
+
+**The run.** From a clean checkout of the bound code revision (a detached
+worktree is the safest), on the locked environment: `python -m
+scripts.h01.runner PLAN.json`. Operator step 1 verifies every record and
+file, the ledger, and the source digest before any provider file is read;
+the run then streams one day or month at a time, within the 2 GiB ceiling,
+writing resumable month files and finally the results and a run record.
+A run records its own identity; an interrupted run resumes only under the
+same code and inputs, and a recorded run is immutable.
+
+**Decisions the owner makes before the go-ahead.**
+1. Whether an AI may run it. It uses no credential and only reads retained
+   files; the reviewer recommends that the AI runs it and the owner reads the
+   run record.
+2. The results record ID, which an accepted interpretation says is registered
+   before Stage D.
+3. Who performs the independent review of outputs (the named reviewer
+   `theonlymuffinbot` is the author, a disclosed conflict) and what happens if
+   the owner wants a human or another party instead.
+4. Whether `L-RONI-01` and the ERSST.v6 details are closed first.
