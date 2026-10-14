@@ -61,9 +61,9 @@ permits only Christopher Melhauser's personal Earthdata account/terms review.
 **On 2026-10-04 the owner accepted the exact H01 execution manifest; the hold
 is lifted for Stage A only** (code tested on synthetic data, a new environment
 lock, and the configuration digest). **Stage A was completed and its gate
-recorded on 2026-10-05**, and Stage B was authorized the same day. The
-Stage B files are downloaded and verified. The ledger freeze waits on the
-owner's ERA5 request details. Stages C and D stay held. No
+recorded on 2026-10-05**, and Stage B was authorized the same day. **Stage B
+was completed and its gate recorded on 2026-10-14:** the three files are
+verified and ledger `1.0.0` is frozen. Stages C and D stay held. No
 other data retrieval, cache, analysis,
 scientific result, GF5 handoff, or peril-local D2--D7 work is authorized. The
 owner-only items are complete (see below), all recorded in the
@@ -93,10 +93,10 @@ accepted. The RONI regime-sensitivity specifics were confirmed the same day.
 The RONI terms row was confirmed on 2026-10-04, and
 [review round 2](docs/GF4_DP_01_EXECUTION_MANIFEST.md#independent-review--round-2-2026-10-03)
 accepted the manifest, and the owner accepted it under section 5 on
-2026-10-04. Stage A is complete (2026-10-05) and Stage B is in progress. The owner's next
+2026-10-04. Stages A (2026-10-05) and B (2026-10-14) are complete. The owner's next
 steps are:
-- the ERA5 request details from the CDS for the last Stage B record;
-- the Stage C go-ahead, then the Stage D go-ahead.
+- review the Stage C plan draft in the manifest and give the Stage C go-ahead;
+- after the Stage C gate, the Stage D go-ahead.
 
 Owner decisions O1--O6 are all made (O1 on 2026-10-11, O2--O6 on 2026-10-12);
 they are recorded in the manifest. O6 added a start-time source check to the
