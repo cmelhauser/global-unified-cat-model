@@ -7,6 +7,7 @@ Every test is synthetic: no network request is made (the fetch script reads
 from __future__ import annotations
 
 import http.server
+import json
 import os
 import re
 import stat
@@ -22,7 +23,7 @@ import numpy as np
 import pytest
 
 from scripts import h01_stage_c as stage_c
-from scripts.h01 import config, pipeline, readers, records, runner
+from scripts.h01 import config, ledger, pipeline, readers, records, runner
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "h01_stage_c_fetch.sh"
@@ -555,3 +556,50 @@ def test_the_earthdata_token_reaches_the_server_as_a_bearer_header(tmp_path: Pat
     assert done.returncode == 0, done.stderr
     assert seen == ["Bearer not-a-real-token"]
     assert target.read_bytes() == _body("served")
+
+
+def test_the_stage_c_ledger_must_equal_the_stage_b_ledger_apart_from_oisst(
+    tmp_path: Path,
+) -> None:
+    entry = {"n_water_cells": 3, "static_support_sha256": "a" * 64}
+    old = {
+        "format": "F",
+        "ledger_version": "1.0.0",
+        "ledger_date": "2026-10-11",
+        "configuration_digest": "c" * 64,
+        "paths": {path: dict(entry) for path in ledger.FROZEN_PATHS},
+    }
+    new = json.loads(json.dumps(old))
+    new.update(ledger_version="1.1.0", ledger_date="2026-10-20")
+    new["paths"][config.PATH_OISST] = dict(entry)
+
+    def compare(old_doc: dict[str, object], new_doc: dict[str, object]) -> list[str]:
+        (tmp_path / "old.json").write_text(json.dumps(old_doc), encoding="utf-8")
+        (tmp_path / "new.json").write_text(json.dumps(new_doc), encoding="utf-8")
+        return stage_c.compare_ledgers(tmp_path / "old.json", tmp_path / "new.json")
+
+    assert compare(old, new) == []
+    other = json.loads(json.dumps(new))
+    other["configuration_digest"] = "d" * 64
+    other["paths"][config.PATH_ERA5]["n_water_cells"] = 4
+    assert compare(old, other) == [
+        "configuration_digest differs",
+        f"the {config.PATH_ERA5} entry differs",
+    ]
+    two_paths = json.loads(json.dumps(new))
+    del two_paths["paths"][config.PATH_OISST]
+    assert compare(old, two_paths) == ["the new ledger does not freeze all three paths"]
+
+
+def test_the_command_line_compares_ledgers(tmp_path: Path) -> None:
+    doc = {"paths": {path: {"x": 1} for path in ledger.ALL_PATHS}}
+    (tmp_path / "a.json").write_text(json.dumps(doc), encoding="utf-8")
+    (tmp_path / "b.json").write_text(json.dumps(doc), encoding="utf-8")
+    assert (
+        stage_c.main(["compare-ledgers", str(tmp_path / "a.json"), str(tmp_path / "b.json")]) == 0
+    )
+    doc["paths"][config.PATH_MERRA2] = {"x": 2}
+    (tmp_path / "b.json").write_text(json.dumps(doc), encoding="utf-8")
+    assert (
+        stage_c.main(["compare-ledgers", str(tmp_path / "a.json"), str(tmp_path / "b.json")]) == 1
+    )
