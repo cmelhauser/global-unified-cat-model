@@ -1,8 +1,13 @@
 name: CI
 
 # Research-first substrate: docs/policy + thin Python bootstrap.
-# Validation surface matches ./scripts/quality_gate.sh: lint runs static checks
-# once; the test matrix covers Python 3.10--3.12 runtime validation.
+# Validation surface matches ./scripts/quality_gate.sh. One matrix job per
+# Python version, so no job waits on another: 3.12 (the development lock's
+# interpreter) runs the static checks, the 100% coverage gates, and the
+# dry-runs; 3.10, the oldest supported version, runs the same tests without
+# coverage tracing. A push or pull request that changes only documentation
+# still runs the policy check, but skips installs and tests; `main` and tags
+# always run everything.
 
 # CI only reads the checkout; it publishes nothing and needs no write scope.
 permissions:
@@ -31,70 +36,90 @@ env:
   UV_SYSTEM_PYTHON: 1
 
 jobs:
-  lint:
-    name: Lint
+  ci:
+    name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # Matches requires-python >=3.10. The macOS ARM64 development lock
+        # targets Python 3.12.14, so 3.12 carries the static checks and the
+        # coverage gates; 3.10 bounds the supported range from below.
+        python-version: ["3.10", "3.12"]
+
     steps:
       - uses: actions/checkout@v6
+        with:
+          # The documentation-only check below diffs against the previous tip.
+          fetch-depth: 0
+
+      - name: Scope (documentation-only changes skip installs and tests)
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          base=""
+          if [ "$EVENT" = pull_request ]; then
+            base="$PR_BASE"
+          elif [ "$EVENT" = push ] && [ "$REF_TYPE" = branch ] && [ "$REF_NAME" != main ]; then
+            base="$PUSH_BEFORE"
+          fi
+          code=true
+          if [ -n "$base" ] && git cat-file -e "$base^{commit}" 2>/dev/null; then
+            # A failed diff leaves code=true: only a readable list of documentation
+            # files skips the tests.
+            if changed=$(git diff --name-only "$base" HEAD); then
+              if ! printf '%s\n' "$changed" | grep -qvE '\.md$|^docs/|^$'; then
+                code=false
+              fi
+            fi
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
 
       - uses: astral-sh/setup-uv@v6
+        if: steps.scope.outputs.code == 'true'
         with:
           enable-cache: true
 
       - uses: actions/setup-python@v6
+        if: steps.scope.outputs.code == 'true'
         with:
-          # Matches the macOS ARM64 development lock (Python 3.12.14).
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
       - name: Install ecCodes system library (H01 GRIB reader)
+        if: steps.scope.outputs.code == 'true'
         run: sudo apt-get update -q && sudo apt-get install -y -q libeccodes-dev
 
       - name: Install
+        if: steps.scope.outputs.code == 'true'
         run: uv pip install -e ".[dev,h01]"
 
       - name: Policy / documentation consistency
-        run: python scripts/check_policy_consistency.py
+        if: matrix.python-version == '3.12'
+        # Standard library only, so it needs no install and runs on every change.
+        run: python3 scripts/check_policy_consistency.py
 
       - name: Ruff
+        if: matrix.python-version == '3.12' && steps.scope.outputs.code == 'true'
         run: |
           ruff check .
           ruff format --check .
 
       - name: Static type check
+        if: matrix.python-version == '3.12' && steps.scope.outputs.code == 'true'
         run: mypy run_pipeline.py scripts aws/run_pipeline_aws.py aws/gucm_aws
 
-  test:
-    name: Test (Python ${{ matrix.python-version }})
-    needs: lint
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        # Matches requires-python >=3.10. The separate macOS ARM64 development
-        # lock targets Python 3.12.14; CI validates the supported 3.10--3.12 range.
-        python-version: ["3.10", "3.11", "3.12"]
-
-    steps:
-      - uses: actions/checkout@v6
-
-      - uses: astral-sh/setup-uv@v6
-        with:
-          enable-cache: true
-
-      - uses: actions/setup-python@v6
-        with:
-          python-version: ${{ matrix.python-version }}
-
-      - name: Install ecCodes system library (H01 GRIB reader)
-        run: sudo apt-get update -q && sudo apt-get install -y -q libeccodes-dev
-
-      - name: Install
-        run: uv pip install -e ".[dev,h01]"
-
       - name: Syntax check
+        if: steps.scope.outputs.code == 'true'
         run: python -m compileall -q run_pipeline.py scripts aws/run_pipeline_aws.py aws/gucm_aws
 
       - name: Unit tests (scripts + run_pipeline, 100% coverage)
+        if: matrix.python-version == '3.12' && steps.scope.outputs.code == 'true'
         run: |
           pytest -q tests \
             -m "not integration and not regression and not slow" \
@@ -105,6 +130,7 @@ jobs:
             --cov-fail-under=100
 
       - name: AWS adapter tests (100% coverage)
+        if: matrix.python-version == '3.12' && steps.scope.outputs.code == 'true'
         run: |
           PYTHONPATH=aws pytest -q aws/tests \
             -m "not localstack" \
@@ -115,6 +141,13 @@ jobs:
             --cov-fail-under=100
 
       - name: Dry-run substrate
+        if: matrix.python-version == '3.12' && steps.scope.outputs.code == 'true'
         run: |
           python run_pipeline.py --dry-run
           PYTHONPATH=aws python aws/run_pipeline_aws.py --dry-run
+
+      - name: Unit tests and AWS adapter tests (oldest supported Python, no coverage)
+        if: matrix.python-version != '3.12' && steps.scope.outputs.code == 'true'
+        run: |
+          pytest -q tests -m "not integration and not regression and not slow"
+          PYTHONPATH=aws pytest -q aws/tests -m "not localstack"
