@@ -214,12 +214,16 @@ def fetch_list(kind: str, assets_root: Path) -> list[str]:
 
 
 def read_log(path: Path) -> dict[str, tuple[str, str]]:
-    """The fetch script's log: destination to the ``(start, end)`` UTC times of its download."""
+    """The fetch script's log: destination to the ``(start, end)`` UTC times of its download.
+
+    A file fetched again (after a bad one was deleted) has several lines; the last one is
+    the download of the file that is retained.
+    """
     times: dict[str, tuple[str, str]] = {}
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         fields = line.split(" ")
-        if len(fields) != 3 or fields[0] in times:
-            raise ValueError(f"{path.name} line {number} is not a new 'DESTINATION START END'")
+        if len(fields) != 3:
+            raise ValueError(f"{path.name} line {number} is not 'DESTINATION START END'")
         times[fields[0]] = (fields[1], fields[2])
     return times
 
@@ -262,8 +266,8 @@ def asset_record(
 ) -> AssetRecord:
     """The section 4 asset record of one retained file, from its request record and its hash.
 
-    The file's SHA-256 and size are those of the provider-native bytes, hashed
-    before anything else touched them. The record is ``unresolved`` here; the
+    The file's SHA-256 and size are those of the provider-native bytes, as retained
+    (nothing here writes to the file; the readers only read it). The record is ``unresolved`` here; the
     verification act (:func:`records.verify_asset`) makes it ``verified``.
     """
     digest, size = records.sha256_file(retained)
@@ -289,23 +293,35 @@ class Verified:
     missing: tuple[str, ...]
 
 
+def _check_existing(target: Path, retained: Path, expected: AssetRecord | None = None) -> None:
+    """A record that exists must describe the retained file as it is now (and ``expected``)."""
+    held = records.read_record(target)
+    digest, _ = records.sha256_file(retained)
+    same = (held.disposition, held.retention_path, held.asset_sha256) == (
+        "verified",
+        str(retained),
+        digest,
+    )
+    if expected is not None:
+        same = same and (held.as_of_utc, held.vintage_evidence) == (
+            expected.as_of_utc,
+            expected.vintage_evidence,
+        )
+    if not same:
+        raise ValueError(f"{target} exists and describes another file or other times")
+
+
 def _write_verified(
     rec: AssetRecord, retained: Path, records_dir: Path, repo_root: Path, approved_root: Path
 ) -> bool:
     """Verify ``rec`` against its retained file and write it once; ``False`` if it was there."""
     target = records_dir / f"{rec.record_id}.json"
+    if target.exists():
+        _check_existing(target, retained, rec)
+        return False
     verified = records.verify_asset(rec, retained, verified_by=VERIFIER, verified_at_utc=_now())
     if verified.disposition != "verified":
         raise ValueError(f"{rec.record_id}: {retained} does not match its own hash")
-    if target.exists():
-        held = records.read_record(target)
-        if (held.asset_sha256, held.retention_path, held.disposition) != (
-            rec.asset_sha256,
-            rec.retention_path,
-            "verified",
-        ):
-            raise ValueError(f"{target} exists and describes another file")
-        return False
     records.write_record(verified, records_dir, repo_root, approved_root=approved_root)
     return True
 
@@ -350,15 +366,18 @@ def verify_kind(
         if not retained.exists():
             missing.append(name)
             continue
+        target = records_dir / f"{record_id}.json"
+        if target.exists():
+            # Recorded already: only confirm the file is still the recorded one.
+            _check_existing(target, retained)
+            existing += 1
+            continue
         if str(retained) not in times:
             raise ValueError(f"{log.name} has no line for {retained}")
         request = requests[f"{record_id}-request-v1"]
         as_of = "/".join(times[str(retained)])
         rec = asset_record(request, record_id, retained, inspect(retained), as_of)
-        if _write_verified(rec, retained, records_dir, repo_root, approved_root):
-            written += 1
-        else:
-            existing += 1
+        written += int(_write_verified(rec, retained, records_dir, repo_root, approved_root))
     return Verified(written, existing, tuple(missing))
 
 
@@ -409,7 +428,8 @@ def write_plan(path: Path) -> None:
         "merra2_constants": "merra2-constants-v1",
         "oisst": [oisst_record_id(day) for day in oisst_days()],
     }
-    path.write_text(json.dumps(plan, indent=1) + "\n", encoding="utf-8")
+    with path.open("x", encoding="utf-8") as handle:  # written once: an existing plan is a stop
+        handle.write(json.dumps(plan, indent=1) + "\n")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

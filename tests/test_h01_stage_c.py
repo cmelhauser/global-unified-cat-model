@@ -6,10 +6,12 @@ Every test is synthetic: no network request is made (the fetch script reads
 
 from __future__ import annotations
 
+import http.server
 import os
 import re
 import stat
 import subprocess
+import threading
 from collections.abc import Iterator
 from dataclasses import replace
 from datetime import date
@@ -171,23 +173,34 @@ def test_the_command_line_writes_requests_and_prints_lists(
 # --- the owner's fetch script ---------------------------------------------------------------
 
 
+SIGNATURE = b"\x89HDF\r\n\x1a\n"  # the first bytes of every NetCDF-4 file
+
+
+def _body(name: str) -> bytes:
+    return SIGNATURE + f"bytes of {name}".encode()
+
+
 def _run(*args: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
     base = {k: v for k, v in os.environ.items() if k != "EARTH_DATA_TOKEN"}
+    # file:// URLs stand in for the provider; the owner never sets these two.
+    test_only = {"STAGE_C_PROTO": "=file", "STAGE_C_ALLOW": "file://"}
     return subprocess.run(
         [str(SCRIPT), *args],
         capture_output=True,
         text=True,
-        env={**base, **(env or {})},
+        env={**base, **test_only, **(env or {})},
         check=False,
     )
 
 
-def _list(tmp_path: Path, names: list[str]) -> tuple[Path, Path]:
+def _list(
+    tmp_path: Path, names: list[str], bodies: dict[str, bytes] | None = None
+) -> tuple[Path, Path]:
     source, target = tmp_path / "source", tmp_path / "target"
     source.mkdir()
     lines = []
     for name in names:
-        (source / name).write_bytes(f"bytes of {name}".encode())
+        (source / name).write_bytes((bodies or {}).get(name, _body(name)))
         lines.append(f"file://{source / name} {target / 'sub' / name}")
     listing = tmp_path / "list.txt"
     listing.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -200,7 +213,7 @@ def test_the_fetch_script_retains_each_file_read_only_and_never_overwrites(tmp_p
     assert done.returncode == 0, done.stderr
     for name in ("a.nc", "b.nc"):
         final = target / "sub" / name
-        assert final.read_bytes() == f"bytes of {name}".encode()
+        assert final.read_bytes() == _body(name)
         assert stat.S_IMODE(final.stat().st_mode) == 0o400
     assert not list(target.rglob("*.part"))
     # One log line per retained file: destination, then request and response UTC times.
@@ -216,7 +229,7 @@ def test_the_fetch_script_retains_each_file_read_only_and_never_overwrites(tmp_p
     (tmp_path / "source" / "a.nc").write_bytes(b"changed")
     again = _run("open", str(listing))
     assert again.returncode == 0 and "retained" not in again.stdout
-    assert (target / "sub" / "a.nc").read_bytes() == b"bytes of a.nc"
+    assert (target / "sub" / "a.nc").read_bytes() == _body("a.nc")
 
 
 def test_a_failed_download_leaves_no_file_at_its_final_name(tmp_path: Path) -> None:
@@ -227,7 +240,31 @@ def test_a_failed_download_leaves_no_file_at_its_final_name(tmp_path: Path) -> N
     assert not (target / "sub" / "missing.nc").exists()
 
 
-def test_the_earthdata_mode_needs_the_token_and_never_prints_it(tmp_path: Path) -> None:
+def test_an_empty_or_non_data_reply_is_refused_and_a_refetch_replaces_it(tmp_path: Path) -> None:
+    bodies = {"empty.nc": b"", "login.nc": b"<html>Earthdata Login</html>", "good.nc": _body("g")}
+    listing, target = _list(tmp_path, list(bodies), bodies)
+    done = _run("open", str(listing), "1")
+    assert done.returncode != 0 and "not a NetCDF/HDF5 file" in done.stderr
+    assert [p.name for p in (target / "sub").iterdir()] == ["good.nc"]
+    log = (tmp_path / "list.txt.log").read_text(encoding="utf-8").splitlines()
+    assert [line.split(" ")[0] for line in log] == [str(target / "sub" / "good.nc")]
+    # The provider is fixed: the bad files are not retained, so a rerun fetches them. A
+    # classic NetCDF file is data too. A file retained earlier is fetched once more only
+    # after the owner deletes it, which gives its log a second line.
+    for name in ("empty.nc", "login.nc"):
+        (tmp_path / "source" / name).write_bytes(b"CDF\x01" + name.encode())
+    assert _run("open", str(listing), "1").returncode == 0
+    (target / "sub" / "good.nc").chmod(0o600)
+    (target / "sub" / "good.nc").unlink()
+    assert _run("open", str(listing), "1").returncode == 0
+    lines = (tmp_path / "list.txt.log").read_text(encoding="utf-8").splitlines()
+    assert sorted({line.split(" ")[0] for line in lines}) == sorted(
+        str(target / "sub" / name) for name in bodies
+    )
+    assert len(lines) == 4  # good.nc twice, the other two once each
+
+
+def test_the_earthdata_mode_needs_the_token_and_sends_it_only_to_earthdata(tmp_path: Path) -> None:
     listing, target = _list(tmp_path, ["a.nc"])
     missing = _run("earthdata", str(listing))
     assert missing.returncode != 0 and "EARTH_DATA_TOKEN is not set" in missing.stderr
@@ -236,12 +273,27 @@ def test_the_earthdata_mode_needs_the_token_and_never_prints_it(tmp_path: Path) 
     assert done.returncode == 0, done.stderr
     assert "not-a-real-token" not in done.stdout + done.stderr
     assert (target / "sub" / "a.nc").exists()
+    # A list line for any other host is refused before curl runs, so the token never leaves.
+    (tmp_path / "other").mkdir()
+    other_listing, other_target = _list(tmp_path / "other", ["b.nc"])
+    refused = _run(
+        "earthdata",
+        str(other_listing),
+        env={"EARTH_DATA_TOKEN": "not-a-real-token", "STAGE_C_ALLOW": "https://earthdata.example/"},
+    )
+    assert refused.returncode != 0 and "the token goes only to" in refused.stderr
+    assert "not-a-real-token" not in refused.stdout + refused.stderr
+    assert not other_target.exists()
 
 
-def test_the_fetch_script_rejects_a_bad_mode_or_list(tmp_path: Path) -> None:
+def test_the_fetch_script_rejects_a_bad_mode_list_or_job_count(tmp_path: Path) -> None:
     assert _run("nonsense", "x").returncode == 2
     done = _run("open", str(tmp_path / "no-such-list"))
     assert done.returncode == 2 and "no such list" in done.stderr
+    listing, _ = _list(tmp_path, ["a.nc"])
+    for jobs in ("0", "17", "many"):
+        bad = _run("open", str(listing), jobs)
+        assert bad.returncode == 2 and "JOBS must be 1 to 16" in bad.stderr
 
 
 # --- After the downloads: verify and record -------------------------------------------------
@@ -315,10 +367,12 @@ def test_the_fetch_log_is_read_by_destination(tmp_path: Path) -> None:
     log = tmp_path / "log"
     log.write_text(f"/a {START} {END}\n/b {START} {END}\n", encoding="utf-8")
     assert stage_c.read_log(log) == {"/a": (START, END), "/b": (START, END)}
-    for text in ("/a only-two\n", f"/a {START} {END}\n/a {START} {END}\n"):
-        log.write_text(text, encoding="utf-8")
-        with pytest.raises(ValueError, match="is not a new 'DESTINATION START END'"):
-            stage_c.read_log(log)
+    log.write_text("/a only-two\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="is not 'DESTINATION START END'"):
+        stage_c.read_log(log)
+    # A file fetched again has two lines; the last one is the retained download.
+    log.write_text(f"/a {START} {END}\n/a {END} {END}\n", encoding="utf-8")
+    assert stage_c.read_log(log) == {"/a": (END, END)}
 
 
 def test_a_retained_file_must_hold_its_own_day_and_grid(setup: Setup) -> None:
@@ -386,7 +440,7 @@ def test_a_missing_unlogged_changed_or_unknown_file_is_reported_or_a_stop(
     # A record that describes another file under the same ID is a stop, not an overwrite.
     unlogged.chmod(0o600)
     unlogged.write_bytes(b"another file")
-    with pytest.raises(ValueError, match="exists and describes another file"):
+    with pytest.raises(ValueError, match="exists and describes another file or other times"):
         verify()
     # A file that no longer matches its own hash at verification is a stop.
     real = records.verify_asset
@@ -410,6 +464,17 @@ def test_the_era5_file_must_hold_exactly_the_study_months(setup: Setup) -> None:
         )
 
     assert verify() is True and verify() is False
+    # A rerun with other job times is a stop: the first record is permanent.
+    with pytest.raises(ValueError, match="describes another file or other times"):
+        stage_c.verify_era5(
+            path,
+            sub,
+            "2026-10-14T09:31:00Z",
+            rid,
+            setup.records,
+            setup.repo,
+            approved_root=setup.retention,
+        )
     rec = records.read_record(setup.records / "era5-winds-v1.json")
     assert rec.as_of_utc == f"{sub}/{done}" and rec.disposition == "verified"
     assert rec.vintage_evidence is not None
@@ -425,12 +490,15 @@ def test_the_stage_c_plan_names_every_oisst_record(
 ) -> None:
     monkeypatch.setattr(stage_c, "APPROVED_ROOT", setup.retention)
     out = tmp_path / "plan.json"
+    before = stage_c._now()[:10]
     stage_c.write_plan(out)
     plan = runner.stage_c_plan_from_json(out.read_text(encoding="utf-8"))
     assert plan.oisst == ("oisst-19820101", "oisst-19820102", "oisst-19820201")
     assert plan.ledger_path == setup.retention / "ledger" / "h01-basin-mask-ledger-1.1.0.json"
     assert (plan.ledger_version, plan.era5_invariants) == ("1.1.0", "era5-invariants-v1")
-    assert plan.ledger_date == stage_c._now()[:10]
+    assert plan.ledger_date in {before, stage_c._now()[:10]}
+    with pytest.raises(FileExistsError):
+        stage_c.write_plan(out)
 
 
 def test_the_command_line_verifies_and_plans(
@@ -451,3 +519,39 @@ def test_the_command_line_verifies_and_plans(
     assert stage_c.main([*arguments, "--submitted", START, "--completed", END]) == 0
     plan = tmp_path / "plan.json"
     assert stage_c.main(["plan", str(plan)]) == 0 and plan.exists()
+
+
+def test_the_earthdata_token_reaches_the_server_as_a_bearer_header(tmp_path: Path) -> None:
+    """Over a local HTTP server: the header arrives, and the file is retained."""
+    seen: list[str] = []
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            seen.append(self.headers.get("Authorization", ""))
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(_body("served"))
+
+        def log_message(self, *args: object) -> None:  # keep the test output quiet
+            pass
+
+    with http.server.HTTPServer(("127.0.0.1", 0), Handler) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{server.server_port}/"
+        target = tmp_path / "target" / "served.nc"
+        listing = tmp_path / "list.txt"
+        listing.write_text(f"{base}served.nc {target}\n", encoding="utf-8")
+        done = _run(
+            "earthdata",
+            str(listing),
+            "1",
+            env={
+                "EARTH_DATA_TOKEN": "not-a-real-token",
+                "STAGE_C_PROTO": "=http",
+                "STAGE_C_ALLOW": base,
+            },
+        )
+        server.shutdown()
+    assert done.returncode == 0, done.stderr
+    assert seen == ["Bearer not-a-real-token"]
+    assert target.read_bytes() == _body("served")
