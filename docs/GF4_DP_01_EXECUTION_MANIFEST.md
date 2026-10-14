@@ -1802,3 +1802,23 @@ second computation, and the ERA5 job matches `era5-invariants-request-v1`.
 Stage B is complete. Stage C, the OISST, ERA5 wind, and MERRA-2 wind
 downloads, stays held until the owner gives the go-ahead. The Stage C plan
 draft above is the plan to review.
+
+### Stage C go-ahead (2026-10-14)
+
+> Go ahead with Stage C
+
+Given by Christopher Melhauser on 2026-10-14, after the Stage B gate was
+recorded. This authorizes R5 Stage C only, and only these actions:
+- **The owner** runs the OISST, ERA5-wind, and MERRA-2-wind retrievals into
+  `/Volumes/WD/gucm-h01/`, with his own accounts, using commands and request
+  payloads the AI prepares and records first. OISST needs no credential. The
+  MERRA-2 commands read the Earthdata token from `.env` inside the owner's
+  subshell. The ERA5 request is the owner's CDS request.
+- **The AI** writes a request record for every request before it is
+  submitted, hashes and verifies every retained file, checks the *to verify*
+  items, writes the asset records, computes the OISST static water set, and
+  records the Stage C gate with ledger `1.1.0` (O1). Closing `L-OI-02`,
+  `L-E5-02`, and `L-OI-04`, and re-confirming retention, are gate items.
+
+The Stage C plan draft above stands as the plan. Stage D stays held, and an
+AI never uses a credential.
