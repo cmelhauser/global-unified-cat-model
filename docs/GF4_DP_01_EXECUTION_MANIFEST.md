@@ -9,7 +9,7 @@ three assets and their records are verified, and ledger `1.0.0` is frozen
 (SHA-256 `ed13a38b…99b3`). O1 to O6 are decided. The hard pre-execution hold
 stays in force for Stages C and D, which each need the owner's go-ahead
 Date: 2026-08-10
-Last revised: 2026-10-14 — **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
+Last revised: 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
 `1.0.0` (2026-10-11), and the O1 decision recorded. 2026-10-05 — Stage B
 go-ahead recorded; Stage A gate revision
 A.1 (the RONI HTML reader) recorded and reviewer-accepted, binding code
@@ -1855,3 +1855,52 @@ or download was made by an AI.
 The URL rules are the owner's to confirm on the first file of each list: a
 404 on the first OISST or MERRA-2 file means the rule is wrong, and nothing
 else is fetched until the record and list are corrected first.
+
+### Stage A gate revision A.3 (2026-10-14)
+
+**Why the code changed.** Owner decision O1 freezes the OISST static water set
+as a new ledger version at the Stage C gate, and Stage D must then run only
+under a ledger that froze it. Under this gate that is a bound-code change, so a
+new Stage A gate, not an execution-time adjustment.
+
+**What changed** (`scripts/h01/ledger.py`, `scripts/h01/runner.py`):
+- `ledger_document` can freeze the OISST path. Its source entry is one digest
+  of every study day, its record ID, and its file's SHA-256 (`oisst_source`),
+  so any other, missing, added, or changed OISST file is a different source.
+  Without OISST days it writes the Stage B ledger unchanged: the real ledger
+  `1.0.0` is reproduced byte for byte (SHA-256 `ed13a38b…99b3`).
+- `freeze_stage_c_ledger` and `--stage-c` (plan: `StageCPlan`, the Stage B
+  fields plus the OISST record IDs). Every record is verified, and the study
+  period, final names, and distinct files are checked, before any provider file
+  is read.
+- Stage D now requires a ledger that freezes all three paths, checks the
+  plan's OISST files against it at operator step 1, and checks the OISST
+  support recomputed after pass 1 against it before any basin-month.
+- The configuration digest does not change: the ledger format is not a
+  configuration value.
+
+**Also prepared, outside the bound source set:** `scripts/h01_stage_c.py` now
+verifies the retained files (hash, bound-reader check, one verified asset
+record per file, ERA5 from the CDS job details) and writes the Stage C plan;
+the fetch script logs each file's download start and end in UTC, which become
+the records' `as_of_utc`.
+
+**Review.** An independent adversarial agent reviewed the change. It found no
+critical issue and no way for Stage D to start under unfrozen OISST files or
+support. Fixed: tests that make each of the two new Stage D checks fail,
+a strictly-increasing-days check in `oisst_source`, and stale docstrings.
+Noted, not changed: `check_support` checks the paths it is given, so
+completeness rests on `_static` making both calls (now tested); nothing stops
+a plan from reusing a ledger version string, which the bound ledger digest and
+the three-path requirement make harmless for Stage D.
+
+| Binding | A.3 value (supersedes A.2 for the code rows) |
+|---|---|
+| Code revision | `e12fedd5165cc237a13ffa51b866bc16c6b8d71b`; H01 `source_sha256` map (17 files) SHA-256 `6bf6e452ade4507611beb4597c1a54755ec227d0c42b5fa19dcf67b78428f470`. The A.2 value `bd8c8a92…475c` is superseded |
+| Configuration digest, environment lock, vertex table, seed tables | Unchanged |
+| Tests and coverage | 1 512 tests pass. 100% statement and branch coverage: 3 900 statements and 1 100 branches (AWS 36/6). Ruff and mypy are clean. CI passed on Python 3.10 and 3.12 at the bound revision (run `38598188749`) |
+
+**Reviewer disposition (`theonlymuffinbot`, 2026-10-14): `accept` revision
+A.3**, under the same disclosed conflict as A.2 (the author gives it; the
+independent agent's review is the check). A Stage D plan binds the A.3
+`source_sha256` digest, not the A.2 one.

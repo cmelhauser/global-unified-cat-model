@@ -101,7 +101,7 @@ steps are:
 
 Owner decisions O1--O6 are all made (O1 on 2026-10-11, O2--O6 on 2026-10-12);
 they are recorded in the manifest. O6 added a start-time source check to the
-Stage D runner, recorded as Stage A gate revision A.2.
+Stage D runner, recorded as Stage A gate revision A.2; revision A.3 (2026-10-14) lets the Stage C gate freeze the OISST support too.
 
 The OISST/ERA5/MERRA-2 terms rows were drafted and the owner's entries recorded
 on 2026-10-03. The same day the WD retention volume was re-secured and

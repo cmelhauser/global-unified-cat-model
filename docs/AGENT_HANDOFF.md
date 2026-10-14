@@ -185,10 +185,12 @@ script (the manifest's "Stage C progress record"). Now:
    records (ERA5 needs the CDS job details as at Stage B), checks that every
    ERA5 message is `expver 0001`, runs the operator step 1 checks over the
    study period, computes the OISST static water set, and records the Stage C
-   gate with ledger `1.1.0`. Tooling for the verification and for the `1.1.0`
-   freeze is bound Stage A code, so it needs a Stage A gate revision (A.3)
-   before it is used.
-3. Stop for the Stage D go-ahead. Open at the Stage C gate: `L-OI-02`,
+   gate with ledger `1.1.0`. The tools exist: `python -m scripts.h01_stage_c verify oisst|merra2 LOG`,
+   `verify-era5` (with the CDS job times and request ID), `plan OUT`, and
+   `python -m scripts.h01.runner --stage-c PLAN` (Stage A revision A.3).
+3. Stop for the Stage D go-ahead. A Stage D plan binds ledger `1.1.0`'s digest
+   and the `source_sha256` of the Stage A gate record (revision A.3,
+   `6bf6e452…f470`). Open at the Stage C gate: `L-OI-02`,
    `L-E5-02`, `L-OI-04`, `L-RONI-01`, and the ERSST.v6 attribution details.
 
 The owner's CDS session is still signed in in the built-in browser pane. An
