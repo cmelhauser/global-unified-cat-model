@@ -276,11 +276,16 @@ def stage_b_plan(approved: Path, **changes: Any) -> runner.StageBPlan:
     return dataclasses.replace(plan, **changes)
 
 
+def stage_c_plan(approved: Path, oisst: tuple[str, ...] = (), **changes: Any) -> runner.StageCPlan:
+    stage_b = dataclasses.asdict(stage_b_plan(approved))
+    return runner.StageCPlan(**{**stage_b, "oisst": oisst, **changes})
+
+
 def build_assets(root: Path, world: World) -> Assets:
     """Files and records of a two-month study period, plus records that must stop a run.
 
-    The Stage B freeze of the two static-field records writes the ledger the
-    plan binds.
+    The Stage C freeze of the static-field and OISST records writes the ledger
+    the plan binds.
     """
     approved, repo = root / "approved", root / "repo"
     files, source = approved / "assets", approved / "records"
@@ -347,7 +352,12 @@ def build_assets(root: Path, world: World) -> Assets:
         _record("merra2-constants-same-file", runner.MERRA2_CONSTANTS, static, static.read_bytes())
     )
     stage_b = stage_b_plan(approved)
-    digest = runner.freeze_ledger(stage_b, repo_root=repo, readers=Reads(world).readers())
+    stage_c = stage_c_plan(approved, tuple(f"oisst-{d:%Y%m%d}" for d in SHORT_DAYS))
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(pipeline, "study_days", lambda: (SHORT_DAYS[0], SHORT_DAYS[-1]))
+        digest = runner.freeze_stage_c_ledger(
+            stage_c, repo_root=repo, readers=Reads(world).readers()
+        )
     n_merra2 = len(SHORT_MONTHS)
     plan = runner.StageDPlan(
         approved_root=approved,
@@ -415,7 +425,9 @@ def test_operator_step_1_passes_then_the_run_executes(
     ledger_bytes = plan.ledger_path.read_bytes()
     assert run.identity["ledger_sha256"] == hashlib.sha256(ledger_bytes).hexdigest()
     assert inputs.ledger == ledger.parse_ledger(ledger_bytes)
+    oisst_source = ledger.oisst_source(inputs.oisst)
     assert inputs.ledger.sources == {
+        OISST: (oisst_source["record_id"], oisst_source["asset_sha256"]),
         ERA5: (plan.era5_invariants, inputs.era5_invariants.asset_sha256),
         MERRA2: (plan.merra2_constants, inputs.merra2_constants.asset_sha256),
     }
@@ -641,7 +653,7 @@ def test_an_existing_work_dir_holding_other_files_stops_the_run(
 # --- Stage B: the ledger freeze ----------------------------------------------------------------
 
 
-def test_stage_b_freezes_the_reanalysis_static_support_once(assets: Assets) -> None:
+def test_stage_c_freezes_all_three_paths_once(assets: Assets) -> None:
     plan = assets.plan
     data = plan.ledger_path.read_bytes()
     assert hashlib.sha256(data).hexdigest() == plan.ledger_sha256
@@ -651,7 +663,12 @@ def test_stage_b_freezes_the_reanalysis_static_support_once(assets: Assets) -> N
     assert (document["ledger_version"], document["ledger_date"]) == (LEDGER_VERSION, LEDGER_DATE)
     assert document["configuration_digest"] == config.configuration_digest()
     statics = {ERA5: plan.era5_invariants, MERRA2: plan.merra2_constants}
-    assert list(document["paths"]) == list(statics)
+    assert sorted(document["paths"]) == sorted(pipeline.PATHS)
+    oisst_days = [
+        (d, records.read_record(plan.records_dir / f"oisst-{d:%Y%m%d}.json")) for d in SHORT_DAYS
+    ]
+    assert document["paths"][OISST]["source"] == ledger.oisst_source(oisst_days)
+    assert document["paths"][OISST]["n_water_cells"] > 0
     for path, record_id in statics.items():
         rec = records.read_record(plan.records_dir / f"{record_id}.json")
         entry = document["paths"][path]
@@ -664,8 +681,58 @@ def test_stage_b_freezes_the_reanalysis_static_support_once(assets: Assets) -> N
         part = pipeline.reanalysis_static(path, World.statics(path))
         assert entry["static_support_sha256"] == ledger.support_sha256(part)
         assert entry["support"] == [pipeline.plain_record(r) for r in part.records]
+    stage_c = stage_c_plan(assets.approved, plan.oisst)
+    with pytest.raises(ValueError, match="already exists and is written once"):
+        runner.freeze_stage_c_ledger(stage_c, repo_root=assets.repo, readers=REFUSE)
     with pytest.raises(ValueError, match="already exists and is written once"):
         runner.freeze_ledger(stage_b_plan(assets.approved), repo_root=assets.repo, readers=REFUSE)
+
+
+def test_stage_b_freezes_the_reanalysis_paths_and_stage_d_needs_the_stage_c_ledger(
+    assets: Assets, world: World, short_period: None
+) -> None:
+    plan = assets.plan
+    target = assets.approved / "stage-b-ledger.json"
+    digest = runner.freeze_ledger(
+        stage_b_plan(assets.approved, ledger_path=target),
+        repo_root=assets.repo,
+        readers=Reads(world).readers(),
+    )
+    stage_b, stage_c = json.loads(target.read_bytes()), json.loads(plan.ledger_path.read_bytes())
+    assert sorted(stage_b["paths"]) == sorted((ERA5, MERRA2))
+    assert all(stage_b["paths"][p] == stage_c["paths"][p] for p in (ERA5, MERRA2))
+    # The two-path ledger parses, but it is not one a Stage D run starts under.
+    other = dataclasses.replace(plan, ledger_path=target, ledger_sha256=digest)
+    with pytest.raises(ValueError, match="the OISST support is frozen at the Stage C gate"):
+        runner.verify_inputs(other, assets.repo)
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"oisst": ("oisst-20240101", "oisst-20240101")}, "names an OISST record more than once"),
+        ({"oisst": ("roni",)}, "is not a OISST daily file"),
+        ({"oisst": ("missing",)}, "cannot read record"),
+        ({"oisst": ("oisst-19820101",)}, "OISST files cover 1 days"),
+        ({"oisst": ("oisst-shares-a-file",)}, "an OISST record names a file another input names"),
+        ({"ledger_version": " "}, "ledger_version must be a non-empty string"),
+    ],
+)
+def test_stage_c_stops_before_any_oisst_day_is_read(
+    assets: Assets, tmp_path: Path, short_period: None, changes: dict[str, Any], message: str
+) -> None:
+    static = assets.approved / "assets" / "era5-static.grib"
+    shared = _record("oisst-shares-a-file", runner.OISST_DAY, static, static.read_bytes())
+    data = records.canonical_payload(records.record_to_dict(shared)) + b"\n"
+    (assets.plan.records_dir / "oisst-shares-a-file.json").write_bytes(data)
+    plan = stage_c_plan(
+        assets.approved,
+        ledger_path=assets.approved / "new-c.json",
+        **{"oisst": assets.plan.oisst, **changes},
+    )
+    with pytest.raises(ValueError, match=message):
+        runner.freeze_stage_c_ledger(plan, repo_root=assets.repo, readers=REFUSE)
+    assert not plan.ledger_path.exists()
 
 
 @pytest.mark.parametrize(
@@ -813,11 +880,14 @@ def test_the_bound_readers_are_the_defaults_and_read_a_real_file(tmp_path: Path)
 
 
 def memory_ledger(approved: Path) -> bytes:
-    """The Stage B ledger of the world's static fields and the memory records."""
+    """The Stage C ledger of the world's static fields, OISST days, and the memory records."""
     recs = _memory_records(approved / "assets")
+    world = World()
     parts = [pipeline.reanalysis_static(path, World.statics(path)) for path in (ERA5, MERRA2)]
+    parts.append(pipeline.oisst_static(lambda: map(world.oisst_day, DAYS)))
     sources = {ERA5: recs["era5-invariants"], MERRA2: recs["merra2-constants"]}
-    document = ledger.ledger_document(LEDGER_VERSION, LEDGER_DATE, parts, sources)
+    days = [(day, recs[f"oisst-{day:%Y%m%d}"]) for day in DAYS]
+    document = ledger.ledger_document(LEDGER_VERSION, LEDGER_DATE, parts, sources, days)
     return ledger.ledger_bytes(document)
 
 
@@ -1184,6 +1254,37 @@ def test_static_support_other_than_the_frozen_one_is_a_stop(
     assert reads.oisst == [] and not run.plan.work_dir.exists()
 
 
+def test_oisst_support_other_than_the_frozen_one_is_a_stop(full: Assets, world: World) -> None:
+    """The OISST support recomputed after pass 1 must equal the ledger's before any month is read."""
+    frozen = memory_inputs(full.approved).ledger
+    other = {**frozen.support_sha256, OISST: "0" * 64}
+    inputs = dataclasses.replace(
+        memory_inputs(full.approved), ledger=dataclasses.replace(frozen, support_sha256=other)
+    )
+    reads = Reads(world)
+    run, roni = full_run(full, "oisst-refrozen", reads.readers())
+    run = dataclasses.replace(run, inputs=inputs)
+    with pytest.raises(ValueError, match=r"the oisst-daily static support has SHA-256 .* froze"):
+        runner._execute(run, roni)
+    assert reads.oisst == DAYS and not run.plan.work_dir.exists()
+
+
+def test_other_oisst_files_than_the_frozen_ones_are_a_stop(
+    assets: Assets, short_period: None
+) -> None:
+    """Operator step 1: a complete OISST set the ledger did not freeze stops the run."""
+    document = json.loads(assets.plan.ledger_path.read_bytes())
+    document["paths"][OISST]["source"]["asset_sha256"] = "0" * 64
+    data = ledger.ledger_bytes(document)
+    target = assets.approved / "other-oisst-ledger.json"
+    target.write_bytes(data)
+    plan = dataclasses.replace(
+        assets.plan, ledger_path=target, ledger_sha256=hashlib.sha256(data).hexdigest()
+    )
+    with pytest.raises(ValueError, match=r"froze the OISST support from .* new ledger version"):
+        runner.verify_inputs(plan, assets.repo)
+
+
 # --- Resume and the hashed basin-month outputs ----------------------------------------------
 
 
@@ -1399,6 +1500,10 @@ def test_a_plan_file_names_exactly_the_plan_fields(assets: Assets) -> None:
         runner.plan_from_json("{not json")
     stage_b = stage_b_plan(assets.approved)
     assert runner.stage_b_plan_from_json(json.dumps(_plan_json(stage_b))) == stage_b
+    stage_c = stage_c_plan(assets.approved, assets.plan.oisst)
+    assert runner.stage_c_plan_from_json(json.dumps(_plan_json(stage_c))) == stage_c
+    with pytest.raises(ValueError, match="a StageCPlan is a JSON object with exactly the fields"):
+        runner.stage_c_plan_from_json(json.dumps(_plan_json(stage_b)))
     with pytest.raises(ValueError, match="a StageBPlan is a JSON object with exactly the fields"):
         runner.stage_b_plan_from_json(json.dumps(data))
     with pytest.raises(ValueError, match="a StageDPlan is a JSON object with exactly the fields"):
@@ -1438,3 +1543,24 @@ def test_the_command_line_freezes_the_stage_b_ledger(
     monkeypatch.setattr(runner, "run_stage_d", _refuse)
     assert runner.main(["--stage-b", str(plan_file)]) == 0
     assert seen == [plan]
+
+
+def test_the_command_line_freezes_the_stage_c_ledger(
+    assets: Assets, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    plan = stage_c_plan(assets.approved, assets.plan.oisst)
+    plan_file = tmp_path / "stage-c.json"
+    plan_file.write_text(json.dumps(_plan_json(plan)), encoding="utf-8")
+    seen: list[runner.StageCPlan] = []
+
+    def fake_freeze(stage_c: runner.StageCPlan) -> str:
+        seen.append(stage_c)
+        return "0" * 64
+
+    monkeypatch.setattr(runner, "freeze_stage_c_ledger", fake_freeze)
+    monkeypatch.setattr(runner, "freeze_ledger", _refuse)
+    monkeypatch.setattr(runner, "run_stage_d", _refuse)
+    assert runner.main(["--stage-c", str(plan_file)]) == 0
+    assert seen == [plan]
+    with pytest.raises(SystemExit):
+        runner.main(["--stage-b", "--stage-c", str(plan_file)])

@@ -12,6 +12,7 @@ import dataclasses
 import hashlib
 import json
 from collections.abc import Callable
+from datetime import date, timedelta
 from typing import Any
 
 import numpy as np
@@ -31,6 +32,19 @@ GRIDS = {
 }
 GIBRALTAR_LAND = ((35.0, 350.0), (35.0, 355.0), (40.0, 350.0))  # ERA5 (lat, lon)
 DOIS = {ERA5: "10.24381/cds.f17050d7", MERRA2: "10.5067/ME5QX6Q5IGGU"}
+
+
+def oisst_days(count: int, **changes: str) -> list[tuple[date, AssetRecord]]:
+    """``count`` consecutive synthetic OISST day records from 1982-01-01."""
+    days = []
+    for k in range(count):
+        day = date(1982, 1, 1) + timedelta(days=k)
+        name = f"oisst-avhrr-v02r01.{day:%Y%m%d}.nc"
+        rec = dataclasses.replace(
+            source(ERA5, name), record_id=f"oisst-{day:%Y%m%d}", h01_role=records.H01_ROLES[0]
+        )
+        days.append((day, dataclasses.replace(rec, **changes)))
+    return days
 
 
 def static_fields(path: str) -> tuple[NDArray[np.float64], ...]:
@@ -250,7 +264,7 @@ def test_the_ledger_identity_is_checked(
         ledger.ledger_document(version, date, parts.values(), sources)
 
 
-def test_a_ledger_freezes_exactly_the_reanalysis_paths(
+def test_a_ledger_freezes_exactly_the_reanalysis_paths_until_the_oisst_days_are_given(
     parts: dict[str, pipeline.PathStatic], sources: dict[str, AssetRecord]
 ) -> None:
     oisst = dataclasses.replace(parts[ERA5], path=OISST)
@@ -260,6 +274,16 @@ def test_a_ledger_freezes_exactly_the_reanalysis_paths(
         ledger.ledger_document(VERSION, DATE, [*parts.values(), oisst], sources)
     with pytest.raises(ValueError, match="got static-field records of"):
         ledger.ledger_document(VERSION, DATE, parts.values(), {ERA5: sources[ERA5]})
+    with pytest.raises(ValueError, match="got static supports of"):
+        ledger.ledger_document(VERSION, DATE, parts.values(), sources, oisst_days(3))
+    with pytest.raises(ValueError, match="got static-field records of"):
+        ledger.ledger_document(
+            VERSION,
+            DATE,
+            [*parts.values(), oisst],
+            {**sources, OISST: sources[ERA5]},
+            oisst_days(3),
+        )
 
 
 def _edit(document: dict[str, Any], keys: tuple[Any, ...], value: object) -> dict[str, Any]:
@@ -286,7 +310,7 @@ EDITS: list[tuple[tuple[Any, ...], object, str]] = [
     (("ledger_version",), ..., "ledger_version is not a non-empty string"),
     (("paths",), [], "must freeze exactly"),
     (("paths", ERA5), ..., "must freeze exactly"),
-    (("paths", OISST), {}, "must freeze exactly"),
+    (("paths", "other-path"), {}, "must freeze exactly"),
     (("paths", ERA5, "source"), "era5", f"{ERA5}.source.record_id is not a non-empty"),
     (("paths", ERA5, "source", "record_id"), 7, "source.record_id is not a non-empty string"),
     (("paths", MERRA2, "source", "asset_sha256"), "0" * 63, "asset_sha256 is not a SHA-256"),
@@ -334,3 +358,101 @@ def test_a_configuration_change_invalidates_the_ledger(
     monkeypatch.setattr(config, "INLAND_COMPONENT_MIN_AREA_KM2", 50_000.0)
     with pytest.raises(ValueError, match="configuration_digest is not this configuration's"):
         ledger.parse_ledger(data)
+
+
+# --- The Stage C ledger: all three paths (owner decision O1) --------------------------------
+
+
+@pytest.fixture(scope="module")
+def full_parts(parts: dict[str, pipeline.PathStatic]) -> dict[str, pipeline.PathStatic]:
+    oisst = pipeline.reanalysis_static(ERA5, static_fields(ERA5))
+    return {**parts, OISST: dataclasses.replace(oisst, path=OISST)}
+
+
+@pytest.fixture(scope="module")
+def full_document(
+    full_parts: dict[str, pipeline.PathStatic], sources: dict[str, AssetRecord]
+) -> dict[str, Any]:
+    data = ledger.ledger_bytes(
+        ledger.ledger_document(VERSION, DATE, full_parts.values(), sources, oisst_days(3))
+    )
+    return json.loads(data)
+
+
+def test_the_oisst_source_is_one_digest_of_every_day_record_and_file() -> None:
+    days = oisst_days(3)
+    entry = ledger.oisst_source(days)
+    assert entry["record_id"] == "oisst-days:1982-01-01..1982-01-03:3"
+    assert entry["doi"] == config.DOI_OISST and entry["filename"] == "3 final daily files"
+    # Any other, missing, added, or changed file changes the digest.
+    digests = {
+        str(ledger.oisst_source(variant)["asset_sha256"])
+        for variant in (
+            days,
+            days[:2],
+            oisst_days(4),
+            days[1:],
+            oisst_days(3, asset_sha256="0" * 64),
+            [(d, dataclasses.replace(r, record_id=r.record_id + "x")) for d, r in days],
+        )
+    }
+    assert len(digests) == 6
+    with pytest.raises(ValueError, match="names no day"):
+        ledger.oisst_source([])
+    for unordered in (days[::-1], [days[0], days[0], days[2]]):
+        with pytest.raises(ValueError, match="strictly increasing"):
+            ledger.oisst_source(unordered)
+
+
+def test_the_stage_c_ledger_freezes_all_three_paths(
+    full_parts: dict[str, pipeline.PathStatic],
+    sources: dict[str, AssetRecord],
+    full_document: dict[str, Any],
+) -> None:
+    assert sorted(full_document["paths"]) == sorted(ledger.ALL_PATHS) == sorted(pipeline.PATHS)
+    entry = full_document["paths"][OISST]
+    assert entry["source"] == ledger.oisst_source(oisst_days(3))
+    assert entry["static_support_sha256"] == ledger.support_sha256(full_parts[OISST])
+    # The reanalysis entries are the Stage B ledger's, byte for byte.
+    stage_b = json.loads(
+        ledger.ledger_bytes(
+            ledger.ledger_document(VERSION, DATE, [full_parts[ERA5], full_parts[MERRA2]], sources)
+        )
+    )
+    assert all(full_document["paths"][p] == stage_b["paths"][p] for p in ledger.FROZEN_PATHS)
+    assert {k: v for k, v in full_document.items() if k != "paths"} == {
+        k: v for k, v in stage_b.items() if k != "paths"
+    }
+
+
+def test_a_stage_c_ledger_parses_checks_and_is_what_stage_d_needs(
+    full_parts: dict[str, pipeline.PathStatic],
+    sources: dict[str, AssetRecord],
+    full_document: dict[str, Any],
+    document: dict[str, Any],
+) -> None:
+    frozen = ledger.parse_ledger(ledger.ledger_bytes(full_document))
+    assert set(frozen.support_sha256) == set(ledger.ALL_PATHS)
+    frozen.require_all_paths()
+    frozen.check_sources(sources)
+    frozen.check_oisst_source(oisst_days(3))
+    frozen.check_support(full_parts)
+    frozen.check_support({OISST: full_parts[OISST]})
+    # The Stage B ledger is not one Stage D runs under: it has no OISST support.
+    stage_b = ledger.parse_ledger(ledger.ledger_bytes(document))
+    with pytest.raises(ValueError, match="the OISST support is frozen at the Stage C gate"):
+        stage_b.require_all_paths()
+    with pytest.raises(ValueError, match="froze no oisst-daily static support"):
+        stage_b.check_support({OISST: full_parts[OISST]})
+
+
+def test_other_oisst_files_or_support_are_a_stop(
+    full_parts: dict[str, pipeline.PathStatic], full_document: dict[str, Any]
+) -> None:
+    frozen = ledger.parse_ledger(ledger.ledger_bytes(full_document))
+    for other in (oisst_days(4), oisst_days(3, asset_sha256="0" * 64)):
+        with pytest.raises(ValueError, match=r"froze the OISST support from .* new ledger version"):
+            frozen.check_oisst_source(other)
+    changed = _variants(full_parts[OISST])["water set"]
+    with pytest.raises(ValueError, match=r"oisst-daily static support has SHA-256 .* froze"):
+        frozen.check_support({OISST: dataclasses.replace(changed, path=OISST)})

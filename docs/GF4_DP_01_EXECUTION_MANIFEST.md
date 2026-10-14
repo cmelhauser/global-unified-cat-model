@@ -9,7 +9,7 @@ three assets and their records are verified, and ledger `1.0.0` is frozen
 (SHA-256 `ed13a38b…99b3`). O1 to O6 are decided. The hard pre-execution hold
 stays in force for Stages C and D, which each need the owner's go-ahead
 Date: 2026-08-10
-Last revised: 2026-10-14 — **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
+Last revised: 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
 `1.0.0` (2026-10-11), and the O1 decision recorded. 2026-10-05 — Stage B
 go-ahead recorded; Stage A gate revision
 A.1 (the RONI HTML reader) recorded and reviewer-accepted, binding code
@@ -1802,3 +1802,105 @@ second computation, and the ERA5 job matches `era5-invariants-request-v1`.
 Stage B is complete. Stage C, the OISST, ERA5 wind, and MERRA-2 wind
 downloads, stays held until the owner gives the go-ahead. The Stage C plan
 draft above is the plan to review.
+
+### Stage C go-ahead (2026-10-14)
+
+> Go ahead with Stage C
+
+Given by Christopher Melhauser on 2026-10-14, after the Stage B gate was
+recorded. This authorizes R5 Stage C only, and only these actions:
+- **The owner** runs the OISST, ERA5-wind, and MERRA-2-wind retrievals into
+  `/Volumes/WD/gucm-h01/`, with his own accounts, using commands and request
+  payloads the AI prepares and records first. OISST needs no credential. The
+  MERRA-2 commands read the Earthdata token from `.env` inside the owner's
+  subshell. The ERA5 request is the owner's CDS request.
+- **The AI** writes a request record for every request before it is
+  submitted, hashes and verifies every retained file, checks the *to verify*
+  items, writes the asset records, computes the OISST static water set, and
+  records the Stage C gate with ledger `1.1.0` (O1). Closing `L-OI-02`,
+  `L-E5-02`, and `L-OI-04`, and re-confirming retention, are gate items.
+
+The Stage C plan draft above stands as the plan. Stage D stays held, and an
+AI never uses a credential.
+
+### Stage C progress record (2026-10-14)
+
+**Prepared by the AI, before any request.** No provider request, credential,
+or download was made by an AI.
+- **Request records.** 16 223 section 4 records, written once and read-only to
+  `/Volumes/WD/gucm-h01/records/` by `python -m scripts.h01_stage_c requests`
+  (module `scripts/h01_stage_c.py`, outside the bound H01 source set):
+  - 15 706 OISST days, `oisst-YYYYMMDD-request-v1`, each a GET of the final
+    file `oisst-avhrr-v02r01.YYYYMMDD.nc` from the NCEI HTTPS directory of its
+    month;
+  - 516 MERRA-2 months, `merra2-YYYYMM-request-v1`, each a GET of the
+    granule `MERRA2_<SVv>.instM_3d_asm_Np.YYYYMM.nc4` from GES DISC, with
+    `401` for 2019-04, 2020-09, and 2021-06 -- 2021-09; the bearer token is
+    named, never recorded;
+  - one ERA5 request, `era5-winds-request-v1`: request payload 1 of
+    section 1, payload SHA-256
+    `35b05b1a631e371a3d9200b16bd886797870d04fa4eb2ea0d3b621fa36e31c20`. If
+    the CDS refuses it as too large, the owner stops; a split is a new payload
+    and new records first.
+- **Owner-run fetch.** `scripts/h01_stage_c_fetch.sh` reads a `URL DESTINATION`
+  list and writes each file to `.part`, makes it read-only, then renames it, so
+  a file at its final name is complete; a destination that exists is never
+  touched. The lists are `/Volumes/WD/gucm-h01/stage-c-oisst.list` (15 706
+  lines) and `stage-c-merra2.list` (516 lines).
+- **Volume re-check (2026-10-14):** `FileVault: Yes`, `Owners: Enabled`,
+  2.0 TB free against the 1 TB cap, `/Volumes/WD/gucm-h01` mode 700.
+- **Tests:** the module and the script are covered at 100% statement and
+  branch coverage; the script is tested against `file://` URLs.
+
+The URL rules are the owner's to confirm on the first file of each list: a
+404 on the first OISST or MERRA-2 file means the rule is wrong, and nothing
+else is fetched until the record and list are corrected first.
+
+### Stage A gate revision A.3 (2026-10-14)
+
+**Why the code changed.** Owner decision O1 freezes the OISST static water set
+as a new ledger version at the Stage C gate, and Stage D must then run only
+under a ledger that froze it. Under this gate that is a bound-code change, so a
+new Stage A gate, not an execution-time adjustment.
+
+**What changed** (`scripts/h01/ledger.py`, `scripts/h01/runner.py`):
+- `ledger_document` can freeze the OISST path. Its source entry is one digest
+  of every study day, its record ID, and its file's SHA-256 (`oisst_source`),
+  so any other, missing, added, or changed OISST file is a different source.
+  Without OISST days it writes the Stage B ledger unchanged: the real ledger
+  `1.0.0` is reproduced byte for byte (SHA-256 `ed13a38b…99b3`).
+- `freeze_stage_c_ledger` and `--stage-c` (plan: `StageCPlan`, the Stage B
+  fields plus the OISST record IDs). Every record is verified, and the study
+  period, final names, and distinct files are checked, before any provider file
+  is read.
+- Stage D now requires a ledger that freezes all three paths, checks the
+  plan's OISST files against it at operator step 1, and checks the OISST
+  support recomputed after pass 1 against it before any basin-month.
+- The configuration digest does not change: the ledger format is not a
+  configuration value.
+
+**Also prepared, outside the bound source set:** `scripts/h01_stage_c.py` now
+verifies the retained files (hash, bound-reader check, one verified asset
+record per file, ERA5 from the CDS job details) and writes the Stage C plan;
+the fetch script logs each file's download start and end in UTC, which become
+the records' `as_of_utc`.
+
+**Review.** An independent adversarial agent reviewed the change. It found no
+critical issue and no way for Stage D to start under unfrozen OISST files or
+support. Fixed: tests that make each of the two new Stage D checks fail,
+a strictly-increasing-days check in `oisst_source`, and stale docstrings.
+Noted, not changed: `check_support` checks the paths it is given, so
+completeness rests on `_static` making both calls (now tested); nothing stops
+a plan from reusing a ledger version string, which the bound ledger digest and
+the three-path requirement make harmless for Stage D.
+
+| Binding | A.3 value (supersedes A.2 for the code rows) |
+|---|---|
+| Code revision | `e12fedd5165cc237a13ffa51b866bc16c6b8d71b`; H01 `source_sha256` map (17 files) SHA-256 `6bf6e452ade4507611beb4597c1a54755ec227d0c42b5fa19dcf67b78428f470`. The A.2 value `bd8c8a92…475c` is superseded |
+| Configuration digest, environment lock, vertex table, seed tables | Unchanged |
+| Tests and coverage | 1 512 tests pass. 100% statement and branch coverage: 3 900 statements and 1 100 branches (AWS 36/6). Ruff and mypy are clean. CI passed on Python 3.10 and 3.12 at the bound revision (run `38598188749`) |
+
+**Reviewer disposition (`theonlymuffinbot`, 2026-10-14): `accept` revision
+A.3**, under the same disclosed conflict as A.2 (the author gives it; the
+independent agent's review is the check). A Stage D plan binds the A.3
+`source_sha256` digest, not the A.2 one.

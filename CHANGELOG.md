@@ -8,6 +8,17 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- **Stage A gate revision A.3 (2026-10-14).** Ledger `1.1.0` freezes the OISST
+  support as well (owner decision O1): `freeze_stage_c_ledger`, `--stage-c`,
+  and a Stage D that requires a three-path ledger and checks its OISST files
+  and support against it. `scripts/h01_stage_c.py` verifies the retained files
+  and records them; the fetch script logs download times. Review: no critical
+  finding. The Stage A source digest is now `6bf6e452…f470`.
+- **H01 Stage C authorized (2026-10-14) and prepared.** The AI wrote 16 223
+  request records (every OISST day, every MERRA-2 month, and the ERA5 wind
+  request) before any request, plus `scripts/h01_stage_c.py` and the owner's
+  fetch script `scripts/h01_stage_c_fetch.sh`. The owner runs the downloads;
+  no AI made a provider request.
 - **H01 Stage B complete (2026-10-14).** The ERA5 job details were read from
   the owner's signed-in CDS page, read-only: request `30b90352-…6ce9`, run
   17:11:51Z to 17:12:14Z, with parameters equal to `era5-invariants-request-v1`.
