@@ -6,8 +6,9 @@ state, or git.
 **Project identities:** Scientific direction and accountability remain with
 **Christopher Melhauser**. All AI collaboration is credited under the
 pseudonym **theonlymuffinbot**. The original repository code and documentation
-are dedicated to the public domain under The Unlicense; courtesy credit is
-requested but not legally required. The sole code remote is `origin` →
+are released under the MIT License (reuse keeps the copyright and permission
+notice); crediting the identities in publications is requested, not a legal
+condition. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
 `theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
@@ -93,7 +94,7 @@ stages are implemented.
 
 ```text
 |-- AGENTS.md
-|-- LICENSE                        # The Unlicense public-domain dedication
+|-- LICENSE                        # MIT License
 |-- AUTHORS.md                     # courtesy credit; not a legal condition of reuse
 |-- CITATION.cff                   # citation metadata (version tracks pyproject.toml)
 |-- .zenodo.json                   # archive metadata (version tracks pyproject.toml)

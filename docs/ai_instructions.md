@@ -2,8 +2,9 @@
 
 **Project identities:** Credit scientific direction and accountability to
 **Christopher Melhauser**. Credit all AI work as **theonlymuffinbot**.
-Original repository code and documentation are dedicated to the public domain
-under The Unlicense; courtesy credit is requested but not legally required. Sole remote: `origin`
+Original repository code and documentation are released under the MIT License
+(reuse keeps the copyright and permission notice); crediting the identities in
+publications is requested, not a legal condition. Sole remote: `origin`
 (`cmelhauser/global-unified-cat-model`). See `docs/GIT_REMOTES.md`.
 
 `theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
