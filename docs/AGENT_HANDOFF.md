@@ -193,8 +193,8 @@ script (the manifest's "Stage C progress record"). Now:
    `verify-era5` (with the CDS job times and request ID), `plan OUT`, and
    `python -m scripts.h01.runner --stage-c PLAN` (Stage A revision A.3).
 3. Stop for the Stage D go-ahead. A Stage D plan binds ledger `1.1.0`'s digest
-   and the `source_sha256` of the Stage A gate record (revision A.3,
-   `6bf6e452…f470`). Open at the Stage C gate: `L-OI-02`,
+   and the `source_sha256` of the Stage A gate record (revision A.4,
+   `0234c0d9…cc55`). Open at the Stage C gate: `L-OI-02`,
    `L-E5-02`, `L-OI-04`, `L-RONI-01`, and the ERSST.v6 attribution details.
 
 The owner's CDS session is still signed in in the built-in browser pane. An

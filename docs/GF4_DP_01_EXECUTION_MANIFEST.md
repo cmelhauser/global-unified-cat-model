@@ -9,7 +9,7 @@ three assets and their records are verified, and ledger `1.0.0` is frozen
 (SHA-256 `ed13a38b…99b3`). O1 to O6 are decided. The hard pre-execution hold
 stays in force for Stages C and D, which each need the owner's go-ahead
 Date: 2026-08-10
-Last revised: 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
+Last revised: 2026-10-15 — Stage A gate revision A.4 (the 0.2.0 version bump) recorded. 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
 `1.0.0` (2026-10-11), and the O1 decision recorded. 2026-10-05 — Stage B
 go-ahead recorded; Stage A gate revision
 A.1 (the RONI HTML reader) recorded and reviewer-accepted, binding code
@@ -1915,7 +1915,7 @@ downloads are the owner's, and not one Stage C file is retained.
 
 | Binding | Value |
 |---|---|
-| Code | Stage A revision A.3 (`e12fedd…`, source digest `6bf6e452…f470`), or a later revision recorded first |
+| Code | Stage A revision A.4 (`817c1d9…`, source digest `0234c0d9…cc55`), or a later revision recorded first |
 | Request records | 16 223, written 2026-10-14 before any request; plus any new record a changed request needed |
 | OISST | 15 706 files, `‹count›` verified records `oisst-YYYYMMDD`; download times from the fetch log |
 | MERRA-2 | 516 granules, `‹count›` verified records `merra2-YYYYMM`; streams as the section 1 rule; total bytes `‹pending›` |
@@ -1964,7 +1964,7 @@ outputs before any report; no result is a finding until then.
 | `approved_root`, `records_dir` | `/Volumes/WD/gucm-h01`, `/Volumes/WD/gucm-h01/records` |
 | `work_dir`, `output_dir` | Empty directories under the approved root (`work` is deleted at the end; at most 10 GiB) |
 | `ledger_path`, `ledger_version`, `ledger_sha256` | Ledger `1.1.0` and its digest, from the Stage C gate record |
-| `source_sha256` | The Stage A source digest of the bound revision (A.3: `6bf6e452…f470`) |
+| `source_sha256` | The Stage A source digest of the bound revision (A.4: `0234c0d9…cc55`) |
 | `oisst`, `era5_winds`, `merra2_winds` | Record IDs: 15 706 `oisst-YYYYMMDD`, `era5-winds-v1`, 516 `merra2-YYYYMM` |
 | `era5_invariants`, `merra2_constants`, `roni` | `era5-invariants-v1`, `merra2-constants-v1`, `roni-table-v1` |
 
@@ -2015,3 +2015,32 @@ the AI listed, the reviewer's recommendation first:
 | Review of Stage D outputs | The named AI reviewer `theonlymuffinbot`, under the disclosed conflict accepted on 2026-09-15, with an independent adversarial agent panel doing the checking |
 | Release | v0.2.0 is prepared after the Stage C gate; no tag or release without the owner |
 | Notes | The MERRA-2 `valid_range` reader warning and the OISST `ice` convention finding (finite only where above 0, on the sample day) are recorded at the Stage C gate |
+
+### Stage A gate revision A.4 (2026-10-15)
+
+**Why the code changed.** The v0.2.0 release bumps `MODEL_VERSION` in
+`scripts/_config.py`, which is part of the bound H01 source set. A bump after
+the Stage D run would make the tagged code differ from the code that produced
+the results, so the owner decided on 2026-10-15 to bump before Stage D, as a
+new Stage A revision.
+
+**What changed.** The version string only: `0.1.2` to `0.2.0` in
+`pyproject.toml`, `scripts/_config.py`, `CITATION.cff`, `.zenodo.json`, and
+`aws/gucm_aws`, with the policy check and the two version tests. No analysis,
+configuration, or ledger code changed; the configuration digest, the ledger
+digests, and the environment lock are unchanged. The tag `v0.2.0`, the
+changelog rename, and `date-released` follow the Stage C gate.
+
+**Review.** The diff is 17 lines of version strings across 12 files; no
+independent agent review was run, because nothing but a string differs and CI
+confirms every test. The reviewer states this.
+
+| Binding | A.4 value (supersedes A.3 for the code rows) |
+|---|---|
+| Code revision | `817c1d971ab2136ff5f3e7ab9ccdbfbc0bd76510`; H01 `source_sha256` map (17 files) SHA-256 `0234c0d9fd493646d4bb5a39db8540230f99b688e9b328a42d7ba3c08965cc55`. The A.3 value `6bf6e452…f470` is superseded |
+| Configuration digest, environment lock, vertex table, seed tables | Unchanged |
+| Tests and coverage | 100% statement and branch coverage: 3 929 statements and 1 112 branches (AWS 36/6). Ruff and mypy are clean. CI passed on Python 3.10 and 3.12 at the bound revision (run `38747898001`) |
+
+**Reviewer disposition (`theonlymuffinbot`, 2026-10-15): `accept` revision
+A.4.** A Stage D plan binds the A.4 `source_sha256` digest. Ledgers `1.0.0` and
+`1.1.0` do not depend on it.

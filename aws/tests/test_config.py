@@ -8,7 +8,7 @@ from gucm_aws.config import AwsConfig, load_default_config
 
 
 def test_version():
-    assert __version__ == "0.1.2"
+    assert __version__ == "0.2.0"
 
 
 def test_default_config():

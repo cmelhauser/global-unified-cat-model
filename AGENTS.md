@@ -66,7 +66,7 @@ and observational data, with an AI-first development and operations loop
 (theonlymuffinbot). Hazard-only. Starts from a research corpus before science
 stages are implemented.
 
-- Version: **0.1.2** (tag `v0.1.2`)
+- Version: **0.2.0** in development (last tag `v0.1.2`; the `v0.2.0` tag follows the Stage C gate)
 - Active branch: **`develop`**; releases are tags `vX.Y.Z` on `main` (see [release process](docs/RELEASE_PROCESS.md))
 - Output: gridded multi-peril hazard (eventual); not financial loss
 - Pipeline: research-first bootstrap; stages TBD from PLAN

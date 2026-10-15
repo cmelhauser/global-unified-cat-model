@@ -6,7 +6,7 @@ Stage scripts must import from this module — never redefine constants inline.
 
 from __future__ import annotations
 
-MODEL_VERSION = "0.1.2"
+MODEL_VERSION = "0.2.0"
 MODEL_NAME = "global-unified-cat-model"
 AI_COLLABORATOR = "theonlymuffinbot"
 
