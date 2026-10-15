@@ -2000,3 +2000,18 @@ changed ERA5 argument on a rerun is a stop. The ERA5 request carries
 `download_format: unarchived`, which payload 1 of section 1 does not list but
 the Stage B request also carried; the owner confirms the CDS form's "Show API
 request" matches `era5-winds-request-v1` before submitting.
+
+### Owner decisions for Stage C (2026-10-14)
+
+Given by Christopher Melhauser on 2026-10-14 as selections among the options
+the AI listed, the reviewer's recommendation first:
+
+| Item | Decision |
+|---|---|
+| URL rules | The owner's one-file checks passed: OISST 1982-01-01 (retained 17:42:00Z to 17:42:02Z) and MERRA-2 198201 (17:42:10Z to 17:42:41Z). Both are recorded and verified (`oisst-19820101`, `merra2-198201`) from the fetch log's times, and both read correctly with the bound readers |
+| Full fetches | OISST and MERRA-2 at 4 jobs each, in separate terminals |
+| Ledger `1.1.0` | Its ERA5 and MERRA-2 entries, the configuration digest, and the vertex table are checked equal, by value, to ledger `1.0.0`'s before the gate (`python -m scripts.h01_stage_c compare-ledgers OLD NEW`); the gate states the result. Its date is the day of the freeze |
+| `L-RONI-01`, ERSST.v6 attribution | Closed at the Stage C gate: the owner supplies the attribution details and the gate records them |
+| Review of Stage D outputs | The named AI reviewer `theonlymuffinbot`, under the disclosed conflict accepted on 2026-09-15, with an independent adversarial agent panel doing the checking |
+| Release | v0.2.0 is prepared after the Stage C gate; no tag or release without the owner |
+| Notes | The MERRA-2 `valid_range` reader warning and the OISST `ice` convention finding (finite only where above 0, on the sample day) are recorded at the Stage C gate |

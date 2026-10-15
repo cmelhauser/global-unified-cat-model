@@ -126,14 +126,14 @@ REQUIRED_PHRASES = (
     ("scripts/_config.py", 'MODEL_VERSION = "0.1.2"'),
     # Licensing, attribution, and AI model-provenance identity must stay aligned
     # across every public-facing entry point.
-    ("LICENSE", "public domain"),
+    ("LICENSE", "MIT License"),
     ("AUTHORS.md", "theonlymuffinbot"),
-    ("AUTHORS.md", "Unlicense"),
+    ("AUTHORS.md", "MIT License"),
     ("AUTHORS.md", "docs/MANUSCRIPT_ATTRIBUTION.md"),
     ("CITATION.cff", "docs/MANUSCRIPT_ATTRIBUTION.md"),
     ("docs/MANUSCRIPT_ATTRIBUTION.md", "composite collaboration"),
     ("README.md", "MANUSCRIPT_ATTRIBUTION.md"),
-    ("README.md", "The Unlicense"),
+    ("README.md", "MIT License"),
     ("AGENTS.md", "MANUSCRIPT_ATTRIBUTION.md"),
     ("docs/ai_instructions.md", "MANUSCRIPT_ATTRIBUTION.md"),
     ("docs/AGENT_HANDOFF.md", "MANUSCRIPT_ATTRIBUTION.md"),

@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 
 from scripts._logging import get_logger
-from scripts.h01 import config, pipeline, readers, records, runner
+from scripts.h01 import config, ledger, pipeline, readers, records, runner
 from scripts.h01.records import AssetRecord
 from scripts.h01.temporal import Month
 
@@ -432,6 +432,30 @@ def write_plan(path: Path) -> None:
         handle.write(json.dumps(plan, indent=1) + "\n")
 
 
+def compare_ledgers(old: Path, new: Path) -> list[str]:
+    """What differs between the Stage B ledger and the Stage C ledger, apart from what must.
+
+    The new ledger adds the OISST path and carries its own version and date; everything
+    else, the configuration digest, the vertex table, and the ERA5 and MERRA-2 entries,
+    must be equal by value. An empty list means the Stage C freeze changed nothing the
+    Stage B gate recorded.
+    """
+    before = json.loads(old.read_text(encoding="utf-8"))
+    after = json.loads(new.read_text(encoding="utf-8"))
+    differences = [
+        f"{key} differs"
+        for key in sorted(set(before) | set(after))
+        if key not in ("paths", "ledger_version", "ledger_date")
+        and before.get(key) != after.get(key)
+    ]
+    for path in ledger.FROZEN_PATHS:
+        if before["paths"].get(path) != after["paths"].get(path):
+            differences.append(f"the {path} entry differs")
+    if sorted(after["paths"]) != sorted(ledger.ALL_PATHS):
+        differences.append("the new ledger does not freeze all three paths")
+    return differences
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Command line: write the request records, print a fetch list, or verify what was fetched."""
     parser = argparse.ArgumentParser(description="H01 Stage C preparation and verification")
@@ -447,6 +471,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     era5.add_argument("--submitted", required=True, help="CDS job submission, UTC")
     era5.add_argument("--completed", required=True, help="CDS job completion, UTC")
     era5.add_argument("--request-id", required=True, help="the CDS request ID")
+    compare = sub.add_parser("compare-ledgers", help="check ledger 1.1.0 against ledger 1.0.0")
+    compare.add_argument("old", type=Path)
+    compare.add_argument("new", type=Path)
     plan = sub.add_parser("plan", help="write the Stage C ledger plan JSON")
     plan.add_argument("out", type=Path)
     args = parser.parse_args(argv)
@@ -491,6 +518,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         logger.info(
             "H01 Stage C ERA5 record %s: %s", ERA5_RECORD_ID, "written" if new else "present"
         )
+    elif args.command == "compare-ledgers":
+        differences = compare_ledgers(args.old, args.new)
+        for line in differences:
+            logger.error("H01 ledgers differ: %s", line)
+        logger.info("H01 ledgers compared: %d differences", len(differences))
+        return 1 if differences else 0
     else:
         write_plan(args.out)
     return 0

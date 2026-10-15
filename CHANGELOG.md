@@ -8,6 +8,23 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- **Relicensed under the MIT License (2026-10-14).** The repository's original
+  code and documentation move from The Unlicense to the MIT License, copyright
+  (c) 2026 Christopher Melhauser. `LICENSE`, `AUTHORS.md`, `CITATION.cff`,
+  `.zenodo.json`, the `pyproject.toml` classifier, the README badge and
+  section, `CONTRIBUTING.md`, `AGENTS.md`, `docs/ai_instructions.md`, and the
+  policy-consistency expectations are updated. Reuse now must keep the
+  copyright and permission notice; crediting the identities in publications
+  stays a request. Upstream data licences and terms are unchanged, and earlier
+  changelog entries stay as written. Copies already received under The
+  Unlicense are not affected by this change.
+- **Stage C tools hardened (2026-10-14).** After an independent review and
+  before any download, the fetch script refuses empty or non-NetCDF replies,
+  sends the token only to the Earthdata host through a pipe, and sets
+  timeouts; `verify` uses the latest log line of a refetched file and does
+  not re-read recorded files; `compare-ledgers` checks ledger `1.1.0` against
+  `1.0.0`. The owner's one-file checks passed and both sample files are
+  recorded.
 - **Stage A gate revision A.3 (2026-10-14).** Ledger `1.1.0` freezes the OISST
   support as well (owner decision O1): `freeze_stage_c_ledger`, `--stage-c`,
   and a Stage D that requires a three-path ledger and checks its OISST files

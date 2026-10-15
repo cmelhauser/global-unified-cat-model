@@ -8,8 +8,9 @@ accountability: **Christopher Melhauser**. AI collaborator:
 Contributions and AI-assisted work are attributed to the identity that
 performed them: Christopher Melhauser for owner/scientific work and
 theonlymuffinbot for AI collaboration. The repository's original code and
-documentation are public-domain-style material under The Unlicense. Courtesy
-credit is requested but is not a legal condition of reuse. See [`AUTHORS.md`](AUTHORS.md).
+documentation are released under the MIT License. Reuse must keep the
+copyright and permission notice; crediting the identities in publications is
+requested, not a legal condition. See [`AUTHORS.md`](AUTHORS.md).
 
 Contact: Christopher Melhauser (`christopher.melhauser@gmail.com`) or
 theonlymuffinbot (`theonlymuffinbot@outlook.com`).
