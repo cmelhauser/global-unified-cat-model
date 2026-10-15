@@ -123,7 +123,7 @@ REQUIRED_PHRASES = (
     ("docs/README.md", "Decision 0010"),
     ("docs/decisions/README.md", "0010 — GF4-DP-01 H01"),
     ("docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md", "Status: accepted"),
-    ("scripts/_config.py", 'MODEL_VERSION = "0.1.2"'),
+    ("scripts/_config.py", 'MODEL_VERSION = "0.2.0"'),
     # Licensing, attribution, and AI model-provenance identity must stay aligned
     # across every public-facing entry point.
     ("LICENSE", "MIT License"),

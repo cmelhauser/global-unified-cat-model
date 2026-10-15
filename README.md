@@ -1,4 +1,4 @@
-# Global Unified Catastrophe Hazard Model (GUCM-H) — v0.1.2
+# Global Unified Catastrophe Hazard Model (GUCM-H) — v0.2.0 (in development; last release v0.1.2)
 
 [![Version](https://img.shields.io/badge/version-v0.1.2-blue)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)]()

@@ -8,6 +8,12 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- **Stage A gate revision A.4 (2026-10-15).** The package version moves to
+  `0.2.0` in `pyproject.toml`, `scripts/_config.py` (`MODEL_VERSION`),
+  `CITATION.cff`, `.zenodo.json`, and `aws/gucm_aws`, before Stage D, because
+  `scripts/_config.py` is part of the bound H01 source set and a bump after the
+  run would make the tagged code differ from the code that ran. The tag
+  `v0.2.0`, the changelog rename, and `date-released` follow the Stage C gate.
 - **Relicensed under the MIT License (2026-10-14).** The repository's original
   code and documentation move from The Unlicense to the MIT License, copyright
   (c) 2026 Christopher Melhauser. `LICENSE`, `AUTHORS.md`, `CITATION.cff`,

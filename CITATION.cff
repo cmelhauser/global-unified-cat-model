@@ -4,7 +4,7 @@ message: >
   using the metadata below.
 type: software
 title: "Global Unified Catastrophe Hazard Model (GUCM-H)"
-version: 0.1.2
+version: 0.2.0
 date-released: 2026-10-01
 abstract: >
   An open, AI-first global multi-peril catastrophe hazard module built from free

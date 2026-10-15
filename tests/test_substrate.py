@@ -17,7 +17,7 @@ from scripts.check_policy_consistency import main as policy_main
 
 
 def test_config_identity():
-    assert _config.MODEL_VERSION == "0.1.2"
+    assert _config.MODEL_VERSION == "0.2.0"
     assert _config.AI_COLLABORATOR == "theonlymuffinbot"
     assert "earthquake" in _config.PERILS_OUT_OF_SCOPE
     assert _config.SPARSE_EVENT_KEYS == ("rows", "cols", "vals")
