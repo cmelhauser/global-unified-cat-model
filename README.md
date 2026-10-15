@@ -2,7 +2,7 @@
 
 [![Version](https://img.shields.io/badge/version-v0.1.2-blue)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)]()
-[![License](https://img.shields.io/badge/license-The%20Unlicense-green)]()
+[![License](https://img.shields.io/badge/license-MIT-green)]()
 [![CI](https://github.com/cmelhauser/global-unified-cat-model/actions/workflows/tests.yml/badge.svg)](https://github.com/cmelhauser/global-unified-cat-model/actions/workflows/tests.yml)
 
 An open, AI-first, research-driven **global multi-peril catastrophe hazard module**
@@ -222,8 +222,8 @@ the platform boundary, and how to create a new lock.
 
 ## License
 
-The Unlicense — see [`LICENSE`](LICENSE). The repository's original code and
-documentation are dedicated to the public domain to the fullest extent
-permitted by law. Attribution is not legally required, but courtesy credit is
-requested for Christopher Melhauser and theonlymuffinbot; see
-[`AUTHORS.md`](AUTHORS.md).
+MIT License — see [`LICENSE`](LICENSE). The repository's original code and
+documentation are released under the MIT License, copyright (c) 2026
+Christopher Melhauser. Reuse must keep the copyright and permission notice;
+crediting Christopher Melhauser and theonlymuffinbot in publications is
+requested, and see [`AUTHORS.md`](AUTHORS.md).
