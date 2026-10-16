@@ -118,8 +118,8 @@ result-class criteria — recorded in
 [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3. Settled 2026-10-01:
 release `v0.1.2` and the basin/ocean-mask selection (owner choice 3), made by delegation from the
 [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and
-recorded in the same section. Both are awaiting
-independent review.
+recorded in the same section. Both were reviewed and
+accepted with the manifest on 2026-10-04.
 
 ---
 
@@ -220,6 +220,16 @@ the platform boundary, and how to create a new lock.
 | [`docs/PILOT_DECISION_PACKAGE.md`](docs/PILOT_DECISION_PACKAGE.md) | Required D2--D7 peril-local decision template |
 | [`docs/methodology.md`](docs/methodology.md) | Corpus- and decision-backed methods (currently intentionally unselected) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Branch / PR / quality-gate workflow |
+
+## Data sources and attribution
+
+This project is independent: it is not affiliated with, endorsed by, or
+sponsored by NOAA, NASA, ECMWF, the Copernicus programme, or any other data
+provider named in this repository. The repository contains no provider data;
+each source's terms apply to anyone who downloads it, and the owner's reading of
+them is recorded in [`docs/DATA_AVAILABILITY.md`](docs/DATA_AVAILABILITY.md) and
+the [H01 manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md). Cite the data
+providers as their attribution notices require.
 
 ## License
 

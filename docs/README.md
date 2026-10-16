@@ -1,4 +1,4 @@
-# Documentation index (GUCM-H v0.1.2)
+# Documentation index (GUCM-H v0.2.0, in development)
 
 Active branch: **`develop`**. AI collaborator: **theonlymuffinbot**.
 Branch, tag, and release structure: [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
@@ -11,9 +11,9 @@ candidate sources have proposed H01-scoped roles only, not global source or
 product acceptance. Owner H01-only terms decisions for OISST/ERA5 are recorded,
 and Decision 0011 permits only the owner's Earthdata account/terms review; no
 data retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local
-D2--D7 work is authorized beyond H01 Stage A. The owner accepted the exact
+D2--D7 work is authorized beyond H01 Stages A to C (Stage D is held). The owner accepted the exact
 execution manifest on 2026-10-04 after two independent-review rounds, which
-lifts the hold for Stage A only: code on synthetic fixtures, a new
+lifted the hold for Stage A first: code on synthetic fixtures, a new
 environment lock, and the configuration digest. Stage A was completed on
 2026-10-05, and its gate record ends the manifest. Stage B was authorized the same day and completed on 2026-10-14: its files are
 verified, ledger `1.0.0` is frozen, and the Stage B gate record is in the

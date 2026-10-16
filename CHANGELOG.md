@@ -8,8 +8,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
-- **Public-readiness pass (2026-10-16).** A scan of all 178 commits, the four
-  tags, and the tracked files found no secret, no new personal data, and no
+- **Public-readiness pass (2026-10-16).** A scan of every commit up to that day, the
+  four tags, and the tracked files found no secret, no new personal data, and no
   provider data. `SECURITY.md` now lists `0.2.x` as supported and names GitHub
   private vulnerability reporting as the preferred channel once the repository
   is public; the two "remains private" statements in `README.md` and
