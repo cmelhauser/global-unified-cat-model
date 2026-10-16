@@ -1944,8 +1944,9 @@ and year. Differences, none changing the citation: NCEI punctuates the titles
 "Part II. Upgrades on Quality Control and Large-scale Filter"; OpenAlex spells
 some given names with other middle initials (Matthew J. Menne, Thomas M.
 Smith, Russell S. Vose) and gives 2025-01-13 as the Part II online date, where
-Crossref gives the 15 February 2025 issue date. The record uses the Crossref
-given names and the NCEI initials form. Authors, in order,
+Crossref gives the 15 February 2025 issue date. The owner chose, on 2026-10-16, the NCEI
+initials form for the gate record; the Crossref full names below are kept for
+identification. Authors, in order,
 for both parts: Boyin Huang, Xungang Yin, Tim Boyer, Chunying Liu, Matthew
 Menne, Yuhan Douglas Rao, Thomas Smith, Russell Vose, Huai-Min Zhang.
 
