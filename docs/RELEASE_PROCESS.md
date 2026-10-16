@@ -30,14 +30,17 @@ Branch names now never encode a version. Versions live only in tags.
 | Branch | Role | Lifetime | Rules |
 |---|---|---|---|
 | `main` | Stable trunk and the default branch. Every commit is expected to be green and releasable. | Permanent | Tags are cut only here. Never force-push or rewrite history. |
-| `develop` | Active development. Ongoing work lands here first. | Permanent | Merged into `main` with `--no-ff`, then fast-forwarded back so both branches share a tip. |
+| `develop` | Active development. Ongoing work lands here first. | Permanent | Merged into `main` through a pull request with a merge commit (`--no-ff` semantics), then fast-forwarded back so both branches share a tip. |
 | `feature/*`, `fix/*`, `docs/*`, `chore/*`, `codex/*` | Short-lived topic branches | Delete after merge | Branch from `develop`; PR back into `develop`. |
 
 `main` carries GitHub branch protection (enabled 2026-09-15, enforced for
-administrators) that blocks force-pushes and branch deletion. It deliberately
-requires neither pull requests nor status checks, because the promote step
-pushes a new `--no-ff` merge commit directly to `main`; CI on that merge commit
-is still confirmed before tagging (step 4 below).
+administrators) that blocks force-pushes and branch deletion. Since 2026-10-16
+it also requires the two CI jobs (`Python 3.10`, `Python 3.12`) to pass before
+a change lands, so the promote step is a pull request from `develop` into
+`main` merged with a merge commit (`gh pr merge --merge`), not a direct push.
+No review is required, and the branch need not be up to date. CI on the merge
+commit is still confirmed before tagging (step 4 below). `develop` blocks
+force-pushes and deletion only.
 
 A release-maintenance branch may be created later as `0.1.x` (no leading `v`)
 if a patch must ship without the current `develop` tip. None exists today.
@@ -76,8 +79,9 @@ which fails CI on drift:
 1. Confirm `develop` is green in GitHub Actions at its current tip.
 2. Run the full local gate: `./scripts/quality_gate.sh`.
 3. Bump all five version sources above in a single commit on `develop`.
-4. Merge `develop` into `main` with `--no-ff`; confirm CI is green on the merge
-   commit itself, not on an ancestor.
+4. Open a pull request from `develop` into `main` and merge it with a merge
+   commit (never squash or rebase, so `develop` stays an ancestor); confirm CI
+   is green on the merge commit itself, not on an ancestor.
 5. Tag `main`:
 
    ```bash
@@ -95,11 +99,12 @@ requires the merge commit's own run.
 ## Release artifacts and archiving
 
 `CITATION.cff` and `.zenodo.json` exist so a tagged version can be archived and
-cited. The repository is **private** (the owner reaffirmed this on 2026-09-15),
-so GitHub releases are visible only to collaborators and no Zenodo deposit or
-public citation exists yet. Making the repository public and connecting Zenodo
-are owner decisions; neither is implied by cutting a tag or publishing a GitHub
-release.
+cited. The repository was **private** when this process was written (reaffirmed
+2026-09-15) and remains so until the owner publishes it; the owner plans to do
+so after the Stage C gate (2026-10-16). While it is private, GitHub releases are
+visible only to collaborators and no Zenodo deposit or public citation exists.
+Making the repository public and connecting Zenodo are owner decisions; neither
+is implied by cutting a tag or publishing a GitHub release.
 
 Never attach raw provider data, credentials, caches, or H01 artifacts to a
 release. Release assets are limited to source and documentation.

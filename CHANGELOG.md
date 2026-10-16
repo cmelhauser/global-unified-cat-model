@@ -15,7 +15,11 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   is public; the two "remains private" statements in `README.md` and
   `AGENTS.md` carry a dated note that the owner plans to publish after the
   Stage C gate. `develop` gets the same force-push and deletion protection as
-  `main`.
+  `main`, and `main` now requires the two CI jobs to pass, so promotion is a
+  pull request merged with a merge commit (`docs/RELEASE_PROCESS.md`).
+  Dependabot is configured for the CI actions and the pinned developer tools,
+  targeting `develop`, and the issue chooser has no blank issue and points
+  security reports to the private channel.
 - **Stage A gate revision A.4 (2026-10-15).** The package version moves to
   `0.2.0` in `pyproject.toml`, `scripts/_config.py` (`MODEL_VERSION`),
   `CITATION.cff`, `.zenodo.json`, and `aws/gucm_aws`, before Stage D, because

@@ -1,0 +1,18 @@
+# Keeps the CI actions and the pinned developer tools current. Updates target
+# `develop`, the branch that receives all changes (see docs/RELEASE_PROCESS.md).
+# The analysis environment is pinned by environment/osx-arm64-explicit.lock and
+# is changed only through a recorded Stage A revision, never by an automatic PR.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: pip
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
