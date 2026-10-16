@@ -1933,8 +1933,19 @@ reader's note says "*to verify* against the asset at Stage C"), the OISST
 `err` field, and the MERRA-2 `401` months.
 
 **ERSST.v6 attribution, fetched 2026-10-16 for the gate record** (public
-Crossref metadata for each DOI, read by the AI at the owner's request; the
-owner confirms against the journal pages before the gate). Authors, in order,
+Crossref metadata for each DOI, cross-checked against the NCEI ERSST product
+page's citation, read by the AI at the owner's request; the owner confirms
+against the journal pages before the gate). The AMS journal pages returned
+`403` to the AI, which did not try to get round that. Crossref and the NCEI
+page agree on authors (NCEI gives initials: Huang, B., X. Yin, T. Boyer,
+C. Liu, M. Menne, Y. D. Rao, T. Smith, R. Vose, H.-M. Zhang), volume, pages,
+and year. Differences, none changing the citation: NCEI punctuates the titles
+"Version 6 (ERSSTv6): Part I. An Artificial Neural Network Approach" and
+"Part II. Upgrades on Quality Control and Large-scale Filter"; OpenAlex spells
+some given names with other middle initials (Matthew J. Menne, Thomas M.
+Smith, Russell S. Vose) and gives 2025-01-13 as the Part II online date, where
+Crossref gives the 15 February 2025 issue date. The record uses the Crossref
+given names and the NCEI initials form. Authors, in order,
 for both parts: Boyin Huang, Xungang Yin, Tim Boyer, Chunying Liu, Matthew
 Menne, Yuhan Douglas Rao, Thomas Smith, Russell Vose, Huai-Min Zhang.
 
@@ -1950,8 +1961,9 @@ Menne, Yuhan Douglas Rao, Thomas Smith, Russell Vose, Huai-Min Zhang.
    not from the providers.
 3. The AI verifier is the AI that prepared the commands (disclosed conflict).
 4. Any AI network action. One so far: on 2026-10-16, at the owner's request,
-   the AI read the public Crossref metadata for the two ERSST.v6 DOIs (no
-   credential, no provider data file). Nothing else is planned.
+   the AI read public Crossref, OpenAlex and NCEI product-page metadata for
+   the two ERSST.v6 DOIs (no credential, no provider data file; the AMS
+   journal pages refused it with `403`). Nothing else is planned.
 5. Ledger version `1.1.0` was proposed by the AI; the owner chose the date
    rule. A plan cannot be stopped from reusing a version string, but the bound
    ledger digest makes that harmless.
