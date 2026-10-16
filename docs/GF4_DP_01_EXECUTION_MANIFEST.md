@@ -1932,13 +1932,26 @@ items to confirm on the files: the OISST `ice` convention for `D1` (the
 reader's note says "*to verify* against the asset at Stage C"), the OISST
 `err` field, and the MERRA-2 `401` months.
 
+**ERSST.v6 attribution, fetched 2026-10-16 for the gate record** (public
+Crossref metadata for each DOI, read by the AI at the owner's request; the
+owner confirms against the journal pages before the gate). Authors, in order,
+for both parts: Boyin Huang, Xungang Yin, Tim Boyer, Chunying Liu, Matthew
+Menne, Yuhan Douglas Rao, Thomas Smith, Russell Vose, Huai-Min Zhang.
+
+| Part | Title | Citation |
+|---|---|---|
+| 1 | Extended Reconstructed Sea Surface Temperature, Version 6 (ERSSTv6). Part I: An Artificial Neural Network Approach | *J. Climate* 38(4), 1105--1121, 2025, doi:10.1175/JCLI-D-23-0707.1 |
+| 2 | Extended Reconstructed Sea Surface Temperature, Version 6 (ERSSTv6). Part II: Upgrades on Quality Control and Large-Scale Filter | *J. Climate* 38(4), 1123--1136, 2025, doi:10.1175/JCLI-D-24-0185.1 |
+
 **Disclosures to state.**
 1. The URL rules were prepared from public documentation and confirmed by the
    owner's first-file checks; any file that needed a second attempt is named.
 2. Download times come from the owner's computer clock through the fetch log,
    not from the providers.
 3. The AI verifier is the AI that prepared the commands (disclosed conflict).
-4. Any AI network action. None is planned.
+4. Any AI network action. One so far: on 2026-10-16, at the owner's request,
+   the AI read the public Crossref metadata for the two ERSST.v6 DOIs (no
+   credential, no provider data file). Nothing else is planned.
 5. Ledger version `1.1.0` was proposed by the AI; the owner chose the date
    rule. A plan cannot be stopped from reusing a version string, but the bound
    ledger digest makes that harmless.
