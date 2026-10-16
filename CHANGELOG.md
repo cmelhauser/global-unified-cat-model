@@ -8,6 +8,14 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- **Public-readiness pass (2026-10-16).** A scan of all 178 commits, the four
+  tags, and the tracked files found no secret, no new personal data, and no
+  provider data. `SECURITY.md` now lists `0.2.x` as supported and names GitHub
+  private vulnerability reporting as the preferred channel once the repository
+  is public; the two "remains private" statements in `README.md` and
+  `AGENTS.md` carry a dated note that the owner plans to publish after the
+  Stage C gate. `develop` gets the same force-push and deletion protection as
+  `main`.
 - **Stage A gate revision A.4 (2026-10-15).** The package version moves to
   `0.2.0` in `pyproject.toml`, `scripts/_config.py` (`MODEL_VERSION`),
   `CITATION.cff`, `.zenodo.json`, and `aws/gucm_aws`, before Stage D, because

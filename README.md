@@ -110,7 +110,8 @@ re-verified. Checksum values follow an authorized request.
 Settled 2026-09-15: release `v0.1.0` (see [release process](docs/RELEASE_PROCESS.md));
 SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer
 arrangement; force-push and deletion protection on `main`. The repository
-remains private. Settled 2026-09-22: release `v0.1.1`, and the full statistical
+was private at that date; the owner plans to make it public after the Stage C
+gate (2026-10-16). Settled 2026-09-22: release `v0.1.1`, and the full statistical
 pre-registration — inner split, block unit, effective-support rule, resampling,
 multiplicity family and procedure, climate-regime scope, and stability and
 result-class criteria — recorded in

@@ -4,9 +4,10 @@
 
 | Version / branch | Supported |
 |------------------|-----------|
-| `0.1.x` (tag `v0.1.2`; branch `develop`) | Yes (active development) |
+| `0.2.x` (branch `develop`; tag `v0.2.0` follows the Stage C gate) | Yes (active development) |
 | `main` | Yes (stable trunk) |
-| `0.0.1` | No (superseded by `0.1.0`) |
+| `0.1.2` | Yes, until `v0.2.0` is tagged |
+| `0.1.1` and earlier | No (superseded) |
 
 ## Reporting a Vulnerability
 
@@ -24,4 +25,6 @@ Email: **christopher.melhauser@gmail.com**. For attribution or AI-collaboration
 questions, email **theonlymuffinbot@outlook.com**.
 
 Include description, reproduction steps, impact, and optional fix. Response
-within 5 business days. Do not open a public GitHub issue for security bugs.
+within 5 business days. Do not open a public GitHub issue for security bugs. Once the repository is
+public and GitHub private vulnerability reporting is enabled, that channel
+(Security tab, "Report a vulnerability") is preferred over email.
