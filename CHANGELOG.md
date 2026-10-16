@@ -8,18 +8,23 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
-- **Public-readiness pass (2026-10-16).** A scan of every commit up to that day, the
+- **Public-readiness pass (2026-10-16).** The owner decided the repository
+  stays private but ready to publish. A scan of every commit up to that day, the
   four tags, and the tracked files found no secret, no new personal data, and no
-  provider data. `SECURITY.md` now lists `0.2.x` as supported and names GitHub
-  private vulnerability reporting as the preferred channel once the repository
-  is public; the two "remains private" statements in `README.md` and
-  `AGENTS.md` carry a dated note that the owner plans to publish after the
-  Stage C gate. `develop` gets the same force-push and deletion protection as
-  `main`, and `main` now requires the two CI jobs to pass, so promotion is a
-  pull request merged with a merge commit (`docs/RELEASE_PROCESS.md`).
-  Dependabot is configured for the CI actions and the pinned developer tools,
-  targeting `develop`, and the issue chooser has no blank issue and points
-  security reports to the private channel.
+  provider data, and an independent content audit found no blocker.
+  `SECURITY.md` now lists `0.2.x` as supported and names GitHub private
+  vulnerability reporting as the preferred channel once the repository is
+  public; the two "remains private" statements in `README.md` and `AGENTS.md`
+  say it stays private and ready; `README.md` gains a data-source and
+  non-affiliation paragraph; the AI-collaboration statement now also names
+  Claude Sonnet 5 and 5.5 and the Cursor coding assistant, which appear in the
+  commit trailers; the CI actions are pinned to commit SHAs; Dependabot covers
+  the actions and the pinned developer tools, targeting `develop`; the issue
+  chooser has no blank issue and points security reports to the private channel.
+  `develop` blocks force-push and deletion, as `main` does, and `main` now also
+  requires the two CI jobs, so promotion is a pull request merged with a merge
+  commit. `docs/RELEASE_PROCESS.md` lists the steps for making the repository
+  public.
 - **Stage A gate revision A.4 (2026-10-15).** The package version moves to
   `0.2.0` in `pyproject.toml`, `scripts/_config.py` (`MODEL_VERSION`),
   `CITATION.cff`, `.zenodo.json`, and `aws/gucm_aws`, before Stage D, because

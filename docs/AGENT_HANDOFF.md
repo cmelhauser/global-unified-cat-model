@@ -122,8 +122,8 @@ choices.
 | Branch / tag structure | `main` trunk, `develop` active, topic branches off `develop`; versions exist only as annotated `vX.Y.Z` tags on `main`. See [RELEASE_PROCESS.md](RELEASE_PROCESS.md) |
 
 For manuscript and report attribution, `theonlymuffinbot` means the composite
-AI collaboration spanning Anthropic Claude Opus 5 and Opus 5.5, OpenAI GPT-5.6 Terra and
-Sol, and xAI Grok 4.5 models. Use the [reusable attribution statement](MANUSCRIPT_ATTRIBUTION.md);
+AI collaboration spanning Anthropic Claude Opus 5, Opus 5.5, Sonnet 5, and Sonnet 5.5, OpenAI GPT-5.6 Terra and
+Sol, the Cursor coding assistant, and xAI Grok 4.5 models. Use the [reusable attribution statement](MANUSCRIPT_ATTRIBUTION.md);
 Christopher Melhauser remains the scientific/accountability identity.
 
 The repository provides a quality gate and CI workflow, but a historical green

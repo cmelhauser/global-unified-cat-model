@@ -12,7 +12,7 @@ condition. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
 `theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
-Claude Opus 5 and Opus 5.5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
+Claude Opus 5, Opus 5.5, Sonnet 5, and Sonnet 5.5, OpenAI GPT-5.6 Terra and Sol, the Cursor coding assistant, and xAI Grok 4.5 models. For
 manuscripts and reports, use `docs/MANUSCRIPT_ATTRIBUTION.md`. Christopher
 Melhauser remains the scientific/accountability identity.
 
@@ -49,7 +49,7 @@ documentation but must not perform the action itself.
 |---|------|--------|
 | 1 | Run the Stage C downloads (OISST and MERRA-2 with `scripts/h01_stage_c_fetch.sh`; the ERA5 winds through the CDS form) and send the ERA5 job details; the owner may also sign out of the CDS in the built-in browser pane | H01 Stage C gate |
 
-Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository was private at that date; the owner plans to make it public after the Stage C gate (2026-10-16).
+Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository was private at that date and stays private; it is kept ready for publication, and making it public is a separate owner decision (2026-10-16).
 
 Settled 2026-09-22 by the owner: release `v0.1.1`; the full H01 statistical pre-registration (inner split, season-year block unit and eligibility, effective-support rule, resampling and interval method, multiplicity family and Benjamini--Yekutieli procedure, climate regimes out of scope, and the stability and result-class criteria), recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and awaiting independent review.
 

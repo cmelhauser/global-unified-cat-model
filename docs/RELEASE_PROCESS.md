@@ -100,11 +100,28 @@ requires the merge commit's own run.
 
 `CITATION.cff` and `.zenodo.json` exist so a tagged version can be archived and
 cited. The repository was **private** when this process was written (reaffirmed
-2026-09-15) and remains so until the owner publishes it; the owner plans to do
-so after the Stage C gate (2026-10-16). While it is private, GitHub releases are
+2026-09-15) and stays so until the owner decides otherwise (2026-10-16); it is
+kept ready for publication. While it is private, GitHub releases are
 visible only to collaborators and no Zenodo deposit or public citation exists.
 Making the repository public and connecting Zenodo are owner decisions; neither
 is implied by cutting a tag or publishing a GitHub release.
 
 Never attach raw provider data, credentials, caches, or H01 artifacts to a
 release. Release assets are limited to source and documentation.
+
+## Making the repository public (owner decision, not yet taken)
+
+The repository is kept ready, so publishing is a settings change, not a clean-up.
+When the owner decides:
+
+1. Promote `develop` to `main` through the pull-request step above and confirm CI
+   on the merge commit. Cut `v0.2.0` first if the release is to be public.
+2. Re-run the scan: tracked files and all history for secrets and personal data,
+   links, and stale "private" wording. The 2026-10-16 scan found no blocker.
+3. Change visibility in the GitHub repository settings. Then turn on private
+   vulnerability reporting, secret scanning with push protection, and Dependabot
+   alerts, and set "Require approval for first-time contributors" under Actions.
+4. If a Zenodo archive is wanted, connect it before cutting the release it will
+   archive; `CITATION.cff` and `.zenodo.json` already carry the metadata.
+5. Check the visibility of any sibling repository the history names
+   (`us-hail-cat-model`), and the accepted history items in the AI memory notes.

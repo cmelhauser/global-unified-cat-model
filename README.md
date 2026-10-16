@@ -13,7 +13,7 @@ no exposure, vulnerability, or financial loss.
 theonlymuffinbot
 
 `theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
-Claude Opus 5 and Opus 5.5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. For
+Claude Opus 5, Opus 5.5, Sonnet 5, and Sonnet 5.5, OpenAI GPT-5.6 Terra and Sol, the Cursor coding assistant, and xAI Grok 4.5 models. For
 publication wording, see [`docs/MANUSCRIPT_ATTRIBUTION.md`](docs/MANUSCRIPT_ATTRIBUTION.md).
 
 > The v0.1.2 baseline is research-first: it starts from a curated corpus and
@@ -110,8 +110,8 @@ re-verified. Checksum values follow an authorized request.
 Settled 2026-09-15: release `v0.1.0` (see [release process](docs/RELEASE_PROCESS.md));
 SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer
 arrangement; force-push and deletion protection on `main`. The repository
-was private at that date; the owner plans to make it public after the Stage C
-gate (2026-10-16). Settled 2026-09-22: release `v0.1.1`, and the full statistical
+was private at that date and stays private; it is kept ready for publication,
+and making it public is a separate owner decision (2026-10-16). Settled 2026-09-22: release `v0.1.1`, and the full statistical
 pre-registration — inner split, block unit, effective-support rule, resampling,
 multiplicity family and procedure, climate-regime scope, and stability and
 result-class criteria — recorded in
