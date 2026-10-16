@@ -1925,8 +1925,9 @@ downloads are the owner's, and not one Stage C file is retained.
 
 **Items the gate closes or carries.** `L-OI-02` and `L-E5-02` (request and
 checksum records) close when every record is verified. `L-OI-04` closes with
-ledger `1.1.0`. `L-RONI-01` and the ERSST.v6 attribution details close here
-or are carried to the Stage D go-ahead, as the owner decides. The *to verify*
+ledger `1.1.0`. `L-RONI-01` and the ERSST.v6 attribution details close here:
+the owner decided on 2026-10-14 to supply the details for the gate record
+(Huang et al. 2025, Parts 1 and 2, with full author lists and titles). The *to verify*
 items to confirm on the files: the OISST `ice` convention for `D1` (the
 reader's note says "*to verify* against the asset at Stage C"), the OISST
 `err` field, and the MERRA-2 `401` months.
@@ -1968,8 +1969,10 @@ outputs before any report; no result is a finding until then.
 | `oisst`, `era5_winds`, `merra2_winds` | Record IDs: 15 706 `oisst-YYYYMMDD`, `era5-winds-v1`, 516 `merra2-YYYYMM` |
 | `era5_invariants`, `merra2_constants`, `roni` | `era5-invariants-v1`, `merra2-constants-v1`, `roni-table-v1` |
 
-**The run.** From a clean checkout of the bound code revision (a detached
-worktree is the safest), on the locked environment: `python -m
+**The run.** From a clean checkout of the bound code (a detached worktree is
+the safest; any revision whose H01 `source_sha256` map digest equals the
+plan's, such as the A.4 merge commit on `main`, runs, and any other is
+refused), on the locked environment: `python -m
 scripts.h01.runner PLAN.json`. Operator step 1 verifies every record and
 file, the ledger, and the source digest before any provider file is read;
 the run then streams one day or month at a time, within the 2 GiB ceiling,
