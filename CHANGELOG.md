@@ -8,6 +8,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- The copyright holder in `LICENSE` now reads "Christopher Melhauser (GitHub: cmelhauser)", the same name in every repository. The MIT terms are unchanged.
 - **Public-readiness pass (2026-10-16).** The owner decided the repository
   stays private but ready to publish. A scan of every commit up to that day, the
   four tags, and the tracked files found no secret, no new personal data, and no
