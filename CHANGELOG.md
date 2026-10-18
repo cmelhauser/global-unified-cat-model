@@ -8,6 +8,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- **CI spend trimmed.** A push to `develop` now runs the Python 3.12 job only. The Python 3.10 job still runs on every pull request, on `main` and on tags, so the oldest supported version is checked before `develop` is promoted to `main`.
 - The copyright holder in `LICENSE` now reads "Christopher Melhauser (GitHub: cmelhauser)", the same name in every repository. The MIT terms are unchanged.
 - **Public-readiness pass (2026-10-16).** The owner decided the repository
   stays private but ready to publish. A scan of every commit up to that day, the
