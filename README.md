@@ -235,6 +235,6 @@ providers as their attribution notices require.
 
 MIT License — see [`LICENSE`](LICENSE). The repository's original code and
 documentation are released under the MIT License, copyright (c) 2026
-Christopher Melhauser. Reuse must keep the copyright and permission notice;
+Christopher Melhauser (GitHub: cmelhauser). Reuse must keep the copyright and permission notice;
 crediting Christopher Melhauser and theonlymuffinbot in publications is
 requested, and see [`AUTHORS.md`](AUTHORS.md).
