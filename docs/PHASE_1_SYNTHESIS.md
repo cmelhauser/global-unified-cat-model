@@ -71,10 +71,10 @@ data register links each research lead or screen-out finding to its evidence.
 5. [Decision 0009](decisions/0009-gf4dp01-package-preparation-authorization.md)
    authorized preparation of the [H01 review package](GF4_DP_01_REVIEW_PACKAGE.md),
    and [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
-   accepts its research design with a hard pre-execution hold. Complete and
+   accepts its research design with a hard pre-execution hold. As of 2026-08-11, complete and
    explicitly owner-approve its separate
    [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) before any study may
-   be considered for execution. Apart from the owner-only Earthdata
+   be considered for execution (the owner accepted it on 2026-10-04; see the manifest for the staged state). Apart from the owner-only Earthdata
    account/terms review permitted by Decision 0011, no provider terms,
    credentials, requests, retrieval, cache, analysis/results, global
    source/product selection, GF5, grid/schema/pipeline, or peril D2--D7
@@ -85,8 +85,9 @@ data register links each research lead or screen-out finding to its evidence.
 
 ## Completed follow-on work
 
-The current bounded task is item 5 above: complete and owner-approve the H01
-[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md).
+As of 2026-08-11, the current bounded task was item 5 above: complete and owner-approve the H01
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Update 2026-10-18: the manifest was
+accepted on 2026-10-04; see it for the current stage state.
 
 The [pilot-peril comparison memo](PILOT_PERIL_COMPARISON.md) is complete. It
 scores only evidence completeness, public-data eligibility, independent

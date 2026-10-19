@@ -6,8 +6,11 @@ Status: **owner-accepted 2026-10-04** (section 5) after independent review.
 was authorized** (owner go-ahead 2026-10-05) **and is complete:** its gate
 was recorded and reviewer-accepted on 2026-10-14 (end of this document). The
 three assets and their records are verified, and ledger `1.0.0` is frozen
-(SHA-256 `ed13a38b…99b3`). O1 to O6 are decided. The hard pre-execution hold
-stays in force for Stages C and D, which each need the owner's go-ahead
+(SHA-256 `ed13a38b…99b3`). O1 to O6 are decided. **Stage C was authorized**
+(owner go-ahead 2026-10-14): the AI prepared the request records and fetch
+lists, and the owner runs the downloads; its gate is drafted at the end of this
+document. The hard pre-execution hold stays in force for Stage D, which needs
+the Stage C gate and the owner's separate go-ahead.
 Date: 2026-08-10
 Last revised: 2026-10-15 — Stage A gate revision A.4 (the 0.2.0 version bump) recorded. 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
 `1.0.0` (2026-10-11), and the O1 decision recorded. 2026-10-05 — Stage B
@@ -57,8 +60,9 @@ Owner review: [H01 owner pre-execution review package](GF4_DP_01_H01_OWNER_REVIE
 
 Decision 0010 accepts the H01 research design while holding its execution. This
 manifest is the only documentation artifact that could support a later request
-for data-bearing execution. Its supporting evidence has been prepared, but its
-owner decisions and required execution controls remain incomplete. Completing
+for data-bearing execution. Its supporting evidence was prepared, its owner
+decisions and execution controls were completed, and the owner accepted it on
+2026-10-04 (section 5); execution is staged, and Stage D remains held. Completing
 a draft does not authorize a provider account, terms acceptance, credentials,
 request, download, cache, analysis, result, GF5, grid, schema, or peril work,
 apart from the owner-only Earthdata account/terms action in Decision 0011.
@@ -1909,7 +1913,9 @@ independent agent's review is the check). A Stage D plan binds the A.3
 
 The text the Stage C gate will carry. It binds nothing until the gate is
 recorded with the `‹pending›` values. Nothing below has happened yet: the
-downloads are the owner's, and not one Stage C file is retained.
+downloads are the owner's, and apart from the two first-file samples (one OISST
+day and one MERRA-2 month, kept to confirm the URL rules) no Stage C file is
+retained (as of 2026-10-18).
 
 **Bindings to fill at the gate.**
 

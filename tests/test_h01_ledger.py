@@ -60,6 +60,7 @@ def static_fields(path: str) -> tuple[NDArray[np.float64], ...]:
 
 
 def source(path: str, name: str | None = None) -> AssetRecord:
+    """Build a verified static-file source record for the ERA5 or MERRA-2 path."""
     filename = name or f"{path.split('-')[0]}-static.bin"
     data = filename.encode()
     return AssetRecord(
@@ -96,6 +97,7 @@ def sources() -> dict[str, AssetRecord]:
 def document(
     parts: dict[str, pipeline.PathStatic], sources: dict[str, AssetRecord]
 ) -> dict[str, Any]:
+    """Build a ledger document from ``parts`` and ``sources`` and parse it back from its bytes."""
     return json.loads(
         ledger.ledger_bytes(ledger.ledger_document(VERSION, DATE, parts.values(), sources))
     )
@@ -365,6 +367,7 @@ def test_a_configuration_change_invalidates_the_ledger(
 
 @pytest.fixture(scope="module")
 def full_parts(parts: dict[str, pipeline.PathStatic]) -> dict[str, pipeline.PathStatic]:
+    """Add an OISST path to ``parts`` so the document covers all three paths."""
     oisst = pipeline.reanalysis_static(ERA5, static_fields(ERA5))
     return {**parts, OISST: dataclasses.replace(oisst, path=OISST)}
 
@@ -373,6 +376,7 @@ def full_parts(parts: dict[str, pipeline.PathStatic]) -> dict[str, pipeline.Path
 def full_document(
     full_parts: dict[str, pipeline.PathStatic], sources: dict[str, AssetRecord]
 ) -> dict[str, Any]:
+    """Build and parse a ledger document that covers all three paths and the OISST days."""
     data = ledger.ledger_bytes(
         ledger.ledger_document(VERSION, DATE, full_parts.values(), sources, oisst_days(3))
     )

@@ -177,6 +177,7 @@ def surface_geopotential(path: str) -> NDArray[np.float64]:
 
 
 def roni_table(skip_year: int | None = None) -> dict[tuple[int, str], float]:
+    """A RONI table: warm in the El Niño years, cool in the La Niña years, neutral elsewhere, minus ``skip_year``."""
     table = {(year, season): 0.0 for year in range(1950, 2025) for season in CPC_SEASONS}
     for years, value in ((EL_NINO_YEARS, 1.0), (LA_NINA_YEARS, -1.0)):
         for year in years:
@@ -216,6 +217,7 @@ class World:
     def select(
         basin: str, season: str | None = None, years: Sequence[int] | None = None
     ) -> tuple[int, NDArray[np.bool_]]:
+        """Return the basin index and the month mask of a basin/season/year selection on the toy calendar."""
         months = np.ones(len(MONTHS), dtype=bool) if season is None else season == SEASON
         if years is not None:
             months &= np.isin(YEAR if season is None else SEASON_YEAR, list(years))
@@ -291,6 +293,7 @@ class World:
             self.wind_gap[path][k] = True
 
     def oisst_days(self) -> Callable[[], Iterator[OisstDay]]:
+        """Return a factory that yields the toy OISST days, with land where the latitude passes 80°."""
         labels = _labels(OISST_LATS, OISST_LONS)
         edge = _edge_cells(OISST_LATS, OISST_LONS)
         land = np.broadcast_to(np.abs(OISST_LATS)[:, None] > 80.0, labels.shape)
@@ -312,6 +315,7 @@ class World:
         return days
 
     def winds(self, path: str) -> list[WindMonth]:
+        """Return the toy wind months of ``path``, with the MERRA-2 source flipped if asked."""
         lats, lons = GRIDS[path]
         labels = _labels(lats, lons)
         months = []
@@ -401,6 +405,7 @@ def main() -> pipeline.PipelineResult:
 
 @pytest.fixture(scope="module")
 def tiny() -> pipeline.PipelineResult:
+    """Run the pipeline on the default world with the fast resampling replicates."""
     kwargs = default_world().inputs()
     for name in FAST:
         del kwargs[name]  # the frozen 10 000 replicates
@@ -1447,7 +1452,6 @@ def _peak_memory_probe() -> dict[str, int]:
     every basin its largest possible water set.
     """
     import resource
-    import sys
     import tracemalloc
 
     def one_month() -> tuple[date, date]:
@@ -1512,7 +1516,12 @@ def test_peak_memory_stays_below_the_2_gib_ceiling(
         "print(json.dumps(probe()))\n"
     )
     done = subprocess.run(
-        [sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, timeout=900
+        [sys.executable, "-c", code],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        timeout=900,
+        check=False,
     )
     assert done.returncode == 0, done.stderr
     measured = json.loads(done.stdout.strip().splitlines()[-1])

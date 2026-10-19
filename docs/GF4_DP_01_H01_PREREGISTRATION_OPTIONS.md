@@ -166,9 +166,10 @@ here under P2-a as season-year blocks.
 | Interval level | A declared level | 95% |
 | Generator and seed | Named generator and a seed recorded per stratum before execution | PCG64, seed recorded in manifest section 4 |
 
-Selecting any resampling option forces a change to manifest section 4, which
-currently records **no deterministic seed scope** because nothing stochastic
-exists. The seed and generator must be recorded there before execution, not
+Selecting any resampling option forces a change to manifest section 4, which,
+as of 2026-09-22, recorded **no deterministic seed scope** because nothing stochastic
+existed (the owner-confirmed seed scope and R1 permutation-null seed stream are
+now recorded in manifest section 4). The seed and generator must be recorded there before execution, not
 chosen at run time.
 
 BCa is not proposed: its acceleration term is estimated by jackknife over

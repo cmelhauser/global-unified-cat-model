@@ -2,8 +2,8 @@
 
 Status: active engineering policy for GUCM-H
 Date: 2026-08-23
-Last updated: 2026-10-01 (`v0.1.2` released; branch protection on `main`
-since 2026-09-15)
+Last updated: 2026-10-16 (`v0.1.2` released; `main` requires the two CI
+checks; public-release checklist added)
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 
@@ -31,7 +31,7 @@ Branch names now never encode a version. Versions live only in tags.
 |---|---|---|---|
 | `main` | Stable trunk and the default branch. Every commit is expected to be green and releasable. | Permanent | Tags are cut only here. Never force-push or rewrite history. |
 | `develop` | Active development. Ongoing work lands here first. | Permanent | Merged into `main` through a pull request with a merge commit (`--no-ff` semantics), then fast-forwarded back so both branches share a tip. |
-| `feature/*`, `fix/*`, `docs/*`, `chore/*`, `codex/*` | Short-lived topic branches | Delete after merge | Branch from `develop`; PR back into `develop`. |
+| `feature/*`, `fix/*`, `docs/*`, `chore/*`, `ci/*`, `codex/*` | Short-lived topic branches | Delete after merge | Branch from `develop`; PR back into `develop`. |
 
 `main` carries GitHub branch protection (enabled 2026-09-15, enforced for
 administrators) that blocks force-pushes and branch deletion. Since 2026-10-16
@@ -63,9 +63,9 @@ stable reference for citation or archiving.
 
 ## Version sources that must move together
 
-A version bump changes all five of these in one commit. The first four are
+A version bump changes at least these five in one commit. The first four are
 enforced by [`scripts/check_policy_consistency.py`](../scripts/check_policy_consistency.py),
-which fails CI on drift:
+which fails CI on drift (it also pins the `MODEL_VERSION` line itself):
 
 1. `pyproject.toml` -> `version`
 2. `scripts/_config.py` -> `MODEL_VERSION`
@@ -74,11 +74,18 @@ which fails CI on drift:
 5. `CHANGELOG.md` -> the `[Unreleased]` section is renamed to the new version
    with its release date, and a fresh empty `[Unreleased]` is opened above it.
 
+The version string also appears in places the check does not cover, so grep
+for the old version and update each hit in the same commit: `aws/gucm_aws/__init__.py`
+(`__version__`), the `run_pipeline.py` docstring, the `README.md` title and
+badge, the `AGENTS.md` title and version line, `environment.yml`,
+`SECURITY.md`, and the two version tests (`tests/test_substrate.py`,
+`aws/tests/test_config.py`).
+
 ## Release procedure
 
 1. Confirm `develop` is green in GitHub Actions at its current tip.
 2. Run the full local gate: `./scripts/quality_gate.sh`.
-3. Bump all five version sources above in a single commit on `develop`.
+3. Bump every version source above in a single commit on `develop`.
 4. Open a pull request from `develop` into `main` and merge it with a merge
    commit (never squash or rebase, so `develop` stays an ancestor); confirm CI
    is green on the merge commit itself, not on an ancestor.

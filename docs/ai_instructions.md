@@ -1,4 +1,4 @@
-# AI Instructions — GUCM-H v0.1.2
+# AI Instructions — GUCM-H v0.2.0
 
 **Project identities:** Credit scientific direction and accountability to
 **Christopher Melhauser**. Credit all AI work as **theonlymuffinbot**.
@@ -72,11 +72,10 @@ AI systems as holding scientific authority, copyright, or legal rights.
    the hold for H01 Stage A only: analysis code tested on synthetic fixtures,
    a new environment lock with NetCDF/GRIB readers, and the configuration
    digest. Stage A was completed on 2026-10-05 (revisions A.1 the same day, A.2 on 2026-10-12, A.3 on 2026-10-14, A.4 on 2026-10-15),
-   and Stage B was authorized that day and completed on 2026-10-14 (files
+   and Stage B was authorized on 2026-10-05 and completed on 2026-10-14 (files
    verified, ledger `1.0.0` frozen, gate recorded). Stage C was authorized on 2026-10-14 and is in progress (the owner
-   downloads; an AI never uses a credential). Stop at its gate:
-   Stage D needs the owner's go-ahead and a recorded gate, and an
-   AI never uses a credential. The companion audit/lock
+   downloads). Stop at its gate: Stage D needs the owner's go-ahead and a
+   recorded gate. An AI never uses a credential. The companion audit/lock
    records do not accept provider terms, credentials, assets, retention, or
    execution; the owner-review ledger records choices but does not authorize
    execution. A peril science stage,
@@ -98,3 +97,6 @@ AI systems as holding scientific authority, copyright, or legal rights.
    and a versioned policy change.
 8. Treat a corpus note, a candidate dataset, or a parallel agent's finding as
    authorization to implement science without an accepted decision.
+9. Edit the frozen H01 source set (`scripts/__init__.py`, `scripts/_config.py`,
+   `scripts/_logging.py`, `scripts/h01/*.py`) without an owner-approved Stage A
+   revision; its digest is bound into the Stage D plan.

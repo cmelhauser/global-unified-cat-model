@@ -1,5 +1,11 @@
 # Repository documentation and handoff review
 
+> **Snapshot of 2026-09-29; superseded for current state by the
+> [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) and the
+> [CHANGELOG](../CHANGELOG.md).** This record is kept as written. Its gate and
+> version statements describe 2026-09-29, before the owner accepted the manifest
+> on 2026-10-04 and before `0.2.0` development began.
+
 Review status: passed — documentation, handoff, CLI-help, code-comment, and
 coverage consistency only; no scientific or data-execution gate changed
 

@@ -15,6 +15,7 @@ from gucm_aws.config import load_default_config
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser: exactly one of ``--dry-run`` or ``--validate``."""
     p = argparse.ArgumentParser(description="GUCM-H AWS pipeline stub")
     mode = p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true", help="Validate config and print status")
@@ -23,6 +24,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    """Validate the configuration, print its status, and return the exit code."""
     args = build_parser().parse_args(list(argv) if argv is not None else None)
     cfg = load_default_config()
     cfg.validate()

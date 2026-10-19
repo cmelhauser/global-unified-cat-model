@@ -76,6 +76,8 @@ The H01 owner-only evidence, including the Earthdata account/terms review
 permitted by [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md),
 was recorded on 2026-10-03. The basin/ocean-mask selection was
 recorded on 2026-10-01 and the terms rows on 2026-10-03.
-The execution manifest still needs every
+As of 2026-10-03 the execution manifest still needed every
 remaining exact field and independent review before a separate owner decision
-can be requested.
+could be requested. Update 2026-10-18: both were completed and the owner accepted
+the manifest on 2026-10-04; execution is staged (Stage D is held; see the
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md)).

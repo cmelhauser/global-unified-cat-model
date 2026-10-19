@@ -1,4 +1,4 @@
-# AGENTS.md — Global Unified Catastrophe Hazard Model v0.1.2
+# AGENTS.md — Global Unified Catastrophe Hazard Model v0.2.0 (in development)
 
 For AI agents and developers. Read this before touching code, docs, pipeline
 state, or git.
@@ -12,32 +12,29 @@ condition. The sole code remote is `origin` →
 `cmelhauser/global-unified-cat-model`.
 
 `theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
-Claude Opus 5, Opus 5.5, Sonnet 5, and Sonnet 5.5, OpenAI GPT-5.6 Terra and Sol, the Cursor coding assistant, and xAI Grok 4.5 models. For
+Claude Opus 5, Opus 5.5, Sonnet 5, and Sonnet 5.5, OpenAI GPT-5.6 Terra and
+Sol, the Cursor coding assistant, and xAI Grok 4.5 models. For
 manuscripts and reports, use `docs/MANUSCRIPT_ATTRIBUTION.md`. Christopher
 Melhauser remains the scientific/accountability identity.
 
 Last reviewed: 2026-09-29 ([documentation and handoff review](docs/DOCUMENTATION_REVIEW.md)
-passed; a sweep of all 141 tracked Markdown files, CLI help, code comments, and
-coverage aligned every next-step statement with the then three owner-only items and
-fixed CLI help gaps; no decision gate changed).
+passed; no decision gate changed). Later changes are recorded in
+[`CHANGELOG.md`](CHANGELOG.md).
 
-Last state update: 2026-09-22 (D1 TC intent retained; GF0/GF3, synthetic-only
-GF4-A, and GF1/GF2 governance accepted; the [GF4-A control rehearsal](docs/GF4_A_SYNTHETIC_REHEARSAL.md)
-passed without data. Decision 0010 accepts the GF4-DP-01 H01 research design
-with a hard pre-execution hold. Candidate sources have H01-scoped proposed
-roles only. Decision 0011 accepts only Christopher Melhauser's Earthdata
-account/terms review. The version-independent branch/tag/release structure
-(`main`/`develop`/`vMAJOR.MINOR.PATCH` tags; see
-[RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md)) is implemented, and a
-2026-08-22-refreshed macOS ARM64 development environment lock is available and
-rebound into the manifest's code-revision/lock evidence table on 2026-08-24;
-neither is an H01 execution decision. An evidence-backed H01 manifest draft and
-owner-review package are available, while data access, execution, GF5, and
-D2--D7 remain blocked. Releases `v0.1.0` (2026-09-15), `v0.1.1` (2026-09-22), and `v0.1.2` (2026-10-01) are engineering
-releases and move no research gate. The owner's 2026-09-22 H01 statistical
-pre-registration (2026-09-22) and basin/ocean-mask selection (2026-10-01) are
-recorded in the manifest and await independent review. See "Open owner-only
-items" below.)
+Last state update: 2026-10-18. The owner accepted the exact H01 execution
+manifest on 2026-10-04, after independent review. Stage A (2026-10-05) and
+Stage B (2026-10-14) are complete and their gates recorded. Stage C (dynamic
+data) was authorized on 2026-10-14: the AI prepared the request records and
+fetch lists, and the owner runs the downloads. Stage D stays held until the
+Stage C gate and the owner's separate go-ahead. Releases `v0.1.0` (2026-09-15),
+`v0.1.1` (2026-09-22), and `v0.1.2` (2026-10-01) are engineering releases and
+move no research gate; v0.2.0 is in development and is tagged after the Stage C
+gate. The repository is private, kept ready for publication; making it public
+is a separate owner decision. D1 TC intent is retained; GF0/GF3, synthetic-only
+GF4-A, and GF1/GF2 governance are accepted; Decision 0010 accepts the
+GF4-DP-01 H01 research design, and Decision 0011 accepts only Christopher
+Melhauser's Earthdata account/terms review. GF5 and D2--D7 remain blocked. See
+"Open owner-only items" below.
 
 ## Open owner-only items
 
@@ -49,11 +46,11 @@ documentation but must not perform the action itself.
 |---|------|--------|
 | 1 | Run the Stage C downloads (OISST and MERRA-2 with `scripts/h01_stage_c_fetch.sh`; the ERA5 winds through the CDS form) and send the ERA5 job details; the owner may also sign out of the CDS in the built-in browser pane | H01 Stage C gate |
 
-Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement (the reviewer's own acceptance of the review plan is still pending); force-push and deletion protection on `main`. The repository was private at that date and stays private; it is kept ready for publication, and making it public is a separate owner decision (2026-10-16).
+Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement; force-push and deletion protection on `main`. The repository was private at that date and stays private; it is kept ready for publication, and making it public is a separate owner decision (2026-10-16).
 
-Settled 2026-09-22 by the owner: release `v0.1.1`; the full H01 statistical pre-registration (inner split, season-year block unit and eligibility, effective-support rule, resampling and interval method, multiplicity family and Benjamini--Yekutieli procedure, climate regimes out of scope, and the stability and result-class criteria), recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and awaiting independent review.
+Settled 2026-09-22 by the owner: release `v0.1.1`; the full H01 statistical pre-registration (inner split, season-year block unit and eligibility, effective-support rule, resampling and interval method, multiplicity family and Benjamini--Yekutieli procedure, climate regimes out of scope, and the stability and result-class criteria), recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3, reviewed and accepted with the manifest on 2026-10-04.
 
-Settled 2026-10-01 by the owner: release `v0.1.2`; the H01 basin/ocean-mask selection (owner choice 3), made by delegation to the AI contributor from the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3, awaiting independent review (the divides passed a coastline check on 2026-10-02).
+Settled 2026-10-01 by the owner: release `v0.1.2`; the H01 basin/ocean-mask selection (owner choice 3), made by delegation to the AI contributor from the [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and recorded in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 3, reviewed and accepted with the manifest on 2026-10-04 (the divides passed a coastline check on 2026-10-02).
 
 Settled 2026-10-04 by the owner: **the exact H01 execution manifest accepted (section 5); Stage A only is authorized.** Stage A is complete: its gate (code `61e0b7f`, lock `65d50807…1d05`, configuration digest `606a9c0d…dfef`, peak memory under 0.5 GiB) was recorded and reviewer-accepted on 2026-10-05.
 
@@ -69,7 +66,7 @@ stages are implemented.
 - Version: **0.2.0** in development (last tag `v0.1.2`; the `v0.2.0` tag follows the Stage C gate)
 - Active branch: **`develop`**; releases are tags `vX.Y.Z` on `main` (see [release process](docs/RELEASE_PROCESS.md))
 - Output: gridded multi-peril hazard (eventual); not financial loss
-- Pipeline: research-first bootstrap; stages TBD from PLAN
+- Pipeline: the H01 Stage A analysis package (`scripts/h01/`) is complete and Stage C data retrieval is in progress; peril stages are TBD from PLAN
 - Python: 3.10+ (current immutable macOS ARM64 development lock: Python 3.12.14)
 
 ## Non-negotiable rules
@@ -84,11 +81,12 @@ stages are implemented.
 | 6 | Sole remote: **`origin`** (`cmelhauser/global-unified-cat-model`). See `docs/GIT_REMOTES.md`. |
 | 7 | Credit AI work as **theonlymuffinbot**. |
 | 8 | Before every commit: `./scripts/quality_gate.sh`. No `--no-verify` unless user orders it. |
-| 9 | Keep **100%** statement *and branch* coverage on `scripts/` + `run_pipeline.py` and on `gucm_aws` + `run_pipeline_aws.py`, and keep `mypy` clean on both. |
+| 9 | Keep **100%** statement *and branch* coverage on `scripts/` + `run_pipeline.py` and on `gucm_aws` + `run_pipeline_aws.py`, and keep `mypy` clean on both and Pylint at 10.00/10 (`scripts/run_pylint.sh`). |
 | 10 | Update tests + docs in the same change. Sync `AGENTS.md` / `docs/ai_instructions.md`. |
 | 11 | Research corpus first: do not invent shared/global or peril science without citing corpus entries in `docs/literature_review.md` / `docs/research_corpus/`. |
 | 12 | Physics → statistics → ML. ML requires baseline, OOS validation, tolerance, OOD detector, fallback. |
 | 13 | For macOS ARM64 reproducibility, use `environment/osx-arm64-explicit.lock`; changes require the documented new-lock protocol and full quality gate. |
+| 14 | Do not edit the frozen H01 source set (`scripts/__init__.py`, `scripts/_config.py`, `scripts/_logging.py`, `scripts/h01/*.py`) without an owner-approved Stage A revision: the Stage D plan binds its digest (`scripts.h01.runner.source_digest()`). |
 
 ## Repository layout
 
@@ -108,12 +106,12 @@ stages are implemented.
 |-- docs/DECISION_REGISTER.md
 |-- docs/decisions/0001..0011.md   # accepted / paused owner records
 |-- docs/GF4_DP_01_REVIEW_PACKAGE.md
-|-- docs/GF4_DP_01_EXECUTION_MANIFEST.md   # next bounded task; incomplete
+|-- docs/GF4_DP_01_EXECUTION_MANIFEST.md   # owner-accepted; Stage A and B gates recorded
 |-- docs/GF4_DP_01_H01_OWNER_REVIEW.md
 |-- docs/GF4_DP_01_H01_ACCESS_AUDIT.md
 |-- docs/GF4_DP_01_H01_LINEAGE_AUDIT.md
 |-- docs/GF4_DP_01_H01_EXECUTION_DESIGN.md
-|-- docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md      # owner option set; selects nothing
+|-- docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md      # owner option set; selection recorded 2026-10-01
 |-- docs/GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md   # option set; selections recorded 2026-09-22
 |-- docs/GLOBAL_FOUNDATION_PLAN.md
 |-- docs/PERIL_DEPENDENCY_MAP.md
@@ -130,6 +128,7 @@ stages are implemented.
 |-- scripts/_config.py
 |-- scripts/_logging.py
 |-- scripts/_io.py
+|-- scripts/h01/                   # H01 analysis package (Stage A, frozen at the bound source digest)
 |-- scripts/check_policy_consistency.py
 |-- scripts/gf4a_synthetic_rehearsal.py  # Decision 0006 synthetic control; hash bound in the H01 manifest
 |-- scripts/h01_stage_c.py         # H01 Stage C request records and fetch lists (no network, no credential)
@@ -140,6 +139,8 @@ stages are implemented.
 |-- run_pipeline.py
 |-- tests/
 |-- aws/gucm_aws/
+|-- aws/tests/
+|-- .github/                       # CI, Dependabot, issue and PR templates
 |-- aws/run_pipeline_aws.py
 ```
 
@@ -171,9 +172,8 @@ stages are implemented.
    only, subject to a hard pre-execution hold. Decision 0011 permits only the
    owner's Earthdata account/terms review, not a data action. Candidate sources retain
    H01-scoped proposed roles and are not globally accepted. The owner-review
-   package records scoped owner decisions and remaining evidence actions; use it
-   to complete and obtain owner approval for the execution manifest, but do not
-   infer execution authority. The companion audits/lock records do not accept
+   package records scoped owner decisions; the execution manifest it fed is
+   accepted, but do not infer execution authority from the review ledger. The companion audits/lock records do not accept
    terms, credentials, assets, retention, or execution; the owner-review ledger
    itself never authorizes execution. Decision 0003 is a paused TC-only branch.
    Before proposing any
@@ -201,7 +201,7 @@ control record supplies no H01 execution authority. Decision 0010
 accepts the H01 research design with a hard pre-execution hold; its candidate
 source roles are proposed within H01 only and are not a global source or product
 acceptance. Decision 0011 permits only the owner's Earthdata account/terms
-review. On 2026-10-04 the owner accepted the exact H01 execution manifest (section 5), lifting the hard pre-execution hold for Stage A only: H01 analysis code tested on synthetic fixtures, a new environment lock with NetCDF/GRIB readers, and the configuration digest. Stage A is complete: its gate (code `61e0b7f`, lock `65d50807…1d05`, configuration digest `606a9c0d…dfef`, peak memory under 0.5 GiB) was recorded and reviewer-accepted on 2026-10-05. Beyond the authorized Stage B downloads, every provider request, credential use, retrieval, cache, and analysis stays held. An AI agent never uses a credential. No GF5 handoff or
+review. On 2026-10-04 the owner accepted the exact H01 execution manifest (section 5), lifting the hard pre-execution hold for Stage A only: H01 analysis code tested on synthetic fixtures, a new environment lock with NetCDF/GRIB readers, and the configuration digest. Stage A is complete: its gate (code `61e0b7f`, lock `65d50807…1d05`, configuration digest `606a9c0d…dfef`, peak memory under 0.5 GiB) was recorded and reviewer-accepted on 2026-10-05. Beyond the authorized Stage C owner-run downloads, every provider request, credential use, retrieval, cache, and analysis stays held. An AI agent never uses a credential. No GF5 handoff or
 peril D2--D7 work is authorized. Stage B was authorized on 2026-10-05 and completed on 2026-10-14: its files
 are retained and verified, ledger `1.0.0` is frozen, and its gate is recorded.
 Stage C was authorized on 2026-10-14: the AI has prepared the request records

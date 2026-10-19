@@ -328,6 +328,7 @@ class Setup:
         self.era5_months_read: list[tuple[int, int]] = list(self.months)
 
     def retain(self, kind: str, name: str, *, logged: bool = True) -> Path:
+        """Write a placeholder file for ``name`` and log its download times unless ``logged`` is false."""
         path = stage_c.fetch_destination(kind, self.assets, name)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(f"bytes of {name}".encode())
@@ -337,23 +338,27 @@ class Setup:
         return path
 
     def retain_all(self) -> None:
+        """Retain every OISST day and MERRA-2 month of the study."""
         for day in self.days:
             self.retain("oisst", stage_c.oisst_filename(day))
         for month in self.months:
             self.retain("merra2", stage_c.merra2_filename(month))
 
     def read_oisst(self, path: Path) -> readers.OisstDay:
+        """Return an empty OISST day parsed from the file name (or the wrong shape or day on request)."""
         day = date(int(path.name[-11:-7]), int(path.name[-7:-5]), int(path.name[-5:-3]))
         grid = np.zeros(SMALL if not self.bad_shape else (1, 1))
         return readers.OisstDay(self.bad_day.get(day, day), grid[0], grid[0], grid, grid, grid)
 
     def read_merra2(self, path: Path) -> readers.WindMonth:
+        """Return an empty MERRA-2 month parsed from the file name (or the wrong shape on request)."""
         stamp = path.name.split(".")[-2]
         month = (int(stamp[:4]), int(stamp[4:]))
         grid = np.zeros(SMALL if not self.bad_shape else (1, 1))
         return readers.WindMonth(month, grid[0], grid[0], grid, grid, grid, grid)
 
     def era5_months(self, path: Path) -> Iterator[readers.WindMonth]:
+        """Yield an empty ERA5 wind month for each month the test says the file holds."""
         grid = np.zeros(SMALL)
         for month in self.era5_months_read:
             yield readers.WindMonth(month, grid[0], grid[0], grid, grid, grid, grid)
@@ -527,7 +532,10 @@ def test_the_earthdata_token_reaches_the_server_as_a_bearer_header(tmp_path: Pat
     seen: list[str] = []
 
     class Handler(http.server.BaseHTTPRequestHandler):
-        def do_GET(self) -> None:
+        """Serve a fixed body and record the Authorization header of each request."""
+
+        def do_GET(self) -> None:  # pylint: disable=invalid-name
+            """Answer a GET request (the method name is fixed by ``http.server``)."""
             seen.append(self.headers.get("Authorization", ""))
             self.send_response(200)
             self.end_headers()

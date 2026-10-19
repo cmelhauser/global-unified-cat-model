@@ -120,6 +120,10 @@ jobs:
           ruff check .
           ruff format --check .
 
+      - name: Pylint (10.00/10)
+        if: matrix.python-version == '3.12' && steps.scope.outputs.code == 'true'
+        run: PYLINT_PYTHON=python scripts/run_pylint.sh
+
       - name: Static type check
         if: matrix.python-version == '3.12' && steps.scope.outputs.code == 'true'
         run: mypy run_pipeline.py scripts aws/run_pipeline_aws.py aws/gucm_aws

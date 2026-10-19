@@ -13,14 +13,13 @@ retrieval. Decision 0009 authorized preparation of the H01 package;
 [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts its
 **research design only**, subject to a hard pre-execution
 hold. The only H01-scoped candidate design roles are NOAA OISST v2.1, ERA5
-monthly pressure-level means, and MERRA-2 `M2IMNPASM_5.12.4`. They remain
-unselected research/audited leads, not globally accepted sources. An
-owner-approved [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must
-settle terms, credentials, access, requests, checksums, and retention before
-any retrieval. The current draft/design authorizes neither retrieval nor
-analysis/results. A later separate, explicit owner acceptance would authorize
-only the exact manifested, non-production H01 retrieval, analysis, and
-descriptive results—not GF5, data reuse, a peril cache/grid/schema, or
+monthly pressure-level means, and MERRA-2 `M2IMNPASM_5.12.4`. Outside H01 they
+remain unselected research/audited leads, not globally accepted sources. The
+owner accepted the exact [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md)
+on 2026-10-04; it records terms, credentials, access, requests, checksums, and
+retention, and authorizes only the exact manifested, non-production H01
+retrieval, analysis, and descriptive results, in stages (A and B complete, C in
+progress, D held)—not GF5, data reuse, a peril cache/grid/schema, or
 peril-local work. The
 [H01 owner review](GF4_DP_01_H01_OWNER_REVIEW.md),
 [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
@@ -29,7 +28,7 @@ peril-local work. The
 [basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md), and
 [pre-registration option set](GF4_DP_01_H01_PREREGISTRATION_OPTIONS.md) are
 documentation-only evidence for that manifest and do not change any admission
-state.
+state by themselves.
 
 ## Data-admission state machine
 
@@ -47,10 +46,14 @@ state.
 | Screened out / deprecated | Terms, lineage, quality, or supersession makes a source ineligible for the named role | Do not retrieve or use; retain the rationale |
 
 All entries below remain `research lead` or `audited lead / terms pending`
-unless explicitly marked screened out. [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
-names three entries as
-H01-scoped **candidate design roles**, but that designation does not change
-their data-admission state or make any product globally selected or accepted.
+unless explicitly marked screened out, with one scoped exception: for H01 only,
+the three H01 products (OISST v2.1, ERA5 monthly pressure levels, MERRA-2
+`M2IMNPASM_5.12.4`) now meet the `accepted source / retrieval authorized` row,
+through the manifest the owner accepted on 2026-10-04 (retrieval Stages B and C;
+analysis, Stage D, is held). [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
+names the same three entries as
+H01-scoped **candidate design roles**; that designation alone did not change
+their data-admission state, and no product is globally selected or accepted.
 Decision 0006's synthetic/no-primary-data GF4-A rehearsal does not promote or
 authorize any entry.
 
@@ -78,8 +81,9 @@ The links below lead to the source cards that contain citations, scope,
 validation implications, and known limitations. A lead does not authorize
 retrieval or imply a final role. [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
 accepts the H01 design but not
-its sources or execution: H01 can proceed no further until the owner approves
-the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). A regional/peril use
+its sources or execution: H01 proceeds only as the
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), which the owner accepted
+on 2026-10-04, allows. A regional/peril use
 requires the GF5 handoff, a peril-specific D4 proposal, and a compatible
 accepted D2--D7 package before a lead becomes an accepted source/retrieval
 authorization.
@@ -92,21 +96,23 @@ machine. The [all-peril dependency map](PERIL_DEPENDENCY_MAP.md) identifies
 the shared-context, regionalization, and cross-peril boundaries that every
 later source-role proposal must respect.
 
-## H01-scoped candidate design roles — pre-execution hold
+## H01-scoped candidate design roles — staged execution under the accepted manifest
 
 [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the
 `GF3-H01-ocean-atmosphere-sst-wind-difference-context-v0.1`
 research design only. It does not globally select or accept a source/product,
 authorize terms or credentials, permit data access or retrieval, or permit
-analysis/results. The following are the only H01-scoped candidate design roles:
+analysis/results; the accepted manifest governs those, for H01 only. The following are the only H01-scoped candidate design roles:
 
 | Exact product | H01-scoped candidate design role | Non-adoption and execution boundary |
 |---|---|---|
-| NOAA OISST v2.1, DOI [10.25921/RE9P-PT57](https://doi.org/10.25921/RE9P-PT57) | Monthly SST-anomaly context/diagnostic | Not SST truth, a TC target, independent validation, or a globally selected source; [access](GF4_DP_01_H01_ACCESS_AUDIT.md) and [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md) evidence remains non-authorizing, and the owner-approved [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must resolve terms, access, request, checksum, and retention before retrieval. |
-| ERA5 monthly pressure levels `reanalysis-era5-pressure-levels-monthly-means`, DOI [10.24381/cds.6860a573](https://doi.org/10.24381/cds.6860a573) | Monthly 200–850-hPa wind-difference reference context path | Not local wind truth, independent validation, a production backbone, or a globally selected source; H01 does not use the separate hourly single-levels product. Its [access](GF4_DP_01_H01_ACCESS_AUDIT.md) and [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md) evidence does not settle account/terms or final-vintage rules; the same owner-approved execution-manifest gate applies. |
-| MERRA-2 `M2IMNPASM_5.12.4`, DOI [10.5067/2E096JV59PK7](https://doi.org/10.5067/2E096JV59PK7) | Monthly 200–850-hPa wind-difference structural-sensitivity path | Not independent truth/validation or a globally selected source. Its [access](GF4_DP_01_H01_ACCESS_AUDIT.md) and [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md) evidence preserves sensitivity-only and reprocessing/terms controls; the same owner-approved execution-manifest gate applies. |
+| NOAA OISST v2.1, DOI [10.25921/RE9P-PT57](https://doi.org/10.25921/RE9P-PT57) | Monthly SST-anomaly context/diagnostic | Not SST truth, a TC target, independent validation, or a globally selected source; [access](GF4_DP_01_H01_ACCESS_AUDIT.md) and [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md) evidence remains non-authorizing; the owner-accepted [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) governs terms, access, request, checksum, and retention for H01 retrieval only. |
+| ERA5 monthly pressure levels `reanalysis-era5-pressure-levels-monthly-means`, DOI [10.24381/cds.6860a573](https://doi.org/10.24381/cds.6860a573) | Monthly 200–850-hPa wind-difference reference context path | Not local wind truth, independent validation, a production backbone, or a globally selected source; H01 does not use the separate hourly single-levels product. Its [access](GF4_DP_01_H01_ACCESS_AUDIT.md) and [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md) evidence does not settle account/terms or final-vintage rules; the accepted execution manifest governs them for H01 only. |
+| MERRA-2 `M2IMNPASM_5.12.4`, DOI [10.5067/2E096JV59PK7](https://doi.org/10.5067/2E096JV59PK7) | Monthly 200–850-hPa wind-difference structural-sensitivity path | Not independent truth/validation or a globally selected source. Its [access](GF4_DP_01_H01_ACCESS_AUDIT.md) and [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md) evidence preserves sensitivity-only and reprocessing/terms controls; the accepted execution manifest governs H01 retrieval only. |
 
-No H01 data have been retrieved or analyzed, and no H01 result exists.
+The Stage B assets and two Stage C sample files (one OISST day, one MERRA-2
+month) are retained and verified; the full Stage C downloads are the owner's
+and in progress. No H01 analysis or result exists (Stage D is held).
 
 | Product ID / family | Possible role — unassigned | Access / terms status | Evidence card | Product audit |
 |---|---|---|---|---|

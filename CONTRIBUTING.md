@@ -21,7 +21,7 @@ theonlymuffinbot (`theonlymuffinbot@outlook.com`).
 |--------|---------|
 | `main` | Stable trunk and default branch; release tags are cut here |
 | `develop` | Active development |
-| `feature/*` / `fix/*` / `docs/*` / `chore/*` / `codex/*` | Topic branches off `develop` |
+| `feature/*` / `fix/*` / `docs/*` / `chore/*` / `ci/*` / `codex/*` | Topic branches off `develop` |
 
 GitHub Actions CI runs on pull requests to `main` and `develop`, on pushes to
 those branches, and on `v*` tags. Topic-branch pushes do not trigger a separate
@@ -39,7 +39,7 @@ procedure and the five version sources that must move together.
 ```
 
 That script mirrors the GitHub Actions CI validation surface: policy/docs
-consistency, syntax check, ruff lint/format, mypy static type check, 100%
+consistency, syntax check, ruff lint/format, Pylint at 10.00/10, mypy static type check, 100%
 statement and branch coverage on the substrate + AWS stub, and dry-runs. CI runs
 static checks and the coverage gates once, on Python 3.12, and runs the same
 tests without coverage on Python 3.10, the oldest supported version. A change

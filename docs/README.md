@@ -17,7 +17,11 @@ lifted the hold for Stage A first: code on synthetic fixtures, a new
 environment lock, and the configuration digest. Stage A was completed on
 2026-10-05, and its gate record ends the manifest. Stage B was authorized the same day and completed on 2026-10-14: its files are
 verified, ledger `1.0.0` is frozen, and the Stage B gate record is in the
-manifest.
+manifest. Stage C (dynamic data: OISST, ERA5 winds, MERRA-2) was authorized on
+2026-10-14 and is in progress: the owner runs every provider download, and the
+AI then verifies, freezes ledger `1.1.0`, and records the gate. Stage D (the
+analysis run) stays held until the Stage C gate and the owner's go-ahead; no
+H01 analysis or result exists.
 
 Five documentation-only H01 companion records now supply access, lineage,
 design-lock, basin-option, and pre-registration-option evidence for that
@@ -29,11 +33,11 @@ gate.
 |-----|------|
 | [PLAN.md](PLAN.md) | Master build plan (start here for strategy) |
 | [MANUSCRIPT_ATTRIBUTION.md](MANUSCRIPT_ATTRIBUTION.md) | Reusable manuscript/report attribution and composite AI model-provenance statement |
-| [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md) | GF0 sequence; accepted GF1/GF2/GF3 governance and GF4-A; H01 design is under a pre-execution hold |
+| [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md) | GF0 sequence; accepted GF1/GF2/GF3 governance and GF4-A; H01 design accepted; execution staged under the accepted manifest (Stage D held) |
 | [GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the H01 design decision |
 | [GF4_DP_01_REVIEW_PACKAGE.md](GF4_DP_01_REVIEW_PACKAGE.md) | Accepted H01 research design; candidate sources retain H01-scoped proposed roles only |
-| [GF4_DP_01_EXECUTION_MANIFEST.md](GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete required manifest: first record the limited Decision 0011 account/terms evidence, then obtain owner approval before stopping at the pre-execution hold |
-| [GF4_DP_01_H01_OWNER_REVIEW.md](GF4_DP_01_H01_OWNER_REVIEW.md) | Owner-decision ledger for completing the manifest; records scoped choices but never authorizes execution |
+| [GF4_DP_01_EXECUTION_MANIFEST.md](GF4_DP_01_EXECUTION_MANIFEST.md) | Owner-accepted (2026-10-04) exact execution manifest: Stage A and Stage B complete, Stage C in progress, Stage D held; holds the gate records and the draft Stage D runbook |
+| [GF4_DP_01_H01_OWNER_REVIEW.md](GF4_DP_01_H01_OWNER_REVIEW.md) | Recorded owner decisions behind the accepted manifest; records scoped choices but never authorizes execution |
 | [GF4_DP_01_H01_ACCESS_AUDIT.md](GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [GF4_DP_01_H01_LINEAGE_AUDIT.md](GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance and pairwise-restriction evidence; no validation or execution conclusion |
 | [GF4_DP_01_H01_EXECUTION_DESIGN.md](GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |

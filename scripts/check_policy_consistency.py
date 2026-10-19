@@ -194,6 +194,7 @@ def collect_release_metadata_version_errors(root: Path, version: str) -> list[st
 
 
 def collect_errors(root: Path = ROOT) -> list[str]:
+    """Run every consistency check under ``root`` and return the failure messages (empty if clean)."""
     errors: list[str] = []
 
     for rel in REQUIRED_FILES:
@@ -227,6 +228,7 @@ def collect_errors(root: Path = ROOT) -> list[str]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the parser; the script takes no arguments and exists to give ``--help``."""
     return argparse.ArgumentParser(
         description=(
             "Check required files and phrases, local Markdown links, research-corpus "
@@ -237,6 +239,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(root: Path = ROOT) -> int:
+    """Print the check result and return 0 if the repository is consistent, else 1."""
     errors = collect_errors(root)
     if errors:
         print("Policy consistency FAILED:")

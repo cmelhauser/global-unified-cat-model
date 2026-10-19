@@ -126,8 +126,8 @@ admission decision.
 Historical analysis must use a declared final-vintage policy. Preliminary
 products that are later overwritten may be inspected as research metadata but
 cannot be silently mixed with final records. For H01, no request may be made
-until the owner approves the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md).
-Any subsequently authorized request must retain its source identifier, exact
+until the owner approves the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md)
+(manifest accepted 2026-10-04; Stage D held). Any subsequently authorized request must retain its source identifier, exact
 product/collection/run, final/preliminary state, `product_type`/`expver` where
 relevant, terms URL/review date, request payload, retrieval time, source time
 coverage, as-of cutoff, checksums, quality masks, transform version,

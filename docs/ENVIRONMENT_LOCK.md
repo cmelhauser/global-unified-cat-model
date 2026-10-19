@@ -35,6 +35,7 @@ reproduce this dated macOS ARM64 environment.
 | Lock-file SHA-256 | `65d50807839b707b34f1de9019c5b08ec284b2673f68b6c093a6f30780cd1d05` |
 | Packages locked | 128, every URL carrying its resolved MD5 fragment |
 | Tool-pin alignment | `pyproject.toml` pins Ruff `0.16.4` / mypy `2.3.1` and `.pre-commit-config.yaml` pins `v0.16.4` to match this lock |
+| Pylint | `pyproject.toml` pins Pylint `4.1.3` in the `dev` extra. It is deliberately not in this lock, which the H01 Stage D run binds; `scripts/quality_gate.sh` runs it from a helper environment under `.git/pylint-venv` that reuses the locked packages and adds nothing to them. CI installs it from the `dev` extra |
 
 All external Python dependencies are installed from the exact Conda artifacts
 in the lock. The local GUCM-H project is then installed editable without
@@ -123,7 +124,8 @@ which authorizes a new lock with NetCDF and GRIB readers in Stage A:
 - Both H01 seed test vectors (bootstrap and permutation, `NA`/`DJF`/`T1`)
   reproduce under NumPy `2.5.3`.
 - The H01 manifest's section 4 binding still names the 2026-08-22 lock. The
-  new hash is bound in the Stage A gate record once Stage A completes.
+  new hash was bound in the Stage A gate record (bound in the Stage A gate,
+  2026-10-05) when Stage A completed.
 
 CI installs from PyPI, not this lock. The pip `eccodeslib` binary wheels cover
 only Python 3.11 and later, so CI installs the system ecCodes library with

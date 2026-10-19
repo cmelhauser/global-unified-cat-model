@@ -46,6 +46,7 @@ dev = [
     "pytest-timeout>=2.3",
     "ruff==0.16.4",
     "mypy==2.3.1",
+    "pylint==4.1.3",
     "pre-commit>=3.0",
 ]
 aws = [
@@ -128,4 +129,42 @@ markers = [
     "integration: marks integration tests",
     "regression: marks regression tests",
     "localstack: optional LocalStack probe",
+]
+
+[tool.pylint.main]
+py-version = "3.10"
+jobs = 0
+ignored-modules = ["netCDF4", "eccodes", "shapely"]
+source-roots = [".", "aws"]
+
+[tool.pylint.format]
+# Ruff formats to 100 columns; a few long docstring and comment lines stay up to 120.
+max-line-length = 120
+
+[tool.pylint.basic]
+# A one- or two-line method states itself; longer ones need a docstring.
+docstring-min-length = 3
+# Test names state what they check; private helpers are documented where they are not obvious.
+no-docstring-rgx = "^_|^test_"
+
+[tool.pylint."messages control"]
+disable = [
+    # Size and shape metrics: the numerical pipeline keeps one reviewed function per step and
+    # frozen dataclasses for records, so these counters measure the science, not the code quality.
+    "too-many-lines",
+    "too-many-locals",
+    "too-many-arguments",
+    "too-many-positional-arguments",
+    "too-many-instance-attributes",
+    "too-many-statements",
+    "too-many-branches",
+    "too-many-return-statements",
+    "too-few-public-methods",
+    # pytest fixtures are injected by name, and tests read private members on purpose.
+    "redefined-outer-name",
+    "protected-access",
+    # Ruff owns import order and unused names.
+    "wrong-import-order",
+    "ungrouped-imports",
+    "useless-suppression",
 ]

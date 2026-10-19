@@ -4,6 +4,10 @@ Status: GF4-A accepted by Decision 0006 and its synthetic control rehearsal
 passed; H01 study design accepted by Decision 0010; H01 execution held pending
 a separate execution-manifest acceptance
 Date: 2026-08-10
+Update 2026-10-18: the status line above is as of 2026-08-10. The review plan and
+independent review are complete and the owner accepted the exact H01 execution
+manifest on 2026-10-04; execution is staged (Stage D, analysis, is held). See
+the [manifest](GF4_DP_01_EXECUTION_MANIFEST.md).
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Authority: [Decision 0004](decisions/0004-global-foundation-resequencing.md)
@@ -30,8 +34,9 @@ An acceptance of GF4-A does not resolve the data-bearing GF4-DP-01 gate.
 ## Review verdict
 
 GF1--GF3 are accepted as research governance, and Decision 0010 accepts the
-design in the [H01 package](GF4_DP_01_REVIEW_PACKAGE.md). Its execution remains
-held because:
+design in the [H01 package](GF4_DP_01_REVIEW_PACKAGE.md). As of 2026-10-03 its
+execution remained held because (items 1--3 are historical; the manifest was
+accepted 2026-10-04, see the update above):
 
 1. No exact source collection/run has a recorded permitted-use conclusion,
    immutable version, full lineage DAG, or pairwise-independence verdict.
@@ -107,7 +112,7 @@ following.
 The [H01 access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
 [lineage audit](GF4_DP_01_H01_LINEAGE_AUDIT.md), and
 [pre-execution design lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) are
-documentation-only inputs to that incomplete manifest. They do not settle
+documentation-only inputs to that manifest (incomplete when this package was written; accepted 2026-10-04). They do not settle
 provider terms, credentials, exact assets, retention, execution, or any GF5
 dependency.
 

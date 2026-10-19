@@ -14,7 +14,7 @@ accepts the H01 research
 design under a hard pre-execution hold. Only NOAA OISST v2.1, ERA5 monthly
 pressure-level means, and MERRA-2 `M2IMNPASM_5.12.4` have H01-scoped candidate
 design roles; none is globally selected or accepted. The owner must approve the
-[H01 execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md) before any terms,
+[H01 execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md) (manifest accepted 2026-10-04; Stage D held) before any terms,
 credential, access, request, checksum, retention, or retrieval action, apart
 from the owner-only Earthdata account/terms review permitted by
 [Decision 0011](../decisions/0011-gf4dp01-h01-earthdata-terms-review.md), and the
@@ -35,7 +35,8 @@ Each record must include:
 Use `proposed data candidate` only in a D4 peril package or a future
 data-bearing GF4-DP research decision draft. H01's accepted design does not
 promote any record: its three scope-limited candidates remain unselected until
-the owner approves the [execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md).
+the owner approves the [execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md)
+(accepted 2026-10-04; Stage D held).
 Only a separate, explicit owner acceptance of that manifest can authorize H01's
 exact, bounded retrieval and manifested descriptive analysis/results. It cannot
 authorize a peril cache, grid, schema, validation claim, science stage, data

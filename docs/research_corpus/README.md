@@ -32,6 +32,13 @@ Every record must state:
 - Assumptions, known limitations, uncertainty treatment, and validation evidence.
 - The GUCM-H decision it supports, or why it was not adopted.
 
+A full card carries every field above as its own statement. A compact
+second-pass card (a short, dated evidence record) may fold the peril/domain,
+data-input, and proposed-use statements into its Citation and access,
+Relevance, Method, Limitations, and Decision sections rather than giving each a
+separate line, provided those sections together still say which perils and
+inputs are involved, whether each is public, and the proposed use.
+
 Update `docs/literature_review.md` with the source's one-line synthesis and
 `docs/DATA_AVAILABILITY.md` whenever it introduces a primary-data **research
 lead**. Follow the data-admission state machine there; an evidence candidate is

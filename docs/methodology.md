@@ -1,8 +1,8 @@
-# Methodology status and decision framework (v0.1.2)
+# Methodology status and decision framework (v0.2.0)
 
 ## Status
 
-No peril-generation methodology is accepted in v0.1.2. This document records
+No peril-generation methodology is accepted in v0.2.0. This document records
 the common constraints and cited decision paths that must be satisfied before a
 method is adopted. It deliberately does not prescribe a grid, data product,
 event definition, dependence distribution, or ML model.
@@ -45,10 +45,11 @@ Decision 0005, GF4-A is an accepted synthetic/no-primary-data rehearsal whose
 [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the
 [GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) as a research
 design with a hard pre-execution hold. Its candidate sources are H01-scoped
-design roles only, not global product selection. A separate completed,
-explicitly owner-approved
-[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), any later controlled
-study, and independent review precede the deferred GF5 evidence handoff:
+design roles only, not global product selection. The owner accepted the exact
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) on 2026-10-04 and it is
+being executed in stages (A and B complete, C in progress, D held); the
+manifest's analysis run, any later controlled study, and independent review
+precede the deferred GF5 evidence handoff:
 
     shared physical-context and variable semantics
       -> comparative reanalysis/source-role evidence
@@ -99,13 +100,14 @@ grid, cache, or peril model.
    source-role governance, and dependence/regionalization protocol before
    resuming the pilot endpoint; this does not select a source, terms outcome,
    or data request.
-3. Keep the design-accepted H01 package under its hard pre-execution hold.
-   Only a separate completed, explicitly owner-approved execution manifest
-   could permit consideration of its exact controlled, manifested, chunked
-   global research study; any later evidence may inform a review of the
-   all-peril Global Context Contract. Design acceptance authorizes no terms,
-   credentials, requests, retrieval, cache, analysis/results, grid, schema,
-   pipeline, GF5, or peril work.
+3. Run the design-accepted H01 package only as the owner-accepted (2026-10-04)
+   execution manifest allows: Stage A (code, lock, configuration digest) and
+   Stage B (three assets, ledger `1.0.0`) are complete, Stage C (dynamic data,
+   owner-run downloads) is in progress, and Stage D (the analysis run) is held
+   until the Stage C gate and the owner's go-ahead. Any later evidence may
+   inform a review of the all-peril Global Context Contract. Design acceptance
+   authorizes no grid, schema, pipeline, GF5, or peril work, and no H01
+   analysis or result exists.
 4. Record each later peril-local intent and one-sentence hazard output, spatial/temporal support,
    exclusions, historical period, and conditioning/stationarity boundary.
 5. Approve the minimum provenance/support contract, exact source roles,

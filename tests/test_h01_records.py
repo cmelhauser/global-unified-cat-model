@@ -87,6 +87,7 @@ def _verified() -> dict[str, object]:
 
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
+    """Create an empty repository root with a ``data`` directory under ``tmp_path``."""
     root = tmp_path / "repo"
     (root / "data").mkdir(parents=True)
     return root

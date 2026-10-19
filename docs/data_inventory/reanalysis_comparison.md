@@ -38,7 +38,7 @@ No row above is an accepted source. [Decision 0010](../decisions/0010-gf4dp01-h0
 accepts the H01 research
 design but leaves its three named candidates unselected and execution-held.
 Before H01 retrieval, the owner must approve the
-[H01 execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md), which must name
+[H01 execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md) (manifest accepted 2026-10-04; Stage D held), which must name
 the exact product/collection/run/version, role, official citation/link, access
 and reuse conclusion, native support, final/preliminary/as-of policy,
 variable/quality selection, versioned source-dependency graph,
