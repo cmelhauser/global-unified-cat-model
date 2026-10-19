@@ -8,9 +8,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
-<<<<<<< HEAD
 - **CI spend trimmed.** A push to `develop` now runs the Python 3.12 job only. The Python 3.10 job still runs on every pull request, on `main` and on tags, so the oldest supported version is checked before `develop` is promoted to `main`.
-=======
 - **Quality and staleness pass (2026-10-18).** The quality gate now has nine
   steps: Pylint must score 10.00/10 on source and tests (`scripts/run_pylint.sh`,
   configured in `[tool.pylint]` in `pyproject.toml`, pinned to `4.1.3` in the
@@ -25,7 +23,6 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   in progress, Stage D held. Dated governance records keep their text and carry
   an "as of" qualifier or a dated update line. Coverage is 100% (statement and
   branch) on both suites.
->>>>>>> 7cef9ef (chore: Pylint 10/10 gate and CI step, docstrings, and a staleness pass over status text)
 - The copyright holder in `LICENSE` now reads "Christopher Melhauser (GitHub: cmelhauser)", the same name in every repository. The MIT terms are unchanged.
 - **Public-readiness pass (2026-10-16).** The owner decided the repository
   stays private but ready to publish. A scan of every commit up to that day, the
