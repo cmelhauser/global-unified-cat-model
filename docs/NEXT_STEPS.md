@@ -89,13 +89,7 @@ review accepts it.
 - **Peril science.** Blocked until GF5 and a compatible accepted D2 to D7 package
   ([Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md)); nothing here starts it.
 
-## 6. Housekeeping (small, no decision needed)
+## 6. Housekeeping
 
-- Reword the `tests.yml` header comment "`main` and tags always run everything"
-  to "pushes to `main` and tags" (a Markdown-only pull request into `main` skips
-  the tests, though the required checks still pass).
-- Add `aws/gucm_aws/__init__.py` to the version-source list in
-  `CONTRIBUTING.md` and `RELEASE_PROCESS.md` if the policy check is extended to
-  cover it.
 - Review the Dependabot pull requests when they arrive (monthly, targeting
   `develop`).

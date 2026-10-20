@@ -6,8 +6,8 @@ name: CI
 # interpreter) runs the static checks, the 100% coverage gates, and the
 # dry-runs; 3.10, the oldest supported version, runs the same tests without
 # coverage tracing. A push or pull request that changes only documentation
-# still runs the policy check, but skips installs and tests; `main` and tags
-# always run everything. A push to `develop` runs the Python 3.12 job only; the
+# still runs the policy check, but skips installs and tests, except a push to
+# `main` or a tag, which always runs everything. A push to `develop` runs the Python 3.12 job only; the
 # oldest-Python job (3.10) runs on every pull request, on `main` and on tags, so
 # promoting `develop` to `main` is still gated on it.
 

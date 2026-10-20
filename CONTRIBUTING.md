@@ -30,7 +30,8 @@ workflow; open or update a pull request to get CI feedback.
 Branch names never encode a version. Versions exist only as annotated
 `vMAJOR.MINOR.PATCH` tags on `main`. See
 [`docs/RELEASE_PROCESS.md`](docs/RELEASE_PROCESS.md) for the tag and release
-procedure and the five version sources that must move together.
+procedure, the five version sources that must move together, and the other
+files that carry the version.
 
 ### Mandatory before every commit
 
