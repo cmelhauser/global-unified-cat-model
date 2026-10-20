@@ -8,6 +8,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- **`docs/NEXT_STEPS.md` (2026-10-20)** is the single forward-looking list (Stage C downloads, verification and gate, promotion, v0.2.0 preparation, Stage D decisions, deferred owner decisions, housekeeping). The README, the documentation index, `AGENTS.md` and `docs/ai_instructions.md` link to it and ask agents to keep it current.
 - **CI spend trimmed.** A push to `develop` now runs the Python 3.12 job only. The Python 3.10 job still runs on every pull request, on `main` and on tags, so the oldest supported version is checked before `develop` is promoted to `main`.
 - **Quality and staleness pass (2026-10-18).** The quality gate now has nine
   steps: Pylint must score 10.00/10 on source and tests (`scripts/run_pylint.sh`,

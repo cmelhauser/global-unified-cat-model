@@ -2,6 +2,7 @@
 
 Active branch: **`develop`**. AI collaborator: **theonlymuffinbot**.
 Branch, tag, and release structure: [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
+What happens next (owner downloads, Stage C gate, promotion, v0.2.0, Stage D): [NEXT_STEPS.md](NEXT_STEPS.md).
 
 **Current decision state:** D0/D1/GF0/GF1/GF2/GF3 and synthetic GF4-A are
 accepted; the [GF4-A synthetic control record](GF4_A_SYNTHETIC_REHEARSAL.md)

@@ -84,6 +84,7 @@ AI systems as holding scientific authority, copyright, or legal rights.
    This applies to every in-scope peril; each package must declare which
    accepted Global Context Contract roles it consumes or excludes and which
    cross-peril relationships remain diagnostic only.
+10. Keep `docs/NEXT_STEPS.md` current: update and date it when a step finishes or changes.
 
 ## Never do
 

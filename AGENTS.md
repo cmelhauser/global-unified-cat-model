@@ -117,6 +117,7 @@ stages are implemented.
 |-- docs/PERIL_DEPENDENCY_MAP.md
 |-- docs/GIT_REMOTES.md
 |-- docs/RELEASE_PROCESS.md        # branch, tag, and release structure
+|-- docs/NEXT_STEPS.md             # the one forward-looking list; update it when a step finishes
 |-- docs/literature_review.md
 |-- docs/methodology.md
 |-- docs/research_corpus/
@@ -184,7 +185,7 @@ stages are implemented.
 2. Prefer corpus-backed method choices; flag missing citations.
 3. Only after the applicable decisions are accepted, implement the smallest
    vertical slice with tests + docs.
-4. Run `./scripts/quality_gate.sh` before committing.
+4. Run `./scripts/quality_gate.sh` before committing, and update `docs/NEXT_STEPS.md` when a step finishes or changes.
 5. Push only to `origin`. Topic-branch PRs target `develop`; `develop` reaches
    `main` only through the promote step in
    [RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md).
