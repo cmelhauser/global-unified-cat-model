@@ -12,7 +12,7 @@ update this file whenever a step below finishes or changes, and date the change.
 | H01 manifest | Owner-accepted 2026-10-04 after independent review |
 | Stage A (code, lock, configuration digest) | Complete; gate 2026-10-05, revisions A.1 to A.4; bound source digest `0234c0d9…cc55` |
 | Stage B (static assets, ledger `1.0.0`) | Complete; gate 2026-10-14 |
-| Stage C (dynamic data) | Authorized 2026-10-14. All 15,706 OISST days and all 516 MERRA-2 months are retained and their verification is running (started 2026-10-21); the ERA5 request is submitted and queued |
+| Stage C (dynamic data) | Authorized 2026-10-14. All 15,706 OISST days and all 516 MERRA-2 months are retained and OISST is verified and MERRA-2 verification is running (2026-10-21); the ERA5 request is submitted and queued |
 | Stage D (analysis run) | Held until the Stage C gate and the owner's separate go-ahead |
 | Repository | Private, kept ready to publish; `develop` carries all work, `main` is at the Stage A.4 merge (`78e5b2e`) |
 | Quality | 100% statement and branch coverage on both suites, Pylint 10.00/10, Ruff and mypy clean (`./scripts/quality_gate.sh`) |
@@ -34,12 +34,15 @@ The owner runs every provider request; an AI never uses a credential.
 4. Optionally sign out of the CDS session in the built-in browser pane.
 
 The two first-file samples (OISST `19820101`, MERRA-2 `198201`) were fetched
-before the fetch log existed, so they had no log line and `verify` would refuse
-them. The OISST day was deleted and fetched again on 2026-10-21 by the AI at the
-owner's request; the owner deleted and fetched the MERRA-2 month again. Two
-MERRA-2 months (`198504`, `200712`) failed in the first run and were fetched on
-the same rerun. Both fetches are complete (OISST 15,706 of 15,706 logged;
-MERRA-2 516 of 516) and verification of both is running.
+and recorded on 2026-10-14, before the fetch log existed. `verify` keeps an
+existing record and only re-checks the file's hash, so it needed neither a log
+line nor a new fetch; both were fetched again anyway on 2026-10-21 (OISST by the
+AI at the owner's request, MERRA-2 by the owner) with identical sizes, and the
+records keep their 2026-10-14 download times. Two MERRA-2 months (`198504`,
+`200712`) failed in the first run and were fetched on the same rerun. Both
+fetches are complete (OISST 15,706 of 15,706 logged; MERRA-2 516 of 516);
+OISST verification finished on 2026-10-21 (15,705 records written, 1 already
+present) and MERRA-2 verification is running.
 
 ## 2. Stage C: AI verification and gate (after the downloads)
 

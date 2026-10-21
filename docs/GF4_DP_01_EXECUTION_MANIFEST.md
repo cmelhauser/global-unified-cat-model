@@ -1974,8 +1974,9 @@ Menne, Yuhan Douglas Rao, Thomas Smith, Russell Vose, Huai-Min Zhang.
    the AI ran the public OISST fetch script (no credential) twice: once in the
    owner's terminal panel, which only skipped files the owner's own run had
    already retained, and once for the single sample day `19820101`, which it
-   deleted and fetched again (same size, 1 711 365 bytes) so that the fetch
-   log has a line for it. Nothing else is planned.
+   deleted and fetched again (same size, 1 711 365 bytes) on the mistaken belief
+   that `verify` needed a fetch-log line for it; the 2026-10-14 record of that day
+   was kept and its hash re-checked. Nothing else is planned.
 5. Ledger version `1.1.0` was proposed by the AI; the owner chose the date
    rule. A plan cannot be stopped from reusing a version string, but the bound
    ledger digest makes that harmless.
