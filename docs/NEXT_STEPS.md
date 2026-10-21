@@ -12,7 +12,7 @@ update this file whenever a step below finishes or changes, and date the change.
 | H01 manifest | Owner-accepted 2026-10-04 after independent review |
 | Stage A (code, lock, configuration digest) | Complete; gate 2026-10-05, revisions A.1 to A.4; bound source digest `0234c0d9…cc55` |
 | Stage B (static assets, ledger `1.0.0`) | Complete; gate 2026-10-14 |
-| Stage C (dynamic data) | Authorized 2026-10-14. All 15,706 OISST days and all 516 MERRA-2 months are retained and OISST is verified and MERRA-2 verification is running (2026-10-21); the ERA5 request is submitted and queued |
+| Stage C (dynamic data) | Authorized 2026-10-14. All 15,706 OISST days and all 516 MERRA-2 months are retained and OISST and MERRA-2 are both verified (2026-10-21); only the ERA5 winds are outstanding; the ERA5 request is submitted and queued |
 | Stage D (analysis run) | Held until the Stage C gate and the owner's separate go-ahead |
 | Repository | Private, kept ready to publish; `develop` carries all work, `main` is at the Stage A.4 merge (`78e5b2e`) |
 | Quality | 100% statement and branch coverage on both suites, Pylint 10.00/10, Ruff and mypy clean (`./scripts/quality_gate.sh`) |
@@ -42,7 +42,7 @@ records keep their 2026-10-14 download times. Two MERRA-2 months (`198504`,
 `200712`) failed in the first run and were fetched on the same rerun. Both
 fetches are complete (OISST 15,706 of 15,706 logged; MERRA-2 516 of 516);
 OISST verification finished on 2026-10-21 (15,705 records written, 1 already
-present) and MERRA-2 verification is running.
+present) and so did MERRA-2 (515 written, 1 already present, 0 missing).
 
 ## 2. Stage C: AI verification and gate (after the downloads)
 
