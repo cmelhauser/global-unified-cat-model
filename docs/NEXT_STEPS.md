@@ -12,7 +12,7 @@ update this file whenever a step below finishes or changes, and date the change.
 | H01 manifest | Owner-accepted 2026-10-04 after independent review |
 | Stage A (code, lock, configuration digest) | Complete; gate 2026-10-05, revisions A.1 to A.4; bound source digest `0234c0d9…cc55` |
 | Stage B (static assets, ledger `1.0.0`) | Complete; gate 2026-10-14 |
-| Stage C (dynamic data) | Authorized 2026-10-14. All 15,706 OISST days are retained and their verification started 2026-10-21; the MERRA-2 download is running (121 of 516 months at 2026-10-20 16:49Z); the ERA5 request is submitted and awaiting completion |
+| Stage C (dynamic data) | Authorized 2026-10-14. All 15,706 OISST days and all 516 MERRA-2 months are retained and their verification is running (started 2026-10-21); the ERA5 request is submitted and queued |
 | Stage D (analysis run) | Held until the Stage C gate and the owner's separate go-ahead |
 | Repository | Private, kept ready to publish; `develop` carries all work, `main` is at the Stage A.4 merge (`78e5b2e`) |
 | Quality | 100% statement and branch coverage on both suites, Pylint 10.00/10, Ruff and mypy clean (`./scripts/quality_gate.sh`) |
@@ -34,13 +34,12 @@ The owner runs every provider request; an AI never uses a credential.
 4. Optionally sign out of the CDS session in the built-in browser pane.
 
 The two first-file samples (OISST `19820101`, MERRA-2 `198201`) were fetched
-before the fetch log existed, so they have no log line and `verify` refuses
-them. The OISST day was deleted and fetched again on 2026-10-21 (by the AI, at
-the owner's request). The MERRA-2 month must be deleted and fetched again by the
-owner once the main MERRA-2 run has finished (never run a second fetch beside a
-running one; it would restart that run's `.part` files):
-`rm -f /Volumes/WD/gucm-h01/assets/stage-c/merra2/1982/MERRA2_100.instM_3d_asm_Np.198201.nc4`,
-then the MERRA-2 command above again.
+before the fetch log existed, so they had no log line and `verify` would refuse
+them. The OISST day was deleted and fetched again on 2026-10-21 by the AI at the
+owner's request; the owner deleted and fetched the MERRA-2 month again. Two
+MERRA-2 months (`198504`, `200712`) failed in the first run and were fetched on
+the same rerun. Both fetches are complete (OISST 15,706 of 15,706 logged;
+MERRA-2 516 of 516) and verification of both is running.
 
 ## 2. Stage C: AI verification and gate (after the downloads)
 
