@@ -1967,10 +1967,15 @@ Menne, Yuhan Douglas Rao, Thomas Smith, Russell Vose, Huai-Min Zhang.
 2. Download times come from the owner's computer clock through the fetch log,
    not from the providers.
 3. The AI verifier is the AI that prepared the commands (disclosed conflict).
-4. Any AI network action. One so far: on 2026-10-16, at the owner's request,
+4. Any AI network action. Two so far. On 2026-10-16, at the owner's request,
    the AI read public Crossref, OpenAlex and NCEI product-page metadata for
    the two ERSST.v6 DOIs (no credential, no provider data file; the AMS
-   journal pages refused it with `403`). Nothing else is planned.
+   journal pages refused it with `403`). On 2026-10-21, at the owner's request,
+   the AI ran the public OISST fetch script (no credential) twice: once in the
+   owner's terminal panel, which only skipped files the owner's own run had
+   already retained, and once for the single sample day `19820101`, which it
+   deleted and fetched again (same size, 1 711 365 bytes) so that the fetch
+   log has a line for it. Nothing else is planned.
 5. Ledger version `1.1.0` was proposed by the AI; the owner chose the date
    rule. A plan cannot be stopped from reusing a version string, but the bound
    ledger digest makes that harmless.
