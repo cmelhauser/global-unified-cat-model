@@ -41,7 +41,7 @@ files that carry the version.
 
 That script mirrors the GitHub Actions CI validation surface: policy/docs
 consistency, syntax check, ruff lint/format, Pylint at 10.00/10, mypy static type check, 100%
-statement and branch coverage on the substrate + AWS stub, and dry-runs. CI runs
+statement and branch coverage on `scripts/` + `run_pipeline.py` and on `gucm_aws` + `run_pipeline_aws.py`, and dry-runs. CI runs
 static checks and the coverage gates once, on Python 3.12, and runs the same
 tests without coverage on Python 3.10, the oldest supported version. A change
 that touches only Markdown or `docs/` runs just the policy check.

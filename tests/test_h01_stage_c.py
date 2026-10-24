@@ -1,7 +1,7 @@
-"""Stage C preparation: request records, fetch lists, and the owner's fetch script.
+"""Stage C preparation and verification: request records, fetch lists, and the owner's fetch script.
 
-Every test is synthetic: no network request is made (the fetch script reads
-``file://`` URLs) and no credential exists.
+Every test is synthetic: no request leaves this machine (a loopback server stands
+in for the provider) and no credential exists.
 """
 
 from __future__ import annotations

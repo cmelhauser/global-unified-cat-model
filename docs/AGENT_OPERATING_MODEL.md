@@ -19,7 +19,7 @@ AI-assisted publications or reports.
 | Validation | One agent per peril | Isolated validation memo only; integrator owns decision records | Independent holdout design and metrics |
 | Engineering | One agent per bounded contract or stage | Claimed package/file set | Tests, manifest, docs, quality gate |
 | Review | Independent agent after implementation | No direct implementation files | Evidence-backed review findings |
-| H01 Stage C | The owner runs every provider download (an AI never uses a credential); the AI verifier checks, records, and freezes ledger `1.1.0` | `scripts/h01_stage_c*` and Stage C records only; the frozen H01 source set stays unedited | Stage C gate record, then stop for the owner's Stage D go-ahead |
+| H01 Stage C | The owner runs every provider download (an AI never uses a credential; the AI's public OISST fetch on 2026-10-21 is disclosed in the manifest, Stage C gate disclosure 4); the AI verifier checks, records, and freezes ledger `1.1.0` | `scripts/h01_stage_c*` and Stage C records only; the frozen H01 source set stays unedited | Stage C gate record, then stop for the owner's Stage D go-ahead |
 
 ## Parallelism rules
 

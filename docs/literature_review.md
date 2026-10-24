@@ -22,6 +22,11 @@ mapping and boundaries. A future per-peril implementation requires the accepted
 GF5 Global Context contract, its own local intent, and compatible D2--D7
 decisions; this index selects no data or method.
 
+Update 2026-10-22 (the paragraph above is as of 2026-08-10): the owner accepted the H01 execution manifest on 2026-10-04;
+Stage A and B are complete, Stage C (data) is in progress with OISST and MERRA-2
+verified and ERA5 outstanding, Stage D is held; see the
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md).
+
 ## Shared architecture, conditioning, and governance
 
 | Evidence card | Citation | GUCM-H use | Status |

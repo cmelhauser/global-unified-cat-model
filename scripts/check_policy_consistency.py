@@ -41,6 +41,8 @@ REQUIRED_FILES = (
     "docs/DATA_AVAILABILITY.md",
     "docs/GIT_REMOTES.md",
     "docs/RELEASE_PROCESS.md",
+    "docs/README.md",
+    "docs/NEXT_STEPS.md",
     "docs/literature_review.md",
     "docs/methodology.md",
     "docs/research_corpus/README.md",

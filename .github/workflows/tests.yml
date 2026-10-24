@@ -1,6 +1,6 @@
 name: CI
 
-# Research-first substrate: docs/policy + thin Python bootstrap.
+# Research-first repository: the H01 analysis package, its tests, and the policy checks.
 # Validation surface matches ./scripts/quality_gate.sh. One matrix job per
 # Python version, so no job waits on another: 3.12 (the development lock's
 # interpreter) runs the static checks, the 100% coverage gates, and the

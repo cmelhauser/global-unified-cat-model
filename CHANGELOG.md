@@ -8,6 +8,16 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- **Stage C progress (2026-10-21).** The owner downloaded all 15,706 OISST days
+  and all 516 MERRA-2 months, and the AI verified them (15,705 + 1 and 515 + 1
+  records written). The sample days were re-fetched without need. The ERA5 winds
+  file is outstanding, ledger `1.1.0` is not frozen, and the Stage C gate is not
+  recorded.
+- **Staleness pass (2026-10-22).** `AGENTS.md`, the README, `CONTRIBUTING.md`,
+  the Stage C module and test docstrings, test section headers, the PR template,
+  the CI workflow comment and the AWS stub docstring were brought in line with
+  the current state. The policy check now requires `docs/README.md` and
+  `docs/NEXT_STEPS.md`, and the dead Ruff configuration was removed.
 - **`docs/NEXT_STEPS.md` (2026-10-20)** is the single forward-looking list (Stage C downloads, verification and gate, promotion, v0.2.0 preparation, Stage D decisions, deferred owner decisions, housekeeping). The README, the documentation index, `AGENTS.md` and `docs/ai_instructions.md` link to it and ask agents to keep it current.
 - **CI spend trimmed.** A push to `develop` now runs the Python 3.12 job only. The Python 3.10 job still runs on every pull request, on `main` and on tags, so the oldest supported version is checked before `develop` is promoted to `main`.
 - **Quality and staleness pass (2026-10-18).** The quality gate now has nine
@@ -161,6 +171,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   test the locked `gucm` environment. It now uses an active conda/micromamba
   environment first and prints the interpreter it chose. The 2026-10-04 lock
   record is corrected accordingly.
+
+### Added and changed (earlier entries)
 
 - Drafted documentary lineage evidence for H01 arrows `L-OI-01`, `L-E5-01`, and
   `L-M2-01` in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 2, from

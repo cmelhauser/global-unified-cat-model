@@ -2,6 +2,10 @@
 
 Status: accepted GF2 governance; [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the H01 research design under a hard pre-execution hold; no source/product is globally selected or accepted, and no retrieval is authorized
 Date: 2026-08-10
+Update 2026-10-22: the owner accepted the H01 execution manifest on 2026-10-04;
+Stage A and B are complete, Stage C (data) is in progress with OISST and MERRA-2
+verified and ERA5 outstanding, Stage D is held; see the
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md).
 Governance authority: GF2, accepted by Decision 0008
 
 ## Core rule
@@ -127,7 +131,7 @@ Historical analysis must use a declared final-vintage policy. Preliminary
 products that are later overwritten may be inspected as research metadata but
 cannot be silently mixed with final records. For H01, no request may be made
 until the owner approves the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md)
-(manifest accepted 2026-10-04; Stage D held). Any subsequently authorized request must retain its source identifier, exact
+(manifest accepted 2026-10-04; Stages A--C authorized, Stage D held). Any subsequently authorized request must retain its source identifier, exact
 product/collection/run, final/preliminary state, `product_type`/`expver` where
 relevant, terms URL/review date, request payload, retrieval time, source time
 coverage, as-of cutoff, checksums, quality masks, transform version,

@@ -4,6 +4,10 @@ Status: GF1/GF2/GF3 governance accepted; GF4-A accepted and its
 [synthetic control record](GF4_A_SYNTHETIC_REHEARSAL.md) passed; H01 research
 design accepted with a hard pre-execution hold
 Date: 2026-08-10
+Update 2026-10-22: the owner accepted the H01 execution manifest on 2026-10-04;
+Stage A and B are complete, Stage C (data) is in progress with OISST and MERRA-2
+verified and ERA5 outstanding, Stage D is held; see the
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md).
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Authority: [Decision 0004](decisions/0004-global-foundation-resequencing.md)

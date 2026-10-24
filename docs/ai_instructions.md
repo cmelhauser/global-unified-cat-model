@@ -52,8 +52,8 @@ AI systems as holding scientific authority, copyright, or legal rights.
    setup, reproduce the checked-in explicit environment lock; do not replace
    it with a live solve or edit its package/checksum lines.
 6. Keep 100% statement and branch coverage on `scripts`+`run_pipeline` and
-   `gucm_aws`+`run_pipeline_aws`, and keep the `mypy` static type check clean on
-   the same targets.
+   `gucm_aws`+`run_pipeline_aws`, keep the `mypy` static type check clean on
+   the same targets, and keep Pylint at 10.00/10 (`scripts/run_pylint.sh`).
 7. Push only to `origin`; target `develop`. `main` changes only through the
    promote merge in `docs/RELEASE_PROCESS.md`.
 8. Use `docs/AGENT_OPERATING_MODEL.md` for parallel work; preserve single-writer
@@ -73,9 +73,11 @@ AI systems as holding scientific authority, copyright, or legal rights.
    a new environment lock with NetCDF/GRIB readers, and the configuration
    digest. Stage A was completed on 2026-10-05 (revisions A.1 the same day, A.2 on 2026-10-12, A.3 on 2026-10-14, A.4 on 2026-10-15),
    and Stage B was authorized on 2026-10-05 and completed on 2026-10-14 (files
-   verified, ledger `1.0.0` frozen, gate recorded). Stage C was authorized on 2026-10-14 and is in progress (the owner
-   downloads). Stop at its gate: Stage D needs the owner's go-ahead and a
-   recorded gate. An AI never uses a credential. The companion audit/lock
+   verified, ledger `1.0.0` frozen, gate recorded). Stage C was authorized on 2026-10-14 and is in progress: all OISST days
+   and MERRA-2 months are downloaded and verified (2026-10-21), and the ERA5
+   winds are outstanding. Stop at its gate: Stage D needs the owner's go-ahead and a
+   recorded gate. An AI never uses a credential (the AI's public OISST fetch on
+   2026-10-21 is disclosed in the manifest, Stage C gate disclosure 4). The companion audit/lock
    records do not accept provider terms, credentials, assets, retention, or
    execution; the owner-review ledger records choices but does not authorize
    execution. A peril science stage,

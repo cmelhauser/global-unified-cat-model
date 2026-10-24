@@ -7,7 +7,7 @@ review.
 Date: 2026-08-11 (ledger refreshed 2026-10-03 against the current manifest state)
 Owner: Christopher Melhauser
 
-> **Banner (added 2026-10-18).** This record is as of 2026-10-03 (ledger
+> **Banner (added 2026-10-18).** This record is as of 2026-10-03/04 (ledger
 > refreshed); it is superseded by the manifest's 2026-10-04 acceptance
 > ([section 5](GF4_DP_01_EXECUTION_MANIFEST.md)). The present-tense
 > statements below (incomplete, unapproved, pending, no-go) describe
@@ -89,7 +89,7 @@ independent review.
 | Effective support | `P3-a`: effective blocks are eligible complete season-years after abstention, with no autocorrelation discount; lag-1 autocorrelation is reported as a diagnostic only. | A stratum below the recorded floor of 10 is abstained, never rescued by revisiting the rule. |
 | Resampling | Non-overlapping season-year blocks, 10 000 replicates, 95% percentile interval on the Fisher `z` scale, PCG64 generator. | Per-stratum seed values must be recorded in manifest section 4 before execution; they are not an execution-time choice. |
 | Multiplicity | `P5-a` primary family of 128 tests, `P5-d` Benjamini--Yekutieli at `q = 0.05`; all other axes reported unadjusted as predeclared sensitivities. | Adding any axis to the family after inspection requires a revised manifest and a new review. |
-| Climate regime | `P6-a`: out of scope; regime non-stationarity is a stated limitation. | A regime question remains a separate future study with its own design and source review. |
+| Climate regime | `P6-a`: out of scope; regime non-stationarity is a stated limitation (superseded 2026-10-03 by R2 option (b), a RONI regime sensitivity; see the manifest). | A regime question remains a separate future study with its own design and source review. |
 | Stability and result classes | Raw correlation differences against the recorded `0.20` and `0.15` tolerances, Fisher `z` difference reported alongside, sign agreement and interval overlap both required; unsupported, exploratory, and replicated-descriptive criteria fixed. | No class is causal, predictive, validating, or generative; ERA5--MERRA-2 agreement remains structural sensitivity. |
 
 ## Owner choice recorded on 2026-10-01

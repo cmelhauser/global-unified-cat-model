@@ -109,9 +109,10 @@ Complete the Global Foundation sequence in
    acceptance authorizes provider terms, credentials, requests, retrieval,
    cache, analysis/results, a global source product, grid, schema, pipeline,
    GF5, or peril implementation; the manifest governs H01 only, the owner runs
-   every provider download, and an AI never uses a credential. Decision
-   0011 separately permits only Christopher Melhauser's Earthdata
-   account/terms review.
+   every provider download, and an AI never uses a credential (the AI's public
+   OISST fetch on 2026-10-21 is disclosed in the manifest, Stage C gate
+   disclosure 4). Decision 0011 separately permits only Christopher
+   Melhauser's Earthdata account/terms review.
 5. Review a versioned Global Context Contract (GF5) that later peril-local
    packages may reference.
 
@@ -268,17 +269,15 @@ and handoff model.
 
 ## Immediate next action
 
-D0/D1/GF0/GF1/GF2/GF3 and synthetic GF4-A are accepted; the GF4-A
-[control record has passed](GF4_A_SYNTHETIC_REHEARSAL.md). The
-[GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) is accepted as a
-research design by [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md),
-and the owner accepted its exact
-[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) on 2026-10-04. Stages A
-and B are complete; Stage C (dynamic data) is in progress: the owner runs every
-provider download, and the AI then verifies, freezes ledger `1.1.0`, records the
-gate, and stops. Stage D (the analysis run) stays held until that gate and the
-owner's go-ahead. Beyond those H01 stages, do not accept provider terms or
-credentials, issue requests, retrieve data, create a cache, analyze data,
-publish results, select a global product, add a reanalysis download stage,
+H01 Stage C (dynamic data) is in progress under the owner-accepted
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md): OISST and MERRA-2 are
+downloaded and verified (2026-10-21), the ERA5 winds are outstanding, and the AI
+then freezes ledger `1.1.0`, records the Stage C gate, and stops. Stage D (the
+analysis run) stays held until that gate and the owner's go-ahead. The steps are
+in [NEXT_STEPS.md](NEXT_STEPS.md). Beyond those H01 stages, do not accept provider
+terms or credentials, issue requests, retrieve data, create a cache, analyze
+data, publish results, select a global product, add a reanalysis download stage,
 select a grid, define a schema/pipeline, begin GF5, or implement a peril until
-the applicable later gates are satisfied. An AI never uses a credential.
+the applicable later gates are satisfied. An AI never uses a credential (the
+AI's public OISST fetch on 2026-10-21 is disclosed in the manifest, Stage C gate
+disclosure 4).

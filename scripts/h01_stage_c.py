@@ -1,4 +1,4 @@
-"""H01 Stage C preparation: request records and owner-run fetch lists.
+"""H01 Stage C preparation and verification: request records, fetch lists, checks.
 
 Stage C (R5) is the owner's retrieval of the OISST daily files, the ERA5 wind
 file, and the MERRA-2 monthly granules into the approved retention location.
@@ -11,7 +11,9 @@ This module is what an AI prepares *before* the owner runs anything:
 
 After the owner's downloads it also verifies what was retained: it hashes every
 file, checks it with the bound readers, and writes the section 4 asset records
-(:func:`verify_kind`, :func:`verify_era5`). It makes no network request and reads
+(:func:`verify_kind`, :func:`verify_era5`). It also compares the Stage C ledger
+1.1.0 with ledger 1.0.0 (``compare-ledgers``) and writes the Stage C ledger plan
+(``plan``). It makes no network request and reads
 no credential. The MERRA-2 request
 records name the owner's Earthdata bearer token without recording it, as the
 Stage B records did. The module is not part of the bound H01 source set
@@ -457,7 +459,7 @@ def compare_ledgers(old: Path, new: Path) -> list[str]:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Command line: write the request records, print a fetch list, or verify what was fetched."""
+    """Command line: prepare records and fetch lists, verify what was fetched, compare ledgers, plan."""
     parser = argparse.ArgumentParser(description="H01 Stage C preparation and verification")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("requests", help="write every request record, once, to the records directory")

@@ -33,11 +33,19 @@ Every record must state:
 - The GUCM-H decision it supports, or why it was not adopted.
 
 A full card carries every field above as its own statement. A compact
-second-pass card (a short, dated evidence record) may fold the peril/domain,
+second-pass card (a short evidence record) may fold the peril/domain,
 data-input, and proposed-use statements into its Citation and access,
 Relevance, Method, Limitations, and Decision sections rather than giving each a
 separate line, provided those sections together still say which perils and
 inputs are involved, whether each is public, and the proposed use.
+
+Compact cards carry their date in the citation (the year in the file name),
+not necessarily an access or checked date. The product and terms cards
+(`tc/2022_saha`, `coastal/2016_muis`, `coastal/2023_haigh`,
+`coastal/2026_copernicus_ems`, `drought/2015_funk`,
+`drought/2026_copernicus_gdo`, `flood/2021_tellman`,
+`wildfire/2018_giglio_modis`, `wildfire/2024_giglio_viirs`) must be re-checked,
+with an access date added, before any decision relies on them.
 
 Update `docs/literature_review.md` with the source's one-line synthesis and
 `docs/DATA_AVAILABILITY.md` whenever it introduces a primary-data **research

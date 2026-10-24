@@ -16,7 +16,7 @@ import pytest
 
 from scripts.h01 import config, records
 
-# Shaped like the manifest's unsubmitted ERA5 winds payload; synthetic only.
+# Shaped like the manifest's ERA5 winds payload; synthetic only.
 WIND_PAYLOAD: dict[str, object] = {
     "product_type": ["monthly_averaged_reanalysis"],
     "variable": ["u_component_of_wind", "v_component_of_wind"],

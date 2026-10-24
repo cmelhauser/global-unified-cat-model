@@ -2,8 +2,9 @@
 
 Status: D0/D1/GF0/GF1/GF2/GF3 and no-data GF4-A accepted; the
 [GF4-A control record](GF4_A_SYNTHETIC_REHEARSAL.md) passed; the H01 study
-design is accepted with a hard pre-execution hold; GF5 is deferred and
-regional/peril D2--D7 packages are paused; not implementation-ready
+design is accepted and its hard pre-execution hold is lifted in stages (Stages A
+and B complete, Stage C in progress, Stage D held); GF5 is deferred and
+regional/peril D2--D7 packages are paused
 Date: 2026-08-10
 Last updated: 2026-10-18 — H01 execution is staged under the manifest the owner
 accepted on 2026-10-04: Stages A and B are complete, Stage C is authorized and

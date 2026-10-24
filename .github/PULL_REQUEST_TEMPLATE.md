@@ -6,7 +6,7 @@
 
 - [ ] Bug fix
 - [ ] New feature
-- [ ] Methodology change (requires citations + version bump)
+- [ ] Methodology change (requires citations)
 - [ ] Documentation only
 - [ ] Engineering hygiene
 

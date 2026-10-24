@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Cloud entrypoint stub for GUCM-H.
 
-Real Fargate/ECS orchestration is deferred until an accepted pilot package and
-a separate cloud-execution decision exist.
+Real Fargate/ECS orchestration is deferred until an accepted GF5 Global Context
+Contract and a compatible peril-local D2--D7 package authorize it.
 """
 
 from __future__ import annotations

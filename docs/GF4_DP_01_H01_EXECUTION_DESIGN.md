@@ -4,6 +4,10 @@ Status: documentation-only draft for completing the H01 execution manifest; not 
 completed or owner-approved manifest; no provider access, request, retrieval,
 code, analysis, or scientific result is authorized
 Date: 2026-08-10
+Update 2026-10-22: the owner accepted the H01 execution manifest on 2026-10-04;
+Stage A and B are complete, Stage C (data) is in progress with OISST and MERRA-2
+verified and ERA5 outstanding, Stage D is held; see the
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md).
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Authority: [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
@@ -61,7 +65,7 @@ acceptance.
 | Data, code, cache, grid, schema, or result | Absent and unauthorized | Do not create any. A future execution decision may authorize only the fully manifested non-production study. |
 
 The candidate source relationship restrictions remain unchanged: OISST↔ERA5 and
-OISST↔MERRA-2 are unproven for independence, while ERA5↔MERRA-2 can be used
+OISST↔MERRA-2 are unproven for independence (as of 2026-08-10; the owner confirmed `dependent` for OISST ↔ MERRA-2 over 1982-01 -- 2006-03 on 2026-10-02, manifest section 2), while ERA5↔MERRA-2 can be used
 only as structural sensitivity. Agreement is never independent validation or
 truth. The execution manifest must preserve a versioned lineage DAG and the
 pairwise restrictions from the [H01 package](GF4_DP_01_REVIEW_PACKAGE.md).

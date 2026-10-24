@@ -19,3 +19,6 @@ retained files and records the Stage C gate. The Stage D runbook, held until
 that gate and the owner's go-ahead, is in the
 [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md); no analysis has been
 run.
+
+Status 2026-10-21: the OISST days and MERRA-2 months are retained and verified;
+the ERA5 winds are outstanding.

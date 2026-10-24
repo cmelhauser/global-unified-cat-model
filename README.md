@@ -57,7 +57,7 @@ authorized review-package preparation. [Decision 0010](docs/decisions/0010-gf4dp
 accepts the [GF4-DP-01-H01 research design](docs/GF4_DP_01_REVIEW_PACKAGE.md).
 H01 candidate sources have proposed roles within that design only; this is not
 a global source or product acceptance. H01-only owner terms decisions for
-OISST and ERA5 are recorded, while
+OISST, ERA5 and MERRA-2 are recorded, while
 [Decision 0011](docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md)
 permits only Christopher Melhauser's personal Earthdata account/terms review.
 
@@ -71,12 +71,14 @@ what is authorized. Execution runs in stages, each with its own gate:
 |---|---|---|
 | A | Code tested on synthetic data, a new environment lock, the configuration digest | Complete; gate recorded 2026-10-05 (revisions A.1 to A.4) |
 | B | Static assets (three files); basin/ocean-mask ledger `1.0.0` | Complete; gate recorded 2026-10-14 |
-| C | Dynamic data (OISST, ERA5 winds, MERRA-2); ledger `1.1.0` | Authorized 2026-10-14; the owner runs the downloads and an AI verifies them |
+| C | Dynamic data (OISST, ERA5 winds, MERRA-2); ledger `1.1.0` | Authorized 2026-10-14; OISST and MERRA-2 downloaded by the owner and verified 2026-10-21; the ERA5 winds file is outstanding; gate not recorded |
 | D | The analysis run on the verified assets and its review | Held until the Stage C gate and the owner's separate go-ahead |
 
 No scientific result, GF5 handoff, or peril-local D2--D7 work is authorized.
-The owner's next steps are to run the Stage C downloads and, after the Stage C
-gate, to give the Stage D go-ahead. Owner decisions O1--O6 are all made and
+The OISST and MERRA-2 downloads were run and verified on 2026-10-21. What remains
+is the ERA5 winds file; the AI then verifies it, freezes ledger `1.1.0`, and
+records the Stage C gate, after which the owner gives the Stage D go-ahead (see
+[`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md)). Owner decisions O1--O6 are all made and
 recorded in the manifest. The supporting records are the
 [owner review](docs/GF4_DP_01_H01_OWNER_REVIEW.md),
 [access audit](docs/GF4_DP_01_H01_ACCESS_AUDIT.md),
@@ -188,7 +190,7 @@ the platform boundary, and how to create a new lock.
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
 | [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
 | [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Canonical current-state handoff for Cursor, Claude, Codex, ChatGPT, and human collaborators |
-| [`docs/DOCUMENTATION_REVIEW.md`](docs/DOCUMENTATION_REVIEW.md) | Latest (2026-09-29) documentation/handoff consistency review and intentionally open owner gates |
+| [`docs/DOCUMENTATION_REVIEW.md`](docs/DOCUMENTATION_REVIEW.md) | 2026-09-29 snapshot of the documentation/handoff consistency review |
 | [`docs/ENVIRONMENT_LOCK.md`](docs/ENVIRONMENT_LOCK.md) | Immutable macOS ARM64 development environment, validation record, and new-lock protocol |
 | [`AGENTS.md`](AGENTS.md) | Rules for humans + theonlymuffinbot |
 | [`docs/ai_instructions.md`](docs/ai_instructions.md) | Always / never for agents |
@@ -202,7 +204,7 @@ the platform boundary, and how to create a new lock.
 | [`docs/decisions/0009-gf4dp01-package-preparation-authorization.md`](docs/decisions/0009-gf4dp01-package-preparation-authorization.md) | Scope-limited authorization to prepare the proposed GF4-DP-01 review package only |
 | [`docs/decisions/0010-gf4dp01-h01-design-acceptance.md`](docs/decisions/0010-gf4dp01-h01-design-acceptance.md) | Accepted H01 research design with a hard pre-execution hold; no execution authority |
 | [`docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md`](docs/decisions/0011-gf4dp01-h01-earthdata-terms-review.md) | Accepted owner-only Earthdata account/terms review exception; no data action |
-| [`docs/PRE_DECISION_READINESS.md`](docs/PRE_DECISION_READINESS.md) | Final readiness audit and no-go boundaries |
+| [`docs/PRE_DECISION_READINESS.md`](docs/PRE_DECISION_READINESS.md) | Audit snapshot (2026-10-03) and no-go boundaries |
 | [`docs/PILOT_DECISION_PACKAGE.md`](docs/PILOT_DECISION_PACKAGE.md) | Required D2--D7 peril-local decision template |
 | [`docs/methodology.md`](docs/methodology.md) | Corpus- and decision-backed methods (currently intentionally unselected) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Branch / PR / quality-gate workflow |

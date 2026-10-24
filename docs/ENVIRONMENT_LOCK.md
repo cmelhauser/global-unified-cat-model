@@ -4,6 +4,7 @@ Status: current immutable development reference for macOS ARM64; not an H01
 execution acceptance
 
 Date: 2026-10-04 (supersedes the 2026-08-22 lock, which superseded 2026-08-11)
+Last updated: 2026-10-18 (the Pylint row and the 2026-10-05 gate note)
 AI contributor: theonlymuffinbot
 
 ## Scope and boundary
@@ -154,8 +155,9 @@ Any update is a new reproducibility event, not an in-place refresh:
    must reference the accepted file hash and its exact project revision; it
    may not silently substitute a newer lock.
 
-This development control does not settle H01 provider terms, Earthdata account
-evidence, the basin/ocean-mask ledger, the lineage-arrow resolutions, the
-execution per-stratum seeds, the configuration digest, the complete H01
+This development control did not itself settle H01 provider terms, Earthdata
+account evidence, the basin/ocean-mask ledger, the lineage-arrow resolutions,
+the execution per-stratum seeds, the configuration digest, the complete H01
 manifest, or the independent reviewer's acceptance of the review plan. Those
-remain independently gated.
+were settled separately in the execution manifest, which the owner accepted on
+2026-10-04 (section 5).

@@ -9,7 +9,7 @@ accepted; the [GF4-A synthetic control record](GF4_A_SYNTHETIC_REHEARSAL.md)
 has passed without data. Decisions 0007 and 0008 accept GF1/GF2 governance only. Decision 0010
 accepts the GF4-DP-01-H01 research design with a hard pre-execution hold;
 candidate sources have proposed H01-scoped roles only, not global source or
-product acceptance. Owner H01-only terms decisions for OISST/ERA5 are recorded,
+product acceptance. Owner H01-only terms decisions for OISST, ERA5 and MERRA-2 are recorded,
 and Decision 0011 permits only the owner's Earthdata account/terms review; no
 data retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local
 D2--D7 work is authorized beyond H01 Stages A to C (Stage D is held). The owner accepted the exact
@@ -76,7 +76,7 @@ gate.
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Target repository and contract architecture |
 | [AGENT_OPERATING_MODEL.md](AGENT_OPERATING_MODEL.md) | Parallel-agent work model and integration rules |
 | [AGENT_HANDOFF.md](AGENT_HANDOFF.md) | Canonical pickup guide for Cursor, Claude, Codex, ChatGPT, and human collaborators |
-| [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md) | Latest (2026-09-29) documentation/handoff consistency review and intentionally open owner gates |
+| [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md) | 2026-09-29 snapshot of the documentation/handoff consistency review |
 | [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md) | Immutable macOS ARM64 development environment, integrity check, and new-lock protocol |
 | [ai_instructions.md](ai_instructions.md) | Always / never for agents |
 | [GIT_REMOTES.md](GIT_REMOTES.md) | Origin-only remotes |

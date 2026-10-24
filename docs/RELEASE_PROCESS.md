@@ -46,7 +46,7 @@ A release-maintenance branch may be created later as `0.1.x` (no leading `v`)
 if a patch must ship without the current `develop` tip. None exists today.
 
 CI runs on pull requests to `main` and `develop`, on pushes to those branches,
-and on every `v*` tag. Topic branches (`feature/*`, `fix/*`, and the like) are
+and on every `v*` tag (a push to `develop` runs only the Python 3.12 job and a Markdown/docs-only change runs only the policy check; see the header of `.github/workflows/tests.yml`). Topic branches (`feature/*`, `fix/*`, and the like) are
 validated through their pull requests, not separate push workflows.
 
 ## Tags

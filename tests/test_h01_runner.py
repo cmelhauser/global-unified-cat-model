@@ -3,8 +3,8 @@
 Operator step 1 runs on small synthetic files under a temporary approved
 location, each named as the section 1 asset rules require and described by a
 section 4 record; its success path uses a two-month study period, so the number
-of files stays small. The Stage B ledger freeze runs on the same records, and
-its ledger is the one those runs bind. Whole runs start from verified inputs held in memory: fake
+of files stays small. The Stage C ledger freeze (all three paths) runs on the same records, and
+its ledger is the one the Stage D runs bind. Whole runs start from verified inputs held in memory: fake
 readers build each day or month from a seeded synthetic world by file name, so a
 run over the full 1982--2024 period takes seconds. One test reads a real
 synthetic NetCDF file through the bound OISST reader; the readers themselves are
@@ -659,7 +659,7 @@ def test_an_existing_work_dir_holding_other_files_stops_the_run(
     assert runner.verify_inputs(plan, assets.repo).roni.record_id == plan.roni
 
 
-# --- Stage B: the ledger freeze ----------------------------------------------------------------
+# --- Stage B and Stage C: the ledger freezes ----------------------------------------------------------------
 
 
 def test_stage_c_freezes_all_three_paths_once(assets: Assets) -> None:
