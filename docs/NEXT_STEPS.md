@@ -1,6 +1,6 @@
 # Next steps
 
-Status: current as of 2026-10-22 (GUCM-H v0.2.0, in development; last tag `v0.1.2`).
+Status: current as of 2026-10-26 (GUCM-H v0.2.0, in development; last tag `v0.1.2`).
 This is the one forward-looking list. The authoritative record of what is
 authorized is the [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md);
 update this file whenever a step below finishes or changes, and date the change.
@@ -10,9 +10,9 @@ update this file whenever a step below finishes or changes, and date the change.
 | Item | State |
 |---|---|
 | H01 manifest | Owner-accepted 2026-10-04 after independent review |
-| Stage A (code, lock, configuration digest) | Complete; gate 2026-10-05, revisions A.1 to A.4; bound source digest `0234c0d9…cc55` |
+| Stage A (code, lock, configuration digest) | Complete; gate 2026-10-05, revisions A.1 to A.5; bound source digest `0be2d5c7…03bd` |
 | Stage B (static assets, ledger `1.0.0`) | Complete; gate 2026-10-14 |
-| Stage C (dynamic data) | Authorized 2026-10-14. All 15,706 OISST days and all 516 MERRA-2 months are retained and OISST and MERRA-2 are both verified (2026-10-21); only the ERA5 winds are outstanding; the ERA5 request is submitted by the owner; the file is not yet saved or verified |
+| Stage C (dynamic data) | Authorized 2026-10-14. All 15,706 OISST days and all 516 MERRA-2 months are retained and verified (2026-10-21). Only the ERA5 winds are outstanding: the owner submitted the request, and the file is not yet saved or verified (the era5 folder was still empty on 2026-10-26) |
 | Stage D (analysis run) | Held until the Stage C gate and the owner's separate go-ahead |
 | Repository | Private, kept ready to publish; `develop` carries all work, `main` is at `78e5b2e` (the 2026-10-15 promote, after the A.4 merge) |
 | Quality | 100% statement and branch coverage on both suites, Pylint 10.00/10, Ruff and mypy clean (`./scripts/quality_gate.sh`) |
@@ -93,11 +93,15 @@ Not authorized yet. Before the go-ahead the owner decides:
 3. Who performs the independent review of outputs (the named reviewer is the
    author, a disclosed conflict) and the fallback if the owner wants another party.
 
-The plan binds ledger `1.1.0` and the Stage A source digest; the runner refuses
-any other code. The frozen set (`scripts/__init__.py`, `scripts/_config.py`,
-`scripts/_logging.py`, `scripts/h01/*.py`) is not edited without an
-owner-approved Stage A revision. No result is a finding until the independent
-review accepts it.
+The plan binds ledger `1.1.0` and the Stage A source digest (revision A.5,
+`0be2d5c7…03bd`); the runner refuses any other code. The frozen set
+(`scripts/__init__.py`, `scripts/_config.py`, `scripts/_logging.py`,
+`scripts/h01/*.py`) is not edited without an owner-approved Stage A revision.
+Revision A.5 (2026-10-26, owner-decided) fixed the one defect the 2026-10-22
+source audit found (log times labelled `Z` but in local time) and corrected
+stale comments; the dead helpers it listed stay, since removing them would change
+the digest again. `main` still holds the A.4 code until the promotion in
+section 3. No result is a finding until the independent review accepts it.
 
 ## 5. Owner decisions that can wait
 
@@ -107,23 +111,6 @@ review accepts it.
   Dependabot alerts stay off, and the issue chooser's security link works only
   after publication.
 - **Zenodo.** Enable it before the release it should archive, not after.
-- **A Stage A revision A.5 (optional, before the Stage D plan binds the digest).**
-  A line-by-line audit on 2026-10-22 of the frozen H01 source found one defect
-  and a set of stale comments; none blocks Stage D. The defect:
-  `scripts/_logging.py` formats log times with a literal `Z` but uses local time
-  (four hours behind UTC on US Eastern time in summer); asset-record timestamps
-  are real UTC and unaffected. The comments: `runner.py` says "both entry points"
-  (there are three) and that a Stage D plan binds the Stage B ledger (it binds the
-  Stage C ledger); `pipeline.py` and `readers.py` name `read_roni_table` where
-  `read_roni` is meant and keep "to verify" notes that Stage B settled;
-  `regime.py` still says the `>=` threshold is to be verified; `classify.py`
-  says a scope "awaits the reviewer's confirmation"; `__init__.py` and
-  `records.py` say nothing reads provider data; `transforms.py` cites a
-  non-existent "hard rule 6"; `_config.py` reads as if seeds were still to be
-  recorded. Fixing any of them changes the source digest (`0234c0d9…cc55`), so it
-  is a Stage A revision with a new gate entry. Decide before the Stage C gate:
-  skip (the comments stay as they are) or do A.5 once, in one commit, before the
-  plan is written.
 - **Peril science.** Blocked until GF5 and a compatible accepted D2 to D7 package
   ([Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md)); nothing here starts it.
 
@@ -134,5 +121,9 @@ review accepts it.
 - Trim `pyproject.toml` runtime dependencies that nothing imports (`pandas`,
   `pyyaml`, `tqdm`, `requests`, `tenacity`, and `boto3` in the `aws` extra) and
   mirror the change in `environment.yml`; check the lock protocol first.
+- Ten dunder methods (`__init__`, `__post_init__` and the like) in the frozen H01
+  source and the hash-bound `scripts/gf4a_synthetic_rehearsal.py` have no
+  docstring; every module, class and public or private function does. Adding them
+  would need another Stage A revision, so they stay.
 - `pytest-timeout` is installed but never loaded (`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`);
   load it with `-p pytest_timeout` or drop it.

@@ -12,7 +12,7 @@ lists, and the owner runs the downloads; its gate is drafted at the end of this
 document. The hard pre-execution hold stays in force for Stage D, which needs
 the Stage C gate and the owner's separate go-ahead.
 Date: 2026-08-10
-Last revised: 2026-10-22 — Stage C progress: OISST and MERRA-2 downloaded and verified 2026-10-21; ERA5 outstanding. 2026-10-18 — status text refreshed across the documents. 2026-10-15 — Stage A gate revision A.4 (the 0.2.0 version bump) recorded. 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
+Last revised: 2026-10-26 — Stage A gate revision A.5 recorded (UTC log format and corrected comments; new source digest). 2026-10-22 — Stage C progress: OISST and MERRA-2 downloaded and verified 2026-10-21; ERA5 outstanding. 2026-10-18 — status text refreshed across the documents. 2026-10-15 — Stage A gate revision A.4 (the 0.2.0 version bump) recorded. 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
 `1.0.0` (2026-10-11), and the O1 decision recorded. 2026-10-05 — Stage B
 go-ahead recorded; Stage A gate revision
 A.1 (the RONI HTML reader) recorded and reviewer-accepted, binding code
@@ -1921,7 +1921,7 @@ retained (as of 2026-10-18). Update 2026-10-22: all OISST days and MERRA-2 month
 
 | Binding | Value |
 |---|---|
-| Code | Stage A revision A.4 (`817c1d9…`, source digest `0234c0d9…cc55`), or a later revision recorded first |
+| Code | Stage A revision A.5 (`299dbe9…`, source digest `0be2d5c7…03bd`), or a later revision recorded first |
 | Request records | 16 223, written 2026-10-14 before any request; plus any new record a changed request needed |
 | OISST | 15 706 files, `‹count›` verified records `oisst-YYYYMMDD`; download times from the fetch log |
 | MERRA-2 | 516 granules, `‹count›` verified records `merra2-YYYYMM`; streams as the section 1 rule; total bytes `‹pending›` |
@@ -2003,13 +2003,13 @@ outputs before any report; no result is a finding until then.
 | `approved_root`, `records_dir` | `/Volumes/WD/gucm-h01`, `/Volumes/WD/gucm-h01/records` |
 | `work_dir`, `output_dir` | Empty directories under the approved root (`work` is deleted at the end; at most 10 GiB) |
 | `ledger_path`, `ledger_version`, `ledger_sha256` | Ledger `1.1.0` and its digest, from the Stage C gate record |
-| `source_sha256` | The Stage A source digest of the bound revision (A.4: `0234c0d9…cc55`) |
+| `source_sha256` | The Stage A source digest of the bound revision (A.5: `0be2d5c7…03bd`) |
 | `oisst`, `era5_winds`, `merra2_winds` | Record IDs: 15 706 `oisst-YYYYMMDD`, `era5-winds-v1`, 516 `merra2-YYYYMM` |
 | `era5_invariants`, `merra2_constants`, `roni` | `era5-invariants-v1`, `merra2-constants-v1`, `roni-table-v1` |
 
 **The run.** From a clean checkout of the bound code (a detached worktree is
 the safest; any revision whose H01 `source_sha256` map digest equals the
-plan's, such as the A.4 merge commit on `main`, runs, and any other is
+plan's, such as the commit promoted to `main` at the Stage C gate, runs, and any other is
 refused), on the locked environment: `python -m
 scripts.h01.runner PLAN.json`. Operator step 1 verifies every record and
 file, the ledger, and the source digest before any provider file is read;
@@ -2084,4 +2084,38 @@ confirms every test. The reviewer states this.
 
 **Reviewer disposition (`theonlymuffinbot`, 2026-10-15): `accept` revision
 A.4.** A Stage D plan binds the A.4 `source_sha256` digest. Ledgers `1.0.0` and
+`1.1.0` do not depend on it.
+
+### Stage A gate revision A.5 (2026-10-26)
+
+**Why the code changed.** A line-by-line audit of the bound source on 2026-10-22
+found one defect and a set of stale comments. The defect: `scripts/_logging.py`
+formatted log times with a literal `Z` but used local time (four hours behind UTC
+on US Eastern time in summer), so console and file log lines carried a wrong zone
+label. Asset-record timestamps come from real UTC and were never affected. The
+owner decided on 2026-10-26 to correct it before the Stage D plan binds a digest.
+
+**What changed.** `scripts/_logging.py`: the formatter now converts with
+`time.gmtime`, with a test that fails under a non-UTC `TZ`. Comments and
+docstrings in `scripts/_config.py` and `scripts/h01/` (`runner.py`, `pipeline.py`,
+`readers.py`, `regime.py`, `classify.py`, `records.py`, `transforms.py`,
+`__init__.py`) that described past states were corrected: the three ledger and
+run entry points, the Stage C ledger that a Stage D plan binds, `read_roni`, the
+settled `>=` RONI threshold and the settled CPC asset format, and the reader and
+seed notes. No analysis, configuration, or ledger code changed; the configuration
+digest, the ledger digests, and the environment lock are unchanged. The dead
+helpers the audit listed were left in place, because removing them would change
+the digest for no behavioural gain.
+
+**Review.** The diff is one formatter line, one import, a test, and comment
+text; no independent agent review was run, as for A.4. The reviewer states this.
+
+| Binding | A.5 value (supersedes A.4 for the code rows) |
+|---|---|
+| Code revision | `299dbe9634d77d1f675f2543aadfe23fd288b3ea`; H01 `source_sha256` map (17 files) SHA-256 `0be2d5c77f7d6fdead3185b35e0615d026b4843fa6303ab6f88c119e6c5f03bd` |
+| Configuration digest, environment lock, vertex table, seed tables | Unchanged |
+| Tests and coverage | 100% statement and branch coverage: 3 931 statements and 1 112 branches (AWS 36/6). Ruff, Pylint 10.00/10 and mypy are clean. |
+
+**Reviewer disposition (`theonlymuffinbot`, 2026-10-26): `accept` revision
+A.5.** A Stage D plan binds the A.5 `source_sha256` digest. Ledgers `1.0.0` and
 `1.1.0` do not depend on it.

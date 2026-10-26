@@ -69,7 +69,7 @@ what is authorized. Execution runs in stages, each with its own gate:
 
 | Stage | Scope | State |
 |---|---|---|
-| A | Code tested on synthetic data, a new environment lock, the configuration digest | Complete; gate recorded 2026-10-05 (revisions A.1 to A.4) |
+| A | Code tested on synthetic data, a new environment lock, the configuration digest | Complete; gate recorded 2026-10-05 (revisions A.1 to A.5) |
 | B | Static assets (three files); basin/ocean-mask ledger `1.0.0` | Complete; gate recorded 2026-10-14 |
 | C | Dynamic data (OISST, ERA5 winds, MERRA-2); ledger `1.1.0` | Authorized 2026-10-14; OISST and MERRA-2 downloaded by the owner and verified 2026-10-21; the ERA5 winds file is outstanding; gate not recorded |
 | D | The analysis run on the verified assets and its review | Held until the Stage C gate and the owner's separate go-ahead |

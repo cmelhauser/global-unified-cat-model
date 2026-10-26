@@ -107,6 +107,7 @@ def era5_request() -> dict[str, object]:
 def _request(
     record_id: str, role: str, collection: str, doi: str, payload: dict[str, object]
 ) -> AssetRecord:
+    """An unresolved request record: the payload and its hash, with no file yet."""
     return AssetRecord(
         record_id=record_id,
         h01_role=role,
@@ -231,6 +232,7 @@ def read_log(path: Path) -> dict[str, tuple[str, str]]:
 
 
 def _now() -> str:
+    """The current UTC time as an ISO 8601 string with a ``Z`` suffix."""
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 

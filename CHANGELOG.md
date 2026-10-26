@@ -8,6 +8,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- **Stage A gate revision A.5 (2026-10-26).** `scripts/_logging.py` now formats log times in UTC (they carried a `Z` but showed local time; asset-record timestamps were never affected), with a test, and stale comments in the bound H01 source were corrected. No analysis, configuration, or ledger code changed. The Stage A source digest is now `0be2d5c7…03bd` (A.4 was `0234c0d9…cc55`); a Stage D plan binds the A.5 digest.
 - **Stage C progress (2026-10-21).** The owner downloaded all 15,706 OISST days
   and all 516 MERRA-2 months, and the AI verified them (15,705 + 1 and 515 + 1
   records written). The sample days were re-fetched without need. The ERA5 winds

@@ -195,8 +195,8 @@ in order (the full list is [NEXT_STEPS.md](NEXT_STEPS.md)):
    and that the named AI reviewer, with an adversarial agent panel, reviews the
    Stage D outputs.
 3. Stop for the Stage D go-ahead. A Stage D plan binds ledger `1.1.0`'s digest
-   and the `source_sha256` of the Stage A gate record (revision A.4,
-   `0234c0d9…cc55`). Open at the Stage C gate: `L-OI-02`,
+   and the `source_sha256` of the Stage A gate record (revision A.5,
+   `0be2d5c7…03bd`). Open at the Stage C gate: `L-OI-02`,
    `L-E5-02`, `L-OI-04`, `L-RONI-01`, and the ERSST.v6 attribution details.
 
 As of 2026-10-14 the owner's CDS session was signed in in the built-in browser
