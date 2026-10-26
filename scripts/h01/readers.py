@@ -57,8 +57,8 @@ ERA5_WIND_SHORT_NAMES: tuple[str, ...] = ("u", "v")
 ERA5_INVARIANT_SHORT_NAMES: tuple[str, ...] = ("lsm", "z")
 # MARS labels of the manifest's ERA5 product: class ``ea`` (ERA5) and stream
 # ``moda``, the monthly means of daily means that the CDS serves as
-# ``monthly_averaged_reanalysis`` (ERA5 data documentation). *To verify* on the
-# first delivered asset (Stage B static fields, Stage C winds).
+# ``monthly_averaged_reanalysis`` (ERA5 data documentation). Confirmed on the
+# Stage B static fields; the Stage C winds are checked at the Stage C gate.
 ERA5_MARS_CLASS = "ea"
 ERA5_MONTHLY_MEANS_STREAM = "moda"
 # GRIB1 stores grid coordinates in millidegrees.
@@ -513,8 +513,7 @@ def _month_number(month: Month) -> int:
 def iter_era5_winds(path: str | os.PathLike[str]) -> Iterator[WindMonth]:
     """Stream ERA5 monthly-mean ``u``/``v`` at 200/850 hPa from a GRIB file, a month a step.
 
-    Replaces the spec's list-returning ``read_era5_winds``: manifest section 4
-    bounds ERA5 to one month per read within 2 GiB, and request payload 1 is
+    Manifest section 4 bounds ERA5 to one month per read within 2 GiB, and request payload 1 is
     one 516-month file (about 16 GiB decoded). Every check runs on headers
     only when this function is called, before any value is decoded:
 
@@ -657,7 +656,8 @@ def read_roni_table(text: str) -> dict[tuple[int, str], float]:
     but the last must have all 12 cells, so a lost cell cannot shift later
     values into the wrong season. Blank lines, -99.9/-99.99 codes, and the
     :data:`RONI_PLACEHOLDERS` are skipped; any other non-numeric token raises.
-    (Format *to verify* against the CPC asset at Stage B, ``L-RONI-02``.)
+    (The frozen CPC asset is an HTML table, which :func:`read_roni_html` rewrites
+    to this text form; ``L-RONI-02``.)
     """
     rows = [tokens for tokens in (line.split() for line in text.splitlines()) if tokens]
     if not rows or not _is_roni_header(rows[0]):

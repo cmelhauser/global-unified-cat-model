@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+import time
 from pathlib import Path
 
 import run_pipeline
@@ -24,12 +26,25 @@ def test_config_identity():
     assert _config.GRID_RESOLUTION_DEG is None
 
 
-def test_logging_and_io(tmp_path: Path):
+def test_logging_and_io(tmp_path: Path, monkeypatch):
     log = _logging.get_logger("test.gucm", log_dir=tmp_path)
     log.info("hello")
     # second call reuses handlers
     log2 = _logging.get_logger("test.gucm", log_dir=tmp_path)
     assert log is log2
+    # The "Z" in the date format means UTC: a record stamped at the epoch reads
+    # 1970-01-01T00:00:00Z even when the local time zone is far from UTC.
+    monkeypatch.setenv("TZ", "America/New_York")
+    time.tzset()
+    try:
+        record = logging.LogRecord("test.gucm", logging.INFO, __file__, 1, "hello", None, None)
+        record.created = 0.0
+        formatter = log.handlers[0].formatter
+        assert formatter is not None
+        assert formatter.formatTime(record, "%Y-%m-%dT%H:%M:%SZ") == "1970-01-01T00:00:00Z"
+    finally:
+        monkeypatch.undo()
+        time.tzset()
 
     out = _io.write_json(tmp_path / "a" / "b.json", {"x": 1})
     assert _io.read_json(out) == {"x": 1}
