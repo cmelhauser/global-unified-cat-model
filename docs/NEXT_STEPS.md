@@ -12,7 +12,7 @@ update this file whenever a step below finishes or changes, and date the change.
 | H01 manifest | Owner-accepted 2026-10-04 after independent review |
 | Stage A (code, lock, configuration digest) | Complete; gate 2026-10-05, revisions A.1 to A.5; bound source digest `0be2d5c7…03bd` |
 | Stage B (static assets, ledger `1.0.0`) | Complete; gate 2026-10-14 |
-| Stage C (dynamic data) | Authorized 2026-10-14. All 15,706 OISST days and all 516 MERRA-2 months are retained and verified (2026-10-21). Only the ERA5 winds are outstanding: the owner submitted the request, and the file is not yet saved or verified (the era5 folder was still empty on 2026-10-26) |
+| Stage C (dynamic data) | Authorized 2026-10-14. All 15,706 OISST days and all 516 MERRA-2 months are retained and verified (2026-10-21). Only the ERA5 winds are outstanding: on 2026-10-26 the CDS "Your requests" page showed no such job, so the request has not been submitted (the era5 folder is empty) |
 | Stage D (analysis run) | Held until the Stage C gate and the owner's separate go-ahead |
 | Repository | Private, kept ready to publish; `develop` carries all work, `main` is at `78e5b2e` (the 2026-10-15 promote, after the A.4 merge) |
 | Quality | 100% statement and branch coverage on both suites, Pylint 10.00/10, Ruff and mypy clean (`./scripts/quality_gate.sh`) |
@@ -28,8 +28,8 @@ disclosure 4).
 2. Done 2026-10-21: MERRA-2 (about 578 GB; reads `EARTH_DATA_TOKEN` from the
    owner's environment), in a separate terminal:
    `(set -a; source .env; set +a; scripts/h01_stage_c_fetch.sh earthdata /Volumes/WD/gucm-h01/stage-c-merra2.list 4)`
-3. Open: ERA5 winds through the CDS form (submitted by the owner; the file is
-   not yet saved): check "Show API request" against
+3. Open: ERA5 winds through the CDS form (not yet submitted as of 2026-10-26):
+   check "Show API request" against
    `era5-winds-request-v1` (payload SHA-256 `35b05b1a…1c20`; the manifest's
    Stage C section lists every field), submit it, and send the AI the request ID,
    the submitted and completed times (UTC), and the file path. A refusal as too

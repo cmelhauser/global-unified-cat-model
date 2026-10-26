@@ -116,7 +116,7 @@ choices.
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only in `run_pipeline`; no peril science exists. The H01 Stage A analysis package `scripts/h01` exists, and Stage C tooling (`scripts/h01_stage_c.py`, `scripts/h01_stage_c_fetch.sh`) is in progress |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-10-04, the Stage A lock); verify its hash before use and do not mistake it for H01 approval |
-| Immediate objective | H01 Stage C (authorized 2026-10-14). OISST and MERRA-2 are downloaded and verified (2026-10-21); the ERA5 winds are the one outstanding item (submitted by the owner, file not yet saved or verified). Then plan, freeze ledger `1.1.0`, record the Stage C gate, and stop for the Stage D go-ahead. Never use a credential. Steps: [NEXT_STEPS.md](NEXT_STEPS.md) |
+| Immediate objective | H01 Stage C (authorized 2026-10-14). OISST and MERRA-2 are downloaded and verified (2026-10-21); the ERA5 winds are the one outstanding item (on 2026-10-26 the CDS showed no such job, so the request has not been submitted; the owner submits it, then saves the file). Then plan, freeze ledger `1.1.0`, record the Stage C gate, and stop for the Stage D go-ahead. Never use a credential. Steps: [NEXT_STEPS.md](NEXT_STEPS.md) |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -182,8 +182,8 @@ days and 516 MERRA-2 months, and the AI verified both on 2026-10-21. An AI never
 uses a credential and runs no provider request (the AI's public OISST fetch on
 2026-10-21 is disclosed in the manifest, Stage C gate disclosure 4). What is left,
 in order (the full list is [NEXT_STEPS.md](NEXT_STEPS.md)):
-1. **The owner saves the ERA5 winds** (already submitted through the CDS web
-   form, record `era5-winds-request-v1`) and sends the request ID, the submitted
+1. **The owner submits and saves the ERA5 winds** (CDS web form, record
+   `era5-winds-request-v1`; not yet submitted as of 2026-10-26) and sends the request ID, the submitted
    and completed times, and the file path.
 2. **The AI then** runs `python -m scripts.h01_stage_c verify-era5` (checking
    every message is `expver 0001`), `plan OUT`, and
