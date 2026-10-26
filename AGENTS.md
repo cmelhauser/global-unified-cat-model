@@ -47,7 +47,7 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| 1 | Submit the ERA5 winds request in the CDS (not yet submitted as of 2026-10-26), save the file, and send the CDS request ID and times (the OISST and MERRA-2 downloads were done and verified 2026-10-21); optionally sign out of the CDS in the built-in browser pane | H01 Stage C gate |
+| 1 | Save the ERA5 winds file when the CDS job (submitted 2026-10-26, running) completes, and send the CDS request ID and times (the OISST and MERRA-2 downloads were done and verified 2026-10-21); optionally sign out of the CDS in the built-in browser pane | H01 Stage C gate |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement; force-push and deletion protection on `main`. The repository was private at that date and stays private; it is kept ready for publication, and making it public is a separate owner decision (2026-10-16).
 
