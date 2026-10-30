@@ -4,6 +4,10 @@ Status: GF0/GF1/GF2/GF3 governance and GF4-A synthetic rehearsal accepted;
 [GF4-A control record](GF4_A_SYNTHETIC_REHEARSAL.md) passed; H01 research design
 accepted with a hard pre-execution hold
 Date: 2026-08-10
+Update 2026-10-29: the owner accepted the H01 execution manifest on 2026-10-04;
+Stage A, B and C are complete (the Stage C gate was recorded 2026-10-29), Stage D
+is held; see the
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md).
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Decision boundary: accepted [Decision 0004](decisions/0004-global-foundation-resequencing.md)
@@ -110,8 +114,10 @@ authorized documents-only preparation of the
 [GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md), and
 [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts its
 research design with a hard pre-execution hold. Decision 0011 permits only
-Christopher Melhauser's Earthdata account/terms review. The next gate is completion and explicit owner approval of the separate
-[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). H01 design acceptance
+Christopher Melhauser's Earthdata account/terms review. The owner accepted the
+separate [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) on 2026-10-04,
+which authorizes Stages A--C only; the next gates are the Stage C gate and then
+the owner's separate Stage D go-ahead. H01 design acceptance
 does not approve data access, terms, credentials, requests, retrieval, cache,
 analysis/results, a global source/product, grid, schema, pipeline, GF5, or
 peril work.

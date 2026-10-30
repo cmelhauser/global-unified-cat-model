@@ -21,8 +21,9 @@ EARTH_RADIUS_M = 6_371_008.8  # mean Earth radius for analytic spherical cell ar
 STANDARD_GRAVITY_M_S2 = 9.80665  # g0, converts surface geopotential to height
 
 # No random seed is defined here. The substrate and the GF4-A rehearsal are
-# deterministic, and the H01 block bootstrap's per-stratum PCG64 seeds must be
-# recorded in the execution manifest before execution, never defaulted in code.
+# deterministic, and the H01 block bootstrap's per-stratum PCG64 seeds are derived
+# in ``scripts/h01/config.py`` (``stratum_seed``) and recorded in manifest
+# section 4, never defaulted in code.
 
 # Stage registry grows as peril pipelines are designed from the research corpus.
 PIPELINE_STAGES: tuple[tuple[int, str, str], ...] = (

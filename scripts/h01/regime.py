@@ -4,12 +4,10 @@ Implements label rule ``H01-T-RONI-PHASE-v1`` (lineage arrow ``L-RONI-03``)
 and the downgrade-only regime sensitivity that R2 option (b) adds as ``P6``.
 RONI is a stratifying label only, never an association variable. The phase
 rule is CPC's five-consecutive-overlapping-season classification at
-``REGIME_THRESHOLD_C``. Two details are *to verify* against CPC's published
-colouring and the frozen RONI asset at Stage B: whether the threshold is
-``>=`` (as here) or ``>``, and whether it applies to values at the 0.1 °C
-precision CPC classifies at. The values are compared here exactly as given;
-if the frozen asset carries more decimals, the rounding decision is recorded
-as a manifest revision before Stage D.
+``REGIME_THRESHOLD_C``. The threshold is ``>=``: on the frozen RONI asset
+(Stage B) this rule reproduces CPC's published classes for all 920 seasons,
+whereas a strict ``>`` would disagree on 90. The values are compared exactly as
+given, and the labels matched CPC's, so no rounding revision was needed.
 
 Episodes are classified on the whole frozen table, before any season-year is
 selected, so a run that starts before 1982 is still counted in full.

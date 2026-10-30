@@ -1,8 +1,9 @@
 """H01 Stage A pipeline: the frozen analysis as a pure composition (no I/O).
 
-Wires the merged Stage A modules in the design-lock operator order (steps
-1--7, adopted unchanged, with transform placement `E-a`) of the accepted H01
-execution manifest (docs/GF4_DP_01_EXECUTION_MANIFEST.md, sections 3 and 4):
+Wires the merged Stage A modules in the design-lock operator order (adopted
+unchanged, with transform placement `E-a`; the manifest's steps 1--7 are
+numbered 1--10 here) of the accepted H01 execution manifest
+(docs/GF4_DP_01_EXECUTION_MANIFEST.md, sections 3 and 4):
 
 1. static support per path: the native water set (rule 2) and the sparse
    weights of every reporting basin under every crosswalk variant (rules 1,
@@ -1356,7 +1357,7 @@ def _result_record(
     classes: Mapping[tuple[str, str, str], ClassifiedResult],
     spreads: Mapping[StratumKey, tuple[float, float]],
 ) -> AssociationResult:
-    """Step 10: one result with every identifier; a primary also carries its class.
+    """One result record (steps 5 and 10) with every identifier; a primary also carries its class.
 
     ``by_rejected`` lists the primary keys; it is empty for the area sensitivity.
     """
@@ -1573,7 +1574,7 @@ def run_pipeline(
     study month once, in order, on the grid of its static fields:
     ``(lats, lons, land_sea_mask, geopotential)`` for ERA5 and
     ``(lats, lons, FROCEAN, PHIS)`` for MERRA-2, as the readers return them.
-    ``roni`` is the frozen RONI table (``read_roni_table``). The replicate
+    ``roni`` is the frozen RONI table (``read_roni``). The replicate
     counts default to the frozen 10 000; a smaller count is a test-only
     override. Identical inputs give identical outputs.
     """

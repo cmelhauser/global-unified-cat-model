@@ -1,13 +1,15 @@
 name: CI
 
-# Research-first substrate: docs/policy + thin Python bootstrap.
+# Research-first repository: the H01 analysis package, its tests, and the policy checks.
 # Validation surface matches ./scripts/quality_gate.sh. One matrix job per
 # Python version, so no job waits on another: 3.12 (the development lock's
 # interpreter) runs the static checks, the 100% coverage gates, and the
 # dry-runs; 3.10, the oldest supported version, runs the same tests without
 # coverage tracing. A push or pull request that changes only documentation
-# still runs the policy check, but skips installs and tests; `main` and tags
-# always run everything.
+# still runs the policy check, but skips installs and tests, except a push to
+# `main` or a tag, which always runs everything. A push to `develop` runs the Python 3.12 job only; the
+# oldest-Python job (3.10) runs on every pull request, on `main` and on tags, so
+# promoting `develop` to `main` is still gated on it.
 
 # CI only reads the checkout; it publishes nothing and needs no write scope.
 permissions:
@@ -49,7 +51,7 @@ jobs:
         python-version: ["3.10", "3.12"]
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           # The documentation-only check below diffs against the previous tip.
           fetch-depth: 0
@@ -62,6 +64,7 @@ jobs:
           REF_TYPE: ${{ github.ref_type }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PUSH_BEFORE: ${{ github.event.before }}
+          MATRIX_PYTHON: ${{ matrix.python-version }}
         run: |
           base=""
           if [ "$EVENT" = pull_request ]; then
@@ -79,14 +82,18 @@ jobs:
               fi
             fi
           fi
+          # The oldest-Python job is skipped on a push to develop (see the header).
+          if [ "$EVENT" = push ] && [ "$REF_NAME" = develop ] && [ "$MATRIX_PYTHON" = 3.10 ]; then
+            code=false
+          fi
           echo "code=$code" >> "$GITHUB_OUTPUT"
 
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
         if: steps.scope.outputs.code == 'true'
         with:
           enable-cache: true
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         if: steps.scope.outputs.code == 'true'
         with:
           python-version: ${{ matrix.python-version }}
@@ -112,6 +119,10 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
+
+      - name: Pylint (10.00/10)
+        if: matrix.python-version == '3.12' && steps.scope.outputs.code == 'true'
+        run: PYLINT_PYTHON=python scripts/run_pylint.sh
 
       - name: Static type check
         if: matrix.python-version == '3.12' && steps.scope.outputs.code == 'true'

@@ -4,8 +4,9 @@ Implements the section 4 "Request-payload and checksum recording format": one
 immutable JSON record per request, per delivered asset, and per derived
 artifact, written to the approved retention location outside Git. The
 integrity algorithm is SHA-256 (owner-confirmed 2026-09-15). Nothing here
-requests, downloads, or reads provider data: callers hand in payloads and
-local files, and every check raises ``ValueError`` rather than repairing.
+requests or downloads data: callers hand in payloads and local files (this
+module hashes the retained bytes), and every check raises ``ValueError``
+rather than repairing.
 """
 
 from __future__ import annotations

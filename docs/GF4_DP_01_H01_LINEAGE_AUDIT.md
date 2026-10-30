@@ -4,6 +4,10 @@ Status: evidence template with current public-document findings; not a
 completed or owner-approved execution manifest
 
 Date: 2026-08-10
+Update 2026-10-29: the owner accepted the H01 execution manifest on 2026-10-04;
+Stage A, B and C are complete (the Stage C gate was recorded 2026-10-29), Stage D
+is held; see the
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md).
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot
 Scope: `GF3-H01-ocean-atmosphere-sst-wind-difference-context-v0.1` only
@@ -29,7 +33,7 @@ The exact pairwise restrictions in the accepted H01 design remain controlling:
 | Exact H01 pair | Current verdict | Permitted H01 interpretation |
 |---|---|---|
 | OISST v2.1 SST context/diagnostic ↔ ERA5 final monthly pressure-level wind-difference path | `unproven` | Neither direction is independent validation. |
-| OISST v2.1 SST context/diagnostic ↔ MERRA-2 `M2IMNPASM_5.12.4` wind-difference path | `unproven` | Neither direction is independent validation. |
+| OISST v2.1 SST context/diagnostic ↔ MERRA-2 `M2IMNPASM_5.12.4` wind-difference path | `unproven` (as of 2026-08-10; the owner confirmed `dependent` for OISST ↔ MERRA-2 over 1982-01 -- 2006-03 on 2026-10-02, manifest section 2) | Neither direction is independent validation. |
 | ERA5 final monthly pressure-level wind-difference path ↔ MERRA-2 `M2IMNPASM_5.12.4` wind-difference path | structural-sensitivity only | Compare diagnostic sensitivity only; neither is truth or independent validation. |
 
 Completing this audit can document and preserve those restrictions. It cannot
@@ -147,7 +151,7 @@ truth target and appropriate holdouts.
 
 ### OISST v2.1 ↔ MERRA-2 `M2IMNPASM_5.12.4`
 
-**Current verdict: `unproven`; never independent validation within H01.**
+**Current verdict: `unproven`; never independent validation within H01** (as of 2026-08-10; the owner confirmed `dependent` for OISST ↔ MERRA-2 over 1982-01 -- 2006-03 on 2026-10-02, manifest section 2).
 
 GMAO documents that MERRA-2 prescribes SST and sea ice from observations,
 while NOAA documents that OISST incorporates satellite, ship, buoy, Argo, and

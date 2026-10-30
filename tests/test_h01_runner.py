@@ -3,8 +3,8 @@
 Operator step 1 runs on small synthetic files under a temporary approved
 location, each named as the section 1 asset rules require and described by a
 section 4 record; its success path uses a two-month study period, so the number
-of files stays small. The Stage B ledger freeze runs on the same records, and
-its ledger is the one those runs bind. Whole runs start from verified inputs held in memory: fake
+of files stays small. The Stage C ledger freeze (all three paths) runs on the same records, and
+its ledger is the one the Stage D runs bind. Whole runs start from verified inputs held in memory: fake
 readers build each day or month from a seeded synthetic world by file name, so a
 run over the full 1982--2024 period takes seconds. One test reads a real
 synthetic NetCDF file through the bound OISST reader; the readers themselves are
@@ -110,6 +110,7 @@ class World:
         self.land = np.broadcast_to(np.abs(lats)[:, None] > 80.0, self.labels[OISST].shape)
 
     def oisst_day(self, day: date) -> OisstDay:
+        """Return the OISST day for ``day`` from the toy world."""
         labels = self.labels[OISST]
         sst = 20.0 + self.sst[labels, _index((day.year, day.month))]
         sst[self.land] = np.nan
@@ -117,6 +118,7 @@ class World:
         return OisstDay(day, *GRIDS[OISST], sst, np.full(labels.shape, 0.3), ice)
 
     def wind(self, path: str, month: Month) -> WindMonth:
+        """Return the toy wind month of ``path`` for ``month``."""
         labels, i = self.labels[path], _index(month)
         u850, v850 = (2.0 + level[labels, i] for level in self.lower[path])
         u200, v200 = u850 + 10.0 + self.du[labels, i], v850 + 1.0 + self.dv[labels, i]
@@ -124,6 +126,7 @@ class World:
 
     @staticmethod
     def statics(path: str) -> tuple[Any, ...]:
+        """Return the toy static fields (land-sea mask or ocean fraction) of ``path``."""
         lats, lons = GRIDS[path]
         land = np.broadcast_to(np.abs(lats)[:, None] > 80.0, (lats.size, lons.size)).astype(float)
         field = land if path == ERA5 else 1.0 - land  # land_sea_mask, or FROCEAN
@@ -131,6 +134,7 @@ class World:
 
     @staticmethod
     def roni_text() -> str:
+        """Return a RONI table text with every season neutral."""
         rows = [f"{year} " + " ".join(["0.0"] * len(CPC_SEASONS)) for year in range(1950, 2025)]
         return "\n".join(["Year " + " ".join(CPC_SEASONS), *rows]) + "\n"
 
@@ -172,6 +176,7 @@ class Reads:
         )
 
     def oisst_day(self, path: Path) -> OisstDay:
+        """Return an empty OISST day for the file ``path`` and record that it was read."""
         match = runner.OISST_FINAL_NAME.fullmatch(path.name)
         assert match is not None
         stamp = match.group(1)
@@ -184,6 +189,7 @@ class Reads:
             yield self.world.wind(ERA5, month)
 
     def merra2_month(self, path: Path) -> WindMonth:
+        """Return an empty MERRA-2 month for ``path`` and record it, or raise if it is the interrupt month."""
         match = runner.MERRA2_GRANULE_NAME.fullmatch(path.name)
         assert match is not None
         month = (int(match.group(2)), int(match.group(3)))
@@ -258,12 +264,15 @@ def _inputs(
 
 @dataclasses.dataclass(frozen=True)
 class Assets:
+    """The approved root, repository, and plan that a Stage D test run uses."""
+
     approved: Path
     repo: Path
     plan: runner.StageDPlan
 
 
 def stage_b_plan(approved: Path, **changes: Any) -> runner.StageBPlan:
+    """Build a Stage B plan under ``approved``, with ``changes`` overriding fields."""
     plan = runner.StageBPlan(
         approved_root=approved,
         records_dir=approved / "records",
@@ -650,7 +659,7 @@ def test_an_existing_work_dir_holding_other_files_stops_the_run(
     assert runner.verify_inputs(plan, assets.repo).roni.record_id == plan.roni
 
 
-# --- Stage B: the ledger freeze ----------------------------------------------------------------
+# --- Stage B and Stage C: the ledger freezes ----------------------------------------------------------------
 
 
 def test_stage_c_freezes_all_three_paths_once(assets: Assets) -> None:
@@ -766,7 +775,7 @@ def _named(rec: records.AssetRecord, filename: str) -> records.AssetRecord:
 
 
 def _memory_records(
-    files: Path, days: Iterable[date] = DAYS, months: Iterable[Month] = MONTHS
+    files: Path, days: Iterable[date] = tuple(DAYS), months: Iterable[Month] = tuple(MONTHS)
 ) -> dict[str, records.AssetRecord]:
     """Verified records of files that need not exist (fake readers open nothing)."""
     return {
@@ -904,6 +913,7 @@ def full(tmp_path_factory: pytest.TempPathFactory, world: World) -> Assets:
 
 
 def build_plan_fields(approved: Path) -> runner.StageDPlan:
+    """Build a Stage D plan under ``approved`` from the in-memory records."""
     recs = _memory_records(approved / "assets")
     ids = list(recs)
     return runner.StageDPlan(
@@ -955,6 +965,8 @@ def reference(world: World) -> pipeline.PipelineResult:
 
 @dataclasses.dataclass(frozen=True)
 class Resumed:
+    """What a resumed Stage D run did: the run, its reads, and its outcome."""
+
     run: Any
     roni: Any
     left: list[str]
@@ -1122,14 +1134,14 @@ def test_the_run_identity_binds_the_code_the_environment_and_the_input_files(
         with monkeypatch.context() as patch:
             patch.setattr(runner, name, value)
             other = runner.run_identity(LEDGER_VERSION, "0" * 64, inputs, B, P)
-        assert {k for k in identity if other[k] != identity[k]} == {key}
+        assert {k for k, value in identity.items() if other[k] != value} == {key}
     first = inputs.oisst[0][1]
     redownloaded = dataclasses.replace(
         inputs,
         oisst=((DAYS[0], dataclasses.replace(first, asset_sha256="f" * 64)), *inputs.oisst[1:]),
     )
     other = runner.run_identity(LEDGER_VERSION, "0" * 64, redownloaded, B, P)
-    assert {k for k in identity if other[k] != identity[k]} == {"input_sha256"}
+    assert {k for k, value in identity.items() if other[k] != value} == {"input_sha256"}
 
 
 def test_a_run_never_resumes_under_other_code(
@@ -1290,6 +1302,8 @@ def test_other_oisst_files_than_the_frozen_ones_are_a_stop(
 
 @dataclasses.dataclass(frozen=True)
 class Prepared:
+    """A prepared Stage D run: its support, header, and template file."""
+
     run: Any
     static: pipeline.StaticSupport
     support_sha256: dict[str, str]

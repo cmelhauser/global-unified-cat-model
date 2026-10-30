@@ -14,7 +14,7 @@ gh pr create --repo cmelhauser/global-unified-cat-model --base develop --head "$
 ```
 
 Do not add a second remote for day-to-day work. CI runs on pull requests to
-`main` and `develop`, on pushes to those branches, and on `v*` tags.
+`main` and `develop`, on pushes to those branches, and on `v*` tags (a push to `develop` runs only the Python 3.12 job and a Markdown/docs-only change runs only the policy check; see the header of `.github/workflows/tests.yml`).
 
 Branch and tag structure, including the release procedure, is defined in
 [`RELEASE_PROCESS.md`](RELEASE_PROCESS.md). Branch names never encode a

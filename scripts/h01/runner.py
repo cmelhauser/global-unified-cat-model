@@ -5,9 +5,10 @@ two reanalysis static-field assets, then must "compute and freeze the static
 water sets, components, weights, and vertex table; assign the ledger version
 and digest"; Stage D runs "the frozen code at the bound revision and
 configuration digest" and produces "results, plus output hashes"
-(docs/GF4_DP_01_EXECUTION_MANIFEST.md, review round 1). This module holds both
-entry points, written and tested in Stage A on synthetic fixtures only. It
-requests and downloads nothing and never uses a credential: it reads only
+(docs/GF4_DP_01_EXECUTION_MANIFEST.md, review round 1). This module holds the
+entry points: the Stage B ledger freeze, the Stage C ledger freeze (added with
+revision A.3), and the Stage D run, written and tested in Stage A on synthetic
+fixtures only. It requests and downloads nothing and never uses a credential: it reads only
 files the owner retained under the approved location, each named by a
 section 4 record.
 
@@ -20,7 +21,8 @@ support from all of them, and writes a new ledger version that freezes all three
 paths; Stage D runs under that one.
 
 A Stage D run (:func:`run_stage_d`) follows the design-lock operator order
-(steps 1--7, adopted unchanged under `E`) and the section 4 resource bounds:
+(steps 1--7, adopted unchanged under `E`; the four parts of a run are numbered
+below) and the section 4 resource bounds:
 
 1. Operator step 1 (:func:`verify_inputs`). The frozen ledger file matches the
    digest bound with its version, freezes all three paths, and names that
@@ -1074,8 +1076,8 @@ def freeze_ledger(
     components, and weights are then computed and written once to
     ``ledger_path``, with the vertex table and the ledger identity
     (:func:`~scripts.h01.ledger.ledger_document`). The returned
-    SHA-256 of the file is the ledger digest the Stage B gate records and a
-    Stage D plan binds. ``readers`` is a test-only override.
+    SHA-256 of the file is the ledger digest the Stage B gate records. (A Stage D
+    plan binds the Stage C ledger, which covers all three paths.) ``readers`` is a test-only override.
     """
     return _freeze(plan, None, repo_root, readers)
 

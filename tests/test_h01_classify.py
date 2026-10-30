@@ -550,9 +550,11 @@ def test_fold_regime_properties() -> None:
 # --- never upgraded by any sensitivity --------------------------------------------------------
 
 _Perturb = Callable[[SensitivityEstimate], SensitivityEstimate]
+# pylint: disable=invalid-name
 _SAME: _Perturb = lambda reference: reference  # noqa: E731
 _FAR: _Perturb = lambda reference: _est(reference.r - 0.5)  # noqa: E731
 _GONE: _Perturb = lambda reference: MISSING  # noqa: E731
+# pylint: enable=invalid-name
 _SOURCE_STATES = (_SAME, _FAR, _GONE)
 _CROSSWALK_STATES = ((_SAME, _SAME), (_SAME, _FAR), (_GONE, _SAME))
 _REGIME_STATES = (False, True)

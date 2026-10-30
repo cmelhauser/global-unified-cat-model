@@ -21,6 +21,8 @@ Companion: [basin ledger option set](GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md)
 
 On 2026-09-22 the owner selected **P1-a, P2-a, P2-c, P3-a, the proposed P4 set,
 P5-a, P5-d, P6-a, and the proposed P7 set** — the recommendation on every line.
+Update 2026-10-03: P6-a was superseded by R2 option (b), a RONI regime
+sensitivity; four sources and 14 lineage arrows (manifest section 3).
 The exact values are written into
 [manifest](GF4_DP_01_EXECUTION_MANIFEST.md) section 3 and summarised in the
 [owner review package](GF4_DP_01_H01_OWNER_REVIEW.md). The statistical lock is
@@ -166,9 +168,10 @@ here under P2-a as season-year blocks.
 | Interval level | A declared level | 95% |
 | Generator and seed | Named generator and a seed recorded per stratum before execution | PCG64, seed recorded in manifest section 4 |
 
-Selecting any resampling option forces a change to manifest section 4, which
-currently records **no deterministic seed scope** because nothing stochastic
-exists. The seed and generator must be recorded there before execution, not
+Selecting any resampling option forces a change to manifest section 4, which,
+as of 2026-09-22, recorded **no deterministic seed scope** because nothing stochastic
+existed (the owner-confirmed seed scope and R1 permutation-null seed stream are
+now recorded in manifest section 4). The seed and generator must be recorded there before execution, not
 chosen at run time.
 
 BCa is not proposed: its acceleration term is estimated by jackknife over
@@ -218,6 +221,10 @@ arrows, and pairwise-independence verdicts.
 
 P6-a is proposed. A regime question is a legitimate later study with its own
 design; it is not a free addition to this one.
+
+Update 2026-10-03: P6-a was superseded by R2 option (b), a RONI regime
+sensitivity; four sources and 14 lineage arrows (manifest section 3), not the
+three sources and 11 arrows stated in the table above.
 
 ## P7. Stability comparison and result classes
 

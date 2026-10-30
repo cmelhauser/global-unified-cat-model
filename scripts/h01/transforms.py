@@ -89,7 +89,7 @@ class OisstMonthAccumulator:
     flag, plus the number of days added and the last day number; no daily
     field is stored. Days must be added once each in ascending calendar order,
     so the float64 summation order, and with it every output bit, is fixed by
-    the calendar rather than by the caller (hard rule 6).
+    the calendar rather than by the caller.
     """
 
     __slots__ = (

@@ -6,7 +6,7 @@ credentials. This model is designed for parallel investigation with controlled
 integration, not parallel editing of the same scientific decision.
 
 Theonlymuffinbot is a composite collaboration identity spanning Anthropic
-Claude Opus 5 and Opus 5.5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. Use the
+Claude Opus 5, Opus 5.5, Sonnet 5, and Sonnet 5.5, OpenAI GPT-5.6 Terra and Sol, the Cursor coding assistant, and xAI Grok 4.5 models. Use the
 [manuscript attribution statement](MANUSCRIPT_ATTRIBUTION.md) when documenting
 AI-assisted publications or reports.
 
@@ -19,6 +19,7 @@ AI-assisted publications or reports.
 | Validation | One agent per peril | Isolated validation memo only; integrator owns decision records | Independent holdout design and metrics |
 | Engineering | One agent per bounded contract or stage | Claimed package/file set | Tests, manifest, docs, quality gate |
 | Review | Independent agent after implementation | No direct implementation files | Evidence-backed review findings |
+| H01 Stage C | The owner runs every provider download (an AI never uses a credential; the AI's public OISST fetch on 2026-10-21 is disclosed in the manifest, Stage C gate disclosure 4); the AI verifier checked, recorded, and froze ledger `1.1.0`; complete (gate recorded 2026-10-29) | `scripts/h01_stage_c*` and Stage C records only; the frozen H01 source set stays unedited | Stage C gate record (done), then stop for the owner's Stage D go-ahead |
 
 ## Parallelism rules
 
@@ -38,15 +39,16 @@ AI-assisted publications or reports.
 Read-only official landing-page, terms, and metadata citation checks may be
 recorded in a data-audit memo before data-bearing GF4-DP/D4; they are not a
 terms conclusion or access authorization. Decision 0010 accepts the H01 research
-design, but imposes a hard pre-execution hold: apart from the owner-only
-Earthdata account/terms review permitted by
+design with a hard pre-execution hold. The owner accepted the exact
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) on 2026-10-04, which
+authorizes only the stages the owner records in it: Stages A, B and C are complete
+(the Stage C gate was recorded on 2026-10-29), and Stage D (the analysis run) is
+held until the owner's separate go-ahead. Apart from those
+stages and the owner-only Earthdata account/terms review permitted by
 [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md), credentials acceptance,
 primary-data retrieval, cache creation, and persistent artifacts remain
-prohibited until a separate
-[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) is completed and
-explicitly owner-approved for that exact controlled study. An accepted GF5
-handoff plus a compatible D2--D7 package is still required for any named
-peril use.
+prohibited. An accepted GF5 handoff plus a compatible D2--D7 package is still
+required for any named peril use.
 
 ## Recommended execution waves
 
@@ -73,8 +75,8 @@ their summaries into the review and inventory.
 
 **Wave 2 — design (up to 4 agents):** a shared-contract author, a validation/UQ
 author, an engineering feasibility reviewer, and an independent research
-reviewer. The next H01 gate is completion and explicit owner approval of its
-separate execution manifest; design acceptance is not execution approval. The
+reviewer. The Stage C gate is recorded (2026-10-29); the next step is the owner's separate
+Stage D go-ahead; design acceptance is not execution approval. The
 all-peril GF5 handoff and a peril-local D2--D7 package remain separate human
 approval gates.
 
@@ -93,10 +95,9 @@ fields, chunk/tile budgets, split/purge handling, multiplicity controls, and
 sparse-safety checks. No
 source, credentials, primary data, cache, numerical result, shared contract,
 or peril model is allowed. H01's design acceptance under Decision 0010 does
-not lift those restrictions: only a completed, explicitly owner-approved
-execution manifest could authorize its exact controlled study, and it would
-still not authorize GF5, a grid, schema, pipeline, production cache, or a
-peril package.
+not lift those restrictions: only the owner-accepted execution manifest
+authorizes H01's exact controlled study, stage by stage, and it does not
+authorize GF5, a grid, schema, pipeline, production cache, or a peril package.
 
 ## Agent task template
 

@@ -16,7 +16,7 @@ import pytest
 
 from scripts.h01 import config, records
 
-# Shaped like the manifest's unsubmitted ERA5 winds payload; synthetic only.
+# Shaped like the manifest's ERA5 winds payload; synthetic only.
 WIND_PAYLOAD: dict[str, object] = {
     "product_type": ["monthly_averaged_reanalysis"],
     "variable": ["u_component_of_wind", "v_component_of_wind"],
@@ -87,6 +87,7 @@ def _verified() -> dict[str, object]:
 
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
+    """Create an empty repository root with a ``data`` directory under ``tmp_path``."""
     root = tmp_path / "repo"
     (root / "data").mkdir(parents=True)
     return root

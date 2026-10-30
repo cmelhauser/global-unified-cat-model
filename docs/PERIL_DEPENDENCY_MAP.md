@@ -1,7 +1,8 @@
 # All-peril global-context and dependency map
 
 Status: GF1/GF2/GF3 governance accepted; H01 research design accepted with a
-hard pre-execution hold; research-only dependency map; no source, method,
+hard pre-execution hold (as of 2026-08-10; see the
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md) for the staged state); research-only dependency map; no source, method,
 grid, schema, data-bearing study execution, or peril implementation selected
 
 Date: 2026-08-10

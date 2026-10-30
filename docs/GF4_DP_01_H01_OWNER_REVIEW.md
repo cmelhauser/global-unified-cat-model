@@ -6,6 +6,12 @@ Decision 0011 separately permits only the owner's Earthdata account/terms
 review.
 Date: 2026-08-11 (ledger refreshed 2026-10-03 against the current manifest state)
 Owner: Christopher Melhauser
+
+> **Banner (added 2026-10-18).** This record is as of 2026-10-03/04 (ledger
+> refreshed); it is superseded by the manifest's 2026-10-04 acceptance
+> ([section 5](GF4_DP_01_EXECUTION_MANIFEST.md)). The present-tense
+> statements below (incomplete, unapproved, pending, no-go) describe
+> 2026-10-03 and are kept as the historical record.
 AI contributor: theonlymuffinbot
 Authority: [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md)
 Required decision artifact: [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md)
@@ -83,7 +89,7 @@ independent review.
 | Effective support | `P3-a`: effective blocks are eligible complete season-years after abstention, with no autocorrelation discount; lag-1 autocorrelation is reported as a diagnostic only. | A stratum below the recorded floor of 10 is abstained, never rescued by revisiting the rule. |
 | Resampling | Non-overlapping season-year blocks, 10 000 replicates, 95% percentile interval on the Fisher `z` scale, PCG64 generator. | Per-stratum seed values must be recorded in manifest section 4 before execution; they are not an execution-time choice. |
 | Multiplicity | `P5-a` primary family of 128 tests, `P5-d` Benjamini--Yekutieli at `q = 0.05`; all other axes reported unadjusted as predeclared sensitivities. | Adding any axis to the family after inspection requires a revised manifest and a new review. |
-| Climate regime | `P6-a`: out of scope; regime non-stationarity is a stated limitation. | A regime question remains a separate future study with its own design and source review. |
+| Climate regime | `P6-a`: out of scope; regime non-stationarity is a stated limitation (superseded 2026-10-03 by R2 option (b), a RONI regime sensitivity; see the manifest). | A regime question remains a separate future study with its own design and source review. |
 | Stability and result classes | Raw correlation differences against the recorded `0.20` and `0.15` tolerances, Fisher `z` difference reported alongside, sign agreement and interval overlap both required; unsupported, exploratory, and replicated-descriptive criteria fixed. | No class is causal, predictive, validating, or generative; ERA5--MERRA-2 agreement remains structural sensitivity. |
 
 ## Owner choice recorded on 2026-10-01
@@ -154,7 +160,8 @@ in the execution manifest with its evidence URL/version and review date.
 5. **Operational controls and reviewer.** *Partly answered:* the lock is
    dated and bound (2026-08-24); the reviewer was named 2026-08-22 and the
    disclosed-conflict arrangement accepted 2026-09-15; the reviewer's own
-   acceptance of the review plan is pending. Confirm the dated environment lock
+   acceptance of the review plan was shown as pending here (the manifest
+   records that the reviewer accepted the plan on 2026-10-03). Confirm the dated environment lock
    or approve a replacement manifest revision; complete cleanup/resume
    behavior, the allowed synthetic GF4-A rehearsal record, and an independent reviewer who will
    review the complete manifest without accepting provider terms on the
@@ -162,10 +169,10 @@ in the execution manifest with its evidence URL/version and review date.
 
 ## Review outcome and safe route to a buildable study
 
-**Current outcome: revise / no-go for H01 execution.** The package records many
+**Outcome as of 2026-10-03: revise / no-go for H01 execution.** The package records many
 owner choices: the statistical lock was completed on 2026-09-22 and the
 basin/ocean-mask selection on 2026-10-01, and the terms rows on 2026-10-03.
-It remains incomplete. No owner-only evidence item remains: the Decision 0011
+It remained incomplete on that date. No owner-only evidence item remains: the Decision 0011
 Earthdata evidence was recorded, and the WD retention volume re-verified, on
 2026-10-03. The
 completed ledger and quality semantics, review of the six drafted lineage

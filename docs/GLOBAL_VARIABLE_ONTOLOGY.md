@@ -2,6 +2,10 @@
 
 Status: accepted governance — [Decision 0007](decisions/0007-gf1-global-variable-governance.md); source-agnostic and non-authorizing
 Date: 2026-08-10
+Update 2026-10-29: the owner accepted the H01 execution manifest on 2026-10-04;
+Stage A, B and C are complete (the Stage C gate was recorded 2026-10-29), Stage D
+is held; see the
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md).
 Governance authority: GF1, accepted by Decision 0007
 
 ## Purpose

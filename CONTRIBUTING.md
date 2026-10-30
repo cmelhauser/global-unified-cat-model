@@ -21,7 +21,7 @@ theonlymuffinbot (`theonlymuffinbot@outlook.com`).
 |--------|---------|
 | `main` | Stable trunk and default branch; release tags are cut here |
 | `develop` | Active development |
-| `feature/*` / `fix/*` / `docs/*` / `chore/*` / `codex/*` | Topic branches off `develop` |
+| `feature/*` / `fix/*` / `docs/*` / `chore/*` / `ci/*` / `codex/*` | Topic branches off `develop` |
 
 GitHub Actions CI runs on pull requests to `main` and `develop`, on pushes to
 those branches, and on `v*` tags. Topic-branch pushes do not trigger a separate
@@ -30,7 +30,8 @@ workflow; open or update a pull request to get CI feedback.
 Branch names never encode a version. Versions exist only as annotated
 `vMAJOR.MINOR.PATCH` tags on `main`. See
 [`docs/RELEASE_PROCESS.md`](docs/RELEASE_PROCESS.md) for the tag and release
-procedure and the five version sources that must move together.
+procedure, the five version sources that must move together, and the other
+files that carry the version.
 
 ### Mandatory before every commit
 
@@ -39,8 +40,8 @@ procedure and the five version sources that must move together.
 ```
 
 That script mirrors the GitHub Actions CI validation surface: policy/docs
-consistency, syntax check, ruff lint/format, mypy static type check, 100%
-statement and branch coverage on the substrate + AWS stub, and dry-runs. CI runs
+consistency, syntax check, ruff lint/format, Pylint at 10.00/10, mypy static type check, 100%
+statement and branch coverage on `scripts/` + `run_pipeline.py` and on `gucm_aws` + `run_pipeline_aws.py`, and dry-runs. CI runs
 static checks and the coverage gates once, on Python 3.12, and runs the same
 tests without coverage on Python 3.10, the oldest supported version. A change
 that touches only Markdown or `docs/` runs just the policy check.

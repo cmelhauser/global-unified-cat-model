@@ -1,5 +1,12 @@
 # Pre-decision readiness review
 
+> **Snapshot of the 2026-08-09 audit, last revised 2026-10-03; superseded for
+> current state by the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) and
+> the [CHANGELOG](../CHANGELOG.md).** Its present-tense status, go/no-go, and
+> hold statements are as of 2026-10-03. The owner accepted the manifest on
+> 2026-10-04, and H01 now runs in stages: A and B complete, C in progress, D
+> held.
+
 Status: D0/D1-TC/GF0/GF1/GF2/GF3 and synthetic GF4-A accepted; the
 [GF4-A control record](GF4_A_SYNTHETIC_REHEARSAL.md) passed; H01 research design
 accepted with a hard pre-execution hold; GF5 deferred; regional/peril D2--D7
@@ -19,11 +26,13 @@ validation/source-role/dependence evidence without selecting a method or data
 product. The audit found no silent method adoption, no accepted primary data
 source, and no authorized science implementation.
 
-The repository is **not** ready to retrieve primary data or implement a pilot.
+As of 2026-10-03, the repository is **not** ready to retrieve primary data or implement a pilot.
 Those intentional blockers are documented in the D2--D7 package. This is the
 correct boundary, not a defect to bypass.
 
 ## What was tightened in this review
+
+State as of 2026-10-03; the rows below are not updated for later gates.
 
 | Area | Result | Required next action |
 |---|---|---|
@@ -35,6 +44,8 @@ correct boundary, not a defect to bypass.
 | Parallel work | Researchers submit isolated memos; the integrator owns shared indexes and decision records | Use the updated operating model for any pilot-design wave |
 
 ## Remaining, deliberately conditional work
+
+As of 2026-10-03:
 
 1. The owner selected a bounded TC pilot intent in [Decision 0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md); it is a TC-only branch. All regional/peril D2 packages are paused pending the Global Foundation handoff.
 2. GF0/GF1/GF2/GF3 governance is accepted and GF4-A is synthetic-only. The
@@ -56,6 +67,9 @@ correct boundary, not a defect to bypass.
    compatible package is accepted.
 
 ## Go/no-go rule
+
+As of 2026-10-03; the manifest has since been accepted (2026-10-04) and
+executes in stages.
 
 **Go for synthetic GF4-A controls and H01 execution-manifest preparation/review
 only:** evidence and audit are complete enough for the strict no-primary-data

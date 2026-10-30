@@ -1,4 +1,4 @@
-# GUCM-H project plan (v0.1.2)
+# GUCM-H project plan (v0.2.0)
 
 This is the single delivery plan for the Global Unified Catastrophe Hazard Model.
 It controls sequencing; `docs/ARCHITECTURE.md` controls code and data contracts;
@@ -31,8 +31,10 @@ scheduled in Phase 2, rather than pre-creating unapproved science modules.
 
 **Exit evidence:** CI and quality gate green; sole `origin` remote; no loss or
 excluded-peril code. `main` has carried branch protection since 2026-09-15
-(force-push and deletion blocked, enforced for administrators; no required pull
-requests or status checks); see [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
+(force-push and deletion blocked, enforced for administrators) and, since
+2026-10-16, requires the `Python 3.10` and `Python 3.12` CI checks, so
+promotion is a pull request merged with a merge commit; see
+[RELEASE_PROCESS.md](RELEASE_PROCESS.md).
 
 ### 1. Evidence and data inventory
 
@@ -40,8 +42,10 @@ requests or status checks); see [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
 Foundation evidence passes; D0/D1/GF0/GF1/GF2/GF3 are accepted, as is the
 narrow synthetic/no-primary-data GF4-A rehearsal, whose
 [control record has passed](GF4_A_SYNTHETIC_REHEARSAL.md). Decision 0010 accepts the
-GF4-DP-01 H01 research design with a hard pre-execution hold pending a separate
-completed, explicitly owner-approved execution manifest. It precedes GF5 and
+GF4-DP-01 H01 research design with a hard pre-execution hold. The owner accepted
+the exact [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) on 2026-10-04,
+and execution is staged: A, B and C are complete (C, dynamic data, with its gate recorded
+2026-10-29), and D (the analysis run) is held. H01 precedes GF5 and
 every paused regional/peril D2--D7 package, whose support, terms,
 independent-validation, and complete-baseline decisions remain open.
 
@@ -71,8 +75,9 @@ they can become accepted sources/retrieval authorizations.
 only a synthetic/no-primary-data GF4-A rehearsal; its
 [control record has passed](GF4_A_SYNTHETIC_REHEARSAL.md). Decision 0010 accepts the
 [GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) as a research
-design, with a hard pre-execution hold pending a separate completed, explicitly
-owner-approved [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Candidate
+design, with a hard pre-execution hold lifted in stages by the owner-accepted
+(2026-10-04) [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md): Stages A
+and B are complete, Stage C is complete (gate recorded 2026-10-29), and Stage D is held. Candidate
 sources have H01-scoped design roles only, not global product selection. The
 accepted global retrospective TC intent remains valid but is paused before its
 D2 endpoint choice. Common global variables, reanalysis roles, dependence
@@ -97,14 +102,17 @@ Complete the Global Foundation sequence in
    record](GF4_A_SYNTHETIC_REHEARSAL.md) separate the accepted synthetic/no-primary-data
    rehearsal from the H01 research design
    accepted by [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md).
-   The design has a hard pre-execution hold: a separate
-   [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) must be completed and
-   explicitly owner-approved before any study may be considered for execution.
-   Neither GF4-A nor H01 design acceptance authorizes provider terms,
-   credentials, requests, retrieval, cache, analysis/results, a global source
-   product, grid, schema, pipeline, GF5, or peril implementation. Decision
-   0011 separately permits only Christopher Melhauser's Earthdata
-   account/terms review, not a data action.
+   The design had a hard pre-execution hold; the owner accepted the exact
+   [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) on 2026-10-04, and the
+   hold is lifted stage by stage (A, B and C complete, D held until
+   the owner's go-ahead). Neither GF4-A nor H01 design
+   acceptance authorizes provider terms, credentials, requests, retrieval,
+   cache, analysis/results, a global source product, grid, schema, pipeline,
+   GF5, or peril implementation; the manifest governs H01 only, the owner runs
+   every provider download, and an AI never uses a credential (the AI's public
+   OISST fetch on 2026-10-21 is disclosed in the manifest, Stage C gate
+   disclosure 4). Decision 0011 separately permits only Christopher
+   Melhauser's Earthdata account/terms review.
 5. Review a versioned Global Context Contract (GF5) that later peril-local
    packages may reference.
 
@@ -116,9 +124,10 @@ global research and later generative multi-peril/UQ work. These artifacts are
 assembled in [the owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md).
 No output grid, cache, schema, pipeline, or science-stage work is authorized
 by GF1, GF2, GF3, the accepted GF4-A rehearsal, or H01 design acceptance.
-Primary data remain blocked until a separate H01 execution manifest is both
-complete and explicitly owner-approved; even then, peril implementation still
-requires the GF5 handoff and a compatible accepted D2--D7 package.
+Primary data are limited to the H01 retrievals the owner-accepted (2026-10-04)
+manifest stages (Stage C complete; no H01 analysis exists, and Stage D is
+held); peril implementation still requires the GF5 handoff and a compatible
+accepted D2--D7 package.
 
 ### 1B. Pilot decision package — required before implementation
 
@@ -154,9 +163,9 @@ sparse events, artifacts, runs, features, and validation results. Define grid
 identity, coordinate convention, missing-data policy, units/time standard,
 deterministic randomness, checksum policy, and data-retention layout.
 Do not implement a shared context cache under the present H01 design
-acceptance. Any future non-production artifact for an H01 study would require
-its own completed, explicitly owner-approved execution manifest, while a
-production shared cache still requires an accepted GF5 handoff and compatible
+acceptance. The H01 manifest governs only its own retained assets and results;
+any other non-production artifact would need its own owner-approved execution
+manifest, while a production shared cache still requires an accepted GF5 handoff and compatible
 peril-local D2--D7 package (including D4). GF4-A never authorizes a cache.
 Never assume ERA5 or ERA5-Land is automatically that cache.
 
@@ -234,10 +243,11 @@ The canonical dependency order is maintained in
    (GF1), source-role governance (GF2), and dependence/regionalization
    governance (GF3).
 3. Retain the passed [synthetic GF4-A control record](GF4_A_SYNTHETIC_REHEARSAL.md)
-   and the H01 design under its hard pre-execution hold. Complete and explicitly owner-approve its
-   separate execution manifest before any H01 study can be considered for
-   execution; only later study evidence and independent review can inform the
-   Global Context Contract/evidence handoff (GF5).
+   and the H01 design. Its exact execution manifest was owner-accepted on
+   2026-10-04 and runs in stages (A, B and C complete, D held for
+   the owner's go-ahead); only later study evidence and
+   independent review can inform the Global Context Contract/evidence handoff
+   (GF5).
 4. Peril-local bounded intent (D1-equivalent; Decision 0002 is the already
    accepted TC branch), then endpoint and minimum provenance/support contract
    (D2--D3).
@@ -259,15 +269,15 @@ and handoff model.
 
 ## Immediate next action
 
-D0/D1/GF0/GF1/GF2/GF3 and synthetic GF4-A are accepted; the GF4-A
-[control record has passed](GF4_A_SYNTHETIC_REHEARSAL.md). The
-[GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) is accepted as a
-research design by [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md),
-but is under a hard pre-execution hold pending a separate completed,
-explicitly owner-approved
-[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). Apart from the owner-only
-Earthdata account/terms review permitted by Decision 0011, do not accept provider
+H01 Stage C (dynamic data) is complete under the owner-accepted
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md): all assets are retained and
+verified, ledger `1.1.0` is frozen, and the gate was recorded on 2026-10-29 (the
+owner's acceptance is pending). Stage D (the analysis run) stays held until the
+owner's go-ahead. The steps are
+in [NEXT_STEPS.md](NEXT_STEPS.md). Beyond those H01 stages, do not accept provider
 terms or credentials, issue requests, retrieve data, create a cache, analyze
-data, publish results, select a global product, add a reanalysis download
-stage, select a grid, define a schema/pipeline, begin GF5, or implement a peril
-until the applicable later gates are satisfied.
+data, publish results, select a global product, add a reanalysis download stage,
+select a grid, define a schema/pipeline, begin GF5, or implement a peril until
+the applicable later gates are satisfied. An AI never uses a credential (the
+AI's public OISST fetch on 2026-10-21 is disclosed in the manifest, Stage C gate
+disclosure 4).

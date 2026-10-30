@@ -8,6 +8,52 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
+- **Stage C gate recorded (2026-10-29).** All 15,706 OISST days, all 516 MERRA-2 months and the ERA5 winds file (CDS request ID `696fe795-4113-457e-b06d-6ce9e47267a2`) are retained and verified; ledger `1.1.0` is frozen (SHA-256 `ded2f169…a55b`, dated 2026-10-26, byte-identical on a second computation, `compare-ledgers` 0 differences against `1.0.0`). The gate binds Stage A revision A.5 (source digest `0be2d5c7…03bd`). The AI recorded it with reviewer disposition `accept`; the owner's acceptance is pending and Stage D stays held. Documents refreshed to match.
+- **Stage A gate revision A.5 (2026-10-26).** `scripts/_logging.py` now formats log times in UTC (they carried a `Z` but showed local time; asset-record timestamps were never affected), with a test, and stale comments in the bound H01 source were corrected. No analysis, configuration, or ledger code changed. The Stage A source digest is now `0be2d5c7…03bd` (A.4 was `0234c0d9…cc55`); a Stage D plan binds the A.5 digest.
+- **Stage C progress (2026-10-21).** The owner downloaded all 15,706 OISST days
+  and all 516 MERRA-2 months, and the AI verified them (15,705 + 1 and 515 + 1
+  records written). The sample days were re-fetched without need. The ERA5 winds
+  file is outstanding, ledger `1.1.0` is not frozen, and the Stage C gate is not
+  recorded.
+- **Staleness pass (2026-10-22).** `AGENTS.md`, the README, `CONTRIBUTING.md`,
+  the Stage C module and test docstrings, test section headers, the PR template,
+  the CI workflow comment and the AWS stub docstring were brought in line with
+  the current state. The policy check now requires `docs/README.md` and
+  `docs/NEXT_STEPS.md`, and the dead Ruff configuration was removed.
+- **`docs/NEXT_STEPS.md` (2026-10-20)** is the single forward-looking list (Stage C downloads, verification and gate, promotion, v0.2.0 preparation, Stage D decisions, deferred owner decisions, housekeeping). The README, the documentation index, `AGENTS.md` and `docs/ai_instructions.md` link to it and ask agents to keep it current.
+- **CI spend trimmed.** A push to `develop` now runs the Python 3.12 job only. The Python 3.10 job still runs on every pull request, on `main` and on tags, so the oldest supported version is checked before `develop` is promoted to `main`.
+- **Quality and staleness pass (2026-10-18).** The quality gate now has nine
+  steps: Pylint must score 10.00/10 on source and tests (`scripts/run_pylint.sh`,
+  configured in `[tool.pylint]` in `pyproject.toml`, pinned to `4.1.3` in the
+  `dev` extra, run by `scripts/quality_gate.sh` from a helper environment so the
+  locked environment is unchanged, and by a new CI step). The entry points and
+  test helpers that lacked docstrings have them. The frozen H01 source set was
+  not edited; its Pylint checks pass through the configuration alone. Status
+  text that had fallen behind (README, AGENTS.md, the agent handoff, operating
+  model and instructions, the decision register and the planning, architecture,
+  methodology, data-availability and reproduction documents) now describes the
+  staged execution under the accepted manifest: Stages A and B complete, Stage C
+  in progress, Stage D held. Dated governance records keep their text and carry
+  an "as of" qualifier or a dated update line. Coverage is 100% (statement and
+  branch) on both suites.
+- The copyright holder in `LICENSE` now reads "Christopher Melhauser (GitHub: cmelhauser)", the same name in every repository. The MIT terms are unchanged.
+- **Public-readiness pass (2026-10-16).** The owner decided the repository
+  stays private but ready to publish. A scan of every commit up to that day, the
+  four tags, and the tracked files found no secret, no new personal data, and no
+  provider data, and an independent content audit found no blocker.
+  `SECURITY.md` now lists `0.2.x` as supported and names GitHub private
+  vulnerability reporting as the preferred channel once the repository is
+  public; the two "remains private" statements in `README.md` and `AGENTS.md`
+  say it stays private and ready; `README.md` gains a data-source and
+  non-affiliation paragraph; the AI-collaboration statement now also names
+  Claude Sonnet 5 and 5.5 and the Cursor coding assistant, which appear in the
+  commit trailers; the CI actions are pinned to commit SHAs; Dependabot covers
+  the actions and the pinned developer tools, targeting `develop`; the issue
+  chooser has no blank issue and points security reports to the private channel.
+  `develop` blocks force-push and deletion, as `main` does, and `main` now also
+  requires the two CI jobs, so promotion is a pull request merged with a merge
+  commit. `docs/RELEASE_PROCESS.md` lists the steps for making the repository
+  public.
 - **Stage A gate revision A.4 (2026-10-15).** The package version moves to
   `0.2.0` in `pyproject.toml`, `scripts/_config.py` (`MODEL_VERSION`),
   `CITATION.cff`, `.zenodo.json`, and `aws/gucm_aws`, before Stage D, because
@@ -127,6 +173,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   test the locked `gucm` environment. It now uses an active conda/micromamba
   environment first and prints the interpreter it chose. The 2026-10-04 lock
   record is corrected accordingly.
+
+### Added and changed (earlier entries)
 
 - Drafted documentary lineage evidence for H01 arrows `L-OI-01`, `L-E5-01`, and
   `L-M2-01` in [manifest](docs/GF4_DP_01_EXECUTION_MANIFEST.md) section 2, from

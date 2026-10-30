@@ -18,6 +18,7 @@ logger = get_logger("run_pipeline")
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser: one of ``--dry-run``/``--validate``, optional stage range."""
     p = argparse.ArgumentParser(description=f"{MODEL_NAME} orchestrator ({MODEL_VERSION})")
     mode = p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true", help="Print non-mutating bootstrap status")
@@ -45,6 +46,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def validate_substrate() -> None:
+    """Raise ``RuntimeError`` if the stage registry or project identity constants are inconsistent."""
     if not PIPELINE_STAGES:
         raise RuntimeError("PIPELINE_STAGES must not be empty")
     if AI_COLLABORATOR != "theonlymuffinbot":
@@ -76,6 +78,7 @@ def build_bootstrap_status(stages: tuple[tuple[int, str, str], ...]) -> dict:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    """Run the orchestrator and return the process exit code (0 on success)."""
     args = build_parser().parse_args(list(argv) if argv is not None else None)
     validate_substrate()
     if args.validate:

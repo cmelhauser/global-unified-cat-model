@@ -79,11 +79,6 @@ def test_exclusions_lie_inside_their_hosts() -> None:
         assert all(0 <= edge < len(exclusion.ring) for edge in exclusion.cut_edges)
 
 
-# --- Manifest values bound by the configuration digest (integration reviews 1 and 3) ----
-# Raised as strict xfails by the review; resolved 2026-10-04 by transcribing the accepted
-# manifest's own values into config.py (no new scientific choice).
-
-
 # --- The frozen geometry against manifest A1 (final review round 1) ---------------------
 # Transcribed here from the accepted manifest's "Selected basin geometry" table and its
 # corrected land-path divides (section 3), independently of config.py, so a mistyped
@@ -255,14 +250,15 @@ def test_configuration_digest_binds_the_association_measures() -> None:
 
 
 def test_configuration_digest_binds_the_multiplicity_procedure() -> None:
-    # P5: 128 tests "at q = 0.05 under Benjamini--Yekutieli". The digest binds q and the
-    # family size but not the procedure.
+    # P5: 128 tests "at q = 0.05 under Benjamini--Yekutieli". The canonical JSON, and so the
+    # digest, names the procedure as well as q and the family size.
     assert "yekutieli" in config.canonical_json().lower()
 
 
 def test_configuration_digest_binds_the_interval_method_and_generator() -> None:
     # P4: "95% percentile interval computed on the Fisher z scale and back-transformed;
-    # generator PCG64". The digest binds the level and replicate counts only.
+    # generator PCG64". The canonical JSON names the Fisher z scale, the percentile method
+    # and the PCG64 generator, not only the level and replicate counts.
     text = config.canonical_json().lower()
     assert "fisher" in text and "percentile" in text and "pcg64" in text
 

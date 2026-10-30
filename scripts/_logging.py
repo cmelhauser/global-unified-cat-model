@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from pathlib import Path
 
 
@@ -17,6 +18,7 @@ def get_logger(name: str, log_dir: str | Path | None = None) -> logging.Logger:
         "%(asctime)s | %(levelname)s | %(name)s | %(message)s",
         datefmt="%Y-%m-%dT%H:%M:%SZ",
     )
+    formatter.converter = time.gmtime  # the "Z" in datefmt means UTC, not local time
 
     stream = logging.StreamHandler()
     stream.setFormatter(formatter)

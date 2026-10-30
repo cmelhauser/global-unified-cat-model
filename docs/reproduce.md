@@ -13,10 +13,12 @@ check are documented in [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md). On another
 platform, do not reuse that lock: prepare and validate a separate explicit
 platform lock under the documented update protocol.
 
-Secrets (when data download stages exist): use environment variables only
-(e.g., CDS API credentials). Never commit keys.
+Secrets: download stages now exist (H01 Stage C, run by the owner). Credentials
+come from the owner's environment only and are never committed. The MERRA-2
+fetch reads `EARTH_DATA_TOKEN` from the owner's environment, and ERA5 uses the
+owner's CDS session. An AI never uses or reads credentials.
 
-The v0.1.2 substrate supports Python 3.10+; the supplied immutable macOS ARM64
+The v0.2.0 substrate supports Python 3.10+; the supplied immutable macOS ARM64
 Micromamba lock targets Python 3.12.14. An accepted data-bearing GF4-DP
 package must state
 the reproducibility environment and immutable code/configuration inputs for its

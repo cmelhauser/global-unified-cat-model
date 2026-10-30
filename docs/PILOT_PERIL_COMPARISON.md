@@ -3,9 +3,12 @@
 Status: decision support complete — TC selected for one D1 branch only;
 GF0/GF1/GF2/GF3 governance accepted for all perils; no implementation approved
 Evidence date: 2026-08-09; D1 outcome recorded: 2026-08-10
-Next owner gate: complete and explicitly approve the separate H01 execution
+Next owner gate (as of 2026-08-10): complete and explicitly approve the separate H01 execution
 manifest; then any later controlled-study evidence and GF5; every regional/
 peril D2 is paused
+Update 2026-10-18: the manifest was accepted 2026-10-04; the current gate is the
+Stage C gate, then the owner's Stage D go-ahead (see the
+[manifest](GF4_DP_01_EXECUTION_MANIFEST.md))
 AI contributor: theonlymuffinbot
 
 ## Purpose and scoring rule

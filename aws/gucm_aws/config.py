@@ -14,6 +14,7 @@ class AwsConfig:
     task_family: str = "gucm-pipeline"
 
     def validate(self) -> None:
+        """Raise ``ValueError`` if a required field is empty."""
         if not self.region:
             raise ValueError("region is required")
         if not self.cluster:
@@ -21,4 +22,5 @@ class AwsConfig:
 
 
 def load_default_config() -> AwsConfig:
+    """Return the default adapter configuration (no environment or credential is read)."""
     return AwsConfig()

@@ -12,7 +12,8 @@ folds and paths": between ``T1`` and ``T2``, and in each fold between the
 reference estimate and each sensitivity. The sensitivities checked are the
 MERRA-2 source path and, as the conservative reading, the two crosswalk
 variants, which the design lock lists beside source paths for sign and
-interval stability; this scope awaits the reviewer's confirmation.
+interval stability; this scope was accepted with Stage A and matches the
+manifest's `P7` (source and crosswalk differences at most 0.15).
 """
 
 from __future__ import annotations

@@ -1,23 +1,28 @@
-# Documentation index (GUCM-H v0.1.2)
+# Documentation index (GUCM-H v0.2.0, in development)
 
 Active branch: **`develop`**. AI collaborator: **theonlymuffinbot**.
 Branch, tag, and release structure: [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
+What happens next (gate acceptance, promotion, v0.2.0, Stage D): [NEXT_STEPS.md](NEXT_STEPS.md).
 
 **Current decision state:** D0/D1/GF0/GF1/GF2/GF3 and synthetic GF4-A are
 accepted; the [GF4-A synthetic control record](GF4_A_SYNTHETIC_REHEARSAL.md)
 has passed without data. Decisions 0007 and 0008 accept GF1/GF2 governance only. Decision 0010
 accepts the GF4-DP-01-H01 research design with a hard pre-execution hold;
 candidate sources have proposed H01-scoped roles only, not global source or
-product acceptance. Owner H01-only terms decisions for OISST/ERA5 are recorded,
+product acceptance. Owner H01-only terms decisions for OISST, ERA5 and MERRA-2 are recorded,
 and Decision 0011 permits only the owner's Earthdata account/terms review; no
 data retrieval, cache, analysis, scientific result, GF5 handoff, or peril-local
-D2--D7 work is authorized beyond H01 Stage A. The owner accepted the exact
+D2--D7 work is authorized beyond H01 Stages A to C (Stage D is held). The owner accepted the exact
 execution manifest on 2026-10-04 after two independent-review rounds, which
-lifts the hold for Stage A only: code on synthetic fixtures, a new
+lifted the hold for Stage A first: code on synthetic fixtures, a new
 environment lock, and the configuration digest. Stage A was completed on
 2026-10-05, and its gate record ends the manifest. Stage B was authorized the same day and completed on 2026-10-14: its files are
 verified, ledger `1.0.0` is frozen, and the Stage B gate record is in the
-manifest.
+manifest. Stage C (dynamic data: OISST, ERA5 winds, MERRA-2) was authorized on
+2026-10-14 and is complete: the owner ran every provider download, and the
+AI verified, froze ledger `1.1.0`, and recorded the gate on 2026-10-29. Stage D (the
+analysis run) stays held until the owner's go-ahead; no
+H01 analysis or result exists.
 
 Five documentation-only H01 companion records now supply access, lineage,
 design-lock, basin-option, and pre-registration-option evidence for that
@@ -29,11 +34,11 @@ gate.
 |-----|------|
 | [PLAN.md](PLAN.md) | Master build plan (start here for strategy) |
 | [MANUSCRIPT_ATTRIBUTION.md](MANUSCRIPT_ATTRIBUTION.md) | Reusable manuscript/report attribution and composite AI model-provenance statement |
-| [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md) | GF0 sequence; accepted GF1/GF2/GF3 governance and GF4-A; H01 design is under a pre-execution hold |
+| [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md) | GF0 sequence; accepted GF1/GF2/GF3 governance and GF4-A; H01 design accepted; execution staged under the accepted manifest (Stage D held) |
 | [GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the H01 design decision |
 | [GF4_DP_01_REVIEW_PACKAGE.md](GF4_DP_01_REVIEW_PACKAGE.md) | Accepted H01 research design; candidate sources retain H01-scoped proposed roles only |
-| [GF4_DP_01_EXECUTION_MANIFEST.md](GF4_DP_01_EXECUTION_MANIFEST.md) | Evidence-backed but incomplete required manifest: first record the limited Decision 0011 account/terms evidence, then obtain owner approval before stopping at the pre-execution hold |
-| [GF4_DP_01_H01_OWNER_REVIEW.md](GF4_DP_01_H01_OWNER_REVIEW.md) | Owner-decision ledger for completing the manifest; records scoped choices but never authorizes execution |
+| [GF4_DP_01_EXECUTION_MANIFEST.md](GF4_DP_01_EXECUTION_MANIFEST.md) | Owner-accepted (2026-10-04) exact execution manifest: Stages A to C complete, Stage D held; holds the gate records and the draft Stage D runbook |
+| [GF4_DP_01_H01_OWNER_REVIEW.md](GF4_DP_01_H01_OWNER_REVIEW.md) | Recorded owner decisions behind the accepted manifest; records scoped choices but never authorizes execution |
 | [GF4_DP_01_H01_ACCESS_AUDIT.md](GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [GF4_DP_01_H01_LINEAGE_AUDIT.md](GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance and pairwise-restriction evidence; no validation or execution conclusion |
 | [GF4_DP_01_H01_EXECUTION_DESIGN.md](GF4_DP_01_H01_EXECUTION_DESIGN.md) | Proposed no-data support, split, UQ, reproducibility, and review locks for completing the manifest |
@@ -71,7 +76,7 @@ gate.
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Target repository and contract architecture |
 | [AGENT_OPERATING_MODEL.md](AGENT_OPERATING_MODEL.md) | Parallel-agent work model and integration rules |
 | [AGENT_HANDOFF.md](AGENT_HANDOFF.md) | Canonical pickup guide for Cursor, Claude, Codex, ChatGPT, and human collaborators |
-| [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md) | Latest (2026-09-29) documentation/handoff consistency review and intentionally open owner gates |
+| [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md) | 2026-09-29 snapshot of the documentation/handoff consistency review |
 | [ENVIRONMENT_LOCK.md](ENVIRONMENT_LOCK.md) | Immutable macOS ARM64 development environment, integrity check, and new-lock protocol |
 | [ai_instructions.md](ai_instructions.md) | Always / never for agents |
 | [GIT_REMOTES.md](GIT_REMOTES.md) | Origin-only remotes |

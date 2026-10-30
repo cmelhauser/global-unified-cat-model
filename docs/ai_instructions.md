@@ -1,4 +1,4 @@
-# AI Instructions — GUCM-H v0.1.2
+# AI Instructions — GUCM-H v0.2.0
 
 **Project identities:** Credit scientific direction and accountability to
 **Christopher Melhauser**. Credit all AI work as **theonlymuffinbot**.
@@ -8,7 +8,7 @@ publications is requested, not a legal condition. Sole remote: `origin`
 (`cmelhauser/global-unified-cat-model`). See `docs/GIT_REMOTES.md`.
 
 `theonlymuffinbot` is a composite AI collaboration identity spanning Anthropic
-Claude Opus 5 and Opus 5.5, OpenAI GPT-5.6 Terra and Sol, and xAI Grok 4.5 models. Use
+Claude Opus 5, Opus 5.5, Sonnet 5, and Sonnet 5.5, OpenAI GPT-5.6 Terra and Sol, the Cursor coding assistant, and xAI Grok 4.5 models. Use
 `docs/MANUSCRIPT_ATTRIBUTION.md` for publication wording; do not describe the
 AI systems as holding scientific authority, copyright, or legal rights.
 
@@ -52,8 +52,8 @@ AI systems as holding scientific authority, copyright, or legal rights.
    setup, reproduce the checked-in explicit environment lock; do not replace
    it with a live solve or edit its package/checksum lines.
 6. Keep 100% statement and branch coverage on `scripts`+`run_pipeline` and
-   `gucm_aws`+`run_pipeline_aws`, and keep the `mypy` static type check clean on
-   the same targets.
+   `gucm_aws`+`run_pipeline_aws`, keep the `mypy` static type check clean on
+   the same targets, and keep Pylint at 10.00/10 (`scripts/run_pylint.sh`).
 7. Push only to `origin`; target `develop`. `main` changes only through the
    promote merge in `docs/RELEASE_PROCESS.md`.
 8. Use `docs/AGENT_OPERATING_MODEL.md` for parallel work; preserve single-writer
@@ -72,11 +72,12 @@ AI systems as holding scientific authority, copyright, or legal rights.
    the hold for H01 Stage A only: analysis code tested on synthetic fixtures,
    a new environment lock with NetCDF/GRIB readers, and the configuration
    digest. Stage A was completed on 2026-10-05 (revisions A.1 the same day, A.2 on 2026-10-12, A.3 on 2026-10-14, A.4 on 2026-10-15),
-   and Stage B was authorized that day and completed on 2026-10-14 (files
-   verified, ledger `1.0.0` frozen, gate recorded). Stage C was authorized on 2026-10-14 and is in progress (the owner
-   downloads; an AI never uses a credential). Stop at its gate:
-   Stage D needs the owner's go-ahead and a recorded gate, and an
-   AI never uses a credential. The companion audit/lock
+   and Stage B was authorized on 2026-10-05 and completed on 2026-10-14 (files
+   verified, ledger `1.0.0` frozen, gate recorded). Stage C was authorized on 2026-10-14 and is complete: all OISST days,
+   MERRA-2 months and the ERA5 winds are retained and verified, ledger `1.1.0` is
+   frozen, and its gate was recorded on 2026-10-29. Stop there: Stage D needs the
+   owner's separate go-ahead. An AI never uses a credential (the AI's public OISST fetch on
+   2026-10-21 is disclosed in the manifest, Stage C gate disclosure 4). The companion audit/lock
    records do not accept provider terms, credentials, assets, retention, or
    execution; the owner-review ledger records choices but does not authorize
    execution. A peril science stage,
@@ -85,6 +86,7 @@ AI systems as holding scientific authority, copyright, or legal rights.
    This applies to every in-scope peril; each package must declare which
    accepted Global Context Contract roles it consumes or excludes and which
    cross-peril relationships remain diagnostic only.
+10. Keep `docs/NEXT_STEPS.md` current: update and date it when a step finishes or changes.
 
 ## Never do
 
@@ -98,3 +100,6 @@ AI systems as holding scientific authority, copyright, or legal rights.
    and a versioned policy change.
 8. Treat a corpus note, a candidate dataset, or a parallel agent's finding as
    authorization to implement science without an accepted decision.
+9. Edit the frozen H01 source set (`scripts/__init__.py`, `scripts/_config.py`,
+   `scripts/_logging.py`, `scripts/h01/*.py`) without an owner-approved Stage A
+   revision; its digest is bound into the Stage D plan.

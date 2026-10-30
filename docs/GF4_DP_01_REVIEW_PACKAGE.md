@@ -1,7 +1,8 @@
 # GF4-DP-01 H01 accepted study design — ocean–atmosphere context diagnostic
 
 Status: study design accepted by Decision 0010; hard pre-execution hold; no
-primary-data access, analysis, or scientific result is authorized
+primary-data access, analysis, or scientific result is authorized (as of
+2026-08-10; see the [manifest](GF4_DP_01_EXECUTION_MANIFEST.md) for the staged state)
 Date: 2026-08-10
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot

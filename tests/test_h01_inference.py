@@ -251,7 +251,7 @@ def test_bootstrap_is_reproducible_and_stratum_specific() -> None:
     assert not np.array_equal(draws_t1, draws_t2)
 
 
-@pytest.mark.parametrize("estimator", [spearman, lambda x, y: pearson(x, y)])
+@pytest.mark.parametrize("estimator", [spearman, pearson])
 def test_bootstrap_other_estimators_match_a_loop(estimator: inference.Estimator) -> None:
     x, y = _blocks(13, n_blocks=12)
     result = bootstrap_interval(
@@ -271,7 +271,7 @@ def test_bootstrap_vectorized_pearson_equals_wrapped_pearson() -> None:
         x,
         y,
         stratum_generator("block-bootstrap", "MED", "DJF", "T2"),
-        estimator=lambda a, b: pearson(a, b),
+        estimator=pearson,
     )
     assert fast == slow
 
@@ -422,7 +422,7 @@ def test_permutation_pvalue_matches_brute_force_at_manifest_defaults() -> None:
     assert 1 / 10_001 <= result.pvalue <= 1.0
 
 
-@pytest.mark.parametrize("estimator", [spearman, lambda x, y: pearson(x, y)])
+@pytest.mark.parametrize("estimator", [spearman, pearson])
 def test_permutation_other_estimators_match_brute_force(estimator: inference.Estimator) -> None:
     x, y = _blocks(21, n_blocks=13, slope=0.2)
     result = permutation_pvalue(

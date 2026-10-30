@@ -4,7 +4,7 @@ Status: decision aid. The owner's selection from it, made on 2026-10-01 by
 delegation, is recorded in [manifest](GF4_DP_01_EXECUTION_MANIFEST.md)
 section 3, not here. The hard pre-execution hold on H01 is unchanged; no
 provider terms, account, credential, request, retrieval, cache, code, analysis,
-or result is authorized by this document or by the selection
+or result is authorized by this document or by the selection.
 Date: 2026-09-20 (selection recorded 2026-10-01)
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot

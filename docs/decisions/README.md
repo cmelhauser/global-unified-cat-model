@@ -49,7 +49,7 @@ sections of `docs/PLAN.md`.
 | [0007 — GF1 all-peril variable and physical-hypothesis governance](0007-gf1-global-variable-governance.md) | Accepted, governance-only | Christopher Melhauser | All-peril physical-hypothesis, support, leakage, and prohibited-role controls; no variable, source, or data selection |
 | [0008 — GF2 global source-role, terms, and lineage governance](0008-gf2-global-source-role-governance.md) | Accepted, governance-only | Christopher Melhauser | Layered source-role, terms, vintage, provenance, and independence controls; no product, terms, or data acceptance |
 | [0009 — GF4-DP-01 review-package preparation authorization](0009-gf4dp01-package-preparation-authorization.md) | Accepted, scope-limited | Christopher Melhauser | Documents-only preparation of one proposed GF4-DP-01 review package; no data-bearing study or source/data authorization |
-| [0010 — GF4-DP-01 H01 controlled-study design acceptance and execution hold](0010-gf4dp01-h01-design-acceptance.md) | Accepted, scope-limited | Christopher Melhauser | H01 research design accepted; execution remains held pending a separate owner-approved execution manifest, with no provider terms, retrieval, or analysis authorization |
+| [0010 — GF4-DP-01 H01 controlled-study design acceptance and execution hold](0010-gf4dp01-h01-design-acceptance.md) | Accepted, scope-limited | Christopher Melhauser | H01 research design accepted; execution remains held pending a separate owner-approved execution manifest, with no provider terms, retrieval, or analysis authorization (manifest accepted 2026-10-04) |
 | [0011 — GF4-DP-01 H01 Earthdata account and terms-review exception](0011-gf4dp01-h01-earthdata-terms-review.md) | Accepted, scope-limited | Christopher Melhauser | Owner-only Earthdata account and terms review for MERRA-2; no request, data access, retention, analysis, or execution authority |
 
 ## Evidence-card shorthand
@@ -69,11 +69,12 @@ GF1/GF2 governance only; Decision 0005 accepts GF3 governance; Decision 0006
 accepts only the non-data GF4-A rehearsal; Decision 0009 authorized package
 preparation; and Decision 0010 accepts the
 [GF4-DP-01 H01 study design](../GF4_DP_01_REVIEW_PACKAGE.md) with a hard
-pre-execution hold. H01-only owner terms decisions for OISST and ERA5 are
+pre-execution hold. H01-only owner terms decisions for OISST, ERA5 and MERRA-2 are
 recorded. Decision 0011 accepts only the named owner's Earthdata account and
 terms review; it does not authorize a data action. No data retrieval, cache,
-analysis, or scientific result is accepted until the separate
-[H01 execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md) is completed and
-accepted. Decision 0002 remains the
+analysis, or scientific result was accepted until the separate
+[H01 execution manifest](../GF4_DP_01_EXECUTION_MANIFEST.md) was completed and
+accepted. Update 2026-10-18: the owner accepted that manifest on 2026-10-04 and
+execution is staged (Stage D, analysis, is held; see the manifest). Decision 0002 remains the
 TC-only D1 intent; Decision 0003 remains a paused TC D2--D7 proposal. Use the
 [decision register](../DECISION_REGISTER.md) for the current order.
