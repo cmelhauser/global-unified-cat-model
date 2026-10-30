@@ -110,8 +110,9 @@ analysis/results; the accepted manifest governs those, for H01 only. The followi
 | ERA5 monthly pressure levels `reanalysis-era5-pressure-levels-monthly-means`, DOI [10.24381/cds.6860a573](https://doi.org/10.24381/cds.6860a573) | Monthly 200–850-hPa wind-difference reference context path | Not local wind truth, independent validation, a production backbone, or a globally selected source; H01 does not use the separate hourly single-levels product. Its [access](GF4_DP_01_H01_ACCESS_AUDIT.md) and [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md) evidence does not settle account/terms or final-vintage rules; the accepted execution manifest governs them for H01 only. |
 | MERRA-2 `M2IMNPASM_5.12.4`, DOI [10.5067/2E096JV59PK7](https://doi.org/10.5067/2E096JV59PK7) | Monthly 200–850-hPa wind-difference structural-sensitivity path | Not independent truth/validation or a globally selected source. Its [access](GF4_DP_01_H01_ACCESS_AUDIT.md) and [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md) evidence preserves sensitivity-only and reprocessing/terms controls; the accepted execution manifest governs H01 retrieval only. |
 
-The Stage B assets and all Stage C OISST days and MERRA-2 months are retained
-and verified (2026-10-21); the ERA5 winds are outstanding. No H01 analysis or result exists (Stage D is held).
+The Stage B assets, all Stage C OISST days and MERRA-2 months (2026-10-21), the
+ERA5 winds file (2026-10-26) and ledger `1.1.0` (frozen 2026-10-26) are retained
+and verified; the Stage C gate was recorded 2026-10-29. No H01 analysis or result exists (Stage D is held).
 
 | Product ID / family | Possible role — unassigned | Access / terms status | Evidence card | Product audit |
 |---|---|---|---|---|

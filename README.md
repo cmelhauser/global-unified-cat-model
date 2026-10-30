@@ -71,13 +71,13 @@ what is authorized. Execution runs in stages, each with its own gate:
 |---|---|---|
 | A | Code tested on synthetic data, a new environment lock, the configuration digest | Complete; gate recorded 2026-10-05 (revisions A.1 to A.5) |
 | B | Static assets (three files); basin/ocean-mask ledger `1.0.0` | Complete; gate recorded 2026-10-14 |
-| C | Dynamic data (OISST, ERA5 winds, MERRA-2); ledger `1.1.0` | Authorized 2026-10-14; OISST and MERRA-2 downloaded by the owner and verified 2026-10-21; the ERA5 winds file is outstanding; gate not recorded |
+| C | Dynamic data (OISST, ERA5 winds, MERRA-2); ledger `1.1.0` | Complete; gate recorded 2026-10-29 (ledger `1.1.0` frozen); the owner's acceptance of the gate is pending |
 | D | The analysis run on the verified assets and its review | Held until the Stage C gate and the owner's separate go-ahead |
 
 No scientific result, GF5 handoff, or peril-local D2--D7 work is authorized.
-The OISST and MERRA-2 downloads were run and verified on 2026-10-21. What remains
-is the ERA5 winds file; the AI then verifies it, freezes ledger `1.1.0`, and
-records the Stage C gate, after which the owner gives the Stage D go-ahead (see
+All Stage C data are retained and verified and the gate was recorded on
+2026-10-29. Next: the owner accepts the gate, `main` is promoted, and v0.2.0 is
+prepared; Stage D needs the owner's separate go-ahead (see
 [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md)). Owner decisions O1--O6 are all made and
 recorded in the manifest. The supporting records are the
 [owner review](docs/GF4_DP_01_H01_OWNER_REVIEW.md),
@@ -105,8 +105,8 @@ stability and result-class criteria), recorded in the
 release `v0.1.2` and the basin/ocean-mask selection (owner choice 3), made by
 delegation from the
 [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and
-recorded in the same section. The v0.2.0 release is prepared after the Stage C
-gate; the owner tags it.
+recorded in the same section. The v0.2.0 release is prepared after the owner accepts the
+Stage C gate; the owner tags it.
 
 ---
 
@@ -172,7 +172,7 @@ the platform boundary, and how to create a new lock.
 | [`docs/GLOBAL_FOUNDATION_PLAN.md`](docs/GLOBAL_FOUNDATION_PLAN.md) | All-peril GF0 sequence, accepted GF1/GF2/GF3 governance and GF4-A controls, and the staged H01 execution (Stage D held) |
 | [`docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md`](docs/GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the H01 design decision |
 | [`docs/GF4_DP_01_REVIEW_PACKAGE.md`](docs/GF4_DP_01_REVIEW_PACKAGE.md) | Accepted H01 research design; candidate sources have H01-scoped proposed roles only |
-| [`docs/GF4_DP_01_EXECUTION_MANIFEST.md`](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | Owner-accepted (2026-10-04) H01 execution manifest: pre-registration, basin/ocean-mask selection, the Stage A and B gate records, and the Stage C gate draft |
+| [`docs/GF4_DP_01_EXECUTION_MANIFEST.md`](docs/GF4_DP_01_EXECUTION_MANIFEST.md) | Owner-accepted (2026-10-04) H01 execution manifest: pre-registration, basin/ocean-mask selection, and the Stage A, B and C gate records |
 | [`docs/GF4_DP_01_H01_OWNER_REVIEW.md`](docs/GF4_DP_01_H01_OWNER_REVIEW.md) | Owner pre-execution review ledger: recorded owner choices; no evidence action remains; not itself an execution acceptance |
 | [`docs/GF4_DP_01_H01_ACCESS_AUDIT.md`](docs/GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [`docs/GF4_DP_01_H01_LINEAGE_AUDIT.md`](docs/GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance/pairwise-restriction evidence; no validation or execution conclusion |
@@ -186,7 +186,7 @@ the platform boundary, and how to create a new lock.
 | [`docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md`](docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) | Accepted GF3 descriptive-association/dependence safeguards; no generative model |
 | [`docs/REGIONALIZATION_FRAMEWORK.md`](docs/REGIONALIZATION_FRAMEWORK.md) | Accepted GF3 global-to-regional crosswalk and transfer governance |
 | [`docs/PERIL_DEPENDENCY_MAP.md`](docs/PERIL_DEPENDENCY_MAP.md) | Shared-context, regionalization, validation, and cross-peril boundaries for every in-scope peril |
-| [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md) | What happens next: Stage C downloads and gate, promotion, v0.2.0, Stage D, owner decisions that can wait |
+| [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md) | What happens next: gate acceptance, promotion, v0.2.0, Stage D, owner decisions that can wait |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
 | [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
 | [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Canonical current-state handoff for Cursor, Claude, Codex, ChatGPT, and human collaborators |

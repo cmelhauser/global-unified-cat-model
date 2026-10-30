@@ -2,9 +2,9 @@
 
 Status: audited research leads; GF2 governance accepted by [Decision 0008](../decisions/0008-gf2-global-source-role-governance.md); [Decision 0010](../decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the H01 research design under a hard pre-execution hold, but no source/product is globally selected or accepted
 Audit date: 2026-08-10
-Update 2026-10-22: the owner accepted the H01 execution manifest on 2026-10-04;
-Stage A and B are complete, Stage C (data) is in progress with OISST and MERRA-2
-verified and ERA5 outstanding, Stage D is held; see the
+Update 2026-10-29: the owner accepted the H01 execution manifest on 2026-10-04;
+Stages A, B and C are complete (all three H01 assets verified, ledger 1.1.0
+frozen), Stage D is held; see the
 [manifest](../GF4_DP_01_EXECUTION_MANIFEST.md).
 Governance authority: GF2, accepted by Decision 0008; no source or retrieval authorized
 

@@ -2,7 +2,7 @@
 
 Active branch: **`develop`**. AI collaborator: **theonlymuffinbot**.
 Branch, tag, and release structure: [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
-What happens next (owner downloads, Stage C gate, promotion, v0.2.0, Stage D): [NEXT_STEPS.md](NEXT_STEPS.md).
+What happens next (gate acceptance, promotion, v0.2.0, Stage D): [NEXT_STEPS.md](NEXT_STEPS.md).
 
 **Current decision state:** D0/D1/GF0/GF1/GF2/GF3 and synthetic GF4-A are
 accepted; the [GF4-A synthetic control record](GF4_A_SYNTHETIC_REHEARSAL.md)
@@ -19,9 +19,9 @@ environment lock, and the configuration digest. Stage A was completed on
 2026-10-05, and its gate record ends the manifest. Stage B was authorized the same day and completed on 2026-10-14: its files are
 verified, ledger `1.0.0` is frozen, and the Stage B gate record is in the
 manifest. Stage C (dynamic data: OISST, ERA5 winds, MERRA-2) was authorized on
-2026-10-14 and is in progress: the owner runs every provider download, and the
-AI then verifies, freezes ledger `1.1.0`, and records the gate. Stage D (the
-analysis run) stays held until the Stage C gate and the owner's go-ahead; no
+2026-10-14 and is complete: the owner ran every provider download, and the
+AI verified, froze ledger `1.1.0`, and recorded the gate on 2026-10-29. Stage D (the
+analysis run) stays held until the owner's go-ahead; no
 H01 analysis or result exists.
 
 Five documentation-only H01 companion records now supply access, lineage,
@@ -37,7 +37,7 @@ gate.
 | [GLOBAL_FOUNDATION_PLAN.md](GLOBAL_FOUNDATION_PLAN.md) | GF0 sequence; accepted GF1/GF2/GF3 governance and GF4-A; H01 design accepted; execution staged under the accepted manifest (Stage D held) |
 | [GLOBAL_FOUNDATION_OWNER_REVIEW.md](GLOBAL_FOUNDATION_OWNER_REVIEW.md) | Owner-review evidence for accepted GF1/GF2 governance and the H01 design decision |
 | [GF4_DP_01_REVIEW_PACKAGE.md](GF4_DP_01_REVIEW_PACKAGE.md) | Accepted H01 research design; candidate sources retain H01-scoped proposed roles only |
-| [GF4_DP_01_EXECUTION_MANIFEST.md](GF4_DP_01_EXECUTION_MANIFEST.md) | Owner-accepted (2026-10-04) exact execution manifest: Stage A and Stage B complete, Stage C in progress, Stage D held; holds the gate records and the draft Stage D runbook |
+| [GF4_DP_01_EXECUTION_MANIFEST.md](GF4_DP_01_EXECUTION_MANIFEST.md) | Owner-accepted (2026-10-04) exact execution manifest: Stages A to C complete, Stage D held; holds the gate records and the draft Stage D runbook |
 | [GF4_DP_01_H01_OWNER_REVIEW.md](GF4_DP_01_H01_OWNER_REVIEW.md) | Recorded owner decisions behind the accepted manifest; records scoped choices but never authorizes execution |
 | [GF4_DP_01_H01_ACCESS_AUDIT.md](GF4_DP_01_H01_ACCESS_AUDIT.md) | Documentation-only official-source/access evidence; Decision 0011 permits only the owner's Earthdata account/terms review, not a data or retention decision |
 | [GF4_DP_01_H01_LINEAGE_AUDIT.md](GF4_DP_01_H01_LINEAGE_AUDIT.md) | Documentation-only provenance and pairwise-restriction evidence; no validation or execution conclusion |

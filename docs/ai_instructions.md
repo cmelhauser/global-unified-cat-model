@@ -73,10 +73,10 @@ AI systems as holding scientific authority, copyright, or legal rights.
    a new environment lock with NetCDF/GRIB readers, and the configuration
    digest. Stage A was completed on 2026-10-05 (revisions A.1 the same day, A.2 on 2026-10-12, A.3 on 2026-10-14, A.4 on 2026-10-15),
    and Stage B was authorized on 2026-10-05 and completed on 2026-10-14 (files
-   verified, ledger `1.0.0` frozen, gate recorded). Stage C was authorized on 2026-10-14 and is in progress: all OISST days
-   and MERRA-2 months are downloaded and verified (2026-10-21), and the ERA5
-   winds are outstanding. Stop at its gate: Stage D needs the owner's go-ahead and a
-   recorded gate. An AI never uses a credential (the AI's public OISST fetch on
+   verified, ledger `1.0.0` frozen, gate recorded). Stage C was authorized on 2026-10-14 and is complete: all OISST days,
+   MERRA-2 months and the ERA5 winds are retained and verified, ledger `1.1.0` is
+   frozen, and its gate was recorded on 2026-10-29. Stop there: Stage D needs the
+   owner's separate go-ahead. An AI never uses a credential (the AI's public OISST fetch on
    2026-10-21 is disclosed in the manifest, Stage C gate disclosure 4). The companion audit/lock
    records do not accept provider terms, credentials, assets, retention, or
    execution; the owner-review ledger records choices but does not authorize

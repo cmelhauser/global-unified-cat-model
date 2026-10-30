@@ -2,13 +2,13 @@
 
 Status: D0/D1/GF0/GF1/GF2/GF3 and no-data GF4-A accepted; the
 [GF4-A control record](GF4_A_SYNTHETIC_REHEARSAL.md) passed; the H01 study
-design is accepted and its hard pre-execution hold is lifted in stages (Stages A
-and B complete, Stage C in progress, Stage D held); GF5 is deferred and
+design is accepted and its hard pre-execution hold is lifted in stages (Stages A,
+B and C complete, Stage D held); GF5 is deferred and
 regional/peril D2--D7 packages are paused
 Date: 2026-08-10
-Last updated: 2026-10-18 — H01 execution is staged under the manifest the owner
-accepted on 2026-10-04: Stages A and B are complete, Stage C is authorized and
-in progress, and Stage D is held. 2026-10-01 — basin/ocean-mask selection noted; 2026-09-29 Decision
+Last updated: 2026-10-29 — Stage C gate recorded; Stages A to C are complete and Stage D is held (2026-10-18 — H01 execution is staged under the manifest the owner
+accepted on 2026-10-04: Stages A and B were complete, Stage C was authorized and
+in progress, and Stage D was held). 2026-10-01 — basin/ocean-mask selection noted; 2026-09-29 Decision
 0011 added to the response template and the owner-only items named. No
 decision record changed.
 Owner: Christopher Melhauser
@@ -77,7 +77,7 @@ plus a collectively accepted peril-local package through D7.
 | GF1 | Global variable ontology | **Accepted governance, 2026-08-10** | [Decision 0007](decisions/0007-gf1-global-variable-governance.md) accepts source-agnostic variables, roles, physical hypotheses, support, and leakage rules across every peril | [Owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md), [variable ontology](GLOBAL_VARIABLE_ONTOLOGY.md), and [peril dependency map](PERIL_DEPENDENCY_MAP.md); no variable family, source, grid, cache, or feature list is selected |
 | GF2 | Comparative reanalysis/source-role policy | **Accepted governance, 2026-08-10** | [Decision 0008](decisions/0008-gf2-global-source-role-governance.md) accepts layered role, provenance, terms, and lineage controls across every peril | [Owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md) and [selection protocol](REANALYSIS_SELECTION_PROTOCOL.md); no product, source role, terms conclusion, or data request is accepted |
 | GF3 | Global dependence and regionalization protocol | **Accepted 2026-08-10** | [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md) accepted descriptive research governance | [Dependence protocol](GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md), [regionalization framework](REGIONALIZATION_FRAMEWORK.md), and [peril dependency map](PERIL_DEPENDENCY_MAP.md); no correlation model, source, or numerical result is selected |
-| GF4 | Controlled global research-study package | **GF4-A control passed; H01 design accepted; H01 manifest accepted, Stages A and B complete, Stage C in progress, Stage D held** | [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) accepts synthetic/no-primary-data controls and its [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md) passed; [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) fixes H01 design only. The [owner review](GF4_DP_01_H01_OWNER_REVIEW.md), [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) record partial completion. [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) accepts only owner Earthdata account/terms review; the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) was accepted by the owner on 2026-10-04 (staged execution; Stage D held) | Not a production cache, grid, schema, peril stage, GF5 handoff, provider credentials except the narrow Decision 0011 action, data authorization, or scientific result |
+| GF4 | Controlled global research-study package | **GF4-A control passed; H01 design accepted; H01 manifest accepted, Stages A to C complete (gate recorded 2026-10-29), Stage D held** | [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) accepts synthetic/no-primary-data controls and its [GF4-A rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md) passed; [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) fixes H01 design only. The [owner review](GF4_DP_01_H01_OWNER_REVIEW.md), [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) record partial completion. [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) accepts only owner Earthdata account/terms review; the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) was accepted by the owner on 2026-10-04 (staged execution; Stage D held) | Not a production cache, grid, schema, peril stage, GF5 handoff, provider credentials except the narrow Decision 0011 action, data authorization, or scientific result |
 | GF5 | Global Context Contract/evidence handoff | **Deferred pending authorized H01 execution, results, and independent review** | Approve shared semantics/evidence limits for later regional/peril packages only after the applicable H01 evidence prerequisites close | [Context contract](GLOBAL_CONTEXT_CONTRACT.md); does not approve a hazard method or generative dependence model |
 | D2 | Peril hazard endpoint | **Paused pending all-peril GF5** | Resume the TC choice or draft another peril endpoint only after the foundation handoff and that peril's D1-equivalent intent | [Peril decision package](PILOT_DECISION_PACKAGE.md) and [peril dependency map](PERIL_DEPENDENCY_MAP.md); [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md) is the TC-only instance; no method or product may define an endpoint by convenience |
 | D3 | Peril provenance and support contract | **Paused pending GF5/peril D2** | Review the peril-local semantic/provenance contract after shared and endpoint support are selected | [Peril decision package](PILOT_DECISION_PACKAGE.md) and [peril dependency map](PERIL_DEPENDENCY_MAP.md); no numeric grid or schema writer is approved here |
@@ -105,7 +105,7 @@ GF3: accepted — Decision 0005; descriptive governance only
 GF4-A: accepted — Decision 0006; [synthetic control record passed](GF4_A_SYNTHETIC_REHEARSAL.md); no data-bearing authority
 GF4-DP-01-H01: study design accepted — Decision 0010; execution held until the manifest was accepted (2026-10-04); now staged, Stage D held
 GF4-DP-01-H01 Earthdata review: accepted — Decision 0011; owner-only account/terms review, no data action
-GF4-DP-01-H01 execution manifest: accept exact manifest — 2026-10-04; Stage A only (code on synthetic fixtures, new lock, configuration digest), complete (2026-10-05); Stage B complete (2026-10-14); Stage C authorized 2026-10-14 and in progress; Stage D held
+GF4-DP-01-H01 execution manifest: accept exact manifest — 2026-10-04; Stage A only (code on synthetic fixtures, new lock, configuration digest), complete (2026-10-05); Stage B complete (2026-10-14); Stage C authorized 2026-10-14, complete (gate recorded 2026-10-29); Stage D held
 D2: every regional/peril endpoint decision paused until GF5
 D8: decline for pilot | evaluate ML only after validated baseline  # optional
 ```

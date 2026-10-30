@@ -12,7 +12,7 @@ lists, and the owner runs the downloads; its gate is drafted at the end of this
 document. The hard pre-execution hold stays in force for Stage D, which needs
 the Stage C gate and the owner's separate go-ahead.
 Date: 2026-08-10
-Last revised: 2026-10-26 — Stage A gate revision A.5 recorded (UTC log format and corrected comments; new source digest). 2026-10-22 — Stage C progress: OISST and MERRA-2 downloaded and verified 2026-10-21; ERA5 outstanding. 2026-10-18 — status text refreshed across the documents. 2026-10-15 — Stage A gate revision A.4 (the 0.2.0 version bump) recorded. 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
+Last revised: 2026-10-29 — Stage C gate recorded (all assets verified, ledger `1.1.0` frozen). 2026-10-26 — Stage A gate revision A.5 recorded (UTC log format and corrected comments; new source digest). 2026-10-22 — Stage C progress: OISST and MERRA-2 downloaded and verified 2026-10-21; ERA5 outstanding. 2026-10-18 — status text refreshed across the documents. 2026-10-15 — Stage A gate revision A.4 (the 0.2.0 version bump) recorded. 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
 `1.0.0` (2026-10-11), and the O1 decision recorded. 2026-10-05 — Stage B
 go-ahead recorded; Stage A gate revision
 A.1 (the RONI HTML reader) recorded and reviewer-accepted, binding code
@@ -1909,34 +1909,43 @@ A.3**, under the same disclosed conflict as A.2 (the author gives it; the
 independent agent's review is the check). A Stage D plan binds the A.3
 `source_sha256` digest, not the A.2 one.
 
-### Stage C gate record — draft (2026-10-14), not a gate
+### Stage C gate record (2026-10-29)
 
-The text the Stage C gate will carry. It binds nothing until the gate is
-recorded with the `‹pending›` values. Nothing below has happened yet: the
-downloads are the owner's, and apart from the two first-file samples (one OISST
-day and one MERRA-2 month, kept to confirm the URL rules) no Stage C file is
-retained (as of 2026-10-18). Update 2026-10-22: all OISST days and MERRA-2 months are now retained and verified (2026-10-21); only the ERA5 winds remain.
+The Stage C gate, recorded by the AI that verified the assets (a disclosed
+conflict; see the disclosures below). It binds the values in the table. It
+authorizes nothing by itself: Stage D still needs the owner's separate go-ahead.
+Stage C is complete: every OISST day, MERRA-2 month, and the ERA5 winds file is
+retained and verified, and ledger `1.1.0` is frozen.
 
-**Bindings to fill at the gate.**
+**Bindings.**
 
 | Binding | Value |
 |---|---|
-| Code | Stage A revision A.5 (`299dbe9…`, source digest `0be2d5c7…03bd`), or a later revision recorded first |
-| Request records | 16 223, written 2026-10-14 before any request; plus any new record a changed request needed |
-| OISST | 15 706 files, `‹count›` verified records `oisst-YYYYMMDD`; download times from the fetch log |
-| MERRA-2 | 516 granules, `‹count›` verified records `merra2-YYYYMM`; streams as the section 1 rule; total bytes `‹pending›` |
-| ERA5 winds | `era5-winds-v1`, CDS request ID `‹pending›`, job times `‹pending›` (UTC, with the zone basis stated as at Stage B); `expver 0001` on every message |
-| Ledger `1.1.0` | SHA-256 `‹pending›`, dated the day of the freeze; ERA5 and MERRA-2 entries equal ledger `1.0.0`'s, which the gate states as checked; OISST water cells `‹pending›`, support SHA-256 `‹pending›`, dropped components listed |
-| Retention | Volume re-check: FileVault, ownership, free space against the 1 TB cap, directory mode |
+| Code | Stage A revision A.5 (`299dbe9634d77d1f675f2543aadfe23fd288b3ea`, source digest `0be2d5c7…03bd`), the code that froze the ledger |
+| Request records | 16 223, written 2026-10-14 before any request; no new record was needed |
+| OISST | 15 706 files (1982-01-01 to 2024-12-31), 15 706 verified records `oisst-YYYYMMDD` (15 705 written 2026-10-21 and the 2026-10-14 sample day); 26 200 569 594 bytes; download times from the fetch log (owner's computer clock, 2026-10-20 13:38Z to 14:39Z) |
+| MERRA-2 | 516 granules, 516 verified records `merra2-YYYYMM` (515 written 2026-10-21 and the 2026-10-14 sample month); streams as the section 1 rule (`401` for 2019-04, 2020-09, and 2021-06 -- 2021-09, as the logs show); 645 571 342 392 bytes (about 645.6 GB) |
+| ERA5 winds | `era5-winds-v1`, CDS request ID `696fe795-4113-457e-b06d-6ce9e47267a2`; submitted 2026-10-26T14:18:52Z, completed 2026-10-26T14:26:36Z (the CDS page showed 10:18:52 and 10:26:36 US Eastern time, EDT, UTC−4, confirmed by the owner); file `f05ea431af4624ecb31b5fcfc3856472.grib`, 4 286 077 632 bytes, `expver 0001` on every message and exactly the 516 study months in order (the bound reader refuses anything else); the request on the CDS page matched `era5-winds-request-v1` field for field |
+| Ledger `1.1.0` | SHA-256 `ded2f169f01ae62d262b1bf130b986253661b280f6428bce83c948f92d93a55b`, dated 2026-10-26 (the day of the freeze); configuration digest `606a9c0d…dfef` and vertex table `56fc78d1…d369` unchanged; ERA5 and MERRA-2 entries equal ledger `1.0.0`'s (`compare-ledgers`: 0 differences, run 2026-10-29); OISST water cells 691 150, support SHA-256 `2ca8c3a4268dea51c5a2b15471065e791e39310644e9fe1263b4d0ad0bc89da3`; dropped components: MED 1 (4 cells, 2 429.6 km², 38.19°N 22.56°E), NA 1 (4 cells, 2 671.9 km², 30.19°N 90.13°W), SA 1 (4 cells, 3 091.1 km², 0.13°S 50.25°W), WNP 1 (4 cells, 3 194.8 km², 34.22°N 133.42°E); none in ENP, NI, SI, SP |
+| Second computation | The ledger was computed a second time on 2026-10-29 from the same plan (written to `/Volumes/WD/gucm-h01/ledger-check/`): byte-identical to the first (`cmp`), SHA-256 `ded2f169…a55b` |
+| Retention | Volume re-check 2026-10-29: FileVault on, ownership enabled, `gucm-h01` mode `700` (`drwx------`), about 676 GB held under the 1 TB cap, 273 GiB free on the 1.8 TiB volume |
 
-**Items the gate closes or carries.** `L-OI-02` and `L-E5-02` (request and
-checksum records) close when every record is verified. `L-OI-04` closes with
-ledger `1.1.0`. `L-RONI-01` and the ERSST.v6 attribution details close here:
-the owner decided on 2026-10-14 to supply the details for the gate record
-(Huang et al. 2025, Parts 1 and 2, with full author lists and titles). The *to verify*
-items to confirm on the files: the OISST `ice` convention for `D1` (the
-reader's note says "*to verify* against the asset at Stage C"), the OISST
-`err` field, and the MERRA-2 `401` months.
+**Items the gate closes.** `L-OI-02` and `L-E5-02` (request and checksum
+records) close: every record is verified. `L-OI-04` closes with ledger `1.1.0`.
+`L-RONI-01` and the ERSST.v6 attribution details close here: the owner decided on
+2026-10-14 to supply the details for the gate record (Huang et al. 2025, Parts 1
+and 2, with full author lists and titles; recorded below). The *to verify* items
+were confirmed on the files: the OISST `ice` convention for `D1` holds (finite
+only where above 0, on the sample day and on 61 days spread over 1982--2024;
+8.2 million finite cells, minimum 0.01), the OISST `err` field is finite
+wherever `sst` is finite and non-negative (20 sampled days, 0.11 to 1.45), and
+the MERRA-2 `401` months are the ones the section 1 rule names. The MERRA-2
+`valid_range` reader warning ("invalid value encountered in cast", "valid_range
+not used") appeared in all 24 sampled months and changes no value. The reader's
+"*to verify* at Stage C" note in `scripts/h01/readers.py` stays as written, since
+the bound source is frozen; this record is the confirmation. The owner's check of
+the ERSST.v6 citations against the journal pages (the AMS pages refused the
+AI) remains open and does not block the gate.
 
 **ERSST.v6 attribution, fetched 2026-10-16 for the gate record** (public
 Crossref metadata for each DOI, cross-checked against the NCEI ERSST product
@@ -1963,9 +1972,13 @@ Menne, Yuhan Douglas Rao, Thomas Smith, Russell Vose, Huai-Min Zhang.
 
 **Disclosures to state.**
 1. The URL rules were prepared from public documentation and confirmed by the
-   owner's first-file checks; any file that needed a second attempt is named.
+   owner's first-file checks. Files that needed a second attempt: MERRA-2
+   `198504` and `200712` failed in the first run and were fetched on the owner's
+   rerun; the two first-file sample days (`oisst 19820101`, `merra2 198201`)
+   were fetched again without need, with identical sizes.
 2. Download times come from the owner's computer clock through the fetch log,
-   not from the providers.
+   not from the providers. The ERA5 job times come from the CDS page (US Eastern
+   time, converted to UTC) as the owner reported them.
 3. The AI verifier is the AI that prepared the commands (disclosed conflict).
 4. Any AI network action. Two so far. On 2026-10-16, at the owner's request,
    the AI read public Crossref, OpenAlex and NCEI product-page metadata for
@@ -1981,9 +1994,13 @@ Menne, Yuhan Douglas Rao, Thomas Smith, Russell Vose, Huai-Min Zhang.
    rule. A plan cannot be stopped from reusing a version string, but the bound
    ledger digest makes that harmless.
 
-**Reviewer disposition:** `‹pending›`. `accept` needs every record verified, no
-mismatch, a clean second computation of the ledger, and the ERA5 job matching
-`era5-winds-request-v1`.
+**Reviewer disposition (`theonlymuffinbot`, 2026-10-29): `accept` Stage C.**
+Every record is verified, nothing mismatched, the second computation of the
+ledger is byte-identical, and the ERA5 job matches `era5-winds-request-v1`. The
+AI verifier is the AI that prepared the commands, so the owner's acceptance of
+this gate is the independent check. Stage D stays held until the owner's separate
+go-ahead; a Stage D plan binds ledger `1.1.0` (`ded2f169…a55b`) and the A.5
+source digest (`0be2d5c7…03bd`).
 
 ### Stage D plan and runbook — draft (2026-10-14), not a gate
 

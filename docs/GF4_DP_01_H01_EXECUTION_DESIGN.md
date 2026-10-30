@@ -4,9 +4,9 @@ Status: documentation-only draft for completing the H01 execution manifest; not 
 completed or owner-approved manifest; no provider access, request, retrieval,
 code, analysis, or scientific result is authorized
 Date: 2026-08-10
-Update 2026-10-22: the owner accepted the H01 execution manifest on 2026-10-04;
-Stage A and B are complete, Stage C (data) is in progress with OISST and MERRA-2
-verified and ERA5 outstanding, Stage D is held; see the
+Update 2026-10-29: the owner accepted the H01 execution manifest on 2026-10-04;
+Stage A, B and C are complete (the Stage C gate was recorded 2026-10-29), Stage D
+is held; see the
 [manifest](GF4_DP_01_EXECUTION_MANIFEST.md).
 Owner: Christopher Melhauser
 AI contributor: theonlymuffinbot

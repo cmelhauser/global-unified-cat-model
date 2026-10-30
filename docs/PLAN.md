@@ -44,8 +44,8 @@ narrow synthetic/no-primary-data GF4-A rehearsal, whose
 [control record has passed](GF4_A_SYNTHETIC_REHEARSAL.md). Decision 0010 accepts the
 GF4-DP-01 H01 research design with a hard pre-execution hold. The owner accepted
 the exact [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) on 2026-10-04,
-and execution is staged: A and B are complete, C (dynamic data, owner-run
-downloads) is in progress, and D (the analysis run) is held. H01 precedes GF5 and
+and execution is staged: A, B and C are complete (C, dynamic data, with its gate recorded
+2026-10-29), and D (the analysis run) is held. H01 precedes GF5 and
 every paused regional/peril D2--D7 package, whose support, terms,
 independent-validation, and complete-baseline decisions remain open.
 
@@ -77,7 +77,7 @@ only a synthetic/no-primary-data GF4-A rehearsal; its
 [GF4-DP-01 H01 review package](GF4_DP_01_REVIEW_PACKAGE.md) as a research
 design, with a hard pre-execution hold lifted in stages by the owner-accepted
 (2026-10-04) [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md): Stages A
-and B are complete, Stage C is in progress, and Stage D is held. Candidate
+and B are complete, Stage C is complete (gate recorded 2026-10-29), and Stage D is held. Candidate
 sources have H01-scoped design roles only, not global product selection. The
 accepted global retrospective TC intent remains valid but is paused before its
 D2 endpoint choice. Common global variables, reanalysis roles, dependence
@@ -104,8 +104,8 @@ Complete the Global Foundation sequence in
    accepted by [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md).
    The design had a hard pre-execution hold; the owner accepted the exact
    [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md) on 2026-10-04, and the
-   hold is lifted stage by stage (A and B complete, C in progress, D held until
-   the Stage C gate and the owner's go-ahead). Neither GF4-A nor H01 design
+   hold is lifted stage by stage (A, B and C complete, D held until
+   the owner's go-ahead). Neither GF4-A nor H01 design
    acceptance authorizes provider terms, credentials, requests, retrieval,
    cache, analysis/results, a global source product, grid, schema, pipeline,
    GF5, or peril implementation; the manifest governs H01 only, the owner runs
@@ -125,7 +125,7 @@ assembled in [the owner-review package](GLOBAL_FOUNDATION_OWNER_REVIEW.md).
 No output grid, cache, schema, pipeline, or science-stage work is authorized
 by GF1, GF2, GF3, the accepted GF4-A rehearsal, or H01 design acceptance.
 Primary data are limited to the H01 retrievals the owner-accepted (2026-10-04)
-manifest stages (Stage C in progress; no H01 analysis exists, and Stage D is
+manifest stages (Stage C complete; no H01 analysis exists, and Stage D is
 held); peril implementation still requires the GF5 handoff and a compatible
 accepted D2--D7 package.
 
@@ -244,8 +244,8 @@ The canonical dependency order is maintained in
    governance (GF3).
 3. Retain the passed [synthetic GF4-A control record](GF4_A_SYNTHETIC_REHEARSAL.md)
    and the H01 design. Its exact execution manifest was owner-accepted on
-   2026-10-04 and runs in stages (A and B complete, C in progress, D held for
-   the Stage C gate and the owner's go-ahead); only later study evidence and
+   2026-10-04 and runs in stages (A, B and C complete, D held for
+   the owner's go-ahead); only later study evidence and
    independent review can inform the Global Context Contract/evidence handoff
    (GF5).
 4. Peril-local bounded intent (D1-equivalent; Decision 0002 is the already
@@ -269,11 +269,11 @@ and handoff model.
 
 ## Immediate next action
 
-H01 Stage C (dynamic data) is in progress under the owner-accepted
-[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md): OISST and MERRA-2 are
-downloaded and verified (2026-10-21), the ERA5 winds are outstanding, and the AI
-then freezes ledger `1.1.0`, records the Stage C gate, and stops. Stage D (the
-analysis run) stays held until that gate and the owner's go-ahead. The steps are
+H01 Stage C (dynamic data) is complete under the owner-accepted
+[execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md): all assets are retained and
+verified, ledger `1.1.0` is frozen, and the gate was recorded on 2026-10-29 (the
+owner's acceptance is pending). Stage D (the analysis run) stays held until the
+owner's go-ahead. The steps are
 in [NEXT_STEPS.md](NEXT_STEPS.md). Beyond those H01 stages, do not accept provider
 terms or credentials, issue requests, retrieve data, create a cache, analyze
 data, publish results, select a global product, add a reanalysis download stage,

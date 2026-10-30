@@ -14,7 +14,7 @@ research design with a hard pre-execution hold. Its candidate sources have
 H01-scoped proposed roles only, not global source acceptance. H01-only owner
 terms decisions for OISST, ERA5 and MERRA-2 are recorded, and Decision 0011 permits
 only Christopher Melhauser's Earthdata account/terms review. Beyond the stages the owner has authorized in
-the execution manifest (A and B complete, C in progress, D held), no data
+the execution manifest (A, B and C complete, D held), no data
 request, retrieval, cache, analysis, scientific result, GF5, or peril-local
 D2--D7 work is authorized.
 The [access audit](GF4_DP_01_H01_ACCESS_AUDIT.md),
@@ -49,7 +49,7 @@ code and synthetic tests, a new environment lock, and the configuration digest.
 Stages B--D each need a recorded gate and the owner's go-ahead. **Stage A was
 completed and its gate recorded on 2026-10-05** (end of the manifest). Stage B
 was completed on 2026-10-14 (ledger `1.0.0` frozen), Stage C was authorized the
-same day and is in progress, and Stage D is held. Stage A listed owner decisions O1--O6 for before Stage D; all six were decided by
+same day and its gate was recorded on 2026-10-29, and Stage D is held. Stage A listed owner decisions O1--O6 for before Stage D; all six were decided by
 2026-10-12 and are recorded in the manifest. An agent must not change those
 choices. An agent may prepare supporting documentation or option
 sets for any of them, but must not make the choice or perform the action itself. Settled
@@ -93,8 +93,8 @@ choices.
    H01 review documents, while 0010 accepts H01's research design subject to a
    hard pre-execution hold. Decision 0011 is limited to the owner's Earthdata
    account/terms review and is not a data action. Candidate sources retain
-   H01-scoped proposed roles only. Use the manifest's records to prepare Stage C
-   and stop at the Stage C gate; do not infer execution authority. Read
+   H01-scoped proposed roles only. Use the manifest's records; Stage C is complete
+   and Stage D is held, so do not infer execution authority. Read
    [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md) only when
    working on the retained TC branch; it is paused and not the current work
    authorization.
@@ -112,11 +112,11 @@ choices.
 
 | Item | Current state |
 |---|---|
-| Version / branch | `0.2.0` in development (last tag `v0.1.2`; the `v0.2.0` tag follows the Stage C gate and is the owner's call) / `develop` (releases are `vX.Y.Z` tags on `main`) |
+| Version / branch | `0.2.0` in development (last tag `v0.1.2`; the `v0.2.0` tag follows the owner's acceptance of the Stage C gate and is the owner's call) / `develop` (releases are `vX.Y.Z` tags on `main`) |
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
-| Implemented pipeline | Stage `0: bootstrap` only in `run_pipeline`; no peril science exists. The H01 Stage A analysis package `scripts/h01` exists, and Stage C tooling (`scripts/h01_stage_c.py`, `scripts/h01_stage_c_fetch.sh`) is in progress |
+| Implemented pipeline | Stage `0: bootstrap` only in `run_pipeline`; no peril science exists. The H01 Stage A analysis package `scripts/h01` exists, and Stage C tooling (`scripts/h01_stage_c.py`, `scripts/h01_stage_c_fetch.sh`) exists and was used |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-10-04, the Stage A lock); verify its hash before use and do not mistake it for H01 approval |
-| Immediate objective | H01 Stage C (authorized 2026-10-14). OISST and MERRA-2 are downloaded and verified (2026-10-21); the ERA5 winds are the one outstanding item (submitted by the owner on 2026-10-26, request ID `696fe795-4113-457e-b06d-6ce9e47267a2`, running; the owner then saves the file). Then plan, freeze ledger `1.1.0`, record the Stage C gate, and stop for the Stage D go-ahead. Never use a credential. Steps: [NEXT_STEPS.md](NEXT_STEPS.md) |
+| Immediate objective | H01 Stage C is complete (gate recorded 2026-10-29; ledger `1.1.0` frozen). Await the owner's acceptance of the gate, promote `main`, prepare v0.2.0, and stop for the Stage D go-ahead. Never use a credential. Steps: [NEXT_STEPS.md](NEXT_STEPS.md) |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -145,7 +145,7 @@ remain behind the research and decision gates.
 | GF2 | Accepted governance | [Decision 0008](decisions/0008-gf2-global-source-role-governance.md) accepts source-role, terms, vintage, and lineage guardrails only; it selects and accepts nothing. |
 | GF3 | Accepted governance | [Decision 0005](decisions/0005-gf3-descriptive-dependence-governance.md) permits no source, data, code, numerical result, or method selection. |
 | GF4-A | Accepted, scope-limited; control record passed | [Decision 0006](decisions/0006-gf4a-synthetic-protocol-rehearsal.md) permits synthetic/no-primary-data process checks only. The [GF4-A synthetic rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md) passed its fixed control checks and provides no data or science authority. |
-| GF4-DP-01 | H01 research design accepted; hard pre-execution hold | [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the [H01 design](GF4_DP_01_REVIEW_PACKAGE.md), not execution. Candidate source roles are proposed within H01 only; H01-only OISST, ERA5 and MERRA-2 owner terms decisions are recorded and [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) permits only the owner's Earthdata account/terms review. The [owner review](GF4_DP_01_H01_OWNER_REVIEW.md), [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), and [dated development lock](ENVIRONMENT_LOCK.md) support—but do not complete—the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). The owner accepted the manifest on 2026-10-04: Stage A and B complete, Stage C in progress, and the hold applies to Stage D (needs the Stage C gate and the owner's go-ahead). |
+| GF4-DP-01 | H01 research design accepted; hard pre-execution hold | [Decision 0010](decisions/0010-gf4dp01-h01-design-acceptance.md) accepts the [H01 design](GF4_DP_01_REVIEW_PACKAGE.md), not execution. Candidate source roles are proposed within H01 only; H01-only OISST, ERA5 and MERRA-2 owner terms decisions are recorded and [Decision 0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) permits only the owner's Earthdata account/terms review. The [owner review](GF4_DP_01_H01_OWNER_REVIEW.md), [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md), and [dated development lock](ENVIRONMENT_LOCK.md) support the accepted [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md). The owner accepted the manifest on 2026-10-04: Stages A, B and C are complete (Stage C gate recorded 2026-10-29), and the hold applies to Stage D (needs the owner's go-ahead). |
 | GF5 + peril-local D2--D7 | Deferred | Required together before any peril data retrieval, cache, grid, schema, or science implementation. |
 
 No record globally selects a reanalysis, data source or product, feature list,
@@ -173,34 +173,25 @@ GF4-A nor H01 design acceptance changes that state.
 - Do not commit secrets, credentials, downloaded source data, or generated
   artifacts. Use environment variables for credentials.
 
-## Do next — H01 Stage C (authorized 2026-10-14): ERA5, then the gate
+## Do next — H01 Stage C is complete; the owner's decisions follow
 
-Stage C was authorized on 2026-10-14 (the manifest's "Stage C go-ahead"). The
-AI wrote all 16 223 request records and prepared the fetch lists and script (the
-manifest's "Stage C progress record"). The owner downloaded all 15,706 OISST
-days and 516 MERRA-2 months, and the AI verified both on 2026-10-21. An AI never
-uses a credential and runs no provider request (the AI's public OISST fetch on
-2026-10-21 is disclosed in the manifest, Stage C gate disclosure 4). What is left,
-in order (the full list is [NEXT_STEPS.md](NEXT_STEPS.md)):
-1. **The owner submits and saves the ERA5 winds** (CDS web form, record
-   `era5-winds-request-v1`; submitted 2026-10-26, running) and sends the request ID, the submitted
-   and completed times, and the file path.
-2. **The AI then** runs `python -m scripts.h01_stage_c verify-era5` (checking
-   every message is `expver 0001`), `plan OUT`, and
-   `python -m scripts.h01.runner --stage-c PLAN` to freeze ledger `1.1.0`; runs
-   `compare-ledgers` (the ERA5 and MERRA-2 entries must equal ledger `1.0.0`'s)
-   and the operator step 1 checks over the study period; computes the OISST
-   static water set; and records the Stage C gate. The owner decided on
-   2026-10-14 that `L-RONI-01` and the ERSST.v6 attribution close at this gate,
-   and that the named AI reviewer, with an adversarial agent panel, reviews the
-   Stage D outputs.
-3. Stop for the Stage D go-ahead. A Stage D plan binds ledger `1.1.0`'s digest
-   and the `source_sha256` of the Stage A gate record (revision A.5,
-   `0be2d5c7…03bd`). Open at the Stage C gate: `L-OI-02`,
-   `L-E5-02`, `L-OI-04`, `L-RONI-01`, and the ERSST.v6 attribution details.
-
-As of 2026-10-14 the owner's CDS session was signed in in the built-in browser
-pane. An agent never signs out, and the owner may.
+Stage C was authorized on 2026-10-14 and its gate was recorded on 2026-10-29
+(the manifest's "Stage C gate record"): every OISST day, MERRA-2 month and the
+ERA5 winds file is retained and verified, and ledger `1.1.0` is frozen. The owner
+ran every provider download (the AI's public OISST fetch on 2026-10-21 is
+disclosed in the manifest, Stage C gate disclosure 4). The AI recorded the gate
+with reviewer disposition `accept`; the owner's acceptance is the independent
+check and is pending. The ERSST.v6 citation check against the journal pages is
+open for the owner and does not block. In order (the full list is
+[NEXT_STEPS.md](NEXT_STEPS.md)):
+1. **The owner accepts the Stage C gate.**
+2. **Promote `main`** by pull request from `develop` (the AI does this; the owner
+   asked for it the same day), then prepare the v0.2.0 release commit; the owner
+   tags.
+3. **Stage D stays held** until the owner's separate go-ahead. The owner decides
+   whether an AI runs it, the results record ID, and who does the independent
+   review. A Stage D plan binds ledger `1.1.0`'s digest (`ded2f169…a55b`) and the
+   `source_sha256` of the Stage A gate record (revision A.5, `0be2d5c7…03bd`).
 
 Never use a credential or read `.env`. Every other workstream below stays
 held.
@@ -211,19 +202,19 @@ held.
 | GF2 | Apply accepted source-role, terms, vintage, lineage, and independence guardrails to future proposals | Promote a source, accept terms/credentials outside the narrow Decision 0011 action, retrieve data, or claim independence by provider name alone |
 | GF3 | Accepted governance: apply its named mechanisms, anomaly/trend controls, blocked tests, tail diagnostics, uncertainty, and regional crosswalk rules only in a later authorized study | Produce a raw global correlation matrix, causal claim, copula, joint generator, or peril model |
 | GF4-A | [Passed synthetic control record](GF4_A_SYNTHETIC_REHEARSAL.md): demonstrably synthetic, no-primary-data manifest, chunk/tile budget, split/purge, multiplicity, resume, and no-dense checks | Retrieve or analyze primary data; select/promote sources; create a cache/grid/schema/pipeline; claim a scientific result; advance GF5 or a peril package |
-| GF4-DP-01 Stage C | The owner runs every provider download (the AI's public OISST fetch on 2026-10-21 is disclosed in the manifest, Stage C gate disclosure 4); the AI verifies the files, freezes ledger `1.1.0`, records the Stage C gate, then stops | Use a credential or run a provider request; start Stage D before the Stage C gate and the owner's go-ahead; treat the companion records as asset/execution approval; accept provider terms/credentials outside the narrow Decision 0011 action; retrieve/analyze data; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
-| Integrator | Maintain the accepted decision, H01 design, and execution manifest; record the Stage C gate, then stop | Let parallel researchers edit shared plans, indexes, decision records, or methodology |
+| GF4-DP-01 Stage C | Complete (gate recorded 2026-10-29). The owner ran every provider download (the AI's public OISST fetch on 2026-10-21 is disclosed in the manifest, Stage C gate disclosure 4); the AI verified the files, froze ledger `1.1.0`, recorded the gate, and stopped | Use a credential or run a provider request; start Stage D before the Stage C gate and the owner's go-ahead; treat the companion records as asset/execution approval; accept provider terms/credentials outside the narrow Decision 0011 action; retrieve/analyze data; create a cache/grid/schema/pipeline; claim a result; advance GF5 or a peril package |
+| Integrator | Maintain the accepted decision, H01 design, and execution manifest; Stage C gate recorded 2026-10-29, then stop | Let parallel researchers edit shared plans, indexes, decision records, or methodology |
 
 ### Traffic light
 
 | Allowed now | Stop and request an owner/integrator decision |
 |---|---|
-| Read public papers, provider landing pages, terms, and metadata; owner-run Stage C downloads; AI verification and records; add a scoped corpus card or isolated audit memo; perform only the synthetic GF4-A checks stated in Decision 0006; Christopher may perform only the Decision 0011 Earthdata account/terms review | Provider credentials/terms acceptance outside Decision 0011; primary-data retrieval or analysis; cache or artifact creation; numerical grid; schema writer; peril code; source/method/validation selection; H01 Stage D (the analysis run) before the Stage C gate and the owner's go-ahead; GF5 or peril-local D2--D7 work; publication or push without authority |
+| Read public papers, provider landing pages, terms, and metadata; owner-run provider downloads (none remain open); AI records; add a scoped corpus card or isolated audit memo; perform only the synthetic GF4-A checks stated in Decision 0006; Christopher may perform only the Decision 0011 Earthdata account/terms review | Provider credentials/terms acceptance outside Decision 0011; primary-data retrieval or analysis; cache or artifact creation; numerical grid; schema writer; peril code; source/method/validation selection; H01 Stage D (the analysis run) before the owner's go-ahead; GF5 or peril-local D2--D7 work; publication or push without authority |
 
 GF4-A is the narrow exception for synthetic controls only. Decision 0010
 accepts H01's research design; the hard pre-execution hold now applies to
-Stage D. Recording the Stage C gate is the final bounded task in this sequence;
-record it and stop. Peril work still requires an
+Stage D. Recording the Stage C gate was the final bounded task in this sequence
+(done 2026-10-29); stop there. Peril work still requires an
 accepted GF5 Global Context Contract **and** a compatible, accepted peril-local
 D2--D7 package.
 
@@ -281,8 +272,8 @@ only a synthetic, no-primary-data GF4-A rehearsal. Decision 0010 accepts the
 [H01 research design](GF4_DP_01_REVIEW_PACKAGE.md) with a hard pre-execution
 hold. Its candidate source roles are H01-scoped and proposed only; no provider
 terms or credentials are accepted. The owner accepted the manifest on
-2026-10-04; the bounded work now is Stage C (OISST and MERRA-2 are downloaded and
-verified; the ERA5 file is outstanding; then the AI records the Stage C gate),
+2026-10-04; Stage C is complete (gate recorded 2026-10-29), so the bounded work
+now is the owner's acceptance of the gate, promotion and v0.2.0 preparation;
 then stop:
 
 | ID | Task | Allowed write scope | Required result |
@@ -291,7 +282,7 @@ then stop:
 | GF2-E | Reanalysis/specialist source audit | Complete; correction-only audit memo or exclusive card | Terms, vintage, lineage, source role, uncertainty, and validation limits |
 | GF3-E | Dependence methods/regionalization evidence | Complete; governed by Decision 0005 | Anomaly/trend, blocking, tail, multiplicity, nonstationarity, and regional transfer controls |
 | GF4-A | Synthetic rehearsal | [Passed control record](GF4_A_SYNTHETIC_REHEARSAL.md) under Decision 0006 | No scientific result or data access |
-| GF4-DP-01 | Accepted H01 research design; manifest accepted 2026-10-04; Stage D held | Prepare and verify Stage C under the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), using [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) evidence | Record the Stage C gate, then stop; no Stage D analysis, scientific result, GF5, or peril work |
+| GF4-DP-01 | Accepted H01 research design; manifest accepted 2026-10-04; Stage D held | Stage C complete under the [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md), using [access](GF4_DP_01_H01_ACCESS_AUDIT.md), [lineage](GF4_DP_01_H01_LINEAGE_AUDIT.md), and [design-lock](GF4_DP_01_H01_EXECUTION_DESIGN.md) evidence | Stage C gate recorded; stop; no Stage D analysis, scientific result, GF5, or peril work |
 | GF-peril | All-peril dependency integration | Complete; corrections need integrator assignment | Shared context, regionalization, validation, and conditional cross-peril boundaries for all six perils |
 | GF-review | Independent foundation review | Findings only | Verify no universal truth/correlation/cause claim or hidden grid/data authorization before an owner response |
 
@@ -449,7 +440,7 @@ change remote URLs.
 
 This handoff is ready when a new agent can identify the current phase, avoid
 scope violations, select an isolated evidence-maintenance, synthetic GF4-A, or
-H01 Stage C task, and know exactly when to stop. The evidence
+H01 gate-follow-up task, and know exactly when to stop. The evidence
 and recency passes are complete, and
 [Decisions 0001](decisions/0001-phase-1-evidence-gate.md),
 [0002](decisions/0002-global-retrospective-tc-wind-pilot-intent.md) (TC-local),
@@ -463,8 +454,8 @@ and recency passes are complete, and
 [0011](decisions/0011-gf4dp01-h01-earthdata-terms-review.md) are accepted
 within their stated limits. The [GF4-A synthetic rehearsal record](GF4_A_SYNTHETIC_REHEARSAL.md)
 has passed only its synthetic process controls. [Decision 0003](decisions/0003-tc-wind-pilot-package-readiness.md)
-remains paused/non-authorizing. The immediate safe goal is H01 Stage C under the owner-accepted
-[H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md): OISST and MERRA-2 are
-done; once the owner has saved the ERA5 file, the AI verifies it, freezes ledger
-`1.1.0`, records the Stage C gate, and stops. Stage D, GF5, and peril-local D2--D7 work remain out of scope until
+remains paused/non-authorizing. The immediate safe goal is the follow-up to the Stage C gate under the owner-accepted
+[H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md): the gate is recorded
+(2026-10-29) and ledger `1.1.0` is frozen; the AI awaits the owner's acceptance
+and stops. Stage D, GF5, and peril-local D2--D7 work remain out of scope until
 their own gates.
