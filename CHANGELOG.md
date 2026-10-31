@@ -6,8 +6,11 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-10-31
+
 ### Changed
 
+- **Stage C gate accepted (2026-10-31).** The owner accepted the gate recorded on 2026-10-29. CI actions were updated (`actions/checkout` 7.0.1, `astral-sh/setup-uv` 10.3.2, `actions/setup-python` 7.1.0); Dependabot no longer proposes Ruff or mypy, which follow the environment lock.
 - **Stage C gate recorded (2026-10-29).** All 15,706 OISST days, all 516 MERRA-2 months and the ERA5 winds file (CDS request ID `696fe795-4113-457e-b06d-6ce9e47267a2`) are retained and verified; ledger `1.1.0` is frozen (SHA-256 `ded2f169…a55b`, dated 2026-10-26, byte-identical on a second computation, `compare-ledgers` 0 differences against `1.0.0`). The gate binds Stage A revision A.5 (source digest `0be2d5c7…03bd`). The AI recorded it with reviewer disposition `accept`; the owner's acceptance is pending and Stage D stays held. Documents refreshed to match.
 - **Stage A gate revision A.5 (2026-10-26).** `scripts/_logging.py` now formats log times in UTC (they carried a `Z` but showed local time; asset-record timestamps were never affected), with a test, and stale comments in the bound H01 source were corrected. No analysis, configuration, or ledger code changed. The Stage A source digest is now `0be2d5c7…03bd` (A.4 was `0234c0d9…cc55`); a Stage D plan binds the A.5 digest.
 - **Stage C progress (2026-10-21).** The owner downloaded all 15,706 OISST days

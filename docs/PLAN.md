@@ -272,7 +272,7 @@ and handoff model.
 H01 Stage C (dynamic data) is complete under the owner-accepted
 [execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md): all assets are retained and
 verified, ledger `1.1.0` is frozen, and the gate was recorded on 2026-10-29 (the
-owner's acceptance is pending). Stage D (the analysis run) stays held until the
+owner accepted it on 2026-10-31). Stage D (the analysis run) stays held until the
 owner's go-ahead. The steps are
 in [NEXT_STEPS.md](NEXT_STEPS.md). Beyond those H01 stages, do not accept provider
 terms or credentials, issue requests, retrieve data, create a cache, analyze

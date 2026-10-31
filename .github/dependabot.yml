@@ -16,3 +16,7 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
+    ignore:
+      # Ruff and mypy are pinned to match the lock; they move with a new lock.
+      - dependency-name: ruff
+      - dependency-name: mypy

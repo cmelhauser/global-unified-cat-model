@@ -1,4 +1,4 @@
-# Global Unified Catastrophe Hazard Model (GUCM-H) — v0.2.0 (in development; last release v0.1.2)
+# Global Unified Catastrophe Hazard Model (GUCM-H) — v0.2.0 (last tagged release v0.1.2)
 
 [![Version](https://img.shields.io/badge/version-v0.2.0--dev-blue)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)]()
@@ -16,9 +16,10 @@ theonlymuffinbot
 Claude Opus 5, Opus 5.5, Sonnet 5, and Sonnet 5.5, OpenAI GPT-5.6 Terra and Sol, the Cursor coding assistant, and xAI Grok 4.5 models. For
 publication wording, see [`docs/MANUSCRIPT_ATTRIBUTION.md`](docs/MANUSCRIPT_ATTRIBUTION.md).
 
-> The v0.2.0 line (in development) is research-first: it starts from a curated
+> The v0.2.0 line is research-first: it starts from a curated
 > corpus and decision plan, and so far holds the H01 Stage A analysis code and
-> the Stage B and C data retrieval tooling; peril science has not started.
+> the Stage B and C data retrieval tooling and records; peril science has not
+> started.
 > See [`docs/PLAN.md`](docs/PLAN.md),
 > [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and
 > [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md).
@@ -71,13 +72,13 @@ what is authorized. Execution runs in stages, each with its own gate:
 |---|---|---|
 | A | Code tested on synthetic data, a new environment lock, the configuration digest | Complete; gate recorded 2026-10-05 (revisions A.1 to A.5) |
 | B | Static assets (three files); basin/ocean-mask ledger `1.0.0` | Complete; gate recorded 2026-10-14 |
-| C | Dynamic data (OISST, ERA5 winds, MERRA-2); ledger `1.1.0` | Complete; gate recorded 2026-10-29 (ledger `1.1.0` frozen); the owner's acceptance of the gate is pending |
+| C | Dynamic data (OISST, ERA5 winds, MERRA-2); ledger `1.1.0` | Complete; gate recorded 2026-10-29 and accepted by the owner 2026-10-31 (ledger `1.1.0` frozen) |
 | D | The analysis run on the verified assets and its review | Held until the Stage C gate and the owner's separate go-ahead |
 
 No scientific result, GF5 handoff, or peril-local D2--D7 work is authorized.
 All Stage C data are retained and verified and the gate was recorded on
-2026-10-29. Next: the owner accepts the gate, `main` is promoted, and v0.2.0 is
-prepared; Stage D needs the owner's separate go-ahead (see
+2026-10-29; the owner accepted it on 2026-10-31. Next: the owner tags v0.2.0;
+Stage D needs the owner's separate go-ahead (see
 [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md)). Owner decisions O1--O6 are all made and
 recorded in the manifest. The supporting records are the
 [owner review](docs/GF4_DP_01_H01_OWNER_REVIEW.md),
@@ -186,7 +187,7 @@ the platform boundary, and how to create a new lock.
 | [`docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md`](docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) | Accepted GF3 descriptive-association/dependence safeguards; no generative model |
 | [`docs/REGIONALIZATION_FRAMEWORK.md`](docs/REGIONALIZATION_FRAMEWORK.md) | Accepted GF3 global-to-regional crosswalk and transfer governance |
 | [`docs/PERIL_DEPENDENCY_MAP.md`](docs/PERIL_DEPENDENCY_MAP.md) | Shared-context, regionalization, validation, and cross-peril boundaries for every in-scope peril |
-| [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md) | What happens next: gate acceptance, promotion, v0.2.0, Stage D, owner decisions that can wait |
+| [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md) | What happens next: the v0.2.0 tag, Stage D, owner decisions that can wait |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
 | [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
 | [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Canonical current-state handoff for Cursor, Claude, Codex, ChatGPT, and human collaborators |
