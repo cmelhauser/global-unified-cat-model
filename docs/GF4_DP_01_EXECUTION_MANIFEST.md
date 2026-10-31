@@ -2,17 +2,18 @@
 
 Status: **owner-accepted 2026-10-04** (section 5) after independent review.
 **Stage A is complete:** its gate was recorded and reviewer-accepted on
-2026-10-05, revised as A.1 the same day and as A.2 on 2026-10-12 (end of this document). **Stage B
+2026-10-05, then revised as A.1 to A.5 (the last on 2026-10-26; end of this document). **Stage B
 was authorized** (owner go-ahead 2026-10-05) **and is complete:** its gate
 was recorded and reviewer-accepted on 2026-10-14 (end of this document). The
 three assets and their records are verified, and ledger `1.0.0` is frozen
 (SHA-256 `ed13a38b…99b3`). O1 to O6 are decided. **Stage C was authorized**
-(owner go-ahead 2026-10-14): the AI prepared the request records and fetch
-lists, and the owner runs the downloads; its gate is drafted at the end of this
-document. The hard pre-execution hold stays in force for Stage D, which needs
-the Stage C gate and the owner's separate go-ahead.
+(owner go-ahead 2026-10-14) **and is complete:** its gate was recorded on
+2026-10-29 and accepted by the owner on 2026-10-31 (end of this document). All
+assets are verified, and ledger `1.1.0` is frozen (SHA-256 `ded2f169…a55b`). The
+hard pre-execution hold stays in force for Stage D, which needs the owner's
+separate go-ahead.
 Date: 2026-08-10
-Last revised: 2026-10-29 — Stage C gate recorded (all assets verified, ledger `1.1.0` frozen). 2026-10-26 — Stage A gate revision A.5 recorded (UTC log format and corrected comments; new source digest). 2026-10-22 — Stage C progress: OISST and MERRA-2 downloaded and verified 2026-10-21; ERA5 outstanding. 2026-10-18 — status text refreshed across the documents. 2026-10-15 — Stage A gate revision A.4 (the 0.2.0 version bump) recorded. 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
+Last revised: 2026-10-31 — owner accepted the Stage C gate. 2026-10-29 — Stage C gate recorded (all assets verified, ledger `1.1.0` frozen). 2026-10-26 — Stage A gate revision A.5 recorded (UTC log format and corrected comments; new source digest). 2026-10-22 — Stage C progress: OISST and MERRA-2 downloaded and verified 2026-10-21; ERA5 outstanding. 2026-10-18 — status text refreshed across the documents. 2026-10-15 — Stage A gate revision A.4 (the 0.2.0 version bump) recorded. 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
 `1.0.0` (2026-10-11), and the O1 decision recorded. 2026-10-05 — Stage B
 go-ahead recorded; Stage A gate revision
 A.1 (the RONI HTML reader) recorded and reviewer-accepted, binding code
@@ -1659,7 +1660,7 @@ accepted on 2026-09-15.
 
 ### Stage B gate record — draft (2026-10-12), not a gate
 
-This is the text the Stage B gate will carry. It is **not** the gate: the ERA5
+Superseded by the [Stage B gate record (2026-10-14)](#stage-b-gate-record-2026-10-14) below; its `‹pending›` fields are kept as drafted. This is the text the Stage B gate will carry. It is **not** the gate: the ERA5
 asset record is not written, the ledger is not frozen, and nothing below binds
 until the gate is recorded with the values marked `‹pending›`.
 
@@ -1997,10 +1998,12 @@ Menne, Yuhan Douglas Rao, Thomas Smith, Russell Vose, Huai-Min Zhang.
 **Reviewer disposition (`theonlymuffinbot`, 2026-10-29): `accept` Stage C.**
 Every record is verified, nothing mismatched, the second computation of the
 ledger is byte-identical, and the ERA5 job matches `era5-winds-request-v1`. The
-AI verifier is the AI that prepared the commands, so the owner's acceptance of
-this gate is the independent check. Stage D stays held until the owner's separate
+AI verifier is the AI that prepared the commands, so the owner's acceptance
+below is the independent check. Stage D stays held until the owner's separate
 go-ahead; a Stage D plan binds ledger `1.1.0` (`ded2f169…a55b`) and the A.5
 source digest (`0be2d5c7…03bd`).
+
+**Owner acceptance:** Christopher Melhauser accepted this gate on 2026-10-31.
 
 ### Stage D plan and runbook — draft (2026-10-14), not a gate
 

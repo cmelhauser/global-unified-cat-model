@@ -4,7 +4,7 @@
 
 | Version / branch | Supported |
 |------------------|-----------|
-| `0.2.x` (branch `develop`; tag `v0.2.0` follows the Stage C gate) | Yes (active development) |
+| `0.2.x` (branch `develop`; the owner tags `v0.2.0`) | Yes (active development) |
 | `main` | Yes (stable trunk) |
 | `0.1.2` | Yes, until `v0.2.0` is tagged |
 | `0.1.1` and earlier | No (superseded) |

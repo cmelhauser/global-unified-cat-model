@@ -1,4 +1,4 @@
-# AGENTS.md — Global Unified Catastrophe Hazard Model v0.2.0 (in development)
+# AGENTS.md — Global Unified Catastrophe Hazard Model v0.2.0
 
 For AI agents and developers. Read this before touching code, docs, pipeline
 state, or git.
@@ -21,17 +21,15 @@ Last reviewed: 2026-09-29 ([documentation and handoff review](docs/DOCUMENTATION
 passed; no decision gate changed). Later changes are recorded in
 [`CHANGELOG.md`](CHANGELOG.md).
 
-Last state update: 2026-10-29. The owner accepted the exact H01 execution
+Last state update: 2026-10-31. The owner accepted the exact H01 execution
 manifest on 2026-10-04, after independent review. Stage A (2026-10-05) and
 Stage B (2026-10-14) are complete and their gates recorded. Stage C (dynamic
 data) is complete: the owner ran the downloads, all OISST days, MERRA-2 months
 and the ERA5 winds file are retained and verified, ledger `1.1.0` is frozen, and
-the AI recorded the gate on 2026-10-29 (the owner's acceptance of it is
-pending). Stage D stays held until the owner's separate go-ahead. The one forward-looking list is
+the AI recorded the gate on 2026-10-29 and the owner accepted it on 2026-10-31. Stage D stays held until the owner's separate go-ahead. The one forward-looking list is
 [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md). Releases `v0.1.0` (2026-09-15),
 `v0.1.1` (2026-09-22), and `v0.1.2` (2026-10-01) are engineering releases and
-move no research gate; v0.2.0 is in development and is tagged after the owner accepts the
-Stage C gate. The repository is private, kept ready for publication; making it public
+move no research gate; the v0.2.0 release commit is prepared and the owner tags it. The repository is private, kept ready for publication; making it public
 is a separate owner decision. D1 TC intent is retained; GF0/GF3, synthetic-only
 GF4-A, and GF1/GF2 governance are accepted; Decision 0010 accepts the
 GF4-DP-01 H01 research design, and Decision 0011 accepts only Christopher
@@ -46,7 +44,7 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| 1 | Accept the Stage C gate (recorded 2026-10-29), and give or withhold the Stage D go-ahead | v0.2.0 tag; H01 Stage D |
+| 1 | Tag `v0.2.0` on `main` once the release commit is promoted, and give or withhold the Stage D go-ahead | v0.2.0 release; H01 Stage D |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement; force-push and deletion protection on `main`. The repository was private at that date and stays private; it is kept ready for publication, and making it public is a separate owner decision (2026-10-16).
 
@@ -65,7 +63,7 @@ and observational data, with an AI-first development and operations loop
 (theonlymuffinbot). Hazard-only. Starts from a research corpus before science
 stages are implemented.
 
-- Version: **0.2.0** in development (last tag `v0.1.2`; the `v0.2.0` tag follows the owner's acceptance of the Stage C gate)
+- Version: **0.2.0**, release prepared 2026-10-31 (last tag `v0.1.2`; the owner tags `v0.2.0`)
 - Active branch: **`develop`**; releases are tags `vX.Y.Z` on `main` (see [release process](docs/RELEASE_PROCESS.md))
 - Output: gridded multi-peril hazard (eventual); not financial loss
 - Pipeline: the H01 Stage A analysis package (`scripts/h01/`) is complete, Stage C data retrieval is complete (gate recorded 2026-10-29) and Stage D is held; peril stages are TBD from PLAN
@@ -210,8 +208,8 @@ peril D2--D7 work is authorized. Stage B was authorized on 2026-10-05 and comple
 are retained and verified, ledger `1.0.0` is frozen, and its gate is recorded.
 Stage C was authorized on 2026-10-14: the AI prepared the request records and
 fetch lists and the owner ran the downloads. The Stage C gate was recorded on
-2026-10-29 (all assets retained and verified, ledger `1.1.0` frozen; the owner's
-acceptance is pending), and Stage D stays held; the next steps are in
+2026-10-29 (all assets retained and verified, ledger `1.1.0` frozen; the owner
+accepted it on 2026-10-31), and Stage D stays held; the next steps are in
 [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md). Every later regional or
 peril package must declare its applicable Global Context Contract and
 dependency-map boundaries. Only GF5 plus a compatible accepted D2--D7 package

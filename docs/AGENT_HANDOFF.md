@@ -1,4 +1,4 @@
-# Agent handoff — Cursor, Claude, Codex, and ChatGPT (GUCM-H v0.2.0, in development)
+# Agent handoff — Cursor, Claude, Codex, and ChatGPT (GUCM-H v0.2.0)
 
 This is the canonical, tracked handoff for a new Cursor, Claude, Codex,
 ChatGPT, or human collaborator. It explains the project, the current decision
@@ -112,11 +112,11 @@ choices.
 
 | Item | Current state |
 |---|---|
-| Version / branch | `0.2.0` in development (last tag `v0.1.2`; the `v0.2.0` tag follows the owner's acceptance of the Stage C gate and is the owner's call) / `develop` (releases are `vX.Y.Z` tags on `main`) |
+| Version / branch | `0.2.0`, release prepared 2026-10-31 (last tag `v0.1.2`; the `v0.2.0` tag is the owner's call) / `develop` (releases are `vX.Y.Z` tags on `main`) |
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only in `run_pipeline`; no peril science exists. The H01 Stage A analysis package `scripts/h01` exists, and Stage C tooling (`scripts/h01_stage_c.py`, `scripts/h01_stage_c_fetch.sh`) exists and was used |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-10-04, the Stage A lock); verify its hash before use and do not mistake it for H01 approval |
-| Immediate objective | H01 Stage C is complete (gate recorded 2026-10-29; ledger `1.1.0` frozen). Await the owner's acceptance of the gate, promote `main`, prepare v0.2.0, and stop for the Stage D go-ahead. Never use a credential. Steps: [NEXT_STEPS.md](NEXT_STEPS.md) |
+| Immediate objective | H01 Stage C is complete (gate recorded 2026-10-29, accepted by the owner 2026-10-31; ledger `1.1.0` frozen). The v0.2.0 release commit is prepared; stop for the owner's tag and the Stage D go-ahead. Never use a credential. Steps: [NEXT_STEPS.md](NEXT_STEPS.md) |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -180,15 +180,12 @@ Stage C was authorized on 2026-10-14 and its gate was recorded on 2026-10-29
 ERA5 winds file is retained and verified, and ledger `1.1.0` is frozen. The owner
 ran every provider download (the AI's public OISST fetch on 2026-10-21 is
 disclosed in the manifest, Stage C gate disclosure 4). The AI recorded the gate
-with reviewer disposition `accept`; the owner's acceptance is the independent
-check and is pending. The ERSST.v6 citation check against the journal pages is
+with reviewer disposition `accept`; the owner accepted it on 2026-10-31. The ERSST.v6 citation check against the journal pages is
 open for the owner and does not block. In order (the full list is
 [NEXT_STEPS.md](NEXT_STEPS.md)):
-1. **The owner accepts the Stage C gate.**
-2. **Promote `main`** by pull request from `develop` (the AI does this; the owner
-   asked for it the same day), then prepare the v0.2.0 release commit; the owner
-   tags.
-3. **Stage D stays held** until the owner's separate go-ahead. The owner decides
+1. **The owner tags `v0.2.0`** on `main`; the release commit is prepared and
+   promoted, and the AI does not tag.
+2. **Stage D stays held** until the owner's separate go-ahead. The owner decides
    whether an AI runs it, the results record ID, and who does the independent
    review. A Stage D plan binds ledger `1.1.0`'s digest (`ded2f169…a55b`) and the
    `source_sha256` of the Stage A gate record (revision A.5, `0be2d5c7…03bd`).
@@ -272,9 +269,8 @@ only a synthetic, no-primary-data GF4-A rehearsal. Decision 0010 accepts the
 [H01 research design](GF4_DP_01_REVIEW_PACKAGE.md) with a hard pre-execution
 hold. Its candidate source roles are H01-scoped and proposed only; no provider
 terms or credentials are accepted. The owner accepted the manifest on
-2026-10-04; Stage C is complete (gate recorded 2026-10-29), so the bounded work
-now is the owner's acceptance of the gate, promotion and v0.2.0 preparation;
-then stop:
+2026-10-04; Stage C is complete (gate recorded 2026-10-29 and accepted 2026-10-31), so the
+bounded work now is the owner's v0.2.0 tag; then stop:
 
 | ID | Task | Allowed write scope | Required result |
 |---|---|---|---|

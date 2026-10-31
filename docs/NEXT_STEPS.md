@@ -1,6 +1,6 @@
 # Next steps
 
-Status: current as of 2026-10-29 (GUCM-H v0.2.0, in development; last tag `v0.1.2`).
+Status: current as of 2026-10-31 (GUCM-H v0.2.0, release prepared; last tag `v0.1.2`).
 This is the one forward-looking list. The authoritative record of what is
 authorized is the [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md);
 update this file whenever a step below finishes or changes, and date the change.
@@ -12,7 +12,7 @@ update this file whenever a step below finishes or changes, and date the change.
 | H01 manifest | Owner-accepted 2026-10-04 after independent review |
 | Stage A (code, lock, configuration digest) | Complete; gate 2026-10-05, revisions A.1 to A.5; bound source digest `0be2d5c7…03bd` |
 | Stage B (static assets, ledger `1.0.0`) | Complete; gate 2026-10-14 |
-| Stage C (dynamic data) | Complete; gate recorded 2026-10-29 (OISST and MERRA-2 verified 2026-10-21, ERA5 winds 2026-10-26). Ledger `1.1.0` frozen 2026-10-26, SHA-256 `ded2f169…a55b`. The owner's acceptance of the gate is pending |
+| Stage C (dynamic data) | Complete; gate recorded 2026-10-29 (OISST and MERRA-2 verified 2026-10-21, ERA5 winds 2026-10-26). Ledger `1.1.0` frozen 2026-10-26, SHA-256 `ded2f169…a55b`. The owner accepted the gate on 2026-10-31 |
 | Stage D (analysis run) | Held until the Stage C gate and the owner's separate go-ahead |
 | Repository | Private, kept ready to publish; `develop` carries all work; `main` is promoted from `develop` at the Stage C gate (2026-10-29) |
 | Quality | 100% statement and branch coverage on both suites, Pylint 10.00/10, Ruff and mypy clean (`./scripts/quality_gate.sh`) |
@@ -31,27 +31,21 @@ exact values are in the manifest's "Stage C gate record (2026-10-29)".
 Ledger `1.1.0` was frozen on 2026-10-26 (SHA-256 `ded2f169…a55b`, byte-identical
 on a second computation on 2026-10-29; `compare-ledgers` found 0 differences
 against `1.0.0`). The AI recorded the Stage C gate on 2026-10-29 with reviewer
-disposition `accept`. The owner's acceptance of the gate is the independent check
-and is still pending. The check of the ERSST.v6 citations against the journal
+disposition `accept`. The owner accepted the gate on 2026-10-31. The check of the ERSST.v6 citations against the journal
 pages is still open for the owner; it does not block.
 
-## 3. Next: accept the gate, promote, and prepare v0.2.0
+## 3. Next: tag v0.2.0
 
-1. The owner accepts the Stage C gate (manifest, "Stage C gate record").
-2. Promote `main`: open a pull request `develop` to `main`, merge it with a merge
-   commit (never squash or rebase), wait for CI on the merge commit, then
-   fast-forward `develop` ([RELEASE_PROCESS.md](RELEASE_PROCESS.md)). The owner
-   asked for this to be done the same day; the AI does it.
-3. Prepare the v0.2.0 release commit: rename `[Unreleased]` in `CHANGELOG.md`,
-   set `date-released` in `CITATION.cff` (now 2026-10-01), and drop the "in
-   development" wording from the README and AGENTS titles, `docs/README.md:1`,
-   and `docs/AGENT_HANDOFF.md` (title and project snapshot). Check that the
-   version named in `docs/ai_instructions.md`, `docs/PLAN.md`,
-   `docs/methodology.md`, `docs/RUN_NOTES.md`, `docs/reproduce.md`,
-   `docs/ARCHITECTURE.md` and `aws/README.md` still reads correctly (none says
-   "in development"; `ai_instructions.md`, `PLAN.md` and `methodology.md` carry
-   the version in their titles). The owner tags and decides whether to publish a
-   GitHub release; the AI does neither.
+Done: the owner accepted the Stage C gate (2026-10-31); `main` was promoted at the
+gate (`4258f26`, 2026-10-30); the release commit is prepared (changelog section
+`[0.2.0] - 2026-10-31`, `date-released` in `CITATION.cff`, "in development" wording
+removed) and is promoted with this file.
+
+1. The owner tags `main` and pushes the tag, as in
+   [RELEASE_PROCESS.md](RELEASE_PROCESS.md) step 5 (`git tag -a v0.2.0 -m "GUCM-H v0.2.0"`,
+   `git push origin v0.2.0`), and decides whether to publish a GitHub release. If
+   the tag falls on a later day, change the date in `CHANGELOG.md` and
+   `CITATION.cff` first. The AI does not tag.
 
 ## 4. Stage D: the analysis run (separate owner go-ahead)
 

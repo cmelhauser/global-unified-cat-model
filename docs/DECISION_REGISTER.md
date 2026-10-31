@@ -6,7 +6,7 @@ design is accepted and its hard pre-execution hold is lifted in stages (Stages A
 B and C complete, Stage D held); GF5 is deferred and
 regional/peril D2--D7 packages are paused
 Date: 2026-08-10
-Last updated: 2026-10-29 — Stage C gate recorded; Stages A to C are complete and Stage D is held (2026-10-18 — H01 execution is staged under the manifest the owner
+Last updated: 2026-10-31 — Stage C gate recorded 2026-10-29 and accepted by the owner; Stages A to C are complete and Stage D is held (2026-10-18 — H01 execution is staged under the manifest the owner
 accepted on 2026-10-04: Stages A and B were complete, Stage C was authorized and
 in progress, and Stage D was held). 2026-10-01 — basin/ocean-mask selection noted; 2026-09-29 Decision
 0011 added to the response template and the owner-only items named. No
