@@ -112,11 +112,11 @@ choices.
 
 | Item | Current state |
 |---|---|
-| Version / branch | `0.2.0`, release prepared 2026-10-31 (last tag `v0.1.2`; the `v0.2.0` tag is the owner's call) / `develop` (releases are `vX.Y.Z` tags on `main`) |
+| Version / branch | `0.2.0` (tag `v0.2.0`, 2026-11-04) / `develop` (releases are `vX.Y.Z` tags on `main`) |
 | Current project phase | Phase 1 evidence complete; D1 retained; GF0/GF1/GF2/GF3 governance and H01 research design accepted; GF4-A synthetic control rehearsal passed with no data |
 | Implemented pipeline | Stage `0: bootstrap` only in `run_pipeline`; no peril science exists. The H01 Stage A analysis package `scripts/h01` exists, and Stage C tooling (`scripts/h01_stage_c.py`, `scripts/h01_stage_c_fetch.sh`) exists and was used |
 | Development environment | Immutable macOS ARM64 Conda lock available (refreshed 2026-10-04, the Stage A lock); verify its hash before use and do not mistake it for H01 approval |
-| Immediate objective | H01 Stage C is complete (gate recorded 2026-10-29, accepted by the owner 2026-10-31; ledger `1.1.0` frozen). The v0.2.0 release commit is prepared; stop for the owner's tag and the Stage D go-ahead. Never use a credential. Steps: [NEXT_STEPS.md](NEXT_STEPS.md) |
+| Immediate objective | H01 Stage C is complete (gate recorded 2026-10-29, accepted by the owner 2026-10-31; ledger `1.1.0` frozen). `v0.2.0` is tagged (2026-11-04); stop for the owner's Stage D go-ahead. Never use a credential. Steps: [NEXT_STEPS.md](NEXT_STEPS.md) |
 | AI credit | `theonlymuffinbot` |
 | Scientific authority | Christopher Melhauser |
 | Remote | Only `origin` → `cmelhauser/global-unified-cat-model` |
@@ -183,9 +183,7 @@ disclosed in the manifest, Stage C gate disclosure 4). The AI recorded the gate
 with reviewer disposition `accept`; the owner accepted it on 2026-10-31. The ERSST.v6 citation check against the journal pages is
 open for the owner and does not block. In order (the full list is
 [NEXT_STEPS.md](NEXT_STEPS.md)):
-1. **The owner tags `v0.2.0`** on `main`; the release commit is prepared and
-   promoted, and the AI does not tag.
-2. **Stage D stays held** until the owner's separate go-ahead. The owner decides
+1. **Stage D stays held** until the owner's separate go-ahead. The owner decides
    whether an AI runs it, the results record ID, and who does the independent
    review. A Stage D plan binds ledger `1.1.0`'s digest (`ded2f169…a55b`) and the
    `source_sha256` of the Stage A gate record (revision A.5, `0be2d5c7…03bd`).

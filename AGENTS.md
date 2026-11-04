@@ -29,7 +29,7 @@ and the ERA5 winds file are retained and verified, ledger `1.1.0` is frozen, and
 the AI recorded the gate on 2026-10-29 and the owner accepted it on 2026-10-31. Stage D stays held until the owner's separate go-ahead. The one forward-looking list is
 [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md). Releases `v0.1.0` (2026-09-15),
 `v0.1.1` (2026-09-22), and `v0.1.2` (2026-10-01) are engineering releases and
-move no research gate; the v0.2.0 release commit is prepared and the owner tags it. The repository is private, kept ready for publication; making it public
+move no research gate; `v0.2.0` (release commit 2026-10-31) was tagged by the owner on 2026-11-04. The repository is private, kept ready for publication; making it public
 is a separate owner decision. D1 TC intent is retained; GF0/GF3, synthetic-only
 GF4-A, and GF1/GF2 governance are accepted; Decision 0010 accepts the
 GF4-DP-01 H01 research design, and Decision 0011 accepts only Christopher
@@ -44,7 +44,7 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| 1 | Tag `v0.2.0` on `main` once the release commit is promoted, and give or withhold the Stage D go-ahead | v0.2.0 release; H01 Stage D |
+| 1 | Give or withhold the Stage D go-ahead (who runs it, the results record ID, who reviews the outputs); optionally publish the `v0.2.0` GitHub release | H01 Stage D |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement; force-push and deletion protection on `main`. The repository was private at that date and stays private; it is kept ready for publication, and making it public is a separate owner decision (2026-10-16).
 
@@ -63,7 +63,7 @@ and observational data, with an AI-first development and operations loop
 (theonlymuffinbot). Hazard-only. Starts from a research corpus before science
 stages are implemented.
 
-- Version: **0.2.0**, release prepared 2026-10-31 (last tag `v0.1.2`; the owner tags `v0.2.0`)
+- Version: **0.2.0** (tag `v0.2.0`, 2026-11-04, on the 2026-10-31 release commit)
 - Active branch: **`develop`**; releases are tags `vX.Y.Z` on `main` (see [release process](docs/RELEASE_PROCESS.md))
 - Output: gridded multi-peril hazard (eventual); not financial loss
 - Pipeline: the H01 Stage A analysis package (`scripts/h01/`) is complete, Stage C data retrieval is complete (gate recorded 2026-10-29) and Stage D is held; peril stages are TBD from PLAN

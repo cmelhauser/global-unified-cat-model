@@ -1,4 +1,4 @@
-# Global Unified Catastrophe Hazard Model (GUCM-H) — v0.2.0 (last tagged release v0.1.2)
+# Global Unified Catastrophe Hazard Model (GUCM-H) — v0.2.0
 
 [![Version](https://img.shields.io/badge/version-v0.2.0--dev-blue)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)]()
@@ -77,7 +77,7 @@ what is authorized. Execution runs in stages, each with its own gate:
 
 No scientific result, GF5 handoff, or peril-local D2--D7 work is authorized.
 All Stage C data are retained and verified and the gate was recorded on
-2026-10-29; the owner accepted it on 2026-10-31. Next: the owner tags v0.2.0;
+2026-10-29; the owner accepted it on 2026-10-31. `v0.2.0` was tagged on 2026-11-04.
 Stage D needs the owner's separate go-ahead (see
 [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md)). Owner decisions O1--O6 are all made and
 recorded in the manifest. The supporting records are the
@@ -106,8 +106,8 @@ stability and result-class criteria), recorded in the
 release `v0.1.2` and the basin/ocean-mask selection (owner choice 3), made by
 delegation from the
 [basin ledger option set](docs/GF4_DP_01_H01_BASIN_LEDGER_OPTIONS.md) and
-recorded in the same section. The v0.2.0 release is prepared after the owner accepts the
-Stage C gate; the owner tags it.
+recorded in the same section. Released `v0.2.0` (release commit
+2026-10-31, tagged 2026-11-04) after the owner accepted the Stage C gate.
 
 ---
 
@@ -187,7 +187,7 @@ the platform boundary, and how to create a new lock.
 | [`docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md`](docs/GLOBAL_DEPENDENCE_RESEARCH_PROTOCOL.md) | Accepted GF3 descriptive-association/dependence safeguards; no generative model |
 | [`docs/REGIONALIZATION_FRAMEWORK.md`](docs/REGIONALIZATION_FRAMEWORK.md) | Accepted GF3 global-to-regional crosswalk and transfer governance |
 | [`docs/PERIL_DEPENDENCY_MAP.md`](docs/PERIL_DEPENDENCY_MAP.md) | Shared-context, regionalization, validation, and cross-peril boundaries for every in-scope peril |
-| [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md) | What happens next: the v0.2.0 tag, Stage D, owner decisions that can wait |
+| [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md) | What happens next: the Stage D decisions, owner decisions that can wait |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Target repository, provenance, and sparse-contract boundaries |
 | [`docs/AGENT_OPERATING_MODEL.md`](docs/AGENT_OPERATING_MODEL.md) | Parallel work lanes and single-writer integration rules |
 | [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) | Canonical current-state handoff for Cursor, Claude, Codex, ChatGPT, and human collaborators |

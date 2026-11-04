@@ -1,6 +1,6 @@
 # Next steps
 
-Status: current as of 2026-10-31 (GUCM-H v0.2.0, release prepared; last tag `v0.1.2`).
+Status: current as of 2026-11-04 (GUCM-H v0.2.0, tagged 2026-11-04).
 This is the one forward-looking list. The authoritative record of what is
 authorized is the [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md);
 update this file whenever a step below finishes or changes, and date the change.
@@ -34,18 +34,13 @@ against `1.0.0`). The AI recorded the Stage C gate on 2026-10-29 with reviewer
 disposition `accept`. The owner accepted the gate on 2026-10-31. The check of the ERSST.v6 citations against the journal
 pages is still open for the owner; it does not block.
 
-## 3. Next: tag v0.2.0
+## 3. Done: v0.2.0
 
-Done: the owner accepted the Stage C gate (2026-10-31); `main` was promoted at the
-gate (`4258f26`, 2026-10-30); the release commit is prepared (changelog section
-`[0.2.0] - 2026-10-31`, `date-released` in `CITATION.cff`, "in development" wording
-removed) and is promoted with this file.
-
-1. The owner tags `main` and pushes the tag, as in
-   [RELEASE_PROCESS.md](RELEASE_PROCESS.md) step 5 (`git tag -a v0.2.0 -m "GUCM-H v0.2.0"`,
-   `git push origin v0.2.0`), and decides whether to publish a GitHub release. If
-   the tag falls on a later day, change the date in `CHANGELOG.md` and
-   `CITATION.cff` first. The AI does not tag.
+The owner accepted the Stage C gate (2026-10-31), `main` was promoted (`961c624`),
+and the owner tagged `v0.2.0` on it on 2026-11-04. `CHANGELOG.md` and
+`CITATION.cff` keep 2026-10-31, the date of the release commit the tag points to;
+a tag is never moved. Open, the owner's call: whether to publish the GitHub
+release from the tag (earlier releases were published).
 
 ## 4. Stage D: the analysis run (separate owner go-ahead)
 

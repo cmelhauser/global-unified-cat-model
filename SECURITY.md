@@ -4,10 +4,9 @@
 
 | Version / branch | Supported |
 |------------------|-----------|
-| `0.2.x` (branch `develop`; the owner tags `v0.2.0`) | Yes (active development) |
+| `0.2.x` (tag `v0.2.0`; branch `develop`) | Yes |
 | `main` | Yes (stable trunk) |
-| `0.1.2` | Yes, until `v0.2.0` is tagged |
-| `0.1.1` and earlier | No (superseded) |
+| `0.1.2` and earlier | No (superseded by `v0.2.0`) |
 
 ## Reporting a Vulnerability
 

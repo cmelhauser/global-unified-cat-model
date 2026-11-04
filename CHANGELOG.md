@@ -6,6 +6,10 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Changed
+
+- **v0.2.0 tagged (2026-11-04).** The owner tagged `v0.2.0` on the release commit (`961c624`, dated 2026-10-31); status text now names `v0.2.0` as the current release and `0.1.2` as no longer supported.
+
 ## [0.2.0] - 2026-10-31
 
 ### Changed
