@@ -183,9 +183,14 @@ disclosed in the manifest, Stage C gate disclosure 4). The AI recorded the gate
 with reviewer disposition `accept`; the owner accepted it on 2026-10-31. The ERSST.v6 citation check against the journal pages is
 open for the owner and does not block. In order (the full list is
 [NEXT_STEPS.md](NEXT_STEPS.md)):
-1. **Stage D stays held** until the owner's separate go-ahead. The owner decides
-   whether an AI runs it, the results record ID, and who does the independent
-   review. A Stage D plan binds ledger `1.1.0`'s digest (`ded2f169…a55b`) and the
+1. **Stage C revision C.1 (2026-11-15) comes first.** The records, ledgers and
+   logs deleted from the retention volume on 2026-11-04 are being rebuilt from the
+   retained files, and the owner re-downloads 78 OISST months that went with
+   them (manifest, "Stage C revision C.1"; [NEXT_STEPS.md](NEXT_STEPS.md)
+   section 4). Ledger `1.0.0` is already rebuilt byte-identical.
+2. **Stage D stays held** until C.1 closes and the owner's separate go-ahead.
+   The owner decided on 2026-11-04 that the AI runs it, the results record ID is
+   `h01-results-v1`, and a panel of separate AI agents reviews the outputs. A Stage D plan binds ledger `1.1.0`'s digest (`ded2f169…a55b`) and the
    `source_sha256` of the Stage A gate record (revision A.5, `0be2d5c7…03bd`).
 
 Never use a credential or read `.env`. Every other workstream below stays

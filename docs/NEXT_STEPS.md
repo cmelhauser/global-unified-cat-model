@@ -1,6 +1,6 @@
 # Next steps
 
-Status: current as of 2026-11-04 (GUCM-H v0.2.0, tagged 2026-11-04).
+Status: current as of 2026-11-15 (GUCM-H v0.2.0, tagged 2026-11-04).
 This is the one forward-looking list. The authoritative record of what is
 authorized is the [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md);
 update this file whenever a step below finishes or changes, and date the change.
@@ -13,7 +13,8 @@ update this file whenever a step below finishes or changes, and date the change.
 | Stage A (code, lock, configuration digest) | Complete; gate 2026-10-05, revisions A.1 to A.5; bound source digest `0be2d5c7…03bd` |
 | Stage B (static assets, ledger `1.0.0`) | Complete; gate 2026-10-14 |
 | Stage C (dynamic data) | Complete; gate recorded 2026-10-29 (OISST and MERRA-2 verified 2026-10-21, ERA5 winds 2026-10-26). Ledger `1.1.0` frozen 2026-10-26, SHA-256 `ded2f169…a55b`. The owner accepted the gate on 2026-10-31 |
-| Stage D (analysis run) | Held until the Stage C gate and the owner's separate go-ahead |
+| Stage C evidence (revision C.1) | Being rebuilt after the 2026-11-04 deletion (section 4); ledger `1.0.0` rebuilt byte-identical 2026-11-15 |
+| Stage D (analysis run) | Decisions made 2026-11-04; held until C.1 closes and the owner's separate go-ahead |
 | Repository | Private, kept ready to publish; `develop` carries all work; `main` is promoted from `develop` at the Stage C gate (2026-10-29) |
 | Quality | 100% statement and branch coverage on both suites, Pylint 10.00/10, Ruff and mypy clean (`./scripts/quality_gate.sh`) |
 
@@ -37,21 +38,34 @@ pages is still open for the owner; it does not block.
 ## 3. Done: v0.2.0
 
 The owner accepted the Stage C gate (2026-10-31), `main` was promoted (`961c624`),
-and the owner tagged `v0.2.0` on it on 2026-11-04. `CHANGELOG.md` and
-`CITATION.cff` keep 2026-10-31, the date of the release commit the tag points to;
-a tag is never moved. Open, the owner's call: whether to publish the GitHub
-release from the tag (earlier releases were published).
+and the owner tagged `v0.2.0` on it on 2026-11-04; the GitHub release is
+published. `CHANGELOG.md` and `CITATION.cff` keep 2026-10-31, the date of the
+release commit the tag points to; a tag is never moved.
 
-## 4. Stage D: the analysis run (separate owner go-ahead)
+## 4. Now: Stage C revision C.1, the evidence rebuild
 
-Not authorized yet. Before the go-ahead the owner decides:
+On 2026-11-04 the records, ledgers, fetch lists and logs on the retention volume
+were deleted on purpose, along with 78 OISST month folders (2 372 days), which
+were not meant to go. The owner chose on 2026-11-15 to rebuild from the retained
+files and re-download the missing days. Details are in the manifest's "Stage C
+revision C.1" record.
 
-1. Whether an AI may run it (it uses no credential and only reads retained
-   files; the reviewer recommends that the AI runs it and the owner reads the run
-   record).
-2. The results record ID, registered before the run.
-3. Who performs the independent review of outputs (the named reviewer is the
-   author, a disclosed conflict) and the fallback if the owner wants another party.
+1. Done 2026-11-15: request records, the Stage B records, ledger `1.0.0`
+   (byte-identical, `ed13a38b…99b3`), and `era5-winds-v1`.
+2. Running: `verify merra2 --mtime-if-unlogged` (516 granules).
+3. **Owner:** fetch the missing OISST days (public, no credential):
+   `scripts/h01_stage_c_fetch.sh open /Volumes/WD/gucm-h01/stage-c-oisst-missing.list 4`.
+4. AI: `verify oisst /Volumes/WD/gucm-h01/stage-c-oisst-missing.list.log
+   --mtime-if-unlogged`, then recompute ledger `1.1.0` (`1.1.0`, `2026-10-26`)
+   and compare it with `ded2f169…a55b`. If it matches, the gate bindings stand;
+   if not, a new ledger version goes to the owner for review.
+5. AI: complete the C.1 record; owner: accept it.
+
+## 5. Stage D: the analysis run (separate owner go-ahead)
+
+Not authorized yet. The owner decided on 2026-11-04: the AI runs it, the results
+record ID is `h01-results-v1`, and a panel of separate AI agents reviews the
+outputs (manifest, "Owner decisions for Stage D"). The go-ahead follows C.1.
 
 The plan binds ledger `1.1.0` and the Stage A source digest (revision A.5,
 `0be2d5c7…03bd`); the runner refuses any other code. The frozen set
@@ -63,7 +77,7 @@ stale comments; the dead helpers it listed stay, since removing them would chang
 the digest again. `main` is promoted at the gate (section 3) and so carries
 the A.5 code. No result is a finding until the independent review accepts it.
 
-## 5. Owner decisions that can wait
+## 6. Owner decisions that can wait
 
 - **Making the repository public.** A separate owner decision; the checklist is
   in [RELEASE_PROCESS.md](RELEASE_PROCESS.md) ("Making the repository public").
@@ -74,7 +88,7 @@ the A.5 code. No result is a finding until the independent review accepts it.
 - **Peril science.** Blocked until GF5 and a compatible accepted D2 to D7 package
   ([Global Foundation plan](GLOBAL_FOUNDATION_PLAN.md)); nothing here starts it.
 
-## 6. Housekeeping
+## 7. Housekeeping
 
 - Review the Dependabot pull requests when they arrive (monthly, targeting
   `develop`).

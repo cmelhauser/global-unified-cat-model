@@ -11,9 +11,11 @@ three assets and their records are verified, and ledger `1.0.0` is frozen
 2026-10-29 and accepted by the owner on 2026-10-31 (end of this document). All
 assets are verified, and ledger `1.1.0` is frozen (SHA-256 `ded2f169…a55b`). The
 hard pre-execution hold stays in force for Stage D, which needs the owner's
-separate go-ahead.
+separate go-ahead. **Stage C revision C.1 is open (2026-11-15):** the records,
+ledgers and 78 OISST months deleted on 2026-11-04 are being rebuilt and
+re-downloaded; ledger `1.0.0` is already rebuilt byte-identical.
 Date: 2026-08-10
-Last revised: 2026-10-31 — owner accepted the Stage C gate. 2026-10-29 — Stage C gate recorded (all assets verified, ledger `1.1.0` frozen). 2026-10-26 — Stage A gate revision A.5 recorded (UTC log format and corrected comments; new source digest). 2026-10-22 — Stage C progress: OISST and MERRA-2 downloaded and verified 2026-10-21; ERA5 outstanding. 2026-10-18 — status text refreshed across the documents. 2026-10-15 — Stage A gate revision A.4 (the 0.2.0 version bump) recorded. 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
+Last revised: 2026-11-15 — Stage C revision C.1 (evidence rebuild after the 2026-11-04 deletion) opened; owner decisions for Stage D (2026-11-04) recorded. 2026-10-31 — owner accepted the Stage C gate. 2026-10-29 — Stage C gate recorded (all assets verified, ledger `1.1.0` frozen). 2026-10-26 — Stage A gate revision A.5 recorded (UTC log format and corrected comments; new source digest). 2026-10-22 — Stage C progress: OISST and MERRA-2 downloaded and verified 2026-10-21; ERA5 outstanding. 2026-10-18 — status text refreshed across the documents. 2026-10-15 — Stage A gate revision A.4 (the 0.2.0 version bump) recorded. 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
 `1.0.0` (2026-10-11), and the O1 decision recorded. 2026-10-05 — Stage B
 go-ahead recorded; Stage A gate revision
 A.1 (the RONI HTML reader) recorded and reviewer-accepted, binding code
@@ -2139,3 +2141,78 @@ text; no independent agent review was run, as for A.4. The reviewer states this.
 **Reviewer disposition (`theonlymuffinbot`, 2026-10-26): `accept` revision
 A.5.** A Stage D plan binds the A.5 `source_sha256` digest. Ledgers `1.0.0` and
 `1.1.0` do not depend on it.
+
+### Owner decisions for Stage D (2026-11-04)
+
+Given by Christopher Melhauser on 2026-11-04 as selections among the options the
+AI listed, each the reviewer's recommendation. They settle the decisions of the
+Stage D draft above; they are **not** the go-ahead, which stays a separate owner
+act after Stage C revision C.1 below is closed.
+
+| Item | Decision |
+|---|---|
+| Who runs Stage D | The AI runs it (no credential; it reads only retained files); the owner reads the run record |
+| Results record ID | `h01-results-v1`, registered here before the run |
+| Independent review of outputs | A panel of separate AI agents, independent of the agent that runs Stage D, reviews the outputs before any result is a finding. The author conflict of `theonlymuffinbot` stays disclosed; the owner's acceptance of the review is the final check |
+
+`L-RONI-01` and the ERSST.v6 details were closed at the Stage C gate (draft item 4).
+
+### Stage C revision C.1 — evidence rebuild (2026-11-15, in progress), not a gate
+
+**What happened.** On 2026-11-04 the owner deleted, on purpose, the Stage C working
+files under `/Volumes/WD/gucm-h01/`: `records/` (every section 4 record), `ledger/`
+(ledgers `1.0.0` and `1.1.0`), `ledger-check/`, the fetch lists and their logs,
+and `stage-c-plan.json`. The same deletion removed 78 whole OISST month folders
+(2 372 days, 1983-02 to 2024-05) from `assets/stage-c/oisst/`; on 2026-11-15 the
+owner said that part was not intended. Every MERRA-2 granule (516), the ERA5 winds
+file, and the three Stage B files were untouched. The owner chose on 2026-11-15
+to rebuild the evidence from the retained files and to re-download the missing
+OISST days.
+
+**Why a rebuild reproduces the gate.** A ledger depends only on its identity
+(version and date), the computed static support, and each source record's ID,
+DOI, file name and SHA-256 (`scripts/h01/ledger.py`); request records are
+deterministic. Download times are the only evidence that cannot be recovered.
+
+**Done (2026-11-15).**
+- `records/` and `ledger/` recreated, mode `700`.
+- 16 226 request records rewritten: 16 223 by `python -m scripts.h01_stage_c
+  requests`, and the three Stage B request records, whose payload SHA-256 values
+  equal the October records (`38664d00…aa7b`, `8778b5db…bdf3`, `c1f1f73f…aad2`).
+- The Stage B asset records `era5-invariants-v1`, `merra2-constants-v1` and
+  `roni-table-v1`, with the October `as_of_utc`, vintage evidence and asset fields
+  (recovered from the October session log); each file was re-hashed and the record
+  passes operator step 1. `verified_at_utc` is the 2026-11-15 re-verification.
+- **Ledger `1.0.0` rebuilt byte-identical**: same plan identity (`1.0.0`,
+  `2026-10-11`), SHA-256 `ed13a38b1723dc9694110ccf69901fd6c877ee83359a495a6bfd05ba23fb99b3`,
+  32 858 bytes.
+- `era5-winds-v1` re-verified with the CDS job times and request ID of the Stage C
+  gate record.
+- `verify KIND [LOG] --mtime-if-unlogged` added to `scripts/h01_stage_c.py`
+  (commit `678da20`, outside the bound source set; the source digest stays
+  `0be2d5c7…03bd`): a file with no log line takes its modification time as both
+  `as_of_utc` times, and its vintage evidence says so.
+
+**Still to do.**
+1. MERRA-2: 516 records by `verify merra2 --mtime-if-unlogged` (running).
+2. OISST: the owner fetches the 2 372 missing days with
+   `/Volumes/WD/gucm-h01/stage-c-oisst-missing.list` (public, no credential; the
+   log gives those days real download times). The 13 334 retained days are then
+   recorded with `verify oisst LOG --mtime-if-unlogged`.
+3. Ledger `1.1.0` is recomputed with its identity (`1.1.0`, `2026-10-26`). If
+   it is byte-identical (`ded2f169…a55b`), the Stage C gate bindings stand unchanged.
+   If NCEI now serves different bytes for any re-downloaded day, the OISST source
+   digest changes. That becomes a new ledger version for the owner's review, and
+   the Stage C gate is re-recorded.
+4. This record is then completed with the counts, disclosures and a reviewer
+   disposition.
+
+**Disclosures so far.**
+1. Download times of the 13 334 retained OISST days and the 516 MERRA-2 granules
+   are file modification times, not fetch-log times, and are labelled so in each
+   record. The sample day `19820101` carries 2026-10-21, the AI's re-fetch of
+   that day disclosed at the Stage C gate.
+2. Records now carry 2026-11-15 `verified_at_utc` values; the October values are
+   lost for the Stage C records.
+3. The AI verifier is the AI that prepared the commands (disclosed conflict).
+4. No AI network action, credential, or `.env` read.

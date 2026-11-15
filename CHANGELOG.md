@@ -6,7 +6,13 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Added
+
+- **`verify KIND [LOG] --mtime-if-unlogged`** in `scripts/h01_stage_c.py`: a retained file whose fetch-log line is lost takes its modification time as both `as_of_utc` times, and its record says so. It is used by Stage C revision C.1, the rebuild of the records and ledgers deleted from the retention volume on 2026-11-04 (ledger `1.0.0` rebuilt byte-identical on 2026-11-15). Outside the bound H01 source set; the source digest is unchanged.
+
 ### Changed
+
+- **Owner decisions for Stage D recorded (2026-11-04)**: the AI runs it, results record `h01-results-v1`, and a panel of separate AI agents reviews the outputs. The go-ahead stays a separate owner act.
 
 - **v0.2.0 tagged (2026-11-04).** The owner tagged `v0.2.0` on the release commit (`961c624`, dated 2026-10-31); status text now names `v0.2.0` as the current release and `0.1.2` as no longer supported.
 
