@@ -438,7 +438,7 @@ def test_a_missing_unlogged_changed_or_unknown_file_is_reported_or_a_stop(
     setup.log.write_text("", encoding="utf-8")
     assert verify().missing == tuple(stage_c.oisst_filename(d) for d in setup.days)
     unlogged = setup.retain("oisst", stage_c.oisst_filename(setup.days[0]), logged=False)
-    with pytest.raises(ValueError, match=r"has no line for"):
+    with pytest.raises(ValueError, match=r"the fetch log has no line for"):
         verify()
     with setup.log.open("a", encoding="utf-8") as handle:
         handle.write(f"{unlogged} {START} {END}\n")
@@ -458,6 +458,40 @@ def test_a_missing_unlogged_changed_or_unknown_file_is_reported_or_a_stop(
         verify("merra2")
     with pytest.raises(ValueError, match="kind must be one of"):
         verify("era5")
+
+
+def test_an_unlogged_file_can_take_its_modification_time_and_says_so(setup: Setup) -> None:
+    day = setup.days[0]
+    path = setup.retain("oisst", stage_c.oisst_filename(day), logged=False)
+    os.utime(path, (0, 86400))  # 1970-01-02T00:00:00Z
+    assert stage_c.file_time(path) == "1970-01-02T00:00:00Z"
+    done = stage_c.verify_kind(
+        "oisst",
+        setup.assets,
+        setup.records,
+        None,
+        setup.repo,
+        approved_root=setup.retention,
+        mtime_if_unlogged=True,
+    )
+    assert (done.written, len(done.missing)) == (1, 2)
+    rec = records.read_record(setup.records / "oisst-19820101.json")
+    assert rec.as_of_utc == "1970-01-02T00:00:00Z/1970-01-02T00:00:00Z"
+    assert rec.vintage_evidence is not None and rec.vintage_evidence.endswith(stage_c.MTIME_NOTE)
+    # A logged file keeps its logged times even with the fallback on.
+    logged = setup.retain("oisst", stage_c.oisst_filename(setup.days[1]))
+    stage_c.verify_kind(
+        "oisst",
+        setup.assets,
+        setup.records,
+        setup.log,
+        setup.repo,
+        approved_root=setup.retention,
+        mtime_if_unlogged=True,
+    )
+    held = records.read_record(setup.records / "oisst-19820102.json")
+    assert held.as_of_utc == f"{START}/{END}" and held.retention_path == str(logged)
+    assert held.vintage_evidence is not None and stage_c.MTIME_NOTE not in held.vintage_evidence
 
 
 def test_the_era5_file_must_hold_exactly_the_study_months(setup: Setup) -> None:
@@ -519,6 +553,7 @@ def test_the_command_line_verifies_and_plans(
     setup.retain_all()
     assert stage_c.main(["verify", "oisst", str(setup.log)]) == 0
     assert stage_c.main(["verify", "merra2", str(setup.log)]) == 0
+    assert stage_c.main(["verify", "merra2", "--mtime-if-unlogged"]) == 0
     era5 = setup.retain("era5", "winds.grib")
     arguments = ["verify-era5", str(era5), "--request-id", "id"]
     assert stage_c.main([*arguments, "--submitted", START, "--completed", END]) == 0

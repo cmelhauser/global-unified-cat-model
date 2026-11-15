@@ -231,6 +231,23 @@ def read_log(path: Path) -> dict[str, tuple[str, str]]:
     return times
 
 
+MTIME_NOTE = (
+    "; as_of_utc is the retained file's modification time (when its download finished), "
+    "used as both times, because its fetch-log line was lost"
+)
+
+
+def file_time(path: Path) -> str:
+    """A file's modification time in UTC (``Z``): when the fetch script finished writing it.
+
+    The fetch script makes each file read-only before renaming it, so nothing writes to
+    a retained file after its download; this is the fallback for a file whose fetch-log
+    line is lost.
+    """
+    moment = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)
+    return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _now() -> str:
     """The current UTC time as an ISO 8601 string with a ``Z`` suffix."""
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -349,20 +366,24 @@ def verify_kind(
     kind: str,
     assets_root: Path,
     records_dir: Path,
-    log: Path,
+    log: Path | None,
     repo_root: Path,
     *,
     approved_root: Path = APPROVED_ROOT,
+    mtime_if_unlogged: bool = False,
 ) -> Verified:
     """Hash, check, and record every retained file of a kind; list the files still missing.
 
     Each file needs a line in the fetch script's log (its download times), a
     request record, and a readable, correctly named, correctly dated body
-    (:func:`inspect_oisst`, :func:`inspect_merra2`). Any failure raises: a
-    mismatch is a stop, and no record of a file is written until it passes.
+    (:func:`inspect_oisst`, :func:`inspect_merra2`). With ``mtime_if_unlogged``
+    a file with no log line (or no log at all) takes its modification time
+    instead (:func:`file_time`), and its vintage evidence says so. Any failure
+    raises: a mismatch is a stop, and no record of a file is written until it
+    passes.
     """
     requests = request_records()
-    times = read_log(log)
+    times = read_log(log) if log is not None else {}
     written = existing = 0
     missing: list[str] = []
     for record_id, name, inspect in _items(kind):
@@ -376,11 +397,16 @@ def verify_kind(
             _check_existing(target, retained)
             existing += 1
             continue
-        if str(retained) not in times:
-            raise ValueError(f"{log.name} has no line for {retained}")
         request = requests[f"{record_id}-request-v1"]
-        as_of = "/".join(times[str(retained)])
-        rec = asset_record(request, record_id, retained, inspect(retained), as_of)
+        evidence = inspect(retained)
+        if str(retained) in times:
+            as_of = "/".join(times[str(retained)])
+        elif mtime_if_unlogged:
+            as_of = f"{file_time(retained)}/{file_time(retained)}"
+            evidence += MTIME_NOTE
+        else:
+            raise ValueError(f"the fetch log has no line for {retained}")
+        rec = asset_record(request, record_id, retained, evidence, as_of)
         written += int(_write_verified(rec, retained, records_dir, repo_root, approved_root))
     return Verified(written, existing, tuple(missing))
 
@@ -469,7 +495,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     listing.add_argument("kind", choices=KINDS)
     check = sub.add_parser("verify", help="hash, check, and record every retained file of a kind")
     check.add_argument("kind", choices=KINDS)
-    check.add_argument("log", type=Path, help="the fetch script's log of download times")
+    check.add_argument("log", type=Path, nargs="?", help="the fetch script's log of download times")
+    check.add_argument(
+        "--mtime-if-unlogged",
+        action="store_true",
+        help="give a file with no log line its modification time, and say so in its record",
+    )
     era5 = sub.add_parser("verify-era5", help="record the owner's ERA5 wind file")
     era5.add_argument("file", type=Path)
     era5.add_argument("--submitted", required=True, help="CDS job submission, UTC")
@@ -500,6 +531,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.log,
             runner.REPO_ROOT,
             approved_root=APPROVED_ROOT,
+            mtime_if_unlogged=args.mtime_if_unlogged,
         )
         logger.info(
             "H01 Stage C %s: %d records written, %d already present, %d files missing",
