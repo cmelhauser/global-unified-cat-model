@@ -2192,19 +2192,23 @@ deterministic. Download times are the only evidence that cannot be recovered.
   (commit `678da20`, outside the bound source set; the source digest stays
   `0be2d5c7…03bd`): a file with no log line takes its modification time as both
   `as_of_utc` times, and its vintage evidence says so.
+- MERRA-2: 516 records by `verify merra2 --mtime-if-unlogged`, run 2026-11-15T13:01Z
+  to 2026-11-16T00:42:20Z (516 written, 0 already present, 0 files missing; the
+  reader's known `valid_range` cast warning recurred, as at the Stage C gate).
 
 **Still to do.**
-1. MERRA-2: 516 records by `verify merra2 --mtime-if-unlogged` (running).
-2. OISST: the owner fetches the 2 372 missing days with
+1. OISST: the owner fetches the 2 372 missing days with
    `/Volumes/WD/gucm-h01/stage-c-oisst-missing.list` (public, no credential; the
    log gives those days real download times). The 13 334 retained days are then
    recorded with `verify oisst LOG --mtime-if-unlogged`.
-3. Ledger `1.1.0` is recomputed with its identity (`1.1.0`, `2026-10-26`). If
+2. Ledger `1.1.0` is recomputed with its identity (`1.1.0`, `2026-10-26`). If
    it is byte-identical (`ded2f169…a55b`), the Stage C gate bindings stand unchanged.
    If NCEI now serves different bytes for any re-downloaded day, the OISST source
    digest changes. That becomes a new ledger version for the owner's review, and
-   the Stage C gate is re-recorded.
-4. This record is then completed with the counts, disclosures and a reviewer
+   the Stage C gate is re-recorded. The owner chose on 2026-11-15 that, on a
+   mismatch, the AI stops, reports which days differ, and writes nothing new to
+   the gate.
+3. This record is then completed with the counts, disclosures and a reviewer
    disposition.
 
 **Disclosures so far.**
@@ -2212,7 +2216,7 @@ deterministic. Download times are the only evidence that cannot be recovered.
    are file modification times, not fetch-log times, and are labelled so in each
    record. The sample day `19820101` carries 2026-10-21, the AI's re-fetch of
    that day disclosed at the Stage C gate.
-2. Records now carry 2026-11-15 `verified_at_utc` values; the October values are
+2. Records now carry 2026-11-15 and 2026-11-16 `verified_at_utc` values; the October values are
    lost for the Stage C records.
 3. The AI verifier is the AI that prepared the commands (disclosed conflict).
 4. No AI network action, credential, or `.env` read.

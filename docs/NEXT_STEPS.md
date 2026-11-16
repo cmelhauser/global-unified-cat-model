@@ -13,7 +13,7 @@ update this file whenever a step below finishes or changes, and date the change.
 | Stage A (code, lock, configuration digest) | Complete; gate 2026-10-05, revisions A.1 to A.5; bound source digest `0be2d5c7…03bd` |
 | Stage B (static assets, ledger `1.0.0`) | Complete; gate 2026-10-14 |
 | Stage C (dynamic data) | Complete; gate recorded 2026-10-29 (OISST and MERRA-2 verified 2026-10-21, ERA5 winds 2026-10-26). Ledger `1.1.0` frozen 2026-10-26, SHA-256 `ded2f169…a55b`. The owner accepted the gate on 2026-10-31 |
-| Stage C evidence (revision C.1) | Being rebuilt after the 2026-11-04 deletion (section 4); ledger `1.0.0` rebuilt byte-identical 2026-11-15 |
+| Stage C evidence (revision C.1) | Being rebuilt after the 2026-11-04 deletion (section 4); ledger `1.0.0` rebuilt byte-identical 2026-11-15; all 516 MERRA-2 records rebuilt 2026-11-16; OISST waits on the owner's fetch of the missing days |
 | Stage D (analysis run) | Decisions made 2026-11-04; held until C.1 closes and the owner's separate go-ahead |
 | Repository | Private, kept ready to publish; `develop` carries all work; `main` is promoted from `develop` at the Stage C gate (2026-10-29) |
 | Quality | 100% statement and branch coverage on both suites, Pylint 10.00/10, Ruff and mypy clean (`./scripts/quality_gate.sh`) |
@@ -51,15 +51,16 @@ files and re-download the missing days. Details are in the manifest's "Stage C
 revision C.1" record.
 
 1. Done 2026-11-15: request records, the Stage B records, ledger `1.0.0`
-   (byte-identical, `ed13a38b…99b3`), and `era5-winds-v1`.
-2. Running: `verify merra2 --mtime-if-unlogged` (516 granules).
-3. **Owner:** fetch the missing OISST days (public, no credential):
+   (byte-identical, `ed13a38b…99b3`), and `era5-winds-v1`. Done 2026-11-16:
+   all 516 MERRA-2 records (`verify merra2 --mtime-if-unlogged`).
+2. **Owner:** fetch the missing OISST days (public, no credential):
    `scripts/h01_stage_c_fetch.sh open /Volumes/WD/gucm-h01/stage-c-oisst-missing.list 4`.
-4. AI: `verify oisst /Volumes/WD/gucm-h01/stage-c-oisst-missing.list.log
+3. AI: `verify oisst /Volumes/WD/gucm-h01/stage-c-oisst-missing.list.log
    --mtime-if-unlogged`, then recompute ledger `1.1.0` (`1.1.0`, `2026-10-26`)
    and compare it with `ded2f169…a55b`. If it matches, the gate bindings stand;
-   if not, a new ledger version goes to the owner for review.
-5. AI: complete the C.1 record; owner: accept it.
+   if not, the AI stops, reports which days differ, and writes nothing new to
+   the gate (owner's choice, 2026-11-15).
+4. AI: complete the C.1 record; owner: accept it.
 
 ## 5. Stage D: the analysis run (separate owner go-ahead)
 
