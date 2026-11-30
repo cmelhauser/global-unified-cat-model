@@ -6,6 +6,10 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Removed
+
+- **H01 retained data (2026-11-30).** The owner erased the WD drive. `/Volumes/WD/gucm-h01/` is withdrawn as the H01 retention location, revision C.1 closed unfinished, and every Stage B and Stage C asset is marked to be downloaded again. The gate records stand as history, and the re-download must reproduce ledgers `1.0.0` and `1.1.0` (manifest, "WD drive erased").
+
 ### Added
 
 - **`verify KIND [LOG] --mtime-if-unlogged`** in `scripts/h01_stage_c.py`: a retained file whose fetch-log line is lost takes its modification time as both `as_of_utc` times, and its record says so. It is used by Stage C revision C.1, the rebuild of the records and ledgers deleted from the retention volume on 2026-11-04 (ledger `1.0.0` rebuilt byte-identical on 2026-11-15). Outside the bound H01 source set; the source digest is unchanged.

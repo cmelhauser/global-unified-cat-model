@@ -21,12 +21,12 @@ Last reviewed: 2026-09-29 ([documentation and handoff review](docs/DOCUMENTATION
 passed; no decision gate changed). Later changes are recorded in
 [`CHANGELOG.md`](CHANGELOG.md).
 
-Last state update: 2026-11-15 (Stage C revision C.1, the evidence rebuild after the 2026-11-04 deletion, is open; the Stage D decisions of 2026-11-04 are recorded in the manifest). The owner accepted the exact H01 execution
+Last state update: 2026-11-30 (the owner erased the WD drive: no H01 data is retained, the retention location `/Volumes/WD/gucm-h01/` is withdrawn, revision C.1 closed unfinished, and all Stage B and C data are to be downloaded again; the Stage D decisions of 2026-11-04 stand). The owner accepted the exact H01 execution
 manifest on 2026-10-04, after independent review. Stage A (2026-10-05) and
 Stage B (2026-10-14) are complete and their gates recorded. Stage C (dynamic
 data) is complete: the owner ran the downloads, all OISST days, MERRA-2 months
 and the ERA5 winds file are retained and verified, ledger `1.1.0` is frozen, and
-the AI recorded the gate on 2026-10-29 and the owner accepted it on 2026-10-31. Stage D stays held until revision C.1 closes and the owner's separate go-ahead. The one forward-looking list is
+the AI recorded the gate on 2026-10-29 and the owner accepted it on 2026-10-31. Stage D stays held until the data are downloaded and verified again and the owner gives the separate go-ahead. The one forward-looking list is
 [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md). Releases `v0.1.0` (2026-09-15),
 `v0.1.1` (2026-09-22), and `v0.1.2` (2026-10-01) are engineering releases and
 move no research gate; `v0.2.0` (release commit 2026-10-31) was tagged by the owner on 2026-11-04. The repository is private, kept ready for publication; making it public
@@ -44,7 +44,7 @@ documentation but must not perform the action itself.
 
 | # | Item | Blocks |
 |---|------|--------|
-| 1 | Fetch the 78 missing OISST months (`stage-c-oisst-missing.list`) and accept Stage C revision C.1, the evidence rebuild (2026-11-15) | H01 Stage D |
+| 1 | Choose and re-secure a new H01 retention location, then download the Stage B and Stage C data again (the WD drive was erased 2026-11-30) | H01 Stage D |
 | 2 | Give or withhold the Stage D go-ahead (decisions made 2026-11-04: the AI runs it, results record `h01-results-v1`, a separate AI agent panel reviews) | H01 Stage D |
 
 Settled 2026-09-15 by the owner: release `v0.1.0`; SHA-256 as the H01 checksum algorithm; the disclosed-conflict independent-reviewer arrangement; force-push and deletion protection on `main`. The repository was private at that date and stays private; it is kept ready for publication, and making it public is a separate owner decision (2026-10-16).

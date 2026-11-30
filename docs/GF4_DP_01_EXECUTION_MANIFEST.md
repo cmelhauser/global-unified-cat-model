@@ -14,8 +14,13 @@ hard pre-execution hold stays in force for Stage D, which needs the owner's
 separate go-ahead. **Stage C revision C.1 is open (2026-11-15):** the records,
 ledgers and 78 OISST months deleted on 2026-11-04 are being rebuilt and
 re-downloaded; ledger `1.0.0` is already rebuilt byte-identical.
+**On 2026-11-30 the owner erased the WD drive** (end of this document): every
+retained H01 file, record and ledger is gone, the retention location is withdrawn,
+and all Stage B and Stage C data must be downloaded again before Stage D.
 Date: 2026-08-10
-Last revised: 2026-11-15 — Stage C revision C.1 (evidence rebuild after the 2026-11-04 deletion) opened; owner decisions for Stage D (2026-11-04) recorded. 2026-10-31 — owner accepted the Stage C gate. 2026-10-29 — Stage C gate recorded (all assets verified, ledger `1.1.0` frozen). 2026-10-26 — Stage A gate revision A.5 recorded (UTC log format and corrected comments; new source digest). 2026-10-22 — Stage C progress: OISST and MERRA-2 downloaded and verified 2026-10-21; ERA5 outstanding. 2026-10-18 — status text refreshed across the documents. 2026-10-15 — Stage A gate revision A.4 (the 0.2.0 version bump) recorded. 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
+Last revised: 2026-11-30 — owner erased the WD drive; retention location
+withdrawn; all H01 data marked for future re-download; revision C.1 closed
+unfinished. 2026-11-15 — Stage C revision C.1 (evidence rebuild after the 2026-11-04 deletion) opened; owner decisions for Stage D (2026-11-04) recorded. 2026-10-31 — owner accepted the Stage C gate. 2026-10-29 — Stage C gate recorded (all assets verified, ledger `1.1.0` frozen). 2026-10-26 — Stage A gate revision A.5 recorded (UTC log format and corrected comments; new source digest). 2026-10-22 — Stage C progress: OISST and MERRA-2 downloaded and verified 2026-10-21; ERA5 outstanding. 2026-10-18 — status text refreshed across the documents. 2026-10-15 — Stage A gate revision A.4 (the 0.2.0 version bump) recorded. 2026-10-14 — Stage C authorized and prepared; **Stage A gate revision A.3** recorded (the Stage C ledger). Earlier that day: **Stage B gate recorded and reviewer-accepted** (ERA5 record written, ledger `1.0.0` frozen). 2026-10-12 — owner decisions O2--O6 recorded (all of O1--O6 are now decided); Stage A gate revision A.2 (the start-time source check, O6) recorded; Stage B gate and Stage C plan drafted, not gates. 2026-10-11 — Stage B progress record, ledger identity
 `1.0.0` (2026-10-11), and the O1 decision recorded. 2026-10-05 — Stage B
 go-ahead recorded; Stage A gate revision
 A.1 (the RONI HTML reader) recorded and reviewer-accepted, binding code
@@ -2157,7 +2162,7 @@ act after Stage C revision C.1 below is closed.
 
 `L-RONI-01` and the ERSST.v6 details were closed at the Stage C gate (draft item 4).
 
-### Stage C revision C.1 — evidence rebuild (2026-11-15, in progress), not a gate
+### Stage C revision C.1 — evidence rebuild (2026-11-15, closed unfinished 2026-11-30), not a gate
 
 **What happened.** On 2026-11-04 the owner deleted, on purpose, the Stage C working
 files under `/Volumes/WD/gucm-h01/`: `records/` (every section 4 record), `ledger/`
@@ -2220,3 +2225,50 @@ deterministic. Download times are the only evidence that cannot be recovered.
    lost for the Stage C records.
 3. The AI verifier is the AI that prepared the commands (disclosed conflict).
 4. No AI network action, credential, or `.env` read.
+
+### WD drive erased; H01 data to be downloaded again (2026-11-30), not a gate
+
+**What happened.** On 2026-11-30 the owner erased the WD drive to prepare for
+reformatting this computer, and said so in the AI session that day. On that date
+`/Volumes/WD` was a new, empty, unencrypted APFS volume (1.1 MB used, created
+2026-11-30 15:40 local time). Nothing under `/Volumes/WD/gucm-h01/` survives:
+the Stage B assets, every Stage C asset, every section 4 record, the rebuilt
+ledger `1.0.0`, the fetch lists and logs, and the plans. No copy of the H01 data
+was made to the Seagate drive or anywhere else; the owner chose to download it
+again later rather than keep it.
+
+**Owner decision (2026-11-30).**
+
+| Item | Decision |
+|---|---|
+| Retention location | `/Volumes/WD/gucm-h01/` is withdrawn. It is no longer an approved H01 location, and no file there is retained data. A new location, with the section 4 retention checks (encryption, ownership, mode `700`) passed again, is an owner decision taken before any re-download |
+| Data status | Every Stage B and Stage C asset is marked **to be downloaded again** (table below). None is currently retained or verified |
+| Revision C.1 | Closed unfinished. Its MERRA-2 and Stage B records went with the drive |
+
+**Data to be downloaded again.**
+
+| Stage | Asset | Count and size (as retained before) | Expected identity |
+|---|---|---|---|
+| B | ERA5 invariants, MERRA-2 constants, RONI table | 3 files (`era5-invariants-v1`, `merra2-constants-v1`, `roni-table-v1`) | Each file's SHA-256 is in the "Stage B progress record (2026-10-11)" table; ledger `1.0.0` (`ed13a38b…99b3`) |
+| C | NOAA OISST v2.1 daily | 15 706 days, 1982-01-01 to 2024-12-31 (public, no credential) | Per-day SHA-256 values were kept only in the erased records; ledger `1.1.0` (`ded2f169…a55b`) digests them |
+| C | MERRA-2 monthly granules | 516 months, about 645.6 GB (Earthdata login, run by the owner) | Per-month SHA-256 values were kept only in the erased records; ledger `1.1.0` digests them |
+| C | ERA5 winds | 1 file, 4 286 077 632 bytes (CDS request `era5-winds-request-v1`, run by the owner) | Its SHA-256 was kept only in the erased record; ledger `1.1.0` digests it. A new CDS job may return different bytes |
+
+**What still stands.** The recorded gates stay as history, and their bindings
+(ledger `1.0.0` `ed13a38b…99b3`, ledger `1.1.0` `ded2f169…a55b`, configuration
+digest `606a9c0d…dfef`, source digest `0be2d5c7…03bd`) are what a re-download
+must reproduce. For Stage C there is no per-file hash left to check against, so
+the test is the rebuilt ledger itself. Ledger `1.0.0` was shown to rebuild byte-identically from the same
+files (revision C.1), so matching assets give matching ledgers. If any provider
+now serves different bytes, the ledger changes and goes to the owner as a new
+version, as revision C.1 set out. The Stage D decisions of 2026-11-04 stand;
+Stage D cannot run until the data are retained and verified again and the owner
+gives the go-ahead.
+
+**Terms.** The section 1 terms rows set a private five-year retention. Erasing
+the data early is within those terms (they set a ceiling, not a minimum), and no
+data was redistributed.
+
+**Disclosures.** The AI checked the drive state read-only and wrote no file to
+`/Volumes/WD`. It made no network request and used no credential, and it did
+not read `.env`.

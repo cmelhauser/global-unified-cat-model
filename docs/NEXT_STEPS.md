@@ -1,6 +1,6 @@
 # Next steps
 
-Status: current as of 2026-11-15 (GUCM-H v0.2.0, tagged 2026-11-04).
+Status: current as of 2026-11-30 (GUCM-H v0.2.0, tagged 2026-11-04).
 This is the one forward-looking list. The authoritative record of what is
 authorized is the [H01 execution manifest](GF4_DP_01_EXECUTION_MANIFEST.md);
 update this file whenever a step below finishes or changes, and date the change.
@@ -13,8 +13,9 @@ update this file whenever a step below finishes or changes, and date the change.
 | Stage A (code, lock, configuration digest) | Complete; gate 2026-10-05, revisions A.1 to A.5; bound source digest `0be2d5c7…03bd` |
 | Stage B (static assets, ledger `1.0.0`) | Complete; gate 2026-10-14 |
 | Stage C (dynamic data) | Complete; gate recorded 2026-10-29 (OISST and MERRA-2 verified 2026-10-21, ERA5 winds 2026-10-26). Ledger `1.1.0` frozen 2026-10-26, SHA-256 `ded2f169…a55b`. The owner accepted the gate on 2026-10-31 |
-| Stage C evidence (revision C.1) | Being rebuilt after the 2026-11-04 deletion (section 4); ledger `1.0.0` rebuilt byte-identical 2026-11-15; all 516 MERRA-2 records rebuilt 2026-11-16; OISST waits on the owner's fetch of the missing days |
-| Stage D (analysis run) | Decisions made 2026-11-04; held until C.1 closes and the owner's separate go-ahead |
+| Stage C evidence (revision C.1) | Closed unfinished 2026-11-30, when the owner erased the WD drive |
+| H01 data | **None retained.** WD drive erased by the owner 2026-11-30; retention location withdrawn; all Stage B and C data to be downloaded again (section 4) |
+| Stage D (analysis run) | Decisions made 2026-11-04; held until the data are downloaded and verified again and the owner gives the go-ahead |
 | Repository | Private, kept ready to publish; `develop` carries all work; `main` is promoted from `develop` at the Stage C gate (2026-10-29) |
 | Quality | 100% statement and branch coverage on both suites, Pylint 10.00/10, Ruff and mypy clean (`./scripts/quality_gate.sh`) |
 
@@ -42,31 +43,35 @@ and the owner tagged `v0.2.0` on it on 2026-11-04; the GitHub release is
 published. `CHANGELOG.md` and `CITATION.cff` keep 2026-10-31, the date of the
 release commit the tag points to; a tag is never moved.
 
-## 4. Now: Stage C revision C.1, the evidence rebuild
+## 4. Now: download the H01 data again (owner)
 
-On 2026-11-04 the records, ledgers, fetch lists and logs on the retention volume
-were deleted on purpose, along with 78 OISST month folders (2 372 days), which
-were not meant to go. The owner chose on 2026-11-15 to rebuild from the retained
-files and re-download the missing days. Details are in the manifest's "Stage C
-revision C.1" record.
+On 2026-11-30 the owner erased the WD drive before reformatting this computer.
+Every retained H01 file, record and ledger went with it, and the retention
+location `/Volumes/WD/gucm-h01/` is withdrawn. Revision C.1 (the rebuild after
+the 2026-11-04 deletion) closed unfinished. All Stage B and Stage C data are
+marked to be downloaded again (manifest, "WD drive erased; H01 data to be
+downloaded again").
 
-1. Done 2026-11-15: request records, the Stage B records, ledger `1.0.0`
-   (byte-identical, `ed13a38b…99b3`), and `era5-winds-v1`. Done 2026-11-16:
-   all 516 MERRA-2 records (`verify merra2 --mtime-if-unlogged`).
-2. **Owner:** fetch the missing OISST days (public, no credential):
-   `scripts/h01_stage_c_fetch.sh open /Volumes/WD/gucm-h01/stage-c-oisst-missing.list 4`.
-3. AI: `verify oisst /Volumes/WD/gucm-h01/stage-c-oisst-missing.list.log
-   --mtime-if-unlogged`, then recompute ledger `1.1.0` (`1.1.0`, `2026-10-26`)
-   and compare it with `ded2f169…a55b`. If it matches, the gate bindings stand;
-   if not, the AI stops, reports which days differ, and writes nothing new to
-   the gate (owner's choice, 2026-11-15).
-4. AI: complete the C.1 record; owner: accept it.
+1. **Owner:** choose a new retention location and re-secure it: encrypted,
+   ownership enabled, folder mode `700`, room for about 1 TB. The AI then re-runs
+   the section 4 retention check (read-only).
+2. AI: point `APPROVED_ROOT` in `scripts/h01_stage_c.py` at the new location
+   (outside the frozen set), write the request records, and write the fetch lists.
+3. **Owner:** download the 3 Stage B files and the Stage C data again: 15,706
+   OISST days (public), 516 MERRA-2 months (Earthdata) and the ERA5 winds file
+   (CDS).
+4. AI: verify and record every file, then rebuild ledgers `1.0.0` and `1.1.0`
+   with their recorded identities. They must equal `ed13a38b…99b3` and
+   `ded2f169…a55b`. On a mismatch the AI stops, reports which files differ and
+   writes nothing new to a gate; a new ledger version goes to the owner.
+5. AI: record the re-download; owner: accept it.
 
 ## 5. Stage D: the analysis run (separate owner go-ahead)
 
 Not authorized yet. The owner decided on 2026-11-04: the AI runs it, the results
 record ID is `h01-results-v1`, and a panel of separate AI agents reviews the
-outputs (manifest, "Owner decisions for Stage D"). The go-ahead follows C.1.
+outputs (manifest, "Owner decisions for Stage D"). The go-ahead follows the
+re-download (section 4).
 
 The plan binds ledger `1.1.0` and the Stage A source digest (revision A.5,
 `0be2d5c7…03bd`); the runner refuses any other code. The frozen set
